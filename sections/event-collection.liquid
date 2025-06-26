@@ -24,16 +24,12 @@
               </div>
             </div>
             <div class="workshop-content">
-              <div class="workshop-category-rating">
-                {% if product.metafields.custom.event.value.category != blank %}
-                  <p class="workshop-category">{{ product.metafields.custom.event.value.category }}</p>
-                {% else %}
-                  <p class="workshop-category">{{ product.type }}</p>
-                {% endif %}
-                <div class="rating">
-                  <!-- You may need a product meta-field for ratings -->
-                </div>
-              </div>
+              {% if product.metafields.custom.event.value.category != blank %}
+                <p class="workshop-category">{{ product.metafields.custom.event.value.category }}</p>
+              {% else %}
+                <p class="workshop-category">{{ product.type }}</p>
+              {% endif %}
+              
               <h3 class="event-title">{{ product.title }}</h3>
               
               <!-- Short Description (for collection display) -->
@@ -74,10 +70,20 @@
 </div>
 
 <style>
+.section-{{ section.id }} .workshop-category {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 .section-{{ section.id }} .event-title {
   font-size: 2.3rem;
   font-weight: 700;
-  margin-top: 16px;
+  margin-top: 0;
   margin-bottom: 0;
   line-height: 1.2;
   color: #333;
@@ -93,6 +99,10 @@
 }
 
 @media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-category {
+    font-size: 1.1rem;
+  }
+  
   .section-{{ section.id }} .event-title {
     font-size: 1.8rem;
   }
