@@ -113,6 +113,7 @@
     },
     "category_events_AqfMyF": {
       "type": "category-events",
+      "disabled": true,
       "name": "Category Events",
       "settings": {
         "collection": "virtual",
