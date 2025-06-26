@@ -106,8 +106,9 @@
         "color_scheme": "",
         "top_padding": 36,
         "bottom_padding": 36,
-        "container_size": "large",
-        "add_side_paddings": true
+        "container_size": "small",
+        "add_side_paddings": true,
+        "use_short_description": true
       }
     },
     "class_offerings_xBXfxK": {
