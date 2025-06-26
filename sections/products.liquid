@@ -8,7 +8,7 @@
   assign add_side_paddings = options.add_side_paddings
   assign section_spacing_top = options.section_spacing_top
   assign section_spacing_bottom = options.section_spacing_bottom
-  assign desktop_columns = options.desktop_columns
+  assign products_desktop_columns = options.products_desktop_columns
   assign mobile_columns = options.mobile_columns
   assign enable_filtering = options.enable_filtering
   assign enable_uppercase_title = options.enable_uppercase_title
@@ -72,7 +72,7 @@
 
     .section-{{ section.id }}{
       --gsc-mobile-columns: {{ mobile_columns }};
-      --gsc-desktop-columns: {{ desktop_columns }};
+      --gsc-desktop-columns: {{ products_desktop_columns }};
       --gsc-space-between-cards: {{ mobile_space_between_cards }}rem;
       --gsc-section-spacing-top: {{ section_spacing_top }}px;
       --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
@@ -178,14 +178,14 @@
         {%- if show_column_count_switcher -%}
           <column-switcher
             class='shop__column-switcher--desktop column-switcher'
-            data-default='{{ desktop_columns }}'
-            data-column-switcher-css-variable='desktop-columns'
+            data-default='{{ products_desktop_columns }}'
+            data-column-switcher-css-variable='products-desktop-columns'
             data-section-id='{{ section.id }}'
           >
             {%- for column_switch in (2..4) -%}
               {%- assign column_switch_string = column_switch | append: '' -%}
               <div
-                class='column-switcher__item {% if desktop_columns == column_switch_string %}selected{% endif %}'
+                class='column-switcher__item {% if products_desktop_columns == column_switch_string %}selected{% endif %}'
                 data-column-switcher-item
                 tabindex='0'
                 data-value='{{ column_switch }}'
@@ -691,7 +691,7 @@
     },
     {
       "type": "select",
-      "id": "desktop_columns",
+      "id": "products_desktop_columns",
       "options": [
         {
           "value": "2",
