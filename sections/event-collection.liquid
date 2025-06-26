@@ -24,15 +24,24 @@
               </div>
             </div>
             <div class="workshop-content">
+              <!-- Debug what we have -->
+              <div style="background: #f0f0f0; padding: 5px; font-size: 10px;">
+                Raw category: {{ product.metafields.custom.event.value.category }}<br>
+                Category.value: {{ product.metafields.custom.event.value.category.value }}<br>
+                Category.value size: {{ product.metafields.custom.event.value.category.value.size }}<br>
+                First cat: {{ product.metafields.custom.event.value.category.value[0] }}<br>
+                First cat name: {{ product.metafields.custom.event.value.category.value[0].name }}
+              </div>
+              
               {% assign categories = product.metafields.custom.event.value.category.value %}
-              {% if categories.size > 0 %}
+              {% if categories and categories.size > 0 %}
                 <p class="workshop-category">
                   {% for cat in categories %}
                     {{ cat.name }}{% unless forloop.last %} • {% endunless %}
                   {% endfor %}
                 </p>
               {% else %}
-                <p class="workshop-category">{{ product.type }}</p>
+                <p class="workshop-category">FALLBACK: {{ product.type }}</p>
               {% endif %}
               
               <h3 class="event-title">{{ product.title }}</h3>
