@@ -24,24 +24,17 @@
               </div>
             </div>
             <div class="workshop-content">
-              <!-- Debug for multiple categories -->
-              <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 11px;">
-                <strong>Category Debug:</strong><br>
-                category type: {{ product.metafields.custom.event.value.category | class }}<br>
-                category size: {{ product.metafields.custom.event.value.category.size }}<br>
-                category: {{ product.metafields.custom.event.value.category.value | json }}<br>
-              </div>
-              
-              {% if product.metafields.custom.event.value.category.size > 1 %}
+              {% assign categories = product.metafields.custom.event.value.category %}
+              {% if categories.size > 1 %}
                 <!-- Multiple categories -->
                 <div class="workshop-categories">
-                  {% for cat in product.metafields.custom.event.value.category %}
-                    <span class="workshop-category">{{ cat.value.name }}</span>
+                  {% for cat in categories %}
+                    <span class="workshop-category">{{ cat.name }}</span>
                   {% endfor %}
                 </div>
-              {% elsif product.metafields.custom.event.value.category.value.name != blank %}
+              {% elsif categories.size == 1 %}
                 <!-- Single category -->
-                <p class="workshop-category">{{ product.metafields.custom.event.value.category.value.name }}</p>
+                <p class="workshop-category">{{ categories[0].name }}</p>
               {% else %}
                 <p class="workshop-category">{{ product.type }}</p>
               {% endif %}
