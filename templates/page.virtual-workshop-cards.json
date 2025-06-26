@@ -121,12 +121,12 @@
         "columns": 3,
         "max_events": 6,
         "grid_gap": 32,
-        "show_short_description": true,
+        "use_short_description": true,
         "show_view_all": true,
         "color_scheme": "",
         "top_padding": 36,
         "bottom_padding": 36,
-        "container_size": "large",
+        "container_size": "medium",
         "add_side_paddings": true
       }
     },
