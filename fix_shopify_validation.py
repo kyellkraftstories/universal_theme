@@ -24,19 +24,16 @@ def fix_json_file(file_path):
             nonlocal modified
             if isinstance(obj, dict):
                 for key, value in obj.items():
-                    if key == "img_ratio":
-                        # If it's a string that can be a float, make it a float
-                        try:
-                            if isinstance(value, str) and value.replace('.', '', 1).isdigit():
-                                obj[key] = float(value)
-                                modified = True
-                        except Exception:
-                            pass
-                    elif key == "desktop_columns":
-                        # If it's a number, make it a string
-                        if isinstance(value, (int, float)):
-                            obj[key] = str(value)
-                            modified = True
+                    if key == "img_ratio" and isinstance(value, (int, float)):
+                        # Convert numeric img_ratio to string
+                        obj[key] = str(value)
+                        modified = True
+                        print(f"  Fixed img_ratio: {value} -> '{value}'")
+                    elif key == "desktop_columns" and isinstance(value, str) and value.isdigit():
+                        # Convert string desktop_columns to number
+                        obj[key] = int(value)
+                        modified = True
+                        print(f"  Fixed desktop_columns: '{value}' -> {int(value)}")
                     elif isinstance(value, (dict, list)):
                         fix_settings(value)
             elif isinstance(obj, list):
