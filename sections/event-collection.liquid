@@ -27,8 +27,8 @@
               <!-- Final debug to see what's wrong -->
               <div style="background: #f0f0f0; padding: 5px; font-size: 10px; margin: 5px 0;">
                 <strong>FINAL DEBUG:</strong><br>
-                Has event metafield: {{ product.metafields.custom.event != blank }}<br>
-                Has category: {{ product.metafields.custom.event.value.category != blank }}<br>
+                Has event metafield: {% if product.metafields.custom.event != blank %}YES{% else %}NO{% endif %}<br>
+                Has category: {% if product.metafields.custom.event.value.category != blank %}YES{% else %}NO{% endif %}<br>
                 Category count: {{ product.metafields.custom.event.value.category.size }}<br>
                 Raw loop: {% for cat in product.metafields.custom.event.value.category %}[{{ cat.name }}]{% endfor %}<br>
                 First category: {{ product.metafields.custom.event.value.category.first.name }}
