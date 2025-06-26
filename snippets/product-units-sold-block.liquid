@@ -1,0 +1,25 @@
+{%- liquid
+  assign units_sold = product.metafields.custom.product_units_sold | default: 0
+  assign display_condition = block.settings.display_condition
+  assign custom_message = block.settings.custom_message
+
+  assign display_units_sold = false
+  if units_sold > 0
+    assign display_units_sold = true
+  endif
+-%}
+
+<div class="block-{{ block.id }} product-units-sold-block" {{ block.shopify_attributes }}>
+  {% if display_condition and display_units_sold %}
+    <div class="product-units-sold product-units-sold--active">
+      <p class="product-units-sold__message">
+        {% if custom_message != blank %}
+          {{ custom_message | replace: '[[units_sold]]', units_sold }}
+        {% else %}
+          <strong> {{ units_sold }}</strong> units sold in the past month!
+        {% endif %}
+      </p>
+    </div>
+  {% else %}
+  {% endif %}
+</div>

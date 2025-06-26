@@ -1,0 +1,416 @@
+{% comment %}
+  E-commerce UTM Funnel Tracker
+  Tracks e-commerce events with UTM attribution for Shopify
+{% endcomment %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('E-commerce tracking loaded');
+  
+  // Get UTM parameters from session storage
+  function getStoredUtmParams() {
+    const storedParams = sessionStorage.getItem('ga4_utm_params');
+    return storedParams ? JSON.parse(storedParams) : {};
+  }
+  
+  // Track product views on product pages - Enhanced version
+  // Use multiple detection methods to ensure it works across all templates
+  {% if template contains 'product' or template.name == 'product' %}
+    if (typeof gtag === 'function') {
+      console.log('Product page detected via template, tracking view_item');
+      try {
+        const utmParams = getStoredUtmParams();
+        const product = {{ product | json }};
+        const price = parseFloat({{ product.price | money_without_currency | json }});
+        
+        // Make sure the event is only sent once per page load
+        if (!window.productViewTracked) {
+          window.productViewTracked = true;
+          
+          gtag('event', 'view_item', {
+            currency: {{ shop.currency | json }},
+            value: price,
+            items: [{
+              item_id: {{ product.id | json }},
+              item_name: {{ product.title | json }},
+              price: price,
+              currency: {{ shop.currency | json }}
+            }],
+            ...utmParams
+          });
+          
+          console.log('GA4 view_item event sent for:', {{ product.title | json }});
+        }
+      } catch (e) {
+        console.error('Error tracking product view:', e);
+      }
+    }
+  {% else %}
+    // Alternate detection for product pages when template variable doesn't work
+    document.addEventListener('DOMContentLoaded', function() {
+      // Only proceed if the tracking hasn't happened via template
+      if (window.productViewTracked) return;
+      
+      // Try to detect if this is a product page by looking for common product page elements
+      const isProductPage = 
+        // URL contains /products/
+        window.location.pathname.includes('/products/') ||
+        // Has add to cart button
+        document.querySelector('form[action*="/cart/add"]') !== null ||
+        // Has product form
+        document.querySelector('.product-form') !== null ||
+        // Has product title 
+        document.querySelector('h1.product-title, .product__title, .product-single__title') !== null;
+      
+      if (isProductPage && typeof gtag === 'function') {
+        console.log('Product page detected via DOM, tracking view_item');
+        try {
+          // Try to extract product information from the page
+          const productTitle = document.querySelector('h1')?.textContent.trim();
+          const productId = document.querySelector('form[action*="/cart/add"] [name="id"]')?.value;
+          const priceElement = document.querySelector('.price, .product__price, [data-product-price]');
+          let price = 0;
+          
+          if (priceElement) {
+            // Extract only numbers and decimal points from the price text
+            const priceText = priceElement.textContent.replace(/[^0-9.]/g, '');
+            price = parseFloat(priceText);
+          }
+          
+          // Get UTM parameters
+          const utmParams = getStoredUtmParams();
+          
+          // Mark as tracked
+          window.productViewTracked = true;
+          
+          // Send event if we have at least a title
+          if (productTitle) {
+            gtag('event', 'view_item', {
+              currency: "{{ shop.currency }}",
+              value: price,
+              items: [{
+                item_id: productId || window.location.pathname,
+                item_name: productTitle,
+                price: price,
+                currency: "{{ shop.currency }}"
+              }],
+              ...utmParams
+            });
+            
+            console.log('GA4 view_item event sent via DOM detection for:', productTitle);
+          }
+        } catch (e) {
+          console.error('Error in DOM-based product tracking:', e);
+        }
+      }
+    });
+  {% endif %}
+  
+  // Track Add to Cart clicks
+  const addToCartForms = document.querySelectorAll('form[action*="/cart/add"]');
+  console.log('Found', addToCartForms.length, 'add to cart forms');
+  addToCartForms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+      console.log('Add to cart form submitted');
+      
+      if (typeof gtag === 'function') {
+        const utmParams = getStoredUtmParams();
+        
+        const quantity = form.querySelector('[name="quantity"]')?.value || 1;
+        const variantId = form.querySelector('[name="id"]')?.value;
+        
+        gtag('event', 'add_to_cart', {
+          currency: {{ shop.currency | json }},
+          value: {{ product.price | money_without_currency | json }} * quantity,
+          items: [{
+            item_id: {{ product.id | json }},
+            item_name: {{ product.title | json }},
+            price: {{ product.price | money_without_currency | json }},
+            quantity: parseInt(quantity),
+            currency: {{ shop.currency | json }}
+          }],
+          ...utmParams
+        });
+        
+        console.log('Add to cart event sent to GA4');
+      }
+    });
+  });
+  
+  // Enhanced AJAX add to cart detection
+  // Find all possible add to cart buttons using multiple selectors
+  const ajaxAddToCartButtons = document.querySelectorAll(
+    '[data-action="add-to-cart"], ' + 
+    '[aria-label*="Add to cart"], ' + 
+    '[data-add-to-cart], ' + 
+    '.add-to-cart, ' + 
+    '.add_to_cart, ' + 
+    '.product-form__cart-submit, ' + 
+    '.product-form__submit, ' + 
+    '.add_to_cart_button, ' + 
+    'button:contains("Add to cart"), ' + 
+    'input[value="Add to cart"], ' + 
+    'a:contains("Add to cart"), ' + 
+    '[name="add"], ' + 
+    'form[action*="/cart/add"] button, ' + 
+    'form[action*="/cart/add"] input[type="submit"]'
+  );
+  
+  console.log('Found', ajaxAddToCartButtons.length, 'potential AJAX add to cart buttons');
+  
+  // Special handling for any button inside a form that adds to cart
+  const cartForms = document.querySelectorAll('form[action*="/cart/add"]');
+  cartForms.forEach(form => {
+    const buttons = form.querySelectorAll('button, input[type="submit"], .button');
+    buttons.forEach(button => {
+      console.log('Found button in cart form:', button.outerHTML.substring(0, 100));
+      button.addEventListener('click', trackAddToCart);
+    });
+  });
+  
+  // Add direct click handlers to all "Add to Cart" buttons on page
+  document.querySelectorAll('button, a, input[type="submit"]').forEach(element => {
+    const text = element.textContent?.toLowerCase() || element.value?.toLowerCase() || '';
+    if (text.includes('add to cart') || text.includes('add to bag') || text.includes('add to basket')) {
+      console.log('Found text-based add to cart button:', element.outerHTML.substring(0, 100));
+      element.addEventListener('click', trackAddToCart);
+    }
+  });
+  
+  // Also add a global document click handler for add to cart buttons that might be added dynamically
+  document.addEventListener('click', function(e) {
+    const target = e.target;
+    const button = target.closest('button, a, input[type="submit"]');
+    
+    if (button) {
+      const text = button.textContent?.toLowerCase() || button.value?.toLowerCase() || '';
+      const isAddToCart = 
+        button.classList.contains('add-to-cart') || 
+        button.classList.contains('add_to_cart') || 
+        button.classList.contains('product-form__cart-submit') ||
+        button.getAttribute('name') === 'add' ||
+        text.includes('add to cart') || 
+        text.includes('add to bag');
+      
+      if (isAddToCart) {
+        console.log('Add to cart button clicked through global handler');
+        trackAddToCart.call(button, e);
+      }
+    }
+  });
+  
+  ajaxAddToCartButtons.forEach(button => {
+    button.addEventListener('click', trackAddToCart);
+  });
+  
+  function trackAddToCart(e) {
+    console.log('AJAX Add to cart detected', this);
+    
+    if (typeof gtag === 'function') {
+      const utmParams = getStoredUtmParams();
+      
+      // Try to find the quantity input
+      const form = this.closest('form');
+      const quantityInput = form ? form.querySelector('[name="quantity"]') : document.querySelector('[name="quantity"]');
+      const quantity = quantityInput ? quantityInput.value : 1;
+      
+      gtag('event', 'add_to_cart', {
+        currency: {{ shop.currency | json }},
+        value: {{ product.price | money_without_currency | json }} * quantity,
+        items: [{
+          item_id: {{ product.id | json }},
+          item_name: {{ product.title | json }},
+          price: {{ product.price | money_without_currency | json }},
+          quantity: parseInt(quantity),
+          currency: {{ shop.currency | json }}
+        }],
+        ...utmParams
+      });
+      
+      console.log('AJAX Add to cart event sent to GA4');
+    }
+  }
+  
+  // Track cart view
+  {% if template contains 'cart' %}
+    if (typeof gtag === 'function') {
+      console.log('Tracking cart view');
+      
+      const utmParams = getStoredUtmParams();
+      
+      gtag('event', 'view_cart', {
+        currency: {{ shop.currency | json }},
+        value: {{ cart.total_price | money_without_currency | json }},
+        items: [
+          {% for item in cart.items %}
+          {
+            item_id: {{ item.product_id | json }},
+            item_name: {{ item.product.title | json }},
+            price: {{ item.price | money_without_currency | json }},
+            quantity: {{ item.quantity | json }},
+            currency: {{ shop.currency | json }}
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ],
+        ...utmParams
+      });
+    }
+    
+    // Track checkout button clicks
+    const checkoutButtons = document.querySelectorAll('[name="checkout"], [href*="/checkout"], [onclick*="checkout"]');
+    checkoutButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        console.log('Begin checkout clicked');
+        
+        if (typeof gtag === 'function') {
+          const utmParams = getStoredUtmParams();
+          
+          gtag('event', 'begin_checkout', {
+            currency: {{ shop.currency | json }},
+            value: {{ cart.total_price | money_without_currency | json }},
+            items: [
+              {% for item in cart.items %}
+              {
+                item_id: {{ item.product_id | json }},
+                item_name: {{ item.product.title | json }},
+                price: {{ item.price | money_without_currency | json }},
+                quantity: {{ item.quantity | json }},
+                currency: {{ shop.currency | json }}
+              }{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ],
+            ...utmParams
+          });
+          
+          console.log('Begin checkout event sent to GA4');
+        }
+      });
+    });
+  {% endif %}
+  
+  // Track search results
+  {% if template contains 'search' and search.terms %}
+    if (typeof gtag === 'function') {
+      console.log('Tracking search');
+      
+      const utmParams = getStoredUtmParams();
+      
+      gtag('event', 'search', {
+        search_term: {{ search.terms | json }},
+        results_count: {{ search.results_count | json }},
+        ...utmParams
+      });
+    }
+  {% endif %}
+  
+  // Track collection views
+  {% if template contains 'collection' and collection.title %}
+    if (typeof gtag === 'function') {
+      console.log('Collection page detected, tracking view_item_list');
+      
+      const utmParams = getStoredUtmParams();
+      
+      // Make sure the event is only sent once per page load
+      if (!window.collectionViewTracked) {
+        window.collectionViewTracked = true;
+        
+        // Collect first 10 products to include in the event
+        const items = [];
+        {% assign max_products = collection.products | slice: 0, 10 %}
+        {% for product in max_products %}
+          items.push({
+            item_id: {{ product.id | json }},
+            item_name: {{ product.title | json }},
+            price: parseFloat({{ product.price | money_without_currency | json }}),
+            currency: {{ shop.currency | json }},
+            index: {{ forloop.index }}
+          });
+        {% endfor %}
+        
+        gtag('event', 'view_item_list', {
+          item_list_id: {{ collection.id | json }},
+          item_list_name: {{ collection.title | json }},
+          items: items,
+          ...utmParams
+        });
+        
+        console.log('GA4 view_item_list event sent for:', {{ collection.title | json }});
+      }
+    }
+  {% endif %}
+  
+  // Track thank you page / purchase
+  {% if template contains 'thank_you' or template contains 'order' %}
+    if (typeof gtag === 'function' && Shopify && Shopify.checkout) {
+      console.log('Tracking purchase');
+      
+      const utmParams = getStoredUtmParams();
+      
+      gtag('event', 'purchase', {
+        transaction_id: {{ order.order_number | json }},
+        value: {{ order.total_price | money_without_currency | json }},
+        currency: {{ shop.currency | json }},
+        tax: {{ order.tax_price | money_without_currency | json }},
+        shipping: {{ order.shipping_price | money_without_currency | json }},
+        items: [
+          {% for line_item in order.line_items %}
+          {
+            item_id: {{ line_item.product_id | json }},
+            item_name: {{ line_item.title | json }},
+            price: {{ line_item.price | money_without_currency | json }},
+            quantity: {{ line_item.quantity | json }}
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ],
+        ...utmParams
+      });
+    }
+  {% endif %}
+
+  // Add a global click handler for checkout buttons
+  document.addEventListener('click', function(e) {
+    // Find the clicked element or its closest button/link
+    const target = e.target;
+    const checkoutElement = target.closest('a[href*="/checkout"], button[name="checkout"], input[name="checkout"], [href*="checkout.shopify"], [onclick*="checkout"]');
+    
+    if (checkoutElement) {
+      // This appears to be a checkout button click
+      console.log('Checkout button clicked, tracking begin_checkout');
+      
+      // Only track if we haven't already tracked checkout on this page
+      if (!window.checkoutEventTracked) {
+        window.checkoutEventTracked = true;
+        
+        if (typeof gtag === 'function') {
+          // Try to get cart data from Shopify object if available
+          let cartItems = [];
+          let cartTotal = 0;
+          
+          // Check if Shopify cart is available
+          if (window.Shopify && window.Shopify.cart) {
+            cartTotal = window.Shopify.cart.total_price / 100;
+            cartItems = window.Shopify.cart.items.map(item => ({
+              item_id: item.id.toString(),
+              item_name: item.title,
+              price: item.price / 100,
+              quantity: item.quantity,
+              currency: {{ shop.currency | json }}
+            }));
+          }
+          
+          const utmParams = getStoredUtmParams();
+          
+          gtag('event', 'begin_checkout', {
+            currency: {{ shop.currency | json }},
+            value: cartTotal,
+            items: cartItems,
+            ...utmParams
+          });
+          
+          console.log('GA4 begin_checkout event sent globally');
+        }
+      }
+    }
+  });
+});
+</script> 

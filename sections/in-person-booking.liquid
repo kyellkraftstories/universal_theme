@@ -1,0 +1,1207 @@
+{% schema %}
+{
+  "name": "In-Person Booking",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image",
+      "info": "Large, high-quality image for the header section"
+    },
+    {
+      "type": "text",
+      "id": "event_title",
+      "label": "Event Title",
+      "default": "Sip & Terrarium Workshop in NYC"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Craft. Sip. Connect."
+    },
+    {
+      "type": "text",
+      "id": "concept_headline",
+      "label": "Concept Headline",
+      "default": "A creative experience where nature meets design"
+    },
+    {
+      "type": "textarea",
+      "id": "concept_text",
+      "label": "Concept Text",
+      "default": "Join us for a unique workshop where you'll learn to create your own miniature ecosystem while enjoying fine wine and making new connections."
+    },
+    {
+      "type": "image_picker",
+      "id": "concept_image",
+      "label": "Concept Image",
+      "info": "Image showing someone creating a terrarium"
+    },
+    {
+      "type": "text",
+      "id": "pillar_1_title",
+      "label": "Pillar 1 Title",
+      "default": "Build"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_1_text",
+      "label": "Pillar 1 Text",
+      "default": "Create your own miniature ecosystem with premium materials."
+    },
+    {
+      "type": "image_picker",
+      "id": "pillar_1_image",
+      "label": "Pillar 1 Image",
+      "info": "Close-up of hands creating terrarium"
+    },
+    {
+      "type": "text",
+      "id": "pillar_2_title",
+      "label": "Pillar 2 Title",
+      "default": "Sip"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_2_text",
+      "label": "Pillar 2 Text",
+      "default": "Enjoy curated wine and beverage selections as you work."
+    },
+    {
+      "type": "image_picker",
+      "id": "pillar_2_image",
+      "label": "Pillar 2 Image",
+      "info": "Elegant wine glass next to plants"
+    },
+    {
+      "type": "text",
+      "id": "pillar_3_title",
+      "label": "Pillar 3 Title",
+      "default": "Connect"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_3_text",
+      "label": "Pillar 3 Text",
+      "default": "Meet new people in a relaxed, creative atmosphere."
+    },
+    {
+      "type": "image_picker",
+      "id": "pillar_3_image",
+      "label": "Pillar 3 Image",
+      "info": "People laughing/working together"
+    },
+    {
+      "type": "text",
+      "id": "scale_headline",
+      "label": "Scaling Headline",
+      "default": "An experience that scales beautifully"
+    },
+    {
+      "type": "image_picker",
+      "id": "individual_image",
+      "label": "Individual Experience Image",
+      "info": "Image showing individuals/pairs"
+    },
+    {
+      "type": "text",
+      "id": "individual_title",
+      "label": "Individual Title",
+      "default": "Individual / Pairs"
+    },
+    {
+      "type": "text",
+      "id": "individual_description",
+      "label": "Individual Description",
+      "default": "Intimate sessions perfect for date nights or personal creativity."
+    },
+    {
+      "type": "text",
+      "id": "individual_price",
+      "label": "Individual Price",
+      "default": "$85 per person"
+    },
+    {
+      "type": "image_picker",
+      "id": "small_group_image",
+      "label": "Small Group Image",
+      "info": "Image showing small group (birthday celebration)"
+    },
+    {
+      "type": "text",
+      "id": "small_group_title",
+      "label": "Small Group Title",
+      "default": "Small Groups"
+    },
+    {
+      "type": "text",
+      "id": "small_group_description",
+      "label": "Small Group Description",
+      "default": "Perfect for birthday celebrations, friend gatherings, or special occasions."
+    },
+    {
+      "type": "text",
+      "id": "small_group_price",
+      "label": "Small Group Price",
+      "default": "$75 per person (5-12 people)"
+    },
+    {
+      "type": "image_picker",
+      "id": "corporate_image",
+      "label": "Corporate Image",
+      "info": "Image showing corporate team building"
+    },
+    {
+      "type": "text",
+      "id": "corporate_title",
+      "label": "Corporate Title",
+      "default": "Corporate"
+    },
+    {
+      "type": "text",
+      "id": "corporate_description",
+      "label": "Corporate Description",
+      "default": "Team building experiences that inspire creativity and collaboration."
+    },
+    {
+      "type": "text",
+      "id": "corporate_price",
+      "label": "Corporate Price",
+      "default": "$65 per person (15+ people)"
+    },
+    {
+      "type": "textarea",
+      "id": "location_address",
+      "label": "Location Address",
+      "default": "151 W 30th St, 3rd Floor, New York, NY 10001"
+    },
+    {
+      "type": "text",
+      "id": "location_neighborhood",
+      "label": "Location Neighborhood",
+      "default": "Downtown Manhattan"
+    },
+    {
+      "type": "text",
+      "id": "subway_lines",
+      "label": "Subway Lines",
+      "default": "1, 2, 3, A, C, E"
+    },
+    {
+      "type": "image_picker",
+      "id": "location_image",
+      "label": "Location Image",
+      "info": "Image of the venue or map"
+    },
+    {
+      "type": "image_picker",
+      "id": "food_image_1",
+      "label": "Food/Drink Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "food_image_2",
+      "label": "Food/Drink Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "food_image_3",
+      "label": "Food/Drink Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "food_image_4",
+      "label": "Food/Drink Image 4"
+    },
+    {
+      "type": "text",
+      "id": "host_name",
+      "label": "Host Name",
+      "default": "Nur Gokdogan"
+    },
+    {
+      "type": "textarea",
+      "id": "host_bio",
+      "label": "Host Bio",
+      "default": "Hi, I'm Nur! I'm passionate about bringing nature into urban spaces and creating memorable experiences that connect people through creativity."
+    },
+    {
+      "type": "image_picker",
+      "id": "host_photo",
+      "label": "Host Photo"
+    },
+    {
+      "type": "number",
+      "id": "event_duration",
+      "label": "Event Duration (minutes)",
+      "default": 120
+    },
+    {
+      "type": "text",
+      "id": "group_size",
+      "label": "Group Size",
+      "default": "1 - 50+ people"
+    },
+    {
+      "type": "textarea",
+      "id": "cancellation_policy",
+      "label": "Cancellation Policy",
+      "default": "Full refund up to 48 hours before the event. No refunds within 48 hours of the event."
+    },
+    {
+      "type": "html",
+      "id": "custom_booking_code",
+      "label": "Custom Booking Code",
+      "info": "Add your custom booking code here. This will replace the default booking form."
+    }
+  ],
+  "presets": [
+    {
+      "name": "In-Person Booking",
+      "category": "custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* Base Styles */
+  .in-person-booking {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* Container Styles */
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    min-height: 500px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    color: white;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .hero-tagline {
+    font-size: 1.8rem;
+    font-weight: 300;
+  }
+
+  /* Concept Section */
+  .concept-section {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 60px;
+    margin-bottom: 60px;
+  }
+
+  .concept-content {
+    flex: 1;
+  }
+
+  .concept-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .concept-text {
+    font-size: 1.2rem;
+    max-width: 600px;
+  }
+
+  .concept-image-container {
+    flex: 1;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .concept-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Pillars Section */
+  .pillars-section {
+    display: flex;
+    gap: 30px;
+    padding: 60px;
+    margin-bottom: 60px;
+  }
+
+  .pillar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pillar-image-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pillar-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .pillar-text {
+    font-size: 1rem;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  /* Scaling Section */
+  .scaling-section {
+    padding: 60px;
+    margin-bottom: 60px;
+  }
+
+  .scaling-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .scaling-cards {
+    display: flex;
+    gap: 30px;
+  }
+
+  .scaling-card {
+    flex: 1;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+
+  .scaling-image-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .scaling-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .scaling-content {
+    padding: 30px;
+  }
+
+  .scaling-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .scaling-description {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    min-height: 60px;
+  }
+
+  .scaling-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #4caf50;
+  }
+
+  /* Price Section */
+  .price-section {
+    padding: 60px;
+    margin-bottom: 60px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+  }
+
+  .price-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .price-amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #4caf50;
+    margin-bottom: 10px;
+  }
+
+  .price-description {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Event Types Section */
+  .event-types-section {
+    padding: 60px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .event-types-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .event-types-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Location Section */
+  .location-section {
+    display: flex;
+    gap: 60px;
+    padding: 60px;
+    margin-bottom: 60px;
+    background-color: #f9f9f9;
+  }
+
+  .location-content {
+    flex: 1;
+  }
+
+  .location-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .location-address {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .location-details {
+    font-size: 1rem;
+  }
+
+  .subway-lines {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .subway-line {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #4caf50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  .location-image-container {
+    flex: 1;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .location-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Transportation Section */
+  .transportation-section {
+    padding: 60px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .transportation-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .transportation-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Menu Section */
+  .menu-section {
+    padding: 60px;
+    margin-bottom: 60px;
+  }
+
+  .menu-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .menu-description {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .menu-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .menu-image-container {
+    height: 300px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .menu-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* FAQ Section */
+  .faq-section {
+    padding: 60px;
+    margin-bottom: 60px;
+    background-color: #f9f9f9;
+  }
+
+  .faq-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .faq-items {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 20px 0;
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .faq-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-top: 0;
+  }
+
+  .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding-top: 20px;
+  }
+
+  /* Booking Section */
+  .booking-section {
+    padding: 60px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    margin-bottom: 60px;
+  }
+
+  .booking-headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  /* Section divider using plant emoji */
+  .section-divider {
+    text-align: center;
+    font-size: 2rem;
+    margin: 40px 0;
+    color: #4caf50;
+  }
+
+  /* Host Section */
+  .host-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px;
+    margin-bottom: 60px;
+  }
+
+  .host-image-container {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .host-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .host-content {
+    flex: 1;
+  }
+
+  .host-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .host-bio {
+    font-size: 1.1rem;
+  }
+
+  /* Quick Details Section */
+  .details-section {
+    display: flex;
+    gap: 20px;
+    padding: 40px 60px;
+    margin-bottom: 60px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+  }
+
+  .detail-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .detail-icon {
+    font-size: 2rem;
+    color: #4caf50;
+    margin-bottom: 10px;
+  }
+
+  .detail-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .detail-value {
+    font-size: 1.2rem;
+  }
+
+  /* Book Now Button */
+  .book-now-container {
+    text-align: center;
+    padding: 60px;
+  }
+
+  .book-now-button {
+    display: inline-block;
+    padding: 18px 36px;
+    background-color: #4caf50;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+
+  .book-now-button:hover {
+    background-color: #3e8e41;
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .hero-overlay {
+      padding: 30px;
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-tagline {
+      font-size: 1.2rem;
+    }
+    
+    .concept-section, 
+    .pillars-section, 
+    .scaling-section, 
+    .location-section, 
+    .menu-section, 
+    .faq-section, 
+    .host-section,
+    .details-section,
+    .price-section,
+    .event-types-section,
+    .transportation-section {
+      padding: 40px 20px;
+      flex-direction: column;
+    }
+    
+    .concept-section {
+      flex-direction: column-reverse;
+    }
+    
+    .pillars-section, 
+    .scaling-cards {
+      flex-direction: column;
+    }
+    
+    .scaling-description {
+      min-height: auto;
+    }
+    
+    .menu-gallery {
+      grid-template-columns: 1fr;
+    }
+    
+    .location-image-container,
+    .concept-image-container,
+    .pillar-image-container {
+      height: 250px;
+    }
+    
+    .host-image-container {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+    }
+    
+    .host-section {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .details-section {
+      flex-wrap: wrap;
+    }
+    
+    .detail-item {
+      flex-basis: 45%;
+    }
+    
+    .price-amount {
+      font-size: 2.5rem;
+    }
+  }
+</style>
+
+<div class="in-person-booking">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    {% if section.settings.hero_image %}
+      <img src="{{ section.settings.hero_image | img_url: 'master' }}" alt="{{ section.settings.event_title }}" class="hero-image">
+    {% else %}
+      <div class="hero-image" style="background-color: #4caf50;"></div>
+    {% endif %}
+    <div class="hero-overlay">
+      <h1 class="hero-title">{{ section.settings.event_title }}</h1>
+      <p class="hero-tagline">{{ section.settings.tagline }}</p>
+    </div>
+  </div>
+  
+  <!-- Quick Details Section -->
+  <div class="details-section">
+    <div class="detail-item">
+      <div class="detail-icon">⏱️</div>
+      <div class="detail-title">Duration</div>
+      <div class="detail-value">{{ section.settings.event_duration }} mins</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">👥</div>
+      <div class="detail-title">Group Size</div>
+      <div class="detail-value">{{ section.settings.group_size }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">📍</div>
+      <div class="detail-title">Location</div>
+      <div class="detail-value">{{ section.settings.location_neighborhood }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">🌿</div>
+      <div class="detail-title">Experience</div>
+      <div class="detail-value">In-Person</div>
+    </div>
+  </div>
+
+  <!-- Concept Section -->
+  <div class="concept-section">
+    <div class="concept-content">
+      <h2 class="concept-headline">{{ section.settings.concept_headline }}</h2>
+      <p class="concept-text">{{ section.settings.concept_text }}</p>
+    </div>
+    <div class="concept-image-container">
+      {% if section.settings.concept_image %}
+        <img src="{{ section.settings.concept_image | img_url: 'master' }}" alt="Concept Image" class="concept-image">
+      {% else %}
+        <div class="concept-image" style="background-color: #e0e0e0;"></div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🪴</div>
+  
+  <!-- Three Pillars Section -->
+  <div class="pillars-section">
+    <!-- Pillar 1 -->
+    <div class="pillar">
+      <div class="pillar-image-container">
+        {% if section.settings.pillar_1_image %}
+          <img src="{{ section.settings.pillar_1_image | img_url: 'master' }}" alt="{{ section.settings.pillar_1_title }}" class="pillar-image">
+        {% else %}
+          <div class="pillar-image" style="background-color: #e0e0e0;"></div>
+        {% endif %}
+      </div>
+      <h3 class="pillar-title">{{ section.settings.pillar_1_title }}</h3>
+      <p class="pillar-text">{{ section.settings.pillar_1_text }}</p>
+    </div>
+    
+    <!-- Pillar 2 -->
+    <div class="pillar">
+      <div class="pillar-image-container">
+        {% if section.settings.pillar_2_image %}
+          <img src="{{ section.settings.pillar_2_image | img_url: 'master' }}" alt="{{ section.settings.pillar_2_title }}" class="pillar-image">
+        {% else %}
+          <div class="pillar-image" style="background-color: #e0e0e0;"></div>
+        {% endif %}
+      </div>
+      <h3 class="pillar-title">{{ section.settings.pillar_2_title }}</h3>
+      <p class="pillar-text">{{ section.settings.pillar_2_text }}</p>
+    </div>
+    
+    <!-- Pillar 3 -->
+    <div class="pillar">
+      <div class="pillar-image-container">
+        {% if section.settings.pillar_3_image %}
+          <img src="{{ section.settings.pillar_3_image | img_url: 'master' }}" alt="{{ section.settings.pillar_3_title }}" class="pillar-image">
+        {% else %}
+          <div class="pillar-image" style="background-color: #e0e0e0;"></div>
+        {% endif %}
+      </div>
+      <h3 class="pillar-title">{{ section.settings.pillar_3_title }}</h3>
+      <p class="pillar-text">{{ section.settings.pillar_3_text }}</p>
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🌿</div>
+  
+  <!-- Price Section -->
+  <div class="price-section">
+    <h2 class="price-headline">Pricing</h2>
+    <div class="price-container">
+      <div class="price-amount">${{ section.settings.price_per_person }} per person</div>
+      <p class="price-description">{{ section.settings.price_description }}</p>
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🪴</div>
+  
+  <!-- Event Types Section -->
+  <div class="event-types-section">
+    <h2 class="event-types-headline">Perfect For...</h2>
+    <p class="event-types-text">{{ section.settings.event_types }}</p>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🌿</div>
+  
+  <!-- Location Section -->
+  <div class="location-section">
+    <div class="location-content">
+      <h2 class="location-headline">Location</h2>
+      <p class="location-address">{{ section.settings.location_address }}</p>
+      <p class="location-details">{{ section.settings.location_neighborhood }}</p>
+      <div class="subway-lines">
+        {% assign subway_lines = section.settings.subway_lines | split: ',' %}
+        {% for line in subway_lines %}
+          <div class="subway-line">{{ line | strip }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="location-image-container">
+      {% if section.settings.location_image %}
+        <img src="{{ section.settings.location_image | img_url: 'master' }}" alt="Location" class="location-image">
+      {% else %}
+        <div class="location-image" style="background-color: #e0e0e0;"></div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🪴</div>
+  
+  <!-- Transportation Section -->
+  <div class="transportation-section">
+    <h2 class="transportation-headline">Getting There</h2>
+    <p class="transportation-text">{{ section.settings.transportation_info }}</p>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🌿</div>
+  
+  <!-- Menu Experience Section -->
+  <div class="menu-section">
+    <h2 class="menu-headline">Food & Drinks</h2>
+    <p class="menu-description">{{ section.settings.menu_description }}</p>
+    <div class="menu-gallery">
+      {% if section.settings.food_image_1 %}
+        <div class="menu-image-container">
+          <img src="{{ section.settings.food_image_1 | img_url: 'master' }}" alt="Food & Drinks" class="menu-image">
+        </div>
+      {% endif %}
+      
+      {% if section.settings.food_image_2 %}
+        <div class="menu-image-container">
+          <img src="{{ section.settings.food_image_2 | img_url: 'master' }}" alt="Food & Drinks" class="menu-image">
+        </div>
+      {% endif %}
+      
+      {% if section.settings.food_image_3 %}
+        <div class="menu-image-container">
+          <img src="{{ section.settings.food_image_3 | img_url: 'master' }}" alt="Food & Drinks" class="menu-image">
+        </div>
+      {% endif %}
+      
+      {% if section.settings.food_image_4 %}
+        <div class="menu-image-container">
+          <img src="{{ section.settings.food_image_4 | img_url: 'master' }}" alt="Food & Drinks" class="menu-image">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🪴</div>
+  
+  <!-- Host Section -->
+  <div class="host-section">
+    <div class="host-image-container">
+      {% if section.settings.host_photo %}
+        <img src="{{ section.settings.host_photo | img_url: 'master' }}" alt="{{ section.settings.host_name }}" class="host-image">
+      {% else %}
+        <div class="host-image" style="background-color: #e0e0e0;"></div>
+      {% endif %}
+    </div>
+    <div class="host-content">
+      <h2 class="host-name">Meet {{ section.settings.host_name }}</h2>
+      <p class="host-bio">{{ section.settings.host_bio }}</p>
+    </div>
+  </div>
+  
+  <!-- Section Divider -->
+  <div class="section-divider">🌿</div>
+  
+  <!-- FAQ Section -->
+  <div class="faq-section">
+    <h2 class="faq-headline">Frequently Asked Questions</h2>
+    <div class="faq-items">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+          <span>What should I bring?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Everything you need will be provided. Just bring yourself and a creative spirit! You may want to wear clothes you don't mind getting a little dirty.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+          <span>Is food included?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! We provide light refreshments and a selection of wines and non-alcoholic beverages.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+          <span>What's your cancellation policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>{{ section.settings.cancellation_policy }}</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+          <span>How long is the workshop?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>The workshop lasts approximately {{ section.settings.event_duration }} minutes, including introduction, creation time, and socializing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+          <span>Do I need any experience?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>No experience necessary! Our workshops are designed for all skill levels, and our hosts will guide you through every step.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Booking Section -->
+  <div class="booking-section">
+    <h2 class="booking-headline">Ready to Book Your Experience?</h2>
+    
+    {% if section.settings.custom_booking_code != blank %}
+      <div class="custom-booking-container">
+        {{ section.settings.custom_booking_code }}
+      </div>
+    {% else %}
+      <div class="book-now-container">
+        <a href="#contact-form" class="book-now-button">Book Now</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function toggleFaq(faqItem) {
+    faqItem.classList.toggle('active');
+  }
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ section.settings.event_title | escape }}",
+  "description": "{{ section.settings.concept_text | strip_html | escape }}",
+  "image": "{{ section.settings.concept_image | img_url: 'master' }}",
+  "startDate": "2023-01-01T09:00:00-05:00",
+  "endDate": "2023-12-31T21:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "{{ section.settings.location_neighborhood | escape }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ section.settings.location_address | strip_html | escape }}"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "Standard Admission",
+    "price": "{{ section.settings.price_per_person }}",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ canonical_url }}"
+  },
+  "performer": {
+    "@type": "Person",
+    "name": "{{ section.settings.host_name | escape }}"
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "KraftStories",
+    "url": "https://kraftstories.com"
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ canonical_url }}",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Book {{ section.settings.event_title | escape }}"
+    }
+  }
+}
+</script> 

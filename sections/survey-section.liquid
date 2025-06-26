@@ -1,0 +1,305 @@
+{% schema %}
+{
+  "name": "Team Culture Survey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Survey Title",
+      "default": "Team Culture and Connection Survey"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Survey Description",
+      "default": "Answer the following questions one by one to discover your team culture analysis at the end."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Team Culture Survey",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="survey-container">
+  <h2>{{ settings.title }}</h2>
+  <p>{{ settings.description }}</p>
+
+  <form id="team-survey-form">
+    <!-- Question 1 -->
+    <div class="survey-step" data-step="1">
+      <p>1. How often do team members turn on their cameras during virtual meetings?</p>
+      <button type="button" data-value="4" class="survey-option">Always</button>
+      <button type="button" data-value="3" class="survey-option">Frequently</button>
+      <button type="button" data-value="2" class="survey-option">Occasionally</button>
+      <button type="button" data-value="1" class="survey-option">Rarely or Never</button>
+      <button type="button" class="back-btn" style="display:none;">Back</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="survey-step" data-step="2" style="display:none;">
+      <p>2. What percentage of team members are typically inactive during group meetings?</p>
+      <button type="button" data-value="4" class="survey-option">Less than 10%</button>
+      <button type="button" data-value="3" class="survey-option">10–30%</button>
+      <button type="button" data-value="2" class="survey-option">30–50%</button>
+      <button type="button" data-value="1" class="survey-option">More than 50%</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="survey-step" data-step="3" style="display:none;">
+      <p>3. During 1-on-1 meetings, do team members discuss only work or also personal life challenges?</p>
+      <button type="button" data-value="4" class="survey-option">Mostly personal</button>
+      <button type="button" data-value="3" class="survey-option">Balanced</button>
+      <button type="button" data-value="2" class="survey-option">Mostly work</button>
+      <button type="button" data-value="1" class="survey-option">Work only</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="survey-step" data-step="4" style="display:none;">
+      <p>4. Do you know what your closest team member, manager, or employee did last weekend?</p>
+      <button type="button" data-value="4" class="survey-option">Yes, I know exactly</button>
+      <button type="button" data-value="2" class="survey-option">I think they mentioned it</button>
+      <button type="button" data-value="1" class="survey-option">No, we never talked</button>
+      <button type="button" data-value="1" class="survey-option">I never asked</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="survey-step" data-step="5" style="display:none;">
+      <p>5. How often do team members share personal updates like weekend activities?</p>
+      <button type="button" data-value="4" class="survey-option">Frequently</button>
+      <button type="button" data-value="3" class="survey-option">Occasionally</button>
+      <button type="button" data-value="2" class="survey-option">Rarely</button>
+      <button type="button" data-value="1" class="survey-option">Never</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="survey-step" data-step="6" style="display:none;">
+      <p>6. How would you describe the communication style within your team?</p>
+      <button type="button" data-value="4" class="survey-option">Open &amp; Transparent</button>
+      <button type="button" data-value="3" class="survey-option">Selective</button>
+      <button type="button" data-value="2" class="survey-option">Reserved</button>
+      <button type="button" data-value="1" class="survey-option">Highly Structured</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="survey-step" data-step="7" style="display:none;">
+      <p>7. What motivates your team the most?</p>
+      <button type="button" data-value="4" class="survey-option">Connection</button>
+      <button type="button" data-value="4" class="survey-option">Learning</button>
+      <button type="button" data-value="4" class="survey-option">Fun</button>
+      <button type="button" data-value="3" class="survey-option">Recognition</button>
+      <button type="button" data-value="3" class="survey-option">Achievements</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="survey-step" data-step="8" style="display:none;">
+      <p>8. What type of activities does your team enjoy most?</p>
+      <button type="button" data-value="4" class="survey-option">Games &amp; Competitions</button>
+      <button type="button" data-value="4" class="survey-option">Creative Workshops</button>
+      <button type="button" data-value="4" class="survey-option">Mindfulness Activities</button>
+      <button type="button" data-value="3" class="survey-option">Professional Development</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="survey-step" data-step="9" style="display:none;">
+      <p>9. Do team members know personal details about each other (like hobbies or recent life updates)?</p>
+      <button type="button" data-value="4" class="survey-option">Yes, a lot</button>
+      <button type="button" data-value="3" class="survey-option">Somewhat</button>
+      <button type="button" data-value="2" class="survey-option">Not much</button>
+      <button type="button" data-value="1" class="survey-option">Not at all</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Step 10: Ask for user's email -->
+    <div class="survey-step" data-step="10" style="display:none;">
+      <p>Please enter your email to get the results emailed to you, and we’ll also send a copy to KraftStories:</p>
+      <input type="email" id="userEmail" placeholder="Your Email" required style="margin-bottom:10px;" />
+      <button type="submit" class="survey-option">See My Result</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Step 11: Final Result Display -->
+    <div class="survey-step" data-step="11" style="display:none;">
+      <p>Your Survey Result:</p>
+      <div id="survey-result" style="margin-top: 20px; font-weight: bold;"></div>
+      <p style="margin-top: 20px;">Thank you for completing the survey!</p>
+    </div>
+  </form>
+</div>
+
+<!-- Basic styling -->
+<style>
+.survey-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.survey-step {
+  margin-bottom: 20px;
+}
+
+.survey-step button {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px;
+  background-color: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.survey-step button:hover {
+  background-color: #005fa3;
+}
+
+.survey-option.selected {
+  background-color: #003f7f;
+}
+
+.back-btn {
+  background-color: #ccc;
+  color: #000;
+}
+
+.back-btn:hover {
+  background-color: #aaa;
+}
+</style>
+
+<!-- Load EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@latest/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your public key
+  emailjs.init('kvhxqkHwqm4T1227c');
+
+document.addEventListener('DOMContentLoaded', () => {
+  const steps          = Array.from(document.querySelectorAll('.survey-step'));
+  let currentStep      = 0;       // Indices 0..10 => 11 total steps
+  const totalQuestions = 9;       // Q1..Q9 => stepIndex=0..8, stepIndex=9 => email, stepIndex=10 => final
+  const responses      = new Array(totalQuestions).fill(null);
+
+  function updateStepVisibility() {
+    steps.forEach((step, index) => {
+      step.style.display = (index === currentStep) ? 'block' : 'none';
+    });
+    console.log('Current step index:', currentStep);
+  }
+
+  // Start at stepIndex = 0 => data-step="1"
+  updateStepVisibility();
+
+  // Q1..Q9
+  steps.forEach((step, stepIndex) => {
+    const options = step.querySelectorAll('.survey-option');
+    const backBtn = step.querySelector('.back-btn');
+
+    options.forEach((option) => {
+      option.addEventListener('click', async () => {
+        const value = option.getAttribute('data-value');
+        if (value) {
+          // Save the user’s chosen answer (though we won't send them in the email)
+          responses[stepIndex] = value;
+          console.log(`Q${stepIndex + 1}: selected ${value}`);
+
+          // Highlight selected
+          options.forEach((btn) => btn.classList.remove('selected'));
+          option.classList.add('selected');
+
+          // Move to next step if not the last question (stepIndex=8 => Q9 => next=9 => email input)
+          if (stepIndex < totalQuestions) {
+            currentStep++;
+            updateStepVisibility();
+          }
+        }
+      });
+    });
+
+    // Back button logic
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+          currentStep--;
+          updateStepVisibility();
+        }
+      });
+    }
+  });
+
+  // At stepIndex=9 => data-step="10" => user input for email => final submission
+  const form = document.getElementById('team-survey-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const userEmail = document.getElementById('userEmail').value || '';
+    console.log('Email input from user:', userEmail);
+
+    // Build short text-based analysis, no survey answers
+    let shortAnalysis = `
+Short Analysis:
+Your team is moderately engaged but could strengthen personal connections. 
+We recommend fostering personal bonds and encouraging collaborative events.
+
+Proposed Activities:
+- Storytelling circles
+- Community service
+- Empathy training
+`;
+
+    // 1) Send to user’s email
+    try {
+      await emailjs.send(
+        'service_u73j0v4',   // your EmailJS service ID
+        'template_0ewzb3f', // your EmailJS template ID
+        {
+          to_email: userEmail,   // The user’s email
+          message: shortAnalysis // Only the short analysis, no Q&A data
+        }
+      );
+      console.log('Short analysis sent to user:', userEmail);
+    } catch (error) {
+      console.error('EmailJS user error:', error);
+      alert('Could not send short analysis to the user. Please try again.');
+    }
+
+    // 2) Send to yourself (hello@kraftstories.com)
+    try {
+      await emailjs.send(
+        'service_u73j0v4',   // your EmailJS service ID
+        'template_2ov7t8o', // your EmailJS template ID
+        {
+          to_email: 'hello@kraftstories.com', 
+          message: shortAnalysis
+        }
+      );
+      console.log('Short analysis also sent to hello@kraftstories.com');
+    } catch (error) {
+      console.error('EmailJS admin error:', error);
+      alert('Could not send short analysis to KraftStories. Please try again.');
+    }
+
+    // Move to final step => stepIndex=10 => data-step="11"
+    currentStep = 10;
+    updateStepVisibility();
+  });
+});
+</script>
+
+
+

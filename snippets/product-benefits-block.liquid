@@ -1,0 +1,155 @@
+{%- liquid
+  assign benefits_raw = product.metafields.custom.product_benefits
+  assign benefits_parsed = ""
+
+  if benefits_raw != blank
+    assign benefits_lines = benefits_raw | newline_to_br | split: '<br />'
+
+    for line in benefits_lines
+      assign line = line | strip
+      if line contains "Title:"
+        assign benefits_parsed = benefits_parsed | append: line | append: "::"
+      elsif line contains "Description:"
+        assign benefits_parsed = benefits_parsed | append: line | append: "##"
+      elsif line contains "Icon:"
+        assign benefits_parsed = benefits_parsed | append: line | append: "%%"
+      endif
+    endfor
+  endif
+-%}
+
+<div class="block-{{ block.id }} product-benefits-block" {{ block.shopify_attributes }}>
+  {% if benefits_parsed != blank %}
+    <div class="product-benefits">
+      <h3 class="product-benefits__main-title">Key Benefits</h3>
+      <ul class="product-benefits__list">
+        {% assign benefits_list = benefits_parsed | split: "%%" %}
+        {% for benefit in benefits_list %}
+          {% if benefit != blank %}
+            {% assign title = benefit | split: "::" | first | remove: "Title:" | strip %}
+            {% assign description_and_icon = benefit | split: "::" | last %}
+            {% assign description = description_and_icon | split: "##" | first | remove: "Description:" | strip %}
+            {% assign icon_url = description_and_icon | split: "##" | last | remove: "Icon:" | strip %}
+            <li class="product-benefits__item" onclick="toggleBenefitContent(this)">
+              <div class="product-benefits__card">
+                <div class="product-benefits__header">
+                  {% if icon_url != blank %}
+                    <img src="{{ icon_url }}" alt="{{ title }} Icon" class="product-benefits__icon">
+                  {% endif %}
+                  <span class="product-benefits__title">{{ title }}</span>
+                  <span class="chevron"></span>
+                </div>
+                <div class="product-benefits__content">
+                  <p>{{ description }}</p>
+                </div>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+  {% endif %}
+</div>
+
+<script>
+  function toggleBenefitContent(item) {
+    const content = item.querySelector(".product-benefits__content");
+    const chevron = item.querySelector(".chevron");
+    if (content.style.display === "block") {
+      content.style.display = "none";
+      item.classList.remove("expanded");
+      chevron.classList.remove("open");
+    } else {
+      content.style.display = "block";
+      item.classList.add("expanded");
+      chevron.classList.add("open");
+    }
+  }
+</script>
+
+<style>
+/* General container styling */
+.product-benefits {
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.product-benefits__main-title {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Benefit list styling */
+.product-benefits__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-benefits__item {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.product-benefits__item.expanded {
+  border-color: #28a745;
+  background: #f2fff642;
+  
+}
+
+/* Header for the card */
+.product-benefits__header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.product-benefits__item:hover .product-benefits__icon {
+  transform: scale(1.2); /* Slightly enlarge the icon */
+  transition: transform 0.3s ease; /* Smooth animation for the zoom effect */
+}
+
+.product-benefits__icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  transition: transform 0.3s ease; /* Ensure the transition is smooth */
+}
+
+.product-benefits__title {
+  font-size: 1em;
+  flex-grow: 1;
+  color: #333;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #333;
+  border-bottom: 2px solid #333;
+  transform: rotate(45deg);
+  margin-right:5px;
+  transition: transform 0.3s ease;
+}
+
+.chevron.open {
+  transform: rotate(-135deg);
+}
+
+/* Content inside the card */
+.product-benefits__content {
+  padding: 10px;
+  font-size: 0.9em;
+  color: #555;
+  display: none;
+  line-height: 1.5;
+}
+</style>

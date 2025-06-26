@@ -1,0 +1,37 @@
+<div class="custom-badge">
+  {% if block.settings.badge_icon %}
+    <img src="{{ block.settings.badge_icon | img_url: 'medium' }}" alt="Badge Icon" class="custom-badge__icon" />
+  {% endif %}
+  
+  {% if block.settings.badge_title %}
+    <span class="custom-badge__title">{{ block.settings.badge_title }}</span>
+  {% endif %}
+</div>
+
+
+<style>
+ .custom-badge {
+  display: inline-flex; /* Align items horizontally */
+  align-items: center; /* Center icon and text vertically */
+  border: 1px solid #e5e5e5; /* Subtle border for separation */
+  border-radius: 16px; /* Slightly rounded corners */
+  padding: 4px 10px; /* Compact padding for balanced size */
+  font-size: 16px; /* Adjust font size for readability */
+  color: #333333; /* Dark text color for contrast */
+  gap: 8px; /* Space between icon and text */
+  margin: 5px 12px 20px 0; /* Only right margin, no left margin */
+  line-height: 1; /* Adjust line-height for balanced vertical spacing */
+}
+
+.custom-badge__icon {
+  max-height: 20px; /* Prevent icon from being too large */
+  width: auto; /* Maintain aspect ratio */
+  flex-shrink: 0; /* Ensure the icon doesn’t resize */
+}
+
+.custom-badge__title {
+  font-weight: 600; /* Slightly bold text for emphasis */
+}
+
+
+</style>

@@ -1,0 +1,1046 @@
+<div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px; display: flex;">
+
+    <!-- Optional Left Column -->
+    {% if section.settings.show_left_column %}
+      <div class="left-column{% if section.settings.left_column_image %} left-column--with-image{% endif %}" 
+           style="background-image: url('{{ section.settings.left_column_image | img_url: '2048x' }}');">
+        
+        <div class="left-column-content" >
+          <h3 style="color: {{ section.settings.left_column_text_color }}">{{ section.settings.left_column_heading }}</h3>
+          <div style="color: {{ section.settings.left_column_text_color }}" class="hover-quote" id="hover-quote"></div>
+          <p style="color: {{ section.settings.left_column_text_color }}">{{ section.settings.left_column_text }}</p>
+          
+          {% if section.settings.show_see_all_button and section.settings.see_all_link != blank %}
+            <a href="{{ section.settings.see_all_link }}" class="see-all-button hide-mobile">
+              See All <span class="arrow-icon">→</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Workshop Grid -->
+    <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+      {%- for block in section.blocks -%}
+        {% if block.type == "workshop" %}
+          <!-- ========== Workshop Item ========== -->
+          <a href="{{ block.settings.link }}" class="workshop-item" style="text-decoration: none; color: inherit;">
+            
+            <!-- Thumbnail + Tags -->
+            <div class="workshop-thumbnail">
+              <img src="{{ block.settings.image | img_url: 'large' }}" alt="{{ block.settings.title }}" class="workshop-image">
+              <div class="tags">
+                {% if block.settings.is_editors_choice %}
+                  <span class="tag editors-choice">Editor's Choice</span>
+                {% endif %}
+                {% if block.settings.is_virtual %}
+                  <span class="tag">Virtual</span>
+                {% endif %}
+                {% if block.settings.is_kit_delivery %}
+                  <span class="tag">Kit Delivery</span>
+                {% endif %}
+                <span class="tag">{{ block.settings.min_attendees }} - {{ block.settings.max_attendees }} ppl</span>
+                <span class="tag">{{ block.settings.duration }} mins</span>
+                {% if block.settings.lead_time %}
+                  <span class="tag">Lead Time: {{ block.settings.lead_time }} days</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="workshop-content">
+              <div class="workshop-category-rating">
+                <p class="workshop-category">{{ block.settings.category }}</p>
+                {% if block.settings.is_new %}
+                  <span class="new-badge">NEW</span>
+                {% else %}
+                  <div class="rating">
+                    ★ {{ block.settings.average_rating }}
+                    <span class="review-count">({{ block.settings.review_count }})</span>
+                    <span class="emoji-float">😊</span>
+                  </div>
+                {% endif %}
+              </div>
+              <h3>{{ block.settings.title }}</h3>
+              <p class="workshop-description">{{ block.settings.short_description }}</p>
+              <div class="workshop-price-section">
+                <button class="book-now-btn">Book Now <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg><span class="price-divider"></span><span class="button-price">{{ block.settings.price | remove: '/person' }}</span></button>
+              </div>
+            </div>
+          </a>
+
+        {% elsif block.type == "survey_card" %}
+
+<div class="survey-card-block">
+  <h2 class="survey-title">{{ block.settings.card_title }}</h2>
+  <p class="survey-description">{{ block.settings.card_description }}</p>
+
+  <form id="team-survey-form-{{ block.id }}">
+    <!-- Question 1 -->
+    <!-- Question 1 (Weekend Question) -->
+    <div class="survey-step" data-step="1">
+      <p class="survey-question">Do you know what your closest team member, manager, or employee did last weekend?</p>
+      <button type="button" data-value="4" class="survey-option">Yes, I know exactly</button>
+      <button type="button" data-value="3" class="survey-option">I think they mentioned it</button>
+      <button type="button" data-value="2" class="survey-option">No, we never talked</button>
+      <button type="button" data-value="1" class="survey-option">I never asked</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="survey-step" data-step="2" style="display:none;">
+      <p class="survey-question">How often do team members turn on their cameras during virtual meetings?</p>
+      <button type="button" data-value="4" class="survey-option">Always</button>
+      <button type="button" data-value="3" class="survey-option">Frequently</button>
+      <button type="button" data-value="2" class="survey-option">Occasionally</button>
+      <button type="button" data-value="1" class="survey-option">Rarely or Never</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="survey-step" data-step="2" style="display:none;">
+      <p class="survey-question">What percentage of team members are typically inactive during group meetings?</p>
+      <button type="button" data-value="4" class="survey-option">Less than 10%</button>
+      <button type="button" data-value="3" class="survey-option">10–30%</button>
+      <button type="button" data-value="2" class="survey-option">30–50%</button>
+      <button type="button" data-value="1" class="survey-option">More than 50%</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="survey-step" data-step="3" style="display:none;">
+      <p class="survey-question">During 1-on-1 meetings, do team members discuss only work or also personal life challenges?</p>
+      <button type="button" data-value="4" class="survey-option">Mostly personal</button>
+      <button type="button" data-value="3" class="survey-option">Balanced</button>
+      <button type="button" data-value="2" class="survey-option">Mostly work</button>
+      <button type="button" data-value="1" class="survey-option">Work only</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="survey-step" data-step="5" style="display:none;">
+      <p class="survey-question">How would you describe the communication style within your team?</p>
+      <button type="button" data-value="4" class="survey-option">Open & Transparent</button>
+      <button type="button" data-value="3" class="survey-option">Selective</button>
+      <button type="button" data-value="2" class="survey-option">Reserved</button>
+      <button type="button" data-value="1" class="survey-option">Highly Structured</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="survey-step" data-step="6" style="display:none;">
+      <p class="survey-question">What motivates your team the most?</p>
+      <button type="button" data-value="4" class="survey-option">Connection</button>
+      <button type="button" data-value="4" class="survey-option">Learning</button>
+      <button type="button" data-value="4" class="survey-option">Fun</button>
+      <button type="button" data-value="3" class="survey-option">Recognition</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="survey-step" data-step="7" style="display:none;">
+      <p class="survey-question">What type of activities does your team enjoy most?</p>
+      <button type="button" data-value="4" class="survey-option">Games & Competitions</button>
+      <button type="button" data-value="4" class="survey-option">Creative Workshops</button>
+      <button type="button" data-value="4" class="survey-option">Mindfulness Activities</button>
+      <button type="button" data-value="3" class="survey-option">Professional Development</button>
+      <button type="button" class="back-btn">Back</button>
+    </div>
+
+    <!-- Email and Submit Section -->
+    <div class="survey-step" data-step="final" style="display:none;">
+      <p class="survey-question">Please enter your email to receive your results:</p>
+      <input type="email" id="userEmail-{{ block.id }}" class="survey-email" placeholder="Your Email" required />
+      <button type="submit" class="survey-submit">Submit</button>
+      <p id="submitting" style="display:none;">Submitting...</p>
+    </div>
+  </form>
+    <!-- Thank You -->
+    <div id="survey-response-{{ block.id }}" style="display:none;">
+      <p>Thank you for completing the survey! Your responses have been recorded, and your results will be sent to your email shortly.</p>
+
+      <div class="calendly-container">
+        <p class="calendly-message">{{ block.settings.calendly_message }}</p>
+        <a href="{{ block.settings.calendly_link }}" target="_blank" class="calendly-link">Book a Time</a>
+      </div>
+    </div>
+  
+</div>
+
+        {% endif %}
+      {%- endfor -%}
+      
+      <!-- Conditionally render the "See All" button at the bottom for mobile -->
+      {% if section.settings.show_see_all_button and section.settings.see_all_link != blank %}
+        <a href="{{ section.settings.see_all_link }}" class="see-all-button show-mobile">
+          See All <span class="arrow-icon">→</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if section.settings.show_class_offerings %}
+    <div class="class-offerings-section">
+      <!-- Section Title and Description -->
+      <h3 class="section-heading">🌟 Vote for Our Next Workshop! Paste in Slack! 🌟</h3>
+      <p class="section-subtext">
+        We have some exciting workshops lined up, and we want your input! Copy the message below, paste it into Slack, and let everyone vote by adding a number emoji to their favorite. Each title includes a "See details" link!
+      </p>
+
+      <!-- Slack Prompt -->
+      <div id="slackMessage" class="slack-message" readonly>
+        *Vote for Our Next Workshop!*<br>
+        Hey team! We're planning some amazing workshops and want your opinion! React with a number emoji (1️⃣, 2️⃣, 3️⃣…) to vote for your favorite.<br><br>
+        Here's the list:<br><br>
+        
+        {%- assign workshop_blocks = section.blocks | where: 'type', 'workshop' -%}
+        {%- for block in workshop_blocks -%}
+          {{ forloop.index }}. {{ block.settings.title }} - <https://kraftstories.com{{ block.settings.link }}|See details><br>
+        {%- endfor -%}
+        
+        <br>Let's see which event wins!
+      </div>
+
+      <!-- Copy Button -->
+      <button onclick="copySlackMessage()" class="copy-button">📋 Copy to Clipboard</button>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+.survey-title {
+  font-size: 1.2em; /* Adjusted font size for title */
+  font-weight: bold; /* Bold title for emphasis */
+  margin-bottom: 10px;
+  text-align: left; /* Align title to the left */
+}
+
+/* Add hover styles for the tags */
+.workshop-thumbnail {
+  position: relative;
+  overflow: hidden;
+}
+
+.workshop-thumbnail .tags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  transition: opacity 0.3s ease;
+  {% if section.settings.hide_all_tags %}
+  display: none;
+  {% endif %}
+}
+
+{% if section.settings.hide_all_tags != true %}
+  {% if section.settings.enable_hover_tags %}
+  .workshop-thumbnail .tag {
+    display: inline-block;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .workshop-thumbnail .tag.editors-choice {
+    background-color: #ffcc00;
+    color: #000;
+    opacity: 1; /* Always visible */
+  }
+
+  .workshop-thumbnail:hover .tag {
+    opacity: 1; /* Show all tags on hover */
+  }
+  {% else %}
+  .workshop-thumbnail .tag {
+    display: inline-block;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+  }
+
+  .workshop-thumbnail .tag.editors-choice {
+    background-color: #ffcc00;
+    color: #000;
+  }
+  {% endif %}
+{% endif %}
+
+.survey-description {
+  font-size: 16px; /* Standard font size for description */
+  margin-bottom: 20px; /* Space between description and questions */
+  line-height: 1.5; /* Improved readability */
+  color: #555; /* Subtle text color */
+  text-align: left; /* Align description to the left */
+}
+
+.survey-step {
+  margin-bottom: 30px; /* Space between each question block */
+}
+
+.survey-step p {
+  font-size: 1em; /* Larger font for questions */
+  font-weight: 500; /* Bolder questions for clarity */
+  margin-bottom: 15px; /* Space between question and answers */
+  color: #333; /* Darker color for better readability */
+  text-align: left; /* Align questions to the left */
+}
+
+.survey-step button {
+  display: block;
+  width: 100%; /* Full width buttons */
+  margin: 8px 0; /* Space between buttons */
+  padding: 12px; /* Adjust padding for compact buttons */
+  font-size: 16px; /* Standard font size for buttons */
+  background:none; /* Light gray background */
+  border: 1px solid #004c3f; /* Light border for structure */
+  border-radius: 15px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor for interactivity */
+  text-align: center; /* Center-align button text */
+  color: #333; /* Dark text for contrast */
+  transition: background 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.survey-step button:hover {
+  background: linear-gradient(90deg, #004c3f, #006b50); /* Gradient for submit button */
+  color: #fff; /* White text on hover */
+  border: 1px solid #004c3f; /* Border color change on hover */
+}
+
+.survey-step .back-btn {
+  display: inline-block;
+  margin-top: 10px; /* Space above back button */
+  font-size: 14px; /* Smaller font size */
+  color: #555; /* Dark gray text */
+  text-decoration: underline; /* Underline for link style */
+  cursor: pointer; /* Pointer cursor for interactivity */
+  border: none; /* Remove background and border */
+  background: none; /* Ensure no hover background */
+  padding: 0;
+}
+
+.survey-step .back-btn:hover {
+  color: #333; /* Slightly darker text on hover */
+  background:none;
+  border:none;
+}
+
+.survey-step input[type="email"] {
+  width: 100%; /* Full width input */
+  padding: 12px; /* Padding for comfortable typing */
+  margin: 10px 0; /* Space between input and other elements */
+  border: 1px solid #ccc; /* Light border */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px; /* Standard font size */
+}
+
+.survey-submit {
+  background: linear-gradient(90deg, #004c3f, #006b50) !important; /* Gradient for submit button */
+  color: white !important; /* White text */
+  padding: 15px; /* Comfortable padding */
+  font-size: 16px; /* Standard font size */
+  border: none; /* Remove border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor for interactivity */
+  width: 100%; /* Full width button */
+  transition: all 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.survey-submit:hover {
+  background: linear-gradient(90deg, #007a5e, #00c853); /* Brighter green on hover */
+}
+
+#submitting {
+  font-size: 14px; /* Slightly smaller text */
+  margin-top: 10px; /* Space above message */
+  color: #555; /* Subtle text color */
+}
+
+#success-message {
+  font-size: 16px; /* Standard font size for success message */
+  margin-top: 20px; /* Space above message */
+  font-weight: bold; /* Emphasize success message */
+  color: green; /* Green for success */
+}
+
+.calendly-link {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  background: linear-gradient(90deg, #ff5f6d, #ffc371);
+  color: #fff;
+  border-radius: 5px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.calendly-link:hover {
+  background: linear-gradient(90deg, #ff6a73, #ffd084);
+  transform: scale(1.05);
+}
+
+.workshop-price-section {
+  margin-top: 10px;
+}
+
+.book-now-btn {
+  background: transparent;
+  color: #004c3f;
+  padding: 8px 16px;
+  border: 1px solid #004c3f;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.book-now-btn .arrow-icon {
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+  left: 0;
+  transition: left 0.3s ease;
+}
+
+.price-divider {
+  height: 16px;
+  width: 1px;
+  background-color: #004c3f;
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.button-price {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.book-now-btn:hover {
+  border-color: #003b31;
+  color: #003b31;
+}
+
+.book-now-btn:hover .arrow-icon {
+  left: 4px;
+}
+
+.per-person-price-text {
+  font-size: 14px;
+  color: #555;
+  margin: 0;
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Workshop List",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_all_tags",
+      "label": "Hide All Tags",
+      "info": "When enabled, no tags will be displayed (overrides hover setting)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_tags",
+      "label": "Show Tags on Hover",
+      "info": "When enabled, tags will only appear when hovering. Editor's Choice tag always remains visible.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_left_column",
+      "label": "Show Left Column",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "left_column_heading",
+      "label": "Left Column Heading",
+      "default": "For Everyone But Not Anyone"
+    },
+    {
+      "type": "textarea",
+      "id": "left_column_text",
+      "label": "Left Column Text",
+      "default": "We establish personal relationships..."
+    },
+    {
+      "type": "url",
+      "id": "left_column_link",
+      "label": "Left Column Link",
+      "default": "/"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_column_image",
+      "label": "Left Column Image"
+    },
+    {
+      "type": "color",
+      "id": "left_column_text_color",
+      "label": "Left Column Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Number of Columns",
+      "default": 3,
+      "min": 1,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Space Between Cards (px)",
+      "default": 16,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        { "value": "full-screen", "label": "Full Screen" },
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add Side Paddings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top Padding (px)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom Padding (px)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_see_all_button",
+      "label": "Show 'See All' Button",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "see_all_link",
+      "label": "'See All' Button Link",
+      "default": "/"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_class_offerings",
+      "label": "Show Class Offerings Section",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "workshop",
+      "name": "Workshop",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Turkish Mosaic Lamp Workshop"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Arts & Crafts"
+        },
+        {
+          "type": "textarea",
+          "id": "short_description",
+          "label": "Short Description",
+          "default": "Create your own mosaic lamp in this interactive workshop."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Primary Image"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$99/person"
+        },
+        {
+          "type": "number",
+          "id": "review_count",
+          "label": "Review Count",
+          "default": 70
+        },
+        {
+          "type": "number",
+          "id": "average_rating",
+          "label": "Average Rating",
+          "default": 5
+        },
+        {
+          "type": "number",
+          "id": "min_attendees",
+          "label": "Minimum Attendees",
+          "default": 5
+        },
+        {
+          "type": "number",
+          "id": "max_attendees",
+          "label": "Maximum Attendees",
+          "default": 50
+        },
+        {
+          "type": "number",
+          "id": "duration",
+          "label": "Duration (minutes)",
+          "default": 60
+        },
+        {
+          "type": "checkbox",
+          "id": "is_editors_choice",
+          "label": "Editor's Choice",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "is_virtual",
+          "label": "Virtual",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "is_kit_delivery",
+          "label": "Kit Delivery",
+          "default": true
+        },
+        {
+          "type": "number",
+          "id": "lead_time",
+          "label": "Lead Time (days)",
+          "default": 7
+        },
+        {
+          "type": "checkbox",
+          "id": "is_new",
+          "label": "New Listing",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Workshop Link",
+          "default": "/"
+        }
+      ]
+    },
+    {
+      "type": "survey_card",
+      "name": "Survey Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Team Culture Survey"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Survey Description",
+          "default": "Answer the following questions to discover your team's culture analysis!"
+        },
+        {
+          "type": "url",
+          "id": "calendly_link",
+          "label": "Calendly Link",
+          "default": "/"
+        },
+        {
+          "type": "textarea",
+          "id": "calendly_message",
+          "label": "Calendly Message",
+          "default": "Want a quick 15-minute consultation about team event planning? Book a time with me here:"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Workshop List",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@latest/dist/email.min.js"></script>
+<script>
+// Initialize EmailJS
+emailjs.init("kvhxqkHwqm4T1227c");
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('form[id^="team-survey-form-"]').forEach((formEl) => {
+    const steps = Array.from(formEl.querySelectorAll(".survey-step"));
+    let currentStep = 0;
+    const responses = [];
+    const questionCounter = document.createElement("p");
+    questionCounter.classList.add("question-counter");
+    questionCounter.style.fontSize = "16px";
+    questionCounter.style.marginBottom = "10px";
+    questionCounter.style.color = "#555";
+
+    formEl.prepend(questionCounter);
+
+    function updateStepVisibility() {
+      steps.forEach((step, index) => {
+        step.style.display = index === currentStep ? "block" : "none";
+      });
+
+      // Show the counter except for the last step
+      if (currentStep < steps.length - 1) {
+        questionCounter.textContent = `Question ${currentStep + 1} of ${steps.length - 1}`;
+        questionCounter.style.display = "block";
+      } else {
+        questionCounter.style.display = "none";
+      }
+    }
+
+    updateStepVisibility();
+
+    steps.forEach((step, stepIndex) => {
+      const options = step.querySelectorAll(".survey-option");
+      const backButton = step.querySelector(".back-btn");
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          const value = option.getAttribute("data-value");
+          if (value) {
+            responses[stepIndex] = value;
+
+            options.forEach((btn) => btn.classList.remove("selected"));
+            option.classList.add("selected");
+
+            if (currentStep < steps.length - 1) {
+              currentStep++;
+              updateStepVisibility();
+            }
+          }
+        });
+      });
+
+      if (backButton) {
+        backButton.addEventListener("click", () => {
+          if (currentStep > 0) {
+            currentStep--;
+            updateStepVisibility();
+          }
+        });
+      }
+    });
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const blockId = formEl.id.replace("team-survey-form-", "");
+      const emailInput = formEl.querySelector(`#userEmail-${blockId}`);
+      const submitButton = formEl.querySelector(".survey-submit");
+      const responseDiv = document.getElementById(`survey-response-${blockId}`);
+
+      if (!emailInput.value.trim()) {
+        emailInput.style.border = "1px solid red"; // Highlight input if empty
+        return;
+      }
+
+      // Show submitting state
+      submitButton.textContent = "Submitting...";
+      submitButton.disabled = true;
+
+      // Generate the survey analysis
+      const score = responses.reduce((sum, value) => sum + parseInt(value), 0);
+      let summary = "";
+      let recommendations = [];
+      const importance = `
+- Cameras During Virtual Meetings: Frequent camera use ensures engagement and better connection.
+- Active Contribution During Meetings: Active participation leads to better collaboration.
+- Comfort in Discussing Challenges: Openness builds trust and psychological safety.
+- Casual Conversations Outside Work: Strengthens bonds and camaraderie.
+- Celebrating Achievements: Boosts morale and builds positive relationships.
+- Team-Building Activities: Enhances cohesion and fosters creativity.
+- Connection to Mission and Values: Motivates teams and aligns efforts toward goals.
+`;
+
+      if (score >= 24) {
+        summary = "Your team is highly engaged and connected!";
+        recommendations = `
+- Maintain regular virtual meetings with cameras on.
+- Continue fostering open communication.
+- Organize more team-building activities.
+`;
+      } else if (score >= 16) {
+        summary = "Your team is moderately engaged. There's room for improvement.";
+        recommendations = `
+- Encourage active participation during meetings.
+- Facilitate discussions about both work and personal topics.
+- Plan fun and creative team events.
+`;
+      } else {
+        summary = "Your team seems to be struggling with engagement. Let's work on it.";
+        recommendations = `
+- Schedule regular virtual check-ins.
+- Promote casual conversations among team members.
+- Introduce interactive workshops or activities.
+`;
+      }
+
+      const customerContent = {
+        summary: summary,
+        recommendations: recommendations.trim(),
+        importance: importance.trim(),
+      };
+
+      const adminContent = {
+        responses: responses.map((value, index) => `Q${index + 1}: ${value}`).join("\n"),
+        summary: summary,
+        recommendations: recommendations.trim(),
+        customer_email: emailInput.value.trim(),
+      };
+
+      try {
+        // Send customer email
+        console.log("Sending email to customer...");
+        await emailjs.send("service_u73j0v4", "template_0ewzb3f", {
+          to_email: emailInput.value.trim(),
+          summary: customerContent.summary,
+          recommendations: customerContent.recommendations,
+          importance: customerContent.importance,
+        });
+
+        // Send admin email
+        console.log("Sending email to admin...");
+        await emailjs.send("service_u73j0v4", "template_2ov7t8o", {
+          to_email: "info@kraftstories.com",
+          responses: adminContent.responses,
+          summary: adminContent.summary,
+          recommendations: adminContent.recommendations,
+          customer_email: adminContent.customer_email,
+        });
+
+        // Update UI on success
+        formEl.style.display = "none"; // Hide the form
+        responseDiv.style.display = "block"; // Show thank you message
+      } catch (error) {
+        console.error("Error sending emails:", error);
+        alert("An error occurred. Please try again.");
+      } finally {
+        submitButton.textContent = "Submit";
+        submitButton.disabled = false;
+      }
+    });
+  });
+});
+
+
+
+
+//template_0ewzb3f
+//template_2ov7t8o
+
+
+
+
+  // Slack message copy function (unchanged)
+  function copySlackMessage() {
+    const messageText = document.getElementById("slackMessage").innerText;
+    const tempTextarea = document.createElement("textarea");
+    tempTextarea.value = messageText;
+    document.body.appendChild(tempTextarea);
+    tempTextarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempTextarea);
+    alert("Message copied to clipboard! Paste it into Slack to get the votes rolling!");
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+  // Define an array of cute and funny emojis
+  const emojis = ["😊", "🥳", "😜", "🙃", "😍", "🤩", "😇", "😻", "😎", "🎉", "💖", "✨"];
+  const cooldownTime = 3000; // Cooldown time in milliseconds (3 seconds)
+
+  // Select all rating elements
+  const ratingElements = document.querySelectorAll(".rating");
+
+  ratingElements.forEach((rating) => {
+    // Find the emoji inside each rating element
+    const emoji = rating.querySelector(".emoji-float");
+
+    // Set a flag to manage the cooldown
+    let isInCooldown = false;
+
+    // Add hover event listener to trigger the emoji float animation and randomize emoji
+    rating.addEventListener("mouseenter", () => {
+      if (isInCooldown) return; // Exit if cooldown is active
+
+      // Select a random emoji from the array
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.textContent = randomEmoji; // Set the emoji content
+
+      // Add the animation class to start the float effect
+      emoji.classList.add("float-active");
+
+      // Set the cooldown flag
+      isInCooldown = true;
+
+      // Remove the animation class and reset cooldown after the animation duration
+      setTimeout(() => {
+        emoji.classList.remove("float-active");
+        isInCooldown = false; // Reset the cooldown flag
+      }, cooldownTime);
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const leftColumn = document.querySelector(".left-column--with-image");
+  const sectionSubtext = document.querySelector(".section-subtext");
+
+  if (leftColumn && sectionSubtext) {
+    const imageUrl = leftColumn.style.backgroundImage.slice(5, -2); // Extract the URL from inline style
+
+    const img = new Image();
+    img.src = imageUrl;
+    img.crossOrigin = "Anonymous"; // Avoid canvas tainting
+
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0, img.width, img.height);
+
+      const imageData = ctx.getImageData(0, 0, img.width, img.height);
+      const pixels = imageData.data;
+      let brightnessSum = 0;
+
+      for (let i = 0; i < pixels.length; i += 4) {
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
+        const brightness = (r * 0.299 + g * 0.587 + b * 0.114); // Calculate brightness
+        brightnessSum += brightness;
+      }
+
+      const averageBrightness = brightnessSum / (pixels.length / 4);
+
+      // Set the contrast color for section-subtext based on brightness threshold
+      if (averageBrightness < 128) {
+        sectionSubtext.style.color = "#fff"; // Light text for dark backgrounds
+      } else {
+        sectionSubtext.style.color = "#000"; // Dark text for light backgrounds
+      }
+    };
+  }
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const leftColumns = document.querySelectorAll(".left-column--with-image");
+
+  // Funny and teamwork-related quotes based on location
+  const quotes = {
+    "san francisco": [
+      "Fog won't stop this team!",
+      "Stronger than the Golden Gate.",
+      "Teamwork: always in season.",
+      "Powered by coffee and code.",
+      "Scaling hills, crushing goals."
+    ],
+    "new york": [
+      "Teamwork: a Broadway production.",
+      "If we can work here, we can work anywhere.",
+      "Big ideas in the Big Apple.",
+      "Collaboration in full swing.",
+      "Concrete jungle, solid teamwork."
+    ]
+  };
+
+  leftColumns.forEach((leftColumn) => {
+    const hoverQuote = leftColumn.querySelector(".hover-quote");
+    const headingText = leftColumn.querySelector("h3").textContent.toLowerCase().trim();
+
+    // Select quotes based on the heading text, or hide hoverQuote if no match
+    let selectedQuotes = null;
+    if (headingText.includes("san francisco")) {
+      selectedQuotes = quotes["san francisco"];
+    } else if (headingText.includes("new york")) {
+      selectedQuotes = quotes["new york"];
+    } else {
+      hoverQuote.style.display = "none"; // Hide hover-quote if there's no match
+      return; // Skip further processing for this leftColumn
+    }
+
+    // Hover event to display a random quote if there's a match
+    leftColumn.addEventListener("mouseenter", () => {
+      const randomQuote = selectedQuotes[Math.floor(Math.random() * selectedQuotes.length)];
+      hoverQuote.textContent = randomQuote;
+      hoverQuote.style.opacity = "1";
+      hoverQuote.style.transform = "translateY(0)";
+    });
+
+    leftColumn.addEventListener("mouseleave", () => {
+      hoverQuote.style.opacity = "0";
+      hoverQuote.style.transform = "translateY(10px)";
+    });
+  });
+});
+
+
+
+</script>
+
+

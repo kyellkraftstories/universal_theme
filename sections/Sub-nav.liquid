@@ -1,0 +1,303 @@
+{% schema %}
+{
+  "name": "Dynamic Navigation",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Primary Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "primary_menu",
+      "label": "Primary Menu",
+      "default": "main-menu",
+      "info": "Select the menu to use for primary navigation"
+    },
+    {
+      "type": "select",
+      "id": "default_selected",
+      "label": "Default Selected Primary Item",
+      "info": "Select which menu item should be active by default (by position)",
+      "options": [
+        { "value": "0", "label": "First Item" },
+        { "value": "1", "label": "Second Item" },
+        { "value": "2", "label": "Third Item" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "0"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "secondary_menu",
+      "label": "Secondary Menu",
+      "info": "Select the menu to use for secondary navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sub_nav",
+      "label": "Show Secondary Navigation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "Upload icons for up to 5 primary menu items. Icons should be square and at least 44x44px."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_1",
+      "label": "Icon for first menu item"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_2",
+      "label": "Icon for second menu item"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_3",
+      "label": "Icon for third menu item"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_4",
+      "label": "Icon for fourth menu item"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_5",
+      "label": "Icon for fifth menu item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Navigation",
+      "category": "Navigation"
+    }
+  ]
+}
+{% endschema %}
+
+{% assign current_url = request.path %}
+
+<div class="nav-wrapper">
+  <div class="nav-container">
+    <nav class="main-nav">
+      <div class="primary-nav">
+        {% if section.settings.primary_menu != blank %}
+          {% assign primary_menu = linklists[section.settings.primary_menu] %}
+          {% for link in primary_menu.links %}
+            {% assign is_active = false %}
+            {% if forloop.index0 == section.settings.default_selected %}
+              {% assign is_active = true %}
+            {% endif %}
+            
+            {% if link.url == current_url or current_url contains link.url %}
+              {% assign is_active = true %}
+            {% endif %}
+            
+            <a href="{{ link.url }}" class="nav-item {% if is_active %}active{% endif %}">
+              <span class="icon">
+                {% assign icon_index = forloop.index %}
+                {% assign icon_setting = 'icon_' | append: icon_index %}
+                {% if section.settings[icon_setting] != blank %}
+                  <img src="{{ section.settings[icon_setting] | img_url: '44x' }}" alt="{{ link.title }} icon" class="custom-icon" width="22" height="22" />
+                {% else %}
+                  <!-- Default icon placeholder -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                {% endif %}
+              </span>
+              <span>{{ link.title }}</span>
+            </a>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_sub_nav and section.settings.secondary_menu != blank %}
+      <div class="secondary-nav">
+        {% assign secondary_menu = linklists[section.settings.secondary_menu] %}
+        {% for link in secondary_menu.links %}
+          <a href="{{ link.url }}" class="sub-nav-item {% if link.url == current_url or current_url contains link.url %}active{% endif %}">
+            <span>{{ link.title }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </nav>
+  </div>
+</div>
+
+<style>
+/* Navigation styles */
+.nav-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: center;
+}
+
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  border-radius: 30px;
+  border: 1px solid #253230;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  padding: 7px 5px;
+}
+
+.secondary-nav {
+  max-height: 0;
+  padding: 0 5px;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.main-nav:hover .secondary-nav {
+  max-height: 50px;
+  padding: 0 5px 7px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #253230;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  margin: 0 2px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.nav-item:not(.active):hover {
+  background-color: rgba(37, 50, 48, 0.08);
+}
+
+.nav-item.active {
+  background-color: #253230;
+  color: white;
+  border: none;
+}
+
+.icon {
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+}
+
+.custom-icon {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* When nav item is active, change the SVG stroke color */
+.nav-item.active .icon svg {
+  stroke: #f3fc81;
+}
+
+/* Active state for custom icon */
+.nav-item.active .icon img {
+  filter: brightness(1.7);
+}
+
+/* Sub navigation styles */
+.sub-nav-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #253230;
+  font-size: 12px;
+  font-weight: 400;
+  transition: background-color 0.3s ease;
+  margin: 0 2px;
+  position: relative;
+  background-color: rgb(255, 253, 245);
+}
+
+.sub-nav-item:hover {
+  background-color: rgba(37, 50, 48, 0.08);
+}
+
+.sub-nav-item.active {
+  background-color: rgba(37, 50, 48, 0.15);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .nav-wrapper {
+    padding: 8px 12px 4px;
+  }
+  
+  .primary-nav {
+    padding: 4px;
+    width: auto;
+    min-width: min-content;
+    max-width: 90%;
+    overflow-x: auto;
+    justify-content: center;
+  }
+  
+  .secondary-nav {
+    display: none !important;
+  }
+  
+  .nav-item {
+    padding: 9px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+  
+  .icon {
+    margin-right: 5px;
+    height: 16px;
+  }
+  
+  .custom-icon {
+    height: 16px;
+  }
+  
+  .sub-nav-item {
+    padding: 4px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+}
+</style>

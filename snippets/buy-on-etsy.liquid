@@ -1,0 +1,40 @@
+{%- liquid
+  assign etsy_link = product.metafields.custom.etsy_link
+-%}
+{%- if etsy_link != blank -%}
+  <div class="buy-on-etsy">
+    <p>
+      Buy on 
+      <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/Etsy_logo.png?v=1733041922" alt="Etsy Logo" class="buy-on-etsy__logo" />
+      if you are out of USA
+      <a href="{{ etsy_link }}" target="_blank" class="buy-on-etsy__link">
+        Shop on Etsy
+      </a>
+    </p>
+  </div>
+{%- endif -%}
+
+<style>
+.buy-on-etsy {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.buy-on-etsy__link {
+  color: #F16521; /* Etsy's orange color */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.buy-on-etsy__link:hover {
+  text-decoration: underline;
+}
+
+.buy-on-etsy__logo {
+  width: 45px; /* Adjust the size of the Etsy logo */
+  height: auto;
+  vertical-align: middle; /* Aligns the logo with the text */
+  margin: 0 5px; /* Adds spacing around the logo */
+}
+</style>

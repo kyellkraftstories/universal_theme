@@ -1,0 +1,92 @@
+<div class="shipping-countdown">
+  <p id="countdown-message"></p>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const countdownMessage = document.getElementById("countdown-message");
+
+    // Helper function to get current Pacific Time
+    function getPacificTime() {
+      const now = new Date();
+      // Format to Pacific Time explicitly
+      const pacificTimeString = now.toLocaleString("en-US", {
+        timeZone: "America/Los_Angeles",
+      });
+      return new Date(pacificTimeString);
+    }
+
+    // Helper function to calculate the ETA range
+    function calculateEta(daysToAddStart, daysToAddEnd) {
+      const etaStart = getPacificTime();
+      const etaEnd = getPacificTime();
+      etaStart.setDate(etaStart.getDate() + daysToAddStart);
+      etaEnd.setDate(etaEnd.getDate() + daysToAddEnd);
+
+      // Format the ETA dates as "Mon Day"
+      const options = { month: "short", day: "numeric" };
+      const startDate = etaStart.toLocaleDateString("en-US", options);
+      const endDate = etaEnd.toLocaleDateString("en-US", options);
+
+      return `<span class="eta-range">${startDate} - ${endDate}</span>`;
+    }
+
+    // Calculate time remaining until 12 PM PST
+    function calculateTimeRemaining() {
+      const now = getPacificTime();
+      const today12pmPST = getPacificTime();
+      today12pmPST.setHours(12, 0, 0, 0); // Set to 12 PM PST
+
+      // Check if today is Sunday
+      const isSunday = now.getDay() === 0;
+
+      if (isSunday) {
+        countdownMessage.innerHTML = `Order today to ship on Monday • Arrives on ${calculateEta(7, 9)}`;
+        return;
+      }
+
+      const timeDifference = today12pmPST - now;
+
+      if (timeDifference <= 0) {
+        // After 12 PM PST, shipping is tomorrow
+        countdownMessage.innerHTML = `Order now to ship tomorrow • Arrives on ${calculateEta(7, 9)}`;
+        return;
+      }
+
+      // Calculate hours and minutes remaining
+      const hours = Math.floor((timeDifference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((timeDifference / (1000 * 60)) % 60);
+
+      // Display the countdown
+      countdownMessage.innerHTML = `Order within <span class="countdown-time">${hours}h ${minutes}m</span> to ship today • Arrives on ${calculateEta(5, 7)}`;
+    }
+
+    // Update the countdown every minute
+    calculateTimeRemaining();
+    const interval = setInterval(calculateTimeRemaining, 60000); // Update every minute
+
+    // Stop the interval if countdown ends
+    setTimeout(() => clearInterval(interval), new Date().setHours(12, 0, 0, 0) - new Date());
+  });
+</script>
+
+<style>
+.shipping-countdown {
+  text-align: center;
+}
+
+#countdown-message {
+  font-size: 1em;
+  color: #000; /* Simple black text */
+}
+
+.countdown-time {
+  font-weight: bold;
+  color: #28a745; /* Green color for the time */
+}
+
+.eta-range {
+  font-weight: bold;
+  color: #28a745; /* Green color for the ETA */
+}
+</style>

@@ -1,0 +1,43 @@
+{% comment %}
+  GA4 Product View Tracker with UTM Parameters
+  Tracks product views and includes UTM attribution data
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Track product view with GA4 and include UTM parameters
+    if (typeof gtag === 'function') {
+      try {
+        // Get UTM parameters from session storage if available
+        const storedParams = sessionStorage.getItem('ga4_utm_params');
+        const utmParams = storedParams ? JSON.parse(storedParams) : {};
+        
+        // Product information
+        const product = {{ product | json }};
+        const price = parseFloat({{ product.price | money_without_currency | json }});
+        
+        // Ensure event is only sent once per page load
+        if (!window.productViewTracked) {
+          window.productViewTracked = true;
+          
+          gtag('event', 'view_item', {
+            currency: {{ shop.currency | json }},
+            value: price,
+            items: [{
+              item_id: {{ product.id | json }},
+              item_name: {{ product.title | json }},
+              price: price,
+              currency: {{ shop.currency | json }},
+              variant: {{ product.selected_or_first_available_variant.title | json }}
+            }],
+            ...utmParams
+          });
+          
+          console.log('GA4 product view tracked for: {{ product.title | escape }}');
+        }
+      } catch (e) {
+        console.error('Error tracking product view:', e);
+      }
+    }
+  });
+</script> 
