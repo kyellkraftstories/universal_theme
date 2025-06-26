@@ -1,12 +1,3 @@
-/*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
 {
   "sections": {
     "page": {
@@ -205,7 +196,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>This was an absolutely amazing event! The host was so knowledgeable on the topic and kept us really engaged the entire time. The kit that we used was amazing and made this so easy and fun. I would 1000% do this again and recommend it to everyone I know! Thank you for such a great experience!</p>",
-            "author_name": "Kylie • Jun 2024",
+            "author_name": "Kylie • Jun 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -216,7 +207,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>Nur was exceptionally kind, thoughtful, and informative. I was in a group of ~15 people and he was so intentional about checking in to make sure people weren't falling behind. I tend to mess these kinds of things up but the instructions were very straightforward. I would definitely do this kind of class again and encourage others to!</p>",
-            "author_name": "Sophia • May 2024",
+            "author_name": "Sophia • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -227,7 +218,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>I came late but the host was very kind about answering my questions. I actually made a second terrarium already with the leftover materials, and am inspired to learn a lot more about terrarium making!</p>",
-            "author_name": "Isis R • May 2024",
+            "author_name": "Isis R • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -238,7 +229,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>Nur was an incredible host! He explained everything so well and made the class fun. I still felt very engaged even though it was virtual. And I love my new terrarium!</p>",
-            "author_name": "Maddie • May 2024",
+            "author_name": "Maddie • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -249,7 +240,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>Very easy to follow. It was a nice change to do a calm, relaxing event instead of a more active one. I enjoyed the host sharing his knowledge regarding terrariums, he was very friendly and likeable.</p>",
-            "author_name": "Julie B • May 2024",
+            "author_name": "Julie B • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -260,7 +251,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>Nur was very engaging all throughout this event. He played some excellent instrumental music that made the event relaxing and fun. He was very knowledgeable about terrariums and even helped us to take some team building photos! I highly recommend!🤩</p>",
-            "author_name": "Jonathan • May 2024",
+            "author_name": "Jonathan • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -271,7 +262,7 @@
           "settings": {
             "rating": 5,
             "text": "<p>Nur was absolutely incredible! My team really enjoyed this outing - we learned so much and had such a great time together. We are a very fun-loving group and Nur fit the team culture perfectly while running an amazing terrarium building session. Such an outstanding guy, and a great event. Thank you!</p>",
-            "author_name": "Rand • May 2024",
+            "author_name": "Rand • May 2024",
             "author_details": "",
             "quote_product": "",
             "link": ""
@@ -377,7 +368,7 @@
             "heading_size": "caption2",
             "icon": "none",
             "icon_size": 24,
-            "text": "<p>Here’s what our Terrarium Workshop includes:</p><ul><li>Fun ice-breaker to start (5-10 mins)</li><li>Learn about terrariums with cool stories and examples (10 mins)</li><li>Start making your terrarium, part one (25 mins)</li><li>Short story break for more inspiration (5 mins)</li><li>Continue making your terrarium, part two (25 mins)</li><li>Show off our creations together at the end</li></ul>",
+            "text": "<p>Here's what our Terrarium Workshop includes:</p><ul><li>Fun ice-breaker to start (5-10 mins)</li><li>Learn about terrariums with cool stories and examples (10 mins)</li><li>Start making your terrarium, part one (25 mins)</li><li>Short story break for more inspiration (5 mins)</li><li>Continue making your terrarium, part two (25 mins)</li><li>Show off our creations together at the end</li></ul>",
             "page": "",
             "body_size": "body3",
             "image_width": 100
