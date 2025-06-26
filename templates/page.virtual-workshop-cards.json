@@ -106,9 +106,28 @@
         "color_scheme": "",
         "top_padding": 36,
         "bottom_padding": 36,
-        "container_size": "small",
+        "container_size": "medium",
         "add_side_paddings": true,
         "use_short_description": true
+      }
+    },
+    "category_events_AqfMyF": {
+      "type": "category-events",
+      "name": "Category Events",
+      "settings": {
+        "collection": "virtual",
+        "selected_category": "Social & Fun",
+        "subheading": "Social & Fun",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "show_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true
       }
     },
     "class_offerings_xBXfxK": {
@@ -1107,6 +1126,7 @@
     "sub_nav_3HLcDH",
     "images_with_text_rFBqtK",
     "event_collection_giNmrJ",
+    "category_events_AqfMyF",
     "class_offerings_xBXfxK",
     "logo_list_NhnAMV",
     "info_cards_TfXtfg",
