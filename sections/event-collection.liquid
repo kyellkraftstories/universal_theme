@@ -34,24 +34,24 @@
               
               <!-- Additional Event Info -->
               <div class="event-info">
-                {% if product.vendor != blank %}
-                  <p class="event-instructor"><strong>Instructor:</strong> {{ product.vendor }}</p>
+                {% if product.event.event_type != blank %}
+                  <p class="event-instructor"><strong>Type:</strong> {{ product.event.event_type }}</p>
                 {% endif %}
                 
-                {% if product.metafields.custom.event_date != blank %}
-                  <p class="event-date"><strong>Date:</strong> {{ product.metafields.custom.event_date }}</p>
+                {% if product.event.event_duration != blank %}
+                  <p class="event-duration"><strong>Duration:</strong> {{ product.event.event_duration }} minutes</p>
                 {% endif %}
                 
-                {% if product.metafields.custom.event_time != blank %}
-                  <p class="event-time"><strong>Time:</strong> {{ product.metafields.custom.event_time }}</p>
+                {% if product.event.group_size != blank %}
+                  <p class="event-location"><strong>Group Size:</strong> {{ product.event.group_size }}</p>
                 {% endif %}
                 
-                {% if product.metafields.custom.event_location != blank %}
-                  <p class="event-location"><strong>Location:</strong> {{ product.metafields.custom.event_location }}</p>
+                {% if product.event.lead_time_days != blank %}
+                  <p class="event-time"><strong>Lead Time:</strong> {{ product.event.lead_time_days }} days</p>
                 {% endif %}
                 
-                {% if product.metafields.custom.event_duration != blank %}
-                  <p class="event-duration"><strong>Duration:</strong> {{ product.metafields.custom.event_duration }}</p>
+                {% if product.event.price_per_person != blank %}
+                  <p class="event-price"><strong>Price:</strong> ${{ product.event.price_per_person }}/person</p>
                 {% endif %}
               </div>
               
@@ -138,6 +138,11 @@
 
 .section-{{ section.id }} .event-duration {
   color: #7c3aed;
+}
+
+.section-{{ section.id }} .event-price {
+  color: #dc2626;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
