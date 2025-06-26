@@ -34,14 +34,14 @@
               
               <!-- Debug info (remove after testing) -->
               <small style="color: red;">
-                Debug: product.event exists: {% if product.event != blank %}true{% else %}false{% endif %}<br>
-                Event short_description: "{{ product.event.short_description }}"<br>
+                Debug: product.event exists: {% if product.metafields.custom.event != blank %}true{% else %}false{% endif %}<br>
+                Event short_description: "{{ product.metafields.custom.event.short_description }}"<br>
                 Product description: "{{ product.description | strip_html | truncatewords: 5 }}"
               </small>
               
               <!-- Short Description (for collection display) -->
-              {% if section.settings.use_short_description and product.event.short_description != blank %}
-                <p class="workshop-description">{{ product.event.short_description }}</p>
+              {% if section.settings.use_short_description and product.metafields.custom.event.short_description != blank %}
+                <p class="workshop-description">{{ product.metafields.custom.event.short_description }}</p>
               {% else %}
                 <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
               {% endif %}
