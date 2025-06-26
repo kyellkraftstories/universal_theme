@@ -202,6 +202,21 @@
         "section_spacing_bottom": 80
       }
     },
+    "event_collection_K69kQX": {
+      "type": "event-collection",
+      "name": "Event Collection",
+      "settings": {
+        "collection": "new-york",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
     "collage_fEhhgi": {
       "type": "collage",
       "blocks": {
@@ -923,6 +938,7 @@
     "sub_nav_Cedf4g",
     "images_with_text_TYD8gp",
     "multicolumn_4iF3Dk",
+    "event_collection_K69kQX",
     "collage_fEhhgi",
     "images_with_text_rFBqtK",
     "logo_list_gyhrRM",
