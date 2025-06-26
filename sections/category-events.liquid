@@ -185,6 +185,58 @@
   }
 }
 
+.section-{{ section.id }} .workshop-price-section {
+  margin-top: 10px;
+}
+
+.section-{{ section.id }} .book-now-btn {
+  background: transparent;
+  color: #004c3f;
+  padding: 8px 16px;
+  border: 1px solid #004c3f;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.section-{{ section.id }} .book-now-btn .arrow-icon {
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+  left: 0;
+  transition: left 0.3s ease;
+}
+
+.section-{{ section.id }} .price-divider {
+  height: 16px;
+  width: 1px;
+  background-color: #004c3f;
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.section-{{ section.id }} .button-price {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.section-{{ section.id }} .book-now-btn:hover {
+  border-color: #003b31;
+  color: #003b31;
+}
+
+.section-{{ section.id }} .book-now-btn:hover .arrow-icon {
+  left: 4px;
+}
+
 @media (max-width: 768px) {
   .section-{{ section.id }} .workshop-category {
     font-size: 1.1rem;
