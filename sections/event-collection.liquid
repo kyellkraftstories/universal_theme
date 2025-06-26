@@ -24,21 +24,8 @@
               </div>
             </div>
             <div class="workshop-content">
-              <!-- Debug: Let's see what we're getting -->
-              <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px;">
-                <strong>Debug info:</strong><br>
-                - category: {{ product.metafields.custom.event.value.category }}<br>
-                - category.value: {{ product.metafields.custom.event.value.category.value }}<br>
-                - category.display_name: {{ product.metafields.custom.event.value.category.display_name }}<br>
-                - category.name: {{ product.metafields.custom.event.value.category.name }}<br>
-              </div>
-              
-              {% if product.metafields.custom.event.value.category.value != blank %}
-                <p class="workshop-category">{{ product.metafields.custom.event.value.category.value }}</p>
-              {% elsif product.metafields.custom.event.value.category.display_name != blank %}
-                <p class="workshop-category">{{ product.metafields.custom.event.value.category.display_name }}</p>
-              {% elsif product.metafields.custom.event.value.category != blank %}
-                <p class="workshop-category">{{ product.metafields.custom.event.value.category }}</p>
+              {% if product.metafields.custom.event.value.category.name != blank %}
+                <p class="workshop-category">{{ product.metafields.custom.event.value.category.name }}</p>
               {% else %}
                 <p class="workshop-category">{{ product.type }}</p>
               {% endif %}
