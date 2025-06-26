@@ -479,6 +479,7 @@
         "workshop_jgWtXn",
         "workshop_nN78XW"
       ],
+      "disabled": true,
       "settings": {
         "hide_all_tags": true,
         "enable_hover_tags": false,
