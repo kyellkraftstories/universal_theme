@@ -33,43 +33,21 @@
       </div>
       
       {%- comment -%} Filter products by selected category {%- endcomment -%}
-      {%- assign category_products = '' | split: ',' -%}
-      
-      <div style="background: #ffeb3b; padding: 10px; margin: 10px 0; font-size: 11px;">
-        <strong>FILTERING DEBUG:</strong><br>
-        Looking for category: "{{ selected_category }}"<br>
-        {% for product in collection.products %}
-          Product: {{ product.title }}<br>
-          {% assign product_categories = product.metafields.custom.event.value.category.value %}
-          {% if product_categories != blank %}
-            Categories found: {% for cat in product_categories %}"{{ cat.name }}"{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
-            {% for cat in product_categories %}
-              Comparing "{{ cat.name }}" == "{{ selected_category }}": {% if cat.name == selected_category %}TRUE{% else %}FALSE{% endif %}<br>
-            {% endfor %}
-          {% else %}
-            No categories for this product<br>
-          {% endif %}
-          ---<br>
-        {% endfor %}
-      </div>
-      
+      {%- comment -%} Count matching products first {%- endcomment -%}
+      {%- assign matching_count = 0 -%}
       {%- for product in collection.products -%}
         {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
         {%- if product_categories != blank -%}
           {%- for cat in product_categories -%}
             {%- if cat.name == selected_category -%}
-              {%- assign category_products = category_products | concat: product -%}
+              {%- assign matching_count = matching_count | plus: 1 -%}
               {%- break -%}
             {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
       {%- endfor -%}
-      
-      <div style="background: #4caf50; color: white; padding: 10px; margin: 10px 0; font-size: 11px;">
-        <strong>RESULT:</strong> Found {{ category_products.size }} products for "{{ selected_category }}"
-      </div>
 
-      {%- if category_products.size > 0 -%}
+      {%- if matching_count > 0 -%}
         <div class="section-header text-center">
           <h2 class="section-title">{{ selected_category }}</h2>
           {% if section.settings.subheading != blank %}
@@ -85,8 +63,24 @@
           {% endif %}
         </div>
 
-        <div class="events-grid" style="--columns: {{ columns }}; --gap: {{ section.settings.grid_gap }}px;">
-          {%- for product in category_products limit: section.settings.max_events -%}
+                 <div class="events-grid" style="--columns: {{ columns }}; --gap: {{ section.settings.grid_gap }}px;">
+           {%- assign rendered_count = 0 -%}
+           {%- for product in collection.products -%}
+             {%- if rendered_count >= section.settings.max_events -%}
+               {%- break -%}
+             {%- endif -%}
+             {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+             {%- assign should_render = false -%}
+             {%- if product_categories != blank -%}
+               {%- for cat in product_categories -%}
+                 {%- if cat.name == selected_category -%}
+                   {%- assign should_render = true -%}
+                   {%- break -%}
+                 {%- endif -%}
+               {%- endfor -%}
+             {%- endif -%}
+             {%- if should_render -%}
+               {%- assign rendered_count = rendered_count | plus: 1 -%}
             <a href="{{ product.url | within: collection }}" class="event-card">
               <div class="event-thumbnail">
                 <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="event-image">
@@ -117,11 +111,12 @@
                     <span class="price-divider"></span>
                     <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
                   </button>
-                </div>
-              </div>
-            </a>
-          {%- endfor -%}
-        </div>
+                                 </div>
+               </div>
+             </a>
+             {%- endif -%}
+           {%- endfor -%}
+         </div>
       {%- else -%}
         <div class="no-events-message">
           <h3>No {{ selected_category }} classes found</h3>
