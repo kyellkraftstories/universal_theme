@@ -35,7 +35,10 @@
               <!-- Debug info (remove after testing) -->
               <small style="color: red;">
                 Debug: product.event exists: {% if product.metafields.custom.event != blank %}true{% else %}false{% endif %}<br>
-                Raw Event Data: {{ product.metafields.custom.event | json }}<br>
+                Event Handle: "{{ product.metafields.custom.event.handle }}"<br>
+                Event ID: "{{ product.metafields.custom.event.id }}"<br>
+                Try short_description: "{{ product.metafields.custom.event.short_description.value }}"<br>
+                Try event_event_title: "{{ product.metafields.custom.event.event_event_title.value }}"<br>
                 Product description: "{{ product.description | strip_html | truncatewords: 5 }}"
               </small>
               
