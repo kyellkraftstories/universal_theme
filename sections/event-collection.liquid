@@ -24,7 +24,27 @@
               </div>
             </div>
             <div class="workshop-content">
-              {% if product.metafields.custom.event.value.category.name != blank %}
+              <!-- Comprehensive debug to find the exact nested path -->
+              <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 11px; word-break: break-all;">
+                <strong>Full Debug:</strong><br>
+                category: {{ product.metafields.custom.event.value.category | json }}<br><br>
+                category.name: {{ product.metafields.custom.event.value.category.name }}<br>
+                category.value: {{ product.metafields.custom.event.value.category.value | json }}<br>
+                category.value.name: {{ product.metafields.custom.event.value.category.value.name }}<br>
+                category.value.category_name: {{ product.metafields.custom.event.value.category.value.category_name }}<br>
+                category.value.title: {{ product.metafields.custom.event.value.category.value.title }}<br>
+                category.value.display_name: {{ product.metafields.custom.event.value.category.value.display_name }}<br>
+                category.handle: {{ product.metafields.custom.event.value.category.handle }}<br>
+                category.id: {{ product.metafields.custom.event.value.category.id }}<br>
+              </div>
+              
+              {% if product.metafields.custom.event.value.category.value.name != blank %}
+                <p class="workshop-category">{{ product.metafields.custom.event.value.category.value.name }}</p>
+              {% elsif product.metafields.custom.event.value.category.value.category_name != blank %}
+                <p class="workshop-category">{{ product.metafields.custom.event.value.category.value.category_name }}</p>
+              {% elsif product.metafields.custom.event.value.category.value.title != blank %}
+                <p class="workshop-category">{{ product.metafields.custom.event.value.category.value.title }}</p>
+              {% elsif product.metafields.custom.event.value.category.name != blank %}
                 <p class="workshop-category">{{ product.metafields.custom.event.value.category.name }}</p>
               {% else %}
                 <p class="workshop-category">{{ product.type }}</p>
