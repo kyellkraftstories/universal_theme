@@ -34,6 +34,25 @@
       
       {%- comment -%} Filter products by selected category {%- endcomment -%}
       {%- assign category_products = '' | split: ',' -%}
+      
+      <div style="background: #ffeb3b; padding: 10px; margin: 10px 0; font-size: 11px;">
+        <strong>FILTERING DEBUG:</strong><br>
+        Looking for category: "{{ selected_category }}"<br>
+        {% for product in collection.products %}
+          Product: {{ product.title }}<br>
+          {% assign product_categories = product.metafields.custom.event.value.category.value %}
+          {% if product_categories != blank %}
+            Categories found: {% for cat in product_categories %}"{{ cat.name }}"{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
+            {% for cat in product_categories %}
+              Comparing "{{ cat.name }}" == "{{ selected_category }}": {{ cat.name == selected_category }}<br>
+            {% endfor %}
+          {% else %}
+            No categories for this product<br>
+          {% endif %}
+          ---<br>
+        {% endfor %}
+      </div>
+      
       {%- for product in collection.products -%}
         {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
         {%- if product_categories != blank -%}
@@ -45,6 +64,10 @@
           {%- endfor -%}
         {%- endif -%}
       {%- endfor -%}
+      
+      <div style="background: #4caf50; color: white; padding: 10px; margin: 10px 0; font-size: 11px;">
+        <strong>RESULT:</strong> Found {{ category_products.size }} products for "{{ selected_category }}"
+      </div>
 
       {%- if category_products.size > 0 -%}
         <div class="section-header text-center">
