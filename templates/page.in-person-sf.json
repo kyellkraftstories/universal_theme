@@ -1,1 +1,679 @@
-{"sections":{"17266507722e0193f0":{"type":"apps","blocks":{"schema_breadcrumbs_by_bogdan_page_block_NUmw7T":{"type":"shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef","disabled":true,"settings":{"home":"Home","home_link":"/","menu":"breadcrumbs-menu","separator":"›","custom_class":"breadcrumbs-custom","bb_show_hide":true,"bb_capitalize":false,"bb_font_size":13,"bb_padding":0,"bb_top_padding":0,"bb_margin":0,"bb_align":"left","bb_color":"#000000","bb_hover_color":"","bb_home_color":""}}},"block_order":["schema_breadcrumbs_by_bogdan_page_block_NUmw7T"],"settings":{"color_scheme":"default","container_size":"medium","custom_liquid":"","add_side_paddings":true,"section_spacing_top":0,"section_spacing_bottom":0}},"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"xsmall","show_heading":true,"add_side_paddings":true,"section_spacing_top":20,"section_spacing_bottom":20}},"sub_nav_UM4B3F":{"type":"Sub-nav","name":"Sub Nav Toggle","settings":{"primary_menu":"events","default_selected":"button_two","secondary_menu":"event-types","show_sub_nav":true,"icon_1":"shopify://shop_images/camera.svg","icon_2":"shopify://shop_images/SF.png","icon_3":"shopify://shop_images/NYC.png"}},"images_with_text_TYD8gp":{"type":"images-with-text","blocks":{"image_e6C6MW":{"type":"image","settings":{"image":"shopify://shop_images/team-building-event7.jpg"}},"image_REkhDC":{"type":"image","settings":{"image":"shopify://shop_images/team-building-event1.jpg"}},"image_wCVQdc":{"type":"image","settings":{"image":"shopify://shop_images/team-building-event6.jpg"}},"image_7DV8nH":{"type":"image","settings":{"image":"shopify://shop_images/team-building-event4.jpg"}}},"block_order":["image_e6C6MW","image_REkhDC","image_wCVQdc","image_7DV8nH"],"settings":{"color_scheme":"default","container_size":"small","content_layout":"left","image_layout":"collage","img_ratio":"1.2","rotate_images":false,"icon":"none","subheading":"","heading":"Craft Classes in San Francisco","heading_size":"h1","body":"<p>Explore in-person craft classes, team-building events crafted by local artists and artisans to enhance your company culture.</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"","first_button_style":"solid","second_button_text":"Contact Us","second_button_link":"","second_button_style":"link","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"multicolumn_4iF3Dk":{"type":"multicolumn","blocks":{"column_with_icon_KNLmKb":{"type":"column_with_icon","settings":{"icon":"calendar","icon_size":64,"title":"Request a Time","text":"<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>","link_text":"","link_url":""}},"column_with_icon_nW6xYE":{"type":"column_with_icon","settings":{"icon":"store","icon_size":64,"title":"Come to Our Venue","text":"<p>We have venues in San Francisco, San Jose and Campbell.  Alternatively we can come to your office.</p>","link_text":"","link_url":""}},"column_with_icon_piENTp":{"type":"column_with_icon","settings":{"icon":"love-outline","icon_size":64,"title":"Let's Enjoy","text":"<p>We will prepare everything for a successful workshop for your team. We have options of catering. Please ask!</p>","link_text":"","link_url":""}}},"block_order":["column_with_icon_KNLmKb","column_with_icon_nW6xYE","column_with_icon_piENTp"],"settings":{"color_scheme":"default","container_size":"medium","desktop_layout":"grid","mobile_layout":"carousel","title":"How it Works","heading_size":"h5","text":"","body_size":"body3","content_alignment":"center","column_heading_size":"h6","column_body_size":"body4","column_alignment":"center","desktop_columns":3,"desktop_space_between_cards":24,"desktop_content_spacing":24,"mobile_space_between_cards":16,"mobile_content_spacing":0,"show_column_background":true,"show_navigation_on_hover":true,"btn_text":"","btn_url":"","btn_style":"outline","autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":80,"section_spacing_bottom":80}},"collage_fEhhgi":{"type":"collage","blocks":{"image_QxMdda":{"type":"image","settings":{"color_scheme":"white","desktop_columns":2,"desktop_rows":2,"image":"shopify://shop_images/Wardian_Case_terrarium_kit.jpg","overlay_opacity":20,"caption":"","title":"Image with text","heading_size":"h6","text":"","body_size":"body3","link_text":"Button label","link":"","btn_style":"link","content_position":"center-center","mobile_position":"bottom-center","hover_effect":"zoom"}},"image_Dbjj7D":{"type":"image","settings":{"color_scheme":"white","desktop_columns":2,"desktop_rows":1,"overlay_opacity":20,"caption":"","title":"Image with text","heading_size":"h6","text":"","body_size":"body3","link_text":"Button label","link":"","btn_style":"link","content_position":"center-center","mobile_position":"bottom-center","hover_effect":"zoom"}}},"block_order":["image_QxMdda","image_Dbjj7D"],"disabled":true,"settings":{"color_scheme":"default","container_size":"large","title":"Collage","heading_size":"h5","alignment":"left","columns":5,"desktop_space_between_cards":16,"mobile_layout":"carousel","mobile_row_height":500,"mobile_space_between_cards":16,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"images_with_text_rFBqtK":{"type":"images-with-text","blocks":{"image_gTt7zH":{"type":"image","settings":{"image":"shopify://shop_images/Wardian_Case_terrarium_kit.jpg"}},"image_Qw7Gkd":{"type":"image","settings":{"image":"shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8_09c2e87c-5a8e-41d5-a6dc-a3ed208d4b30.jpg"}},"image_pTcF6R":{"type":"image","settings":{"image":"shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8.jpg"}},"image_F64ttP":{"type":"image","settings":{"image":"shopify://shop_images/Sip-and-terrarium-workshop-san-francisco1.jpg"}}},"block_order":["image_gTt7zH","image_Qw7Gkd","image_pTcF6R","image_F64ttP"],"settings":{"color_scheme":"default","container_size":"small","content_layout":"left","image_layout":"collage","img_ratio":"1.2","rotate_images":false,"icon":"user","subheading":"In-Person","heading":"Sip & Terrarium Workshop","heading_size":"h2","body":"<p>Join us for a delightful Wardian Case Terrarium Workshop, complete with wine and cheese platters for your team to savor before the session begins. Take a refreshing break from work, and enjoy a fun and educational experience with us.</p><p>$149/per person</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"Book Private Event","first_button_link":"#","first_button_style":"outline","second_button_text":"Learn More","second_button_link":"shopify://pages/sip-terrarium-workshop-in-san-francisco","second_button_style":"solid","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"image_slider_RbAdCa":{"type":"image-slider","blocks":{"slide_dM9DMM":{"type":"slide","settings":{"video":"shopify://files/videos/Sip-and-Plant-workshop-New-York-1.mp4","subheading":"NYC Terrarium Workshop","heading":"Sip & Terrarium in NYC","heading_size":"h3","body":"<p>We have been very hard to provide the best experience for teams in NYC. Join us and create your own self-sustaining ecosystem while enjoying drinks and delicious snacks—all included in the price.<br/><br/>$149 per person</p>","body_size":"body3","button_text":"Go to listing","button_link":"shopify://pages/sip-terrarium-workshop-in-nyc","button_style":"solid"}},"slide_rCyqki":{"type":"slide","settings":{"video":"shopify://files/videos/Sip-and-terrarium-workshop-San-Francisco.mp4","subheading":"San Francisco Workshop","heading":"Sip & Terrarium in San Francisco","heading_size":"h3","body":"<p>Check out our special workshop in a beautiful venue in Bay Area. Here is a sneak peak of our event.<br/><br/>$149 per person</p>","body_size":"body3","button_text":"Go to listing","button_link":"shopify://pages/sip-terrarium-workshop-in-san-francisco","button_style":"solid"}},"slide_a7iKdK":{"type":"slide","disabled":true,"settings":{"subheading":"IMAGE WITH TEXT","heading":"Image slide","heading_size":"h2","body":"<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>","body_size":"body3","button_text":"See more","button_link":"","button_style":"solid"}}},"block_order":["slide_dM9DMM","slide_rCyqki","slide_a7iKdK"],"disabled":true,"settings":{"color_scheme":"default","container_size":"medium","slider_type":"vertical-text","content_alignment":"left","content_max_width":528,"image_position":"left","desktop_img_ratio":1.4,"mobile_img_ratio":1.2,"rotate_images":false,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"logo_list_gyhrRM":{"type":"logo-list","blocks":{"logo_FBEmXQ":{"type":"logo","settings":{"image":"shopify://shop_images/Apple-logo.png","image_width":40,"link":""}},"logo_9GxNx7":{"type":"logo","settings":{"image":"shopify://shop_images/meta-logo.png","image_width":50,"link":""}},"logo_kdGVa3":{"type":"logo","settings":{"image":"shopify://shop_images/figma-logo.png","image_width":35,"link":""}},"logo_NAdwTM":{"type":"logo","settings":{"image":"shopify://shop_images/spotify-logo.png","image_width":92,"link":""}},"logo_UPRKFC":{"type":"logo","settings":{"image":"shopify://shop_images/paypal-logo.png","image_width":75,"link":""}},"logo_wCzUik":{"type":"logo","settings":{"image":"shopify://shop_images/stripe.png","image_width":80,"link":""}},"logo_aYmKwW":{"type":"logo","settings":{"image":"shopify://shop_images/shopify-logo.webp","image_width":40,"link":""}},"logo_PcKyUg":{"type":"logo","settings":{"image":"shopify://shop_images/google-logo.png","image_width":90,"link":""}},"logo_zXXhXy":{"type":"logo","disabled":true,"settings":{"image_width":100,"link":""}}},"block_order":["logo_FBEmXQ","logo_9GxNx7","logo_kdGVa3","logo_NAdwTM","logo_UPRKFC","logo_wCzUik","logo_aYmKwW","logo_PcKyUg","logo_zXXhXy"],"settings":{"color_scheme":"default","container_size":"small","desktop_layout":"carousel","mobile_layout":"carousel","title":"Some of Our Happy Partners","heading_size":"h5","alignment":"center","desktop_columns":6,"desktop_space_between_cards":32,"mobile_space_between_cards":12,"show_navigation_arrows":"always","autoplay_mode":"one_at_time","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"images_with_text_JaK7wE":{"type":"images-with-text","blocks":{"image_QhkcgD":{"type":"image","settings":{"image":"shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC7.jpg"}},"image_nPLfP7":{"type":"image","settings":{"image":"shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC5.jpg"}},"image_MxiJtz":{"type":"image","settings":{"image":"shopify://shop_images/Turkish-mosaic-lamp.jpg"}},"image_9MMUXC":{"type":"image","settings":{"image":"shopify://shop_images/Turkish-mosaic-lamp-workshop.jpg"}}},"block_order":["image_QhkcgD","image_nPLfP7","image_MxiJtz","image_9MMUXC"],"disabled":true,"settings":{"color_scheme":"white","container_size":"large","content_layout":"right","image_layout":"collage","img_ratio":"1.1","rotate_images":false,"icon":"user","subheading":"In-Person Workshop","heading":"Turkish Mosaic Lamp Workshop in NYC, San Francisco, San Jose","heading_size":"h3","body":"<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"NYC","first_button_link":"shopify://pages/turkish-mosaic-lamp-workshop-in-nyc","first_button_style":"solid","second_button_text":"San Francisco","second_button_link":"shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco","second_button_style":"solid","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"images_with_text_wUTEpC":{"type":"images-with-text","blocks":{"image_HCUT7G":{"type":"image","settings":{"image":"shopify://shop_images/multi-color-mosaic-lamp.jpg"}},"image_6GKNLq":{"type":"image","settings":{"image":"shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg","video":"shopify://files/videos/Turkish Mosaic Lamp video.MP4"}},"image_aLeCTx":{"type":"image","disabled":true,"settings":{"image":"shopify://shop_images/Virtual-terrarium-workshop.jpg"}},"image_cPgcGP":{"type":"image","disabled":true,"settings":{}}},"block_order":["image_HCUT7G","image_6GKNLq","image_aLeCTx","image_cPgcGP"],"settings":{"color_scheme":"default","container_size":"small","content_layout":"left","image_layout":"collage","img_ratio":"1.3","rotate_images":false,"icon":"love-solid","subheading":"In Person","heading":"Turkish Mosaic Lamp Making Workshop","heading_size":"h2","body":"<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"Book Private Event","first_button_link":"#","first_button_style":"solid","second_button_text":"Learn More","second_button_link":"shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco","second_button_style":"outline","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"image_slider_MQbRnb":{"type":"image-slider","blocks":{"slide_VMfgiQ":{"type":"slide","settings":{"video":"shopify://files/videos/Turkish Mosaic Lamp video.MP4","subheading":"In Person","heading":"Turkish Mosaic Lamp Making Workshop in NYC","heading_size":"h2","body":"<p>We offer Turkish Mosaic Lamp workshops in NYC at our venue for groups of up to 30 people. For larger groups, we can arrange alternative venues or travel to your location. Please check our listing for more information.</p>","body_size":"body3","button_text":"Go to listing","button_link":"shopify://pages/turkish-mosaic-lamp-workshop-in-nyc","button_style":"solid"}}},"block_order":["slide_VMfgiQ"],"disabled":true,"settings":{"color_scheme":"default","container_size":"large","slider_type":"vertical-image","content_alignment":"left","content_max_width":528,"image_position":"right","desktop_img_ratio":1.3,"mobile_img_ratio":1,"rotate_images":false,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}}},"order":["17266507722e0193f0","page","sub_nav_UM4B3F","images_with_text_TYD8gp","multicolumn_4iF3Dk","collage_fEhhgi","images_with_text_rFBqtK","image_slider_RbAdCa","logo_list_gyhrRM","images_with_text_JaK7wE","images_with_text_wUTEpC","image_slider_MQbRnb"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "17266507722e0193f0": {
+      "type": "apps",
+      "blocks": {
+        "schema_breadcrumbs_by_bogdan_page_block_NUmw7T": {
+          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "disabled": true,
+          "settings": {
+            "home": "Home",
+            "home_link": "/",
+            "menu": "breadcrumbs-menu",
+            "separator": "›",
+            "custom_class": "breadcrumbs-custom",
+            "bb_show_hide": true,
+            "bb_capitalize": false,
+            "bb_font_size": 13,
+            "bb_padding": 0,
+            "bb_top_padding": 0,
+            "bb_margin": 0,
+            "bb_align": "left",
+            "bb_color": "#000000",
+            "bb_hover_color": "",
+            "bb_home_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "schema_breadcrumbs_by_bogdan_page_block_NUmw7T"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "sub_nav_UM4B3F": {
+      "type": "Sub-nav",
+      "name": "Sub Nav Toggle",
+      "settings": {
+        "primary_menu": "events",
+        "default_selected": "button_two",
+        "secondary_menu": "event-types",
+        "show_sub_nav": true,
+        "icon_1": "shopify://shop_images/camera.svg",
+        "icon_2": "shopify://shop_images/SF.png",
+        "icon_3": "shopify://shop_images/NYC.png"
+      }
+    },
+    "images_with_text_TYD8gp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_e6C6MW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/team-building-event7.jpg"
+          }
+        },
+        "image_REkhDC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/team-building-event1.jpg"
+          }
+        },
+        "image_wCVQdc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/team-building-event6.jpg"
+          }
+        },
+        "image_7DV8nH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/team-building-event4.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_e6C6MW",
+        "image_REkhDC",
+        "image_wCVQdc",
+        "image_7DV8nH"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.2",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Craft Classes in San Francisco",
+        "heading_size": "h1",
+        "body": "<p>Explore in-person craft classes, team-building events crafted by local artists and artisans to enhance your company culture.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "Contact Us",
+        "second_button_link": "",
+        "second_button_style": "link",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "multicolumn_4iF3Dk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_KNLmKb": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "calendar",
+            "icon_size": 64,
+            "title": "Request a Time",
+            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_nW6xYE": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "store",
+            "icon_size": 64,
+            "title": "Come to Our Venue",
+            "text": "<p>We have venues in San Francisco, San Jose and Campbell.  Alternatively we can come to your office.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_piENTp": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "love-outline",
+            "icon_size": 64,
+            "title": "Let's Enjoy",
+            "text": "<p>We will prepare everything for a successful workshop for your team. We have options of catering. Please ask!</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_KNLmKb",
+        "column_with_icon_nW6xYE",
+        "column_with_icon_piENTp"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "How it Works",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 0,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "collage_fEhhgi": {
+      "type": "collage",
+      "blocks": {
+        "image_QxMdda": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_Dbjj7D": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        }
+      },
+      "block_order": [
+        "image_QxMdda",
+        "image_Dbjj7D"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Collage",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_rFBqtK": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_gTt7zH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg"
+          }
+        },
+        "image_Qw7Gkd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8_09c2e87c-5a8e-41d5-a6dc-a3ed208d4b30.jpg"
+          }
+        },
+        "image_pTcF6R": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8.jpg"
+          }
+        },
+        "image_F64ttP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gTt7zH",
+        "image_Qw7Gkd",
+        "image_pTcF6R",
+        "image_F64ttP"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.2",
+        "rotate_images": false,
+        "icon": "user",
+        "subheading": "In-Person",
+        "heading": "Sip & Terrarium Workshop",
+        "heading_size": "h2",
+        "body": "<p>Join us for a delightful Wardian Case Terrarium Workshop, complete with wine and cheese platters for your team to savor before the session begins. Take a refreshing break from work, and enjoy a fun and educational experience with us.</p><p>$149/per person</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Book Private Event",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "second_button_text": "Learn More",
+        "second_button_link": "shopify://pages/sip-terrarium-workshop-in-san-francisco",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "image_slider_RbAdCa": {
+      "type": "image-slider",
+      "blocks": {
+        "slide_dM9DMM": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/Sip-and-Plant-workshop-New-York-1.mp4",
+            "subheading": "NYC Terrarium Workshop",
+            "heading": "Sip & Terrarium in NYC",
+            "heading_size": "h3",
+            "body": "<p>We have been very hard to provide the best experience for teams in NYC. Join us and create your own self-sustaining ecosystem while enjoying drinks and delicious snacks—all included in the price.<br/><br/>$149 per person</p>",
+            "body_size": "body3",
+            "button_text": "Go to listing",
+            "button_link": "shopify://pages/sip-terrarium-workshop-in-nyc",
+            "button_style": "solid"
+          }
+        },
+        "slide_rCyqki": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/Sip-and-terrarium-workshop-San-Francisco.mp4",
+            "subheading": "San Francisco Workshop",
+            "heading": "Sip & Terrarium in San Francisco",
+            "heading_size": "h3",
+            "body": "<p>Check out our special workshop in a beautiful venue in Bay Area. Here is a sneak peak of our event.<br/><br/>$149 per person</p>",
+            "body_size": "body3",
+            "button_text": "Go to listing",
+            "button_link": "shopify://pages/sip-terrarium-workshop-in-san-francisco",
+            "button_style": "solid"
+          }
+        },
+        "slide_a7iKdK": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "subheading": "IMAGE WITH TEXT",
+            "heading": "Image slide",
+            "heading_size": "h2",
+            "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
+            "body_size": "body3",
+            "button_text": "See more",
+            "button_link": "",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dM9DMM",
+        "slide_rCyqki",
+        "slide_a7iKdK"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "slider_type": "vertical-text",
+        "content_alignment": "left",
+        "content_max_width": 528,
+        "image_position": "left",
+        "desktop_img_ratio": 1.4,
+        "mobile_img_ratio": 1.2,
+        "rotate_images": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "logo_list_gyhrRM": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_FBEmXQ": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 40,
+            "link": ""
+          }
+        },
+        "logo_9GxNx7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/meta-logo.png",
+            "image_width": 50,
+            "link": ""
+          }
+        },
+        "logo_kdGVa3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.png",
+            "image_width": 35,
+            "link": ""
+          }
+        },
+        "logo_NAdwTM": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 92,
+            "link": ""
+          }
+        },
+        "logo_UPRKFC": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_wCzUik": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/stripe.png",
+            "image_width": 80,
+            "link": ""
+          }
+        },
+        "logo_aYmKwW": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/shopify-logo.webp",
+            "image_width": 40,
+            "link": ""
+          }
+        },
+        "logo_PcKyUg": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 90,
+            "link": ""
+          }
+        },
+        "logo_zXXhXy": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image_width": 100,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_FBEmXQ",
+        "logo_9GxNx7",
+        "logo_kdGVa3",
+        "logo_NAdwTM",
+        "logo_UPRKFC",
+        "logo_wCzUik",
+        "logo_aYmKwW",
+        "logo_PcKyUg",
+        "logo_zXXhXy"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Some of Our Happy Partners",
+        "heading_size": "h5",
+        "alignment": "center",
+        "desktop_columns": 6,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_JaK7wE": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_QhkcgD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC7.jpg"
+          }
+        },
+        "image_nPLfP7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC5.jpg"
+          }
+        },
+        "image_MxiJtz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Turkish-mosaic-lamp.jpg"
+          }
+        },
+        "image_9MMUXC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Turkish-mosaic-lamp-workshop.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_QhkcgD",
+        "image_nPLfP7",
+        "image_MxiJtz",
+        "image_9MMUXC"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "user",
+        "subheading": "In-Person Workshop",
+        "heading": "Turkish Mosaic Lamp Workshop in NYC, San Francisco, San Jose",
+        "heading_size": "h3",
+        "body": "<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "NYC",
+        "first_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-nyc",
+        "first_button_style": "solid",
+        "second_button_text": "San Francisco",
+        "second_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "images_with_text_wUTEpC": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_HCUT7G": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/multi-color-mosaic-lamp.jpg"
+          }
+        },
+        "image_6GKNLq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg",
+            "video": "shopify://files/videos/Turkish Mosaic Lamp video.MP4"
+          }
+        },
+        "image_aLeCTx": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
+          }
+        },
+        "image_cPgcGP": {
+          "type": "image",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image_HCUT7G",
+        "image_6GKNLq",
+        "image_aLeCTx",
+        "image_cPgcGP"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "love-solid",
+        "subheading": "In Person",
+        "heading": "Turkish Mosaic Lamp Making Workshop",
+        "heading_size": "h2",
+        "body": "<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Book Private Event",
+        "first_button_link": "#",
+        "first_button_style": "solid",
+        "second_button_text": "Learn More",
+        "second_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "image_slider_MQbRnb": {
+      "type": "image-slider",
+      "blocks": {
+        "slide_VMfgiQ": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/Turkish Mosaic Lamp video.MP4",
+            "subheading": "In Person",
+            "heading": "Turkish Mosaic Lamp Making Workshop in NYC",
+            "heading_size": "h2",
+            "body": "<p>We offer Turkish Mosaic Lamp workshops in NYC at our venue for groups of up to 30 people. For larger groups, we can arrange alternative venues or travel to your location. Please check our listing for more information.</p>",
+            "body_size": "body3",
+            "button_text": "Go to listing",
+            "button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-nyc",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "slide_VMfgiQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "slider_type": "vertical-image",
+        "content_alignment": "left",
+        "content_max_width": 528,
+        "image_position": "right",
+        "desktop_img_ratio": 1.3,
+        "mobile_img_ratio": 1,
+        "rotate_images": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "17266507722e0193f0",
+    "page",
+    "sub_nav_UM4B3F",
+    "images_with_text_TYD8gp",
+    "multicolumn_4iF3Dk",
+    "collage_fEhhgi",
+    "images_with_text_rFBqtK",
+    "image_slider_RbAdCa",
+    "logo_list_gyhrRM",
+    "images_with_text_JaK7wE",
+    "images_with_text_wUTEpC",
+    "image_slider_MQbRnb"
+  ]
+}

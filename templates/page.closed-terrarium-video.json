@@ -1,1 +1,230 @@
-{"sections":{"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"xsmall","show_heading":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"images_with_text_EnaLfD":{"type":"images-with-text","blocks":{"image_wkFW8P":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5927799568_99z1-132077.jpg"}},"image_iRRKDJ":{"type":"image","settings":{"image":"shopify://shop_images/main-photo-terrarium-kits-mobile_1.jpg"}}},"block_order":["image_wkFW8P","image_iRRKDJ"],"settings":{"color_scheme":"default","container_size":"medium","content_layout":"left","image_layout":"collage","img_ratio":"1.5","rotate_images":false,"icon":"none","subheading":"For any closed containers","heading":"Closed Terrarium Video Tutorial","heading_size":"h1","body":"<p>We’re going to walk you through creating your own closed terrarium using the kit you got. Closed terrariums are cool, self-sustaining mini-ecosystems that bring a piece of nature into your home or office.</p><p><strong>Getting Started:</strong></p><p>In this video we’ll go through each step of setting up your closed terrarium, from preparing the container to planting your plants and decorations. Here’s what’s included:</p><ol><li>Prep: We’ll start by setting up a drainage layer to prevent root rot and ensure proper water management. We’ll prepare the substrate and get the foundation ready for your terrarium. We’ll be using a glass jar as our terrarium container, which is ideal for its clear visibility and ease of access.</li><li>Planting: Next we’ll show you how to plant your live moss and tropical plants and get them secured in the sealed environment.</li><li>Decorating: Learn how to arrange the stones and other decorations to make your terrarium look amazing.</li><li>Sealing and Care: Finally we’ll show you how to seal your terrarium and some care tips to keep your mini-ecosystem happy and healthy.</li></ol><p>By the end of this tutorial you’ll have a closed terrarium that will add natural beauty to your space and be a low-maintenance hobby. Thanks for joining us and let’s get started building your closed terrarium now</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e","first_button_style":"solid","second_button_text":"","second_button_link":"shopify://products/wardian-case-terrarium-kit-with-live-plants-large-airtight-terrarium-container","second_button_style":"outline","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":50}},"custom_liquid_cqGFmT":{"type":"custom-liquid","settings":{"color_scheme":"default","container_size":"medium","custom_liquid":"<iframe width=\"100%\" height=\"600\" src=\"https://www.youtube.com/embed/A3CEhDtxTpc?si=QKDiADvzANwDalki\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"rich_text_d9DpcJ":{"type":"rich-text","blocks":{"heading_R6jPPy":{"type":"heading","settings":{"title":"What is a Closed Terrarium?","heading_size":"h2"}},"text_RG6WLp":{"type":"text","settings":{"text":"<p>A closed terrarium is a glass container that holds live moss, tropical plants and other elements sealed in an airtight environment. It uses a nutrient-rich potting mix to support the growth of terrarium plants, creating a miniature version of the natural world. It mimics the natural water cycle and is a self-sustaining habitat that requires very little maintenance. The selection of terrarium plants is crucial, as they need to thrive in the high-humidity environment of a closed terrarium. Closed terrariums are for those who love nature but want a low-effort.</p>","text_2":"","text_3":"","body_size":"body3"}}},"block_order":["heading_R6jPPy","text_RG6WLp"],"settings":{"color_scheme":"default","enable_background_around_container":false,"container_size":"small","content_align":"left","add_side_paddings":true,"section_spacing_top":20,"section_spacing_bottom":20}},"featured_product_JK9QQd":{"type":"featured-product","blocks":{"vendor_GiwBTK":{"type":"vendor","settings":{}},"title_qjzqKT":{"type":"title","settings":{"heading_size":"h2"}},"price_HKwnJG":{"type":"price","settings":{"price_size":"md","show_tax_status":true,"show_sale_amount_badge":true,"highlight_sale_price":true}},"sku_cMrpEb":{"type":"sku","settings":{}},"variant_picker_hLFMEm":{"type":"variant_picker","settings":{"option_type":"button-solid","show_swatches":true,"primary_swatch_option_type":"variant-images","secondary_swatch_option_type":"swatches","hide_single_value_options":false,"option_name":"","information_drawer_button_label":"","text":"","page":"","image_width":60}},"inventory_status_YYBbnB":{"type":"inventory_status","settings":{"show_inventory_status":"always","inventory_threshhold":5,"text_when_many_in_stock":"Many in stock","text_when_few_in_stock":"Act now, few in stock!","show_inventory_counter":false,"high_level_indicator_color":"#008a00","low_level_indicator_color":"#ff0000","color_inventory_label":false}},"quantity_selector_Cxc9yt":{"type":"quantity_selector","settings":{}},"buy_buttons_wnUXbW":{"type":"buy_buttons","settings":{"show_dynamic_checkout":true,"enable_pickup_availability":true,"enable_gift_card":false,"add_to_cart_btn_style":"outline","checkout_btn_style":"solid"}},"share_GBxMdN":{"type":"share","settings":{}}},"block_order":["vendor_GiwBTK","title_qjzqKT","price_HKwnJG","sku_cMrpEb","variant_picker_hLFMEm","inventory_status_YYBbnB","quantity_selector_Cxc9yt","buy_buttons_wnUXbW","share_GBxMdN"],"settings":{"color_scheme":"default","container_size":"small","media_to_content_ratio":"fixed","product":"complete-closed-terrarium-kit-with-live-moss","img_ratio":"portrait","layout":"thumbnails-left","desktop_space_between_media":20,"thumbnails_size":88,"mobile_layout":"thumbnails-right","mobile_space_between_media":20,"show_only_selected_variants":false,"enable_image_zoom":true,"enable_video_looping":false,"enable_video_autoplay":false,"scale_video":true,"add_side_paddings":true,"desktop_spacing_top":32,"desktop_spacing_bottom":48,"mobile_spacing_top":12,"mobile_spacing_bottom":12}}},"order":["page","images_with_text_EnaLfD","custom_liquid_cqGFmT","rich_text_d9DpcJ","featured_product_JK9QQd"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "images_with_text_EnaLfD": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_wkFW8P": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927799568_99z1-132077.jpg"
+          }
+        },
+        "image_iRRKDJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/main-photo-terrarium-kits-mobile_1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_wkFW8P",
+        "image_iRRKDJ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.5",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "For any closed containers",
+        "heading": "Closed Terrarium Video Tutorial",
+        "heading_size": "h1",
+        "body": "<p>We’re going to walk you through creating your own closed terrarium using the kit you got. Closed terrariums are cool, self-sustaining mini-ecosystems that bring a piece of nature into your home or office.</p><p><strong>Getting Started:</strong></p><p>In this video we’ll go through each step of setting up your closed terrarium, from preparing the container to planting your plants and decorations. Here’s what’s included:</p><ol><li>Prep: We’ll start by setting up a drainage layer to prevent root rot and ensure proper water management. We’ll prepare the substrate and get the foundation ready for your terrarium. We’ll be using a glass jar as our terrarium container, which is ideal for its clear visibility and ease of access.</li><li>Planting: Next we’ll show you how to plant your live moss and tropical plants and get them secured in the sealed environment.</li><li>Decorating: Learn how to arrange the stones and other decorations to make your terrarium look amazing.</li><li>Sealing and Care: Finally we’ll show you how to seal your terrarium and some care tips to keep your mini-ecosystem happy and healthy.</li></ol><p>By the end of this tutorial you’ll have a closed terrarium that will add natural beauty to your space and be a low-maintenance hobby. Thanks for joining us and let’s get started building your closed terrarium now</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "shopify://products/wardian-case-terrarium-kit-with-live-plants-large-airtight-terrarium-container",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 50
+      }
+    },
+    "custom_liquid_cqGFmT": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "<iframe width=\"100%\" height=\"600\" src=\"https://www.youtube.com/embed/A3CEhDtxTpc?si=QKDiADvzANwDalki\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_d9DpcJ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_R6jPPy": {
+          "type": "heading",
+          "settings": {
+            "title": "What is a Closed Terrarium?",
+            "heading_size": "h2"
+          }
+        },
+        "text_RG6WLp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A closed terrarium is a glass container that holds live moss, tropical plants and other elements sealed in an airtight environment. It uses a nutrient-rich potting mix to support the growth of terrarium plants, creating a miniature version of the natural world. It mimics the natural water cycle and is a self-sustaining habitat that requires very little maintenance. The selection of terrarium plants is crucial, as they need to thrive in the high-humidity environment of a closed terrarium. Closed terrariums are for those who love nature but want a low-effort.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_R6jPPy",
+        "text_RG6WLp"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "featured_product_JK9QQd": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_GiwBTK": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_qjzqKT": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "price_HKwnJG": {
+          "type": "price",
+          "settings": {
+            "price_size": "md",
+            "show_tax_status": true,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "sku_cMrpEb": {
+          "type": "sku",
+          "settings": {}
+        },
+        "variant_picker_hLFMEm": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-solid",
+            "show_swatches": true,
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "option_name": "",
+            "information_drawer_button_label": "",
+            "text": "",
+            "page": "",
+            "image_width": 60
+          }
+        },
+        "inventory_status_YYBbnB": {
+          "type": "inventory_status",
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 5,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": false,
+            "high_level_indicator_color": "#008a00",
+            "low_level_indicator_color": "#ff0000",
+            "color_inventory_label": false
+          }
+        },
+        "quantity_selector_Cxc9yt": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_wnUXbW": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "enable_pickup_availability": true,
+            "enable_gift_card": false,
+            "add_to_cart_btn_style": "outline",
+            "checkout_btn_style": "solid"
+          }
+        },
+        "share_GBxMdN": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor_GiwBTK",
+        "title_qjzqKT",
+        "price_HKwnJG",
+        "sku_cMrpEb",
+        "variant_picker_hLFMEm",
+        "inventory_status_YYBbnB",
+        "quantity_selector_Cxc9yt",
+        "buy_buttons_wnUXbW",
+        "share_GBxMdN"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "media_to_content_ratio": "fixed",
+        "product": "complete-closed-terrarium-kit-with-live-moss",
+        "img_ratio": "portrait",
+        "layout": "thumbnails-left",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "thumbnails-right",
+        "mobile_space_between_media": 20,
+        "show_only_selected_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": false,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "desktop_spacing_top": 32,
+        "desktop_spacing_bottom": 48,
+        "mobile_spacing_top": 12,
+        "mobile_spacing_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "page",
+    "images_with_text_EnaLfD",
+    "custom_liquid_cqGFmT",
+    "rich_text_d9DpcJ",
+    "featured_product_JK9QQd"
+  ]
+}

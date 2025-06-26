@@ -1,1 +1,629 @@
-{"sections":{"1726051274870b0ae2":{"type":"apps","blocks":{"schema_breadcrumbs_by_bogdan_page_block_fVnyzd":{"type":"shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef","settings":{"home":"Home","home_link":"/","menu":"breadcrumbs-menu","separator":"›","custom_class":"breadcrumbs-custom","bb_show_hide":false,"bb_capitalize":false,"bb_font_size":13,"bb_padding":0,"bb_top_padding":0,"bb_margin":0,"bb_align":"left","bb_color":"#000000","bb_hover_color":"","bb_home_color":""}}},"block_order":["schema_breadcrumbs_by_bogdan_page_block_fVnyzd"],"settings":{"color_scheme":"default","container_size":"medium","custom_liquid":"","add_side_paddings":true,"section_spacing_top":0,"section_spacing_bottom":0}},"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"xsmall","show_heading":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"media_gallery_x7KTYn":{"type":"media-gallery","blocks":{"image_Uya6Ac":{"type":"image","settings":{"image":"shopify://shop_images/terrarium_in_hand.jpg","alt_text":"Self sustaining terrarium","caption":"End Product"}},"image_gWDeLj":{"type":"image","settings":{"image":"shopify://shop_images/collecting_moss.jpg","alt_text":"terrarium moss","caption":"You Will receive live moss"}},"image_cRFLzR":{"type":"image","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrariums.png","alt_text":"Virtual terrarium workshop","caption":"Group photo"}},"image_rqpE98":{"type":"image","settings":{"image":"shopify://shop_images/Terrarium_class_in_progress.jpg","alt_text":"terrarium workshop for remote teams","caption":"Live class with expert instructor"}},"image_rptPac":{"type":"image","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrarium-close-up.jpg","alt_text":"Self sustaining terrarium workshop","caption":"End product"}},"image_7branD":{"type":"image","settings":{"image":"shopify://shop_images/terrarium_plants.jpg","alt_text":"terrarium plants","caption":"You will receive one terrarium plant"}},"image_P8kdkT":{"type":"image","settings":{"image":"shopify://shop_images/terrarium-kits-desktop_3ad3e86f-d01e-4bfe-bfe3-03a07e475003.jpg","alt_text":"KraftStories terrarium kit","caption":"We designed our own terrarium kit"}},"image_YHNqrh":{"type":"image","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-simple-terrarium.jpg","alt_text":"Self sustaining terrarium","caption":"Guest Creation Terrarium"}}},"block_order":["image_Uya6Ac","image_gWDeLj","image_cRFLzR","image_rqpE98","image_rptPac","image_7branD","image_P8kdkT","image_YHNqrh"],"settings":{"container_size":"medium","top_padding":10,"bottom_padding":10,"add_side_paddings":false}},"booking_form_jLWppy":{"type":"booking-form","settings":{"featured_image":"shopify://shop_images/terrarium_in_hand.jpg","lead_time":7,"public_event_day":"4","public_event_time":"1:00 PM PST","host_name":"Nur Gokdogan","host_bio":"Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I’m passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.","price_per_person":79,"discount_threshold_1":10,"discount_rate_1":10,"discount_threshold_2":20,"discount_rate_2":15,"event_title":"Self Sustaining Terrarium Workshop","event_type":"Virtual","location_address_1":"151 W 30th St, 3rd Floor, New York, NY 10001","location_address_2":"19 W 45th St, Ste 501, New York, NY 10036","star_rating":"4.9","review_count":241,"is_new":false,"event_description":"<p>Get ready to join our Self Sustaining Terrarium Making Workshop! By the end, you'll have a beautiful little ecosystem to call your own.</p>","what_to_expect":"<p>During this interactive, live session, our expert instructor will guide you through every step of building a thriving, closed terrarium. You’ll receive a kit containing everything you need, including a glass jar with a seal, live moss, tropical plants, soil layers, and decorative elements. As you work, you’ll learn the science behind these self-sustaining ecosystems and pick up tips for keeping your terrarium lush and green. Just log on and get ready to create a beautiful, low-maintenance piece of nature to enjoy in your space!</p>","kit_content_image_alt":"Image for kit content","kit_content":"<p>Glass terrarium jar with a cork<br/>Tropical plant<br/>Fresh moss<br/>Soil (lava rocks and sand)<br/>Peat moss<br/>Sphagnum moss<br/>Activated carbon<br/>Rocks (gravel and pebbles)<br/>Terrarium landscaping tools<br/>Burlap<br/>Scissor<br/>Wooden stick<br/>Cleaner<br/>Decorations</p>","how_to_join":"<p>You will receive a link to join via Zoom or Google Meet.</p>","what_to_bring":"<p>Just bring your competitive spirit with cup of water and a paper towel.</p>","cancellation_policy":"<p>Cancellations are allowed up to 2 days before the shipment is dispatched.</p>","event_duration":90,"group_size":"Max 100 people","container_size":"medium","add_side_paddings":true,"custom_booking_code":"<div data-cowlendar-inline=\"681bddb81673373b6c452cea-45020374401213\"></div>"}},"instagram_fUdRUN":{"type":"instagram","blocks":{"post_KhJezT":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-single-completed-terrarium.jpg","link":"","icon":"none"}},"post_pP7CaR":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-finished-terrarium.png","link":"","icon":"none"}},"post_jWkMDg":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-creative-terrarium.jpg","link":"","icon":"none"}},"post_EmAwnY":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-container.jpg","link":"","icon":"none"}},"post_iHAe4r":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-finished-terrarium.jpg","link":"","icon":"none"}},"post_J6TL4F":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-clear-jar.jpg","link":"","icon":"none"}},"post_nVQBhD":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-plants-moss.jpg","link":"","icon":"none"}},"post_WA9D8T":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-large-glass-terrarium.jpg","link":"","icon":"none"}},"post_GJLyaN":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-simple-terrarium.jpg","link":"","icon":"none"}},"post_d8CykH":{"type":"post","settings":{"image":"shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrarium.jpg","link":"","icon":"none"}}},"block_order":["post_KhJezT","post_pP7CaR","post_jWkMDg","post_EmAwnY","post_iHAe4r","post_J6TL4F","post_nVQBhD","post_WA9D8T","post_GJLyaN","post_d8CykH"],"settings":{"color_scheme":"default","container_size":"medium","desktop_layout":"grid","mobile_layout":"carousel","title":"Participant's Terrariums","heading_size":"h5","text":"Some of the examples from our virtual terrarium workshops.","body_size":"body3","content_alignment":"center","img_ratio":1.5,"desktop_columns":5,"desktop_space_between_cards":16,"mobile_space_between_cards":16,"show_arrows_on_hover":true,"btn_text":"","btn_url":"","btn_style":"outline","autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":64,"section_spacing_bottom":8}},"testimonials_cHcmYV":{"type":"testimonials","blocks":{"quote_TeGRxp":{"type":"quote","settings":{"rating":5,"text":"<p>This was an absolutely amazing event! The host was so knowledgeable on the topic and kept us really engaged the entire time. The kit that we used was amazing and made this so easy and fun. I would 1000% do this again and recommend it to everyone I know! Thank you for such a great experience!</p>","author_name":"Kylie • Jun 2024","author_details":"","quote_product":"","link":""}},"quote_AaFwgU":{"type":"quote","settings":{"rating":5,"text":"<p>Nur was exceptionally kind, thoughtful, and informative. I was in a group of ~15 people and he was so intentional about checking in to make sure people weren't falling behind. I tend to mess these kinds of things up but the instructions were very straightforward. I would definitely do this kind of class again and encourage others to!</p>","author_name":"Sophia • May 2024","author_details":"","quote_product":"","link":""}},"quote_p7y9jd":{"type":"quote","settings":{"rating":5,"text":"<p>I came late but the host was very kind about answering my questions. I actually made a second terrarium already with the leftover materials, and am inspired to learn a lot more about terrarium making!</p>","author_name":"Isis R • May 2024","author_details":"","quote_product":"","link":""}},"quote_mnjjDF":{"type":"quote","settings":{"rating":5,"text":"<p>Nur was an incredible host! He explained everything so well and made the class fun. I still felt very engaged even though it was virtual. And I love my new terrarium!</p>","author_name":"Maddie • May 2024","author_details":"","quote_product":"","link":""}},"quote_bnyqVA":{"type":"quote","settings":{"rating":5,"text":"<p>Very easy to follow. It was a nice change to do a calm, relaxing event instead of a more active one. I enjoyed the host sharing his knowledge regarding terrariums, he was very friendly and likeable.</p>","author_name":"Julie B • May 2024","author_details":"","quote_product":"","link":""}},"quote_W7CR46":{"type":"quote","settings":{"rating":5,"text":"<p>Nur was very engaging all throughout this event. He played some excellent instrumental music that made the event relaxing and fun. He was very knowledgeable about terrariums and even helped us to take some team building photos! I highly recommend!🤩</p>","author_name":"Jonathan • May 2024","author_details":"","quote_product":"","link":""}},"quote_WeeAT9":{"type":"quote","settings":{"rating":5,"text":"<p>Nur was absolutely incredible! My team really enjoyed this outing - we learned so much and had such a great time together. We are a very fun-loving group and Nur fit the team culture perfectly while running an amazing terrarium building session. Such an outstanding guy, and a great event. Thank you!</p>","author_name":"Rand • May 2024","author_details":"","quote_product":"","link":""}},"quote_BdWc8m":{"type":"quote","settings":{"rating":5,"text":"<p>Amazing service with the best stories. Kept us engaged and entertained! Definitely would do another event if he was leading.</p>","author_name":"Sakar • May 2024","author_details":"","quote_product":"","link":""}}},"block_order":["quote_TeGRxp","quote_AaFwgU","quote_p7y9jd","quote_mnjjDF","quote_bnyqVA","quote_W7CR46","quote_WeeAT9","quote_BdWc8m"],"settings":{"color_scheme":"default","enable_background_around_container":false,"color_testimonials":false,"container_size":"medium","desktop_layout":"bottom-grid","mobile_layout":"slideshow","cards_per_slide":2,"desktop_space_between_cards":16,"desktop_quote_alignment":"left","mobile_quote_alignment":"left","show_rating":true,"stars_color":"#f49a13","caption":"","title":"Customer Reviews (5.0 ⭐)","heading_size":"h3","text":"","body_size":"body3","btn_text":"","btn_url":"","overlay_opacity":20,"image_size":100,"autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":30,"section_spacing_bottom":30}},"featured_navigation_MHEQE7":{"type":"featured-navigation","blocks":{"navigation_item_YQmEjW":{"type":"navigation-item","settings":{"heading":"Contact Us","collection":"","enable_custom_image_ratio":true,"custom_image_ratio":1.4,"button_label":"Contact Us","button_link":"#","button_style":"solid","icon":"none","icon_size":40,"line_direction":"right_to_left"}},"navigation_item_TyEi7n":{"type":"navigation-item","settings":{"heading":"Meet Instructors","collection":"","image":"shopify://shop_images/Workshop-instructor.jpg","enable_custom_image_ratio":true,"custom_image_ratio":1.4,"button_label":"","button_link":"shopify://pages/workshop-instructors","button_style":"solid","icon":"none","icon_size":40,"line_direction":"right_to_left"}},"navigation_item_VnhDtz":{"type":"navigation-item","settings":{"heading":"Book","collection":"","enable_custom_image_ratio":true,"custom_image_ratio":1.4,"button_label":"Book","button_link":"#","button_style":"solid","icon":"none","icon_size":40,"line_direction":"right_to_left"}}},"block_order":["navigation_item_YQmEjW","navigation_item_TyEi7n","navigation_item_VnhDtz"],"settings":{"color_scheme":"default","font_family":"body","font_style":"mixed","font_size":42,"letter_spacing":0,"spacing_between_messages":56,"top_and_bottom_spacing":20,"show_separators":false,"scrolling_type":"always","scrolling_speed":30,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"faq_nT34Jx":{"type":"faq","blocks":{"question_zTrmpJ":{"type":"question","settings":{"title":"What is the breakdown of how the event will go?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Here’s what our Terrarium Workshop includes:</p><ul><li>Fun ice-breaker to start (5-10 mins)</li><li>Learn about terrariums with cool stories and examples (10 mins)</li><li>Start making your terrarium, part one (25 mins)</li><li>Short story break for more inspiration (5 mins)</li><li>Continue making your terrarium, part two (25 mins)</li><li>Show off our creations together at the end</li></ul>","page":"","body_size":"body3","image_width":100}},"question_JgVH4N":{"type":"question","settings":{"title":"Can we add more guests?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes, you can add or subtract guests up to 3 days before the booking starts.</p>","page":"","body_size":"body3","image_width":100}},"question_fgcfyy":{"type":"question","settings":{"title":"Can we customize the event?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes, please contact us if you need to customize the event..</p>","page":"","body_size":"body3","image_width":100}},"question_pz3jDA":{"type":"question","settings":{"title":"What prior knowledge is required for the event?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>It is designed for complete beginners. No prior knowleged needed.</p>","page":"","body_size":"body3","image_width":100}},"question_fidfmJ":{"type":"question","settings":{"title":"What we will get?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Glass terrarium jar with a cork</p><p>Tropical Plant</p><p>Fresh Moss</p><p>Soil (lava rocks, and sand)</p><p>Peat Moss</p><p>Sphagnum Moss</p><p>Activated carbon</p><p>Rocks (gravel and pebbles)</p><p>Terrarium Landscaping Tools</p><p>Burlap</p><p>Scissor</p><p>Wooden stick</p><p>Cleaner</p><p>Decorations</p>","page":"","body_size":"body3","image_width":100}}},"block_order":["question_zTrmpJ","question_JgVH4N","question_fgcfyy","question_pz3jDA","question_fidfmJ"],"settings":{"color_scheme":"black","enable_background_around_container":false,"color_tabs":"content_tabs_separately","container_size":"xsmall","section_layout":"bottom-tabs","expand_first_tab":false,"title":"FAQ","heading_size":"h3","text":"Answers to most common questions about products, orders, shipments, and payments.","body_size":"body3","content_alignment":"center","btn_text":"","btn_url":"","btn_style":"solid","add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"contact_form_bbHaXW":{"type":"contact-form","settings":{"color_scheme":"default","container_size":"xsmall","title":"Contact us","heading_size":"h5","text":"Contact us for booking or asking questions.","body_size":"body3","text_align":"left","input_style":"solid","show_phone":true,"show_captcha":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}}},"order":["1726051274870b0ae2","page","media_gallery_x7KTYn","booking_form_jLWppy","instagram_fUdRUN","testimonials_cHcmYV","featured_navigation_MHEQE7","faq_nT34Jx","contact_form_bbHaXW"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1726051274870b0ae2": {
+      "type": "apps",
+      "blocks": {
+        "schema_breadcrumbs_by_bogdan_page_block_fVnyzd": {
+          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "settings": {
+            "home": "Home",
+            "home_link": "/",
+            "menu": "breadcrumbs-menu",
+            "separator": "›",
+            "custom_class": "breadcrumbs-custom",
+            "bb_show_hide": false,
+            "bb_capitalize": false,
+            "bb_font_size": 13,
+            "bb_padding": 0,
+            "bb_top_padding": 0,
+            "bb_margin": 0,
+            "bb_align": "left",
+            "bb_color": "#000000",
+            "bb_hover_color": "",
+            "bb_home_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "schema_breadcrumbs_by_bogdan_page_block_fVnyzd"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "media_gallery_x7KTYn": {
+      "type": "media-gallery",
+      "blocks": {
+        "image_Uya6Ac": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_in_hand.jpg",
+            "alt_text": "Self sustaining terrarium",
+            "caption": "End Product"
+          }
+        },
+        "image_gWDeLj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/collecting_moss.jpg",
+            "alt_text": "terrarium moss",
+            "caption": "You Will receive live moss"
+          }
+        },
+        "image_cRFLzR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrariums.png",
+            "alt_text": "Virtual terrarium workshop",
+            "caption": "Group photo"
+          }
+        },
+        "image_rqpE98": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Terrarium_class_in_progress.jpg",
+            "alt_text": "terrarium workshop for remote teams",
+            "caption": "Live class with expert instructor"
+          }
+        },
+        "image_rptPac": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrarium-close-up.jpg",
+            "alt_text": "Self sustaining terrarium workshop",
+            "caption": "End product"
+          }
+        },
+        "image_7branD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_plants.jpg",
+            "alt_text": "terrarium plants",
+            "caption": "You will receive one terrarium plant"
+          }
+        },
+        "image_P8kdkT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/terrarium-kits-desktop_3ad3e86f-d01e-4bfe-bfe3-03a07e475003.jpg",
+            "alt_text": "KraftStories terrarium kit",
+            "caption": "We designed our own terrarium kit"
+          }
+        },
+        "image_YHNqrh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-simple-terrarium.jpg",
+            "alt_text": "Self sustaining terrarium",
+            "caption": "Guest Creation Terrarium"
+          }
+        }
+      },
+      "block_order": [
+        "image_Uya6Ac",
+        "image_gWDeLj",
+        "image_cRFLzR",
+        "image_rqpE98",
+        "image_rptPac",
+        "image_7branD",
+        "image_P8kdkT",
+        "image_YHNqrh"
+      ],
+      "settings": {
+        "container_size": "medium",
+        "top_padding": 10,
+        "bottom_padding": 10,
+        "add_side_paddings": false
+      }
+    },
+    "booking_form_jLWppy": {
+      "type": "booking-form",
+      "settings": {
+        "featured_image": "shopify://shop_images/terrarium_in_hand.jpg",
+        "lead_time": 7,
+        "public_event_day": "4",
+        "public_event_time": "1:00 PM PST",
+        "host_name": "Nur Gokdogan",
+        "host_bio": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I’m passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.",
+        "price_per_person": 79,
+        "discount_threshold_1": 10,
+        "discount_rate_1": 10,
+        "discount_threshold_2": 20,
+        "discount_rate_2": 15,
+        "event_title": "Self Sustaining Terrarium Workshop",
+        "event_type": "Virtual",
+        "location_address_1": "151 W 30th St, 3rd Floor, New York, NY 10001",
+        "location_address_2": "19 W 45th St, Ste 501, New York, NY 10036",
+        "star_rating": "4.9",
+        "review_count": 241,
+        "is_new": false,
+        "event_description": "<p>Get ready to join our Self Sustaining Terrarium Making Workshop! By the end, you'll have a beautiful little ecosystem to call your own.</p>",
+        "what_to_expect": "<p>During this interactive, live session, our expert instructor will guide you through every step of building a thriving, closed terrarium. You’ll receive a kit containing everything you need, including a glass jar with a seal, live moss, tropical plants, soil layers, and decorative elements. As you work, you’ll learn the science behind these self-sustaining ecosystems and pick up tips for keeping your terrarium lush and green. Just log on and get ready to create a beautiful, low-maintenance piece of nature to enjoy in your space!</p>",
+        "kit_content_image_alt": "Image for kit content",
+        "kit_content": "<p>Glass terrarium jar with a cork<br/>Tropical plant<br/>Fresh moss<br/>Soil (lava rocks and sand)<br/>Peat moss<br/>Sphagnum moss<br/>Activated carbon<br/>Rocks (gravel and pebbles)<br/>Terrarium landscaping tools<br/>Burlap<br/>Scissor<br/>Wooden stick<br/>Cleaner<br/>Decorations</p>",
+        "how_to_join": "<p>You will receive a link to join via Zoom or Google Meet.</p>",
+        "what_to_bring": "<p>Just bring your competitive spirit with cup of water and a paper towel.</p>",
+        "cancellation_policy": "<p>Cancellations are allowed up to 2 days before the shipment is dispatched.</p>",
+        "event_duration": 90,
+        "group_size": "Max 100 people",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "custom_booking_code": "<div data-cowlendar-inline=\"681bddb81673373b6c452cea-45020374401213\"></div>"
+      }
+    },
+    "instagram_fUdRUN": {
+      "type": "instagram",
+      "blocks": {
+        "post_KhJezT": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-single-completed-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_pP7CaR": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-finished-terrarium.png",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_jWkMDg": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-creative-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_EmAwnY": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-container.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_iHAe4r": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-finished-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_J6TL4F": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-clear-jar.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_nVQBhD": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-plants-moss.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_WA9D8T": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-large-glass-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_GJLyaN": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-simple-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_d8CykH": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-completed-terrarium.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_KhJezT",
+        "post_pP7CaR",
+        "post_jWkMDg",
+        "post_EmAwnY",
+        "post_iHAe4r",
+        "post_J6TL4F",
+        "post_nVQBhD",
+        "post_WA9D8T",
+        "post_GJLyaN",
+        "post_d8CykH"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "Participant's Terrariums",
+        "heading_size": "h5",
+        "text": "Some of the examples from our virtual terrarium workshops.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.5,
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_arrows_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 8
+      }
+    },
+    "testimonials_cHcmYV": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_TeGRxp": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>This was an absolutely amazing event! The host was so knowledgeable on the topic and kept us really engaged the entire time. The kit that we used was amazing and made this so easy and fun. I would 1000% do this again and recommend it to everyone I know! Thank you for such a great experience!</p>",
+            "author_name": "Kylie • Jun 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_AaFwgU": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Nur was exceptionally kind, thoughtful, and informative. I was in a group of ~15 people and he was so intentional about checking in to make sure people weren't falling behind. I tend to mess these kinds of things up but the instructions were very straightforward. I would definitely do this kind of class again and encourage others to!</p>",
+            "author_name": "Sophia • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_p7y9jd": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>I came late but the host was very kind about answering my questions. I actually made a second terrarium already with the leftover materials, and am inspired to learn a lot more about terrarium making!</p>",
+            "author_name": "Isis R • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_mnjjDF": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Nur was an incredible host! He explained everything so well and made the class fun. I still felt very engaged even though it was virtual. And I love my new terrarium!</p>",
+            "author_name": "Maddie • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_bnyqVA": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Very easy to follow. It was a nice change to do a calm, relaxing event instead of a more active one. I enjoyed the host sharing his knowledge regarding terrariums, he was very friendly and likeable.</p>",
+            "author_name": "Julie B • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_W7CR46": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Nur was very engaging all throughout this event. He played some excellent instrumental music that made the event relaxing and fun. He was very knowledgeable about terrariums and even helped us to take some team building photos! I highly recommend!🤩</p>",
+            "author_name": "Jonathan • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_WeeAT9": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Nur was absolutely incredible! My team really enjoyed this outing - we learned so much and had such a great time together. We are a very fun-loving group and Nur fit the team culture perfectly while running an amazing terrarium building session. Such an outstanding guy, and a great event. Thank you!</p>",
+            "author_name": "Rand • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_BdWc8m": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Amazing service with the best stories. Kept us engaged and entertained! Definitely would do another event if he was leading.</p>",
+            "author_name": "Sakar • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "quote_TeGRxp",
+        "quote_AaFwgU",
+        "quote_p7y9jd",
+        "quote_mnjjDF",
+        "quote_bnyqVA",
+        "quote_W7CR46",
+        "quote_WeeAT9",
+        "quote_BdWc8m"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "color_testimonials": false,
+        "container_size": "medium",
+        "desktop_layout": "bottom-grid",
+        "mobile_layout": "slideshow",
+        "cards_per_slide": 2,
+        "desktop_space_between_cards": 16,
+        "desktop_quote_alignment": "left",
+        "mobile_quote_alignment": "left",
+        "show_rating": true,
+        "stars_color": "#f49a13",
+        "caption": "",
+        "title": "Customer Reviews (5.0 ⭐)",
+        "heading_size": "h3",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "overlay_opacity": 20,
+        "image_size": 100,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "featured_navigation_MHEQE7": {
+      "type": "featured-navigation",
+      "blocks": {
+        "navigation_item_YQmEjW": {
+          "type": "navigation-item",
+          "settings": {
+            "heading": "Contact Us",
+            "collection": "",
+            "enable_custom_image_ratio": true,
+            "custom_image_ratio": 1.4,
+            "button_label": "Contact Us",
+            "button_link": "#",
+            "button_style": "solid",
+            "icon": "none",
+            "icon_size": 40,
+            "line_direction": "right_to_left"
+          }
+        },
+        "navigation_item_TyEi7n": {
+          "type": "navigation-item",
+          "settings": {
+            "heading": "Meet Instructors",
+            "collection": "",
+            "image": "shopify://shop_images/Workshop-instructor.jpg",
+            "enable_custom_image_ratio": true,
+            "custom_image_ratio": 1.4,
+            "button_label": "",
+            "button_link": "shopify://pages/workshop-instructors",
+            "button_style": "solid",
+            "icon": "none",
+            "icon_size": 40,
+            "line_direction": "right_to_left"
+          }
+        },
+        "navigation_item_VnhDtz": {
+          "type": "navigation-item",
+          "settings": {
+            "heading": "Book",
+            "collection": "",
+            "enable_custom_image_ratio": true,
+            "custom_image_ratio": 1.4,
+            "button_label": "Book",
+            "button_link": "#",
+            "button_style": "solid",
+            "icon": "none",
+            "icon_size": 40,
+            "line_direction": "right_to_left"
+          }
+        }
+      },
+      "block_order": [
+        "navigation_item_YQmEjW",
+        "navigation_item_TyEi7n",
+        "navigation_item_VnhDtz"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "font_family": "body",
+        "font_style": "mixed",
+        "font_size": 42,
+        "letter_spacing": 0,
+        "spacing_between_messages": 56,
+        "top_and_bottom_spacing": 20,
+        "show_separators": false,
+        "scrolling_type": "always",
+        "scrolling_speed": 30,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_nT34Jx": {
+      "type": "faq",
+      "blocks": {
+        "question_zTrmpJ": {
+          "type": "question",
+          "settings": {
+            "title": "What is the breakdown of how the event will go?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Here’s what our Terrarium Workshop includes:</p><ul><li>Fun ice-breaker to start (5-10 mins)</li><li>Learn about terrariums with cool stories and examples (10 mins)</li><li>Start making your terrarium, part one (25 mins)</li><li>Short story break for more inspiration (5 mins)</li><li>Continue making your terrarium, part two (25 mins)</li><li>Show off our creations together at the end</li></ul>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_JgVH4N": {
+          "type": "question",
+          "settings": {
+            "title": "Can we add more guests?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, you can add or subtract guests up to 3 days before the booking starts.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fgcfyy": {
+          "type": "question",
+          "settings": {
+            "title": "Can we customize the event?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, please contact us if you need to customize the event..</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_pz3jDA": {
+          "type": "question",
+          "settings": {
+            "title": "What prior knowledge is required for the event?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>It is designed for complete beginners. No prior knowleged needed.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fidfmJ": {
+          "type": "question",
+          "settings": {
+            "title": "What we will get?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Glass terrarium jar with a cork</p><p>Tropical Plant</p><p>Fresh Moss</p><p>Soil (lava rocks, and sand)</p><p>Peat Moss</p><p>Sphagnum Moss</p><p>Activated carbon</p><p>Rocks (gravel and pebbles)</p><p>Terrarium Landscaping Tools</p><p>Burlap</p><p>Scissor</p><p>Wooden stick</p><p>Cleaner</p><p>Decorations</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_zTrmpJ",
+        "question_JgVH4N",
+        "question_fgcfyy",
+        "question_pz3jDA",
+        "question_fidfmJ"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h3",
+        "text": "Answers to most common questions about products, orders, shipments, and payments.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "contact_form_bbHaXW": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Contact us",
+        "heading_size": "h5",
+        "text": "Contact us for booking or asking questions.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "1726051274870b0ae2",
+    "page",
+    "media_gallery_x7KTYn",
+    "booking_form_jLWppy",
+    "instagram_fUdRUN",
+    "testimonials_cHcmYV",
+    "featured_navigation_MHEQE7",
+    "faq_nT34Jx",
+    "contact_form_bbHaXW"
+  ]
+}
