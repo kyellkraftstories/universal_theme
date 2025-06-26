@@ -24,7 +24,23 @@
               </div>
             </div>
             <div class="workshop-content">
-              {% if product.metafields.custom.event.value.category.value.name != blank %}
+              <!-- Debug for multiple categories -->
+              <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 11px;">
+                <strong>Category Debug:</strong><br>
+                category type: {{ product.metafields.custom.event.value.category | class }}<br>
+                category size: {{ product.metafields.custom.event.value.category.size }}<br>
+                category: {{ product.metafields.custom.event.value.category.value | json }}<br>
+              </div>
+              
+              {% if product.metafields.custom.event.value.category.size > 1 %}
+                <!-- Multiple categories -->
+                <div class="workshop-categories">
+                  {% for cat in product.metafields.custom.event.value.category %}
+                    <span class="workshop-category">{{ cat.value.name }}</span>
+                  {% endfor %}
+                </div>
+              {% elsif product.metafields.custom.event.value.category.value.name != blank %}
+                <!-- Single category -->
                 <p class="workshop-category">{{ product.metafields.custom.event.value.category.value.name }}</p>
               {% else %}
                 <p class="workshop-category">{{ product.type }}</p>
@@ -78,6 +94,23 @@
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .workshop-categories {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-{{ section.id }} .workshop-categories .workshop-category {
+  margin: 0;
+  padding: 4px 8px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  font-size: 1rem;
+  display: inline-block;
 }
 
 .section-{{ section.id }} .event-title {
