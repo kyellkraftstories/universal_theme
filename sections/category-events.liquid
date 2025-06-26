@@ -1,0 +1,397 @@
+{% comment %}
+  This section displays events from a single selected category.
+  The category name becomes the section title.
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign selected_category = options.selected_category
+  assign color_scheme = options.color_scheme
+  assign columns = options.columns
+-%}
+
+<div class="category-events-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="category-events__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    {%- if collection != blank and selected_category != blank -%}
+      {%- comment -%} Filter products by selected category {%- endcomment -%}
+      {%- assign category_products = '' | split: ',' -%}
+      {%- for product in collection.products -%}
+        {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+        {%- if product_categories != blank -%}
+          {%- for cat in product_categories -%}
+            {%- if cat.name == selected_category -%}
+              {%- assign category_products = category_products | concat: product -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if category_products.size > 0 -%}
+        <div class="section-header text-center">
+          <h2 class="section-title">{{ selected_category }}</h2>
+          {% if section.settings.subheading != blank %}
+            <p class="section-subtitle">{{ section.settings.subheading }}</p>
+          {% endif %}
+          {% if section.settings.show_view_all and collection.handle != blank %}
+            <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ selected_category | url_encode }}" class="view-all-button">
+              View All {{ selected_category }} Classes
+              <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="events-grid" style="--columns: {{ columns }}; --gap: {{ section.settings.grid_gap }}px;">
+          {%- for product in category_products limit: section.settings.max_events -%}
+            <a href="{{ product.url | within: collection }}" class="event-card">
+              <div class="event-thumbnail">
+                <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="event-image">
+                <div class="event-categories">
+                  {% assign product_cats = product.metafields.custom.event.value.category.value %}
+                  {% if product_cats != blank %}
+                    {% for cat in product_cats %}
+                      <span class="category-tag">{{ cat.name }}</span>
+                    {% endfor %}
+                  {% endif %}
+                </div>
+              </div>
+              <div class="event-content">
+                <h3 class="event-title">{{ product.title }}</h3>
+                
+                {% if section.settings.show_short_description and product.metafields.custom.event.value.short_description != blank %}
+                  <p class="event-description">{{ product.metafields.custom.event.value.short_description }}</p>
+                {% else %}
+                  <p class="event-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+                {% endif %}
+                
+                <div class="event-price-section">
+                  <button class="book-now-btn">
+                    Book Now
+                    <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="price-divider"></span>
+                    <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                  </button>
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="no-events-message">
+          <h3>No {{ selected_category }} classes found</h3>
+          <p>There are currently no events in the "{{ selected_category }}" category.</p>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="placeholder-content">
+        <h3>Configure Category Events Section</h3>
+        <p>Select a collection and category to display events.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.section-{{ section.id }} .section-header {
+  margin-bottom: 48px;
+}
+
+.section-{{ section.id }} .section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-{{ section.id }} .section-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.section-{{ section.id }} .view-all-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #333;
+  color: white;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.section-{{ section.id }} .view-all-button:hover {
+  background-color: #555;
+}
+
+.section-{{ section.id }} .events-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--gap);
+}
+
+.section-{{ section.id }} .event-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease;
+}
+
+.section-{{ section.id }} .event-card:hover {
+  transform: translateY(-4px);
+}
+
+.section-{{ section.id }} .event-thumbnail {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.section-{{ section.id }} .event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-{{ section.id }} .event-categories {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.section-{{ section.id }} .category-tag {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .event-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.3;
+  color: #333;
+}
+
+.section-{{ section.id }} .event-description {
+  margin-bottom: 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.section-{{ section.id }} .event-price-section {
+  margin-top: auto;
+}
+
+.section-{{ section.id }} .book-now-btn {
+  width: 100%;
+  background: #333;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.section-{{ section.id }} .book-now-btn:hover {
+  background: #555;
+}
+
+.section-{{ section.id }} .no-events-message,
+.section-{{ section.id }} .placeholder-content {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .events-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-{{ section.id }} .section-title {
+    font-size: 2.2rem;
+  }
+  
+  .section-{{ section.id }} .event-title {
+    font-size: 1.2rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Category Events",
+  "tag": "section",
+  "class": "category-events-section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Event Collection"
+    },
+    {
+      "type": "select",
+      "id": "selected_category",
+      "label": "Category",
+      "options": [
+        {
+          "value": "Social & Fun",
+          "label": "Social & Fun"
+        },
+        {
+          "value": "Creative & Hands-On",
+          "label": "Creative & Hands-On"
+        },
+        {
+          "value": "Educational & Enriching",
+          "label": "Educational & Enriching"
+        },
+        {
+          "value": "Relaxing & Mindful",
+          "label": "Relaxing & Mindful"
+        }
+      ],
+      "default": "Social & Fun"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "info": "Optional text below the category title"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop Columns"
+    },
+    {
+      "type": "range",
+      "id": "max_events",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum events to show"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px",
+      "label": "Grid Gap"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_short_description",
+      "default": true,
+      "label": "Show short description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Show 'View All' button"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.all.container_size.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.container_size.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.container_size.options__3.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container_size.options__4.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.all.container_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Events"
+    }
+  ]
+}
+{% endschema %} 
