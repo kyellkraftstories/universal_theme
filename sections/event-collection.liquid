@@ -24,12 +24,7 @@
               </div>
             </div>
             <div class="workshop-content">
-              <!-- Quick debug -->
-              <div style="background: #f0f0f0; padding: 5px; font-size: 10px;">
-                Debug: {{ product.metafields.custom.event.value.category.size }} categories found
-              </div>
-              
-              {% assign categories = product.metafields.custom.event.value.category %}
+              {% assign categories = product.metafields.custom.event.value.category.value %}
               {% if categories.size > 0 %}
                 <p class="workshop-category">
                   {% for cat in categories %}
