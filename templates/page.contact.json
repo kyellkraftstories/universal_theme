@@ -1,1 +1,131 @@
-{"sections":{"split_image_banner":{"type":"split-image-banner","settings":{"color_scheme":"default","enable_background_around_container":false,"container_size":"medium","desktop_ratio":0.4,"image_proportion":0,"content_wrapper_width":50,"desktop_right_img":"shopify://shop_images/about_us_KraftStories.jpg","caption":"About Us","title":"Story of KraftStories Craft Kits & Team Building Events","heading_size":"h1","text":"<p>Hey there! We're Nur and Akif. Our story started back in 2018, bonded by our love for all things DIY and crafting. We thought, \"Why not make this whole DIY thing easier and more fun for everyone?\" And just like that, our mission came to life. We wanted to create handcraft kits that are not just simple to use but are kind of like a hug for your soul. For us, it's all about giving you a full-on, no-fuss experience. You get everything you need in one kit, so you can jump right into the fun part without the hassle. We're super thankful for all the support we've received. It's awesome to have you with us on this adventure. Let's keep creating something special together!</p>","body_size":"body3","content_max_width":468,"desktop_content_align":"left","mobile_content_align":"center","btn_text":"","btn_url":"","btn_style":"solid","extra_btn_text":"","extra_btn_url":"","extra_btn_style":"solid","add_side_paddings":true,"section_spacing_top":0,"section_spacing_bottom":0}},"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"large","show_heading":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"spacer_NL3Hz7":{"type":"spacer","settings":{"color_scheme":"default","container_size":"full-screen","desktop_height":22,"mobile_height":40,"show_separator":false}},"store_locator_EerA7e":{"type":"store-locator","blocks":{"store_rNQATy":{"type":"store","settings":{"store_coordinates":"40.75016640893952, -73.99313896490028","store_name":"Our Venues","heading_size":"caption2","store_details":"<p><strong>Manhattan Venues</strong><br/>151 W. 30th St, 3rd Floor,<br/>New York, NY 10001</p><p>19 W 45 St Ste 501,<br/>New York, NY 10036<br/></p><p><strong>Campbell Venue<br/></strong>872 Harrison Ave,<br/>Campbell, CA 95008<br/><br/>Please reach out to learn more about San Francisco and Redwood city locations.</p>","body_size":"body4","show_directions":false,"img_ratio":1.0}}},"block_order":["store_rNQATy"],"settings":{"color_scheme":"white","container_size":"small","expand_first_tab":false,"subheading":"FIND US","heading":"Craft Studio Venues","heading_size":"h2","body_richtext":"<p>We currently run our workshops in multiple venues in NYC, San Francisco and Campbell CA<br/><br/><strong>Phone number:</strong> (650) 200-3809<br/><strong>E-mail:</strong> info@kraftstories.com<br/><br/><strong>Business Address:</strong><br/>1699 Hamilton ave,<br/>San Jose, CA 95125</p>","body_size":"body3","content_alignment":"left","api_key":"AIzaSyAA1wt4jcnJEuU79H3zIOIgMjF375YgLUI","map_desktop_ratio":1,"map_mobile_ratio":1,"map_position":"right","map_style":"standard","map_custom_style":"","map_zoom":10,"map_default_image":"shopify://shop_images/our_venues.png","add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"contact-form":{"type":"contact-form","settings":{"color_scheme":"default","container_size":"xsmall","title":"Contact us","heading_size":"h5","text":"Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.","body_size":"body3","text_align":"center","input_style":"solid","show_phone":false,"show_captcha":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}}},"order":["split_image_banner","page","spacer_NL3Hz7","store_locator_EerA7e","contact-form"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "split_image_banner": {
+      "type": "split-image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.4,
+        "image_proportion": 0,
+        "content_wrapper_width": 50,
+        "desktop_right_img": "shopify://shop_images/about_us_KraftStories.jpg",
+        "caption": "About Us",
+        "title": "Story of KraftStories Craft Kits & Team Building Events",
+        "heading_size": "h1",
+        "text": "<p>Hey there! We're Nur and Akif. Our story started back in 2018, bonded by our love for all things DIY and crafting. We thought, \"Why not make this whole DIY thing easier and more fun for everyone?\" And just like that, our mission came to life. We wanted to create handcraft kits that are not just simple to use but are kind of like a hug for your soul. For us, it's all about giving you a full-on, no-fuss experience. You get everything you need in one kit, so you can jump right into the fun part without the hassle. We're super thankful for all the support we've received. It's awesome to have you with us on this adventure. Let's keep creating something special together!</p>",
+        "body_size": "body3",
+        "content_max_width": 468,
+        "desktop_content_align": "left",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "spacer_NL3Hz7": {
+      "type": "spacer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 22,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    },
+    "store_locator_EerA7e": {
+      "type": "store-locator",
+      "blocks": {
+        "store_rNQATy": {
+          "type": "store",
+          "settings": {
+            "store_coordinates": "40.75016640893952, -73.99313896490028",
+            "store_name": "Our Venues",
+            "heading_size": "caption2",
+            "store_details": "<p><strong>Manhattan Venues</strong><br/>151 W. 30th St, 3rd Floor,<br/>New York, NY 10001</p><p>19 W 45 St Ste 501,<br/>New York, NY 10036<br/></p><p><strong>Campbell Venue<br/></strong>872 Harrison Ave,<br/>Campbell, CA 95008<br/><br/>Please reach out to learn more about San Francisco and Redwood city locations.</p>",
+            "body_size": "body4",
+            "show_directions": false,
+            "img_ratio": 1.0
+          }
+        }
+      },
+      "block_order": [
+        "store_rNQATy"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "container_size": "small",
+        "expand_first_tab": false,
+        "subheading": "FIND US",
+        "heading": "Craft Studio Venues",
+        "heading_size": "h2",
+        "body_richtext": "<p>We currently run our workshops in multiple venues in NYC, San Francisco and Campbell CA<br/><br/><strong>Phone number:</strong> (650) 200-3809<br/><strong>E-mail:</strong> info@kraftstories.com<br/><br/><strong>Business Address:</strong><br/>1699 Hamilton ave,<br/>San Jose, CA 95125</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "api_key": "AIzaSyAA1wt4jcnJEuU79H3zIOIgMjF375YgLUI",
+        "map_desktop_ratio": 1,
+        "map_mobile_ratio": 1,
+        "map_position": "right",
+        "map_style": "standard",
+        "map_custom_style": "",
+        "map_zoom": 10,
+        "map_default_image": "shopify://shop_images/our_venues.png",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Contact us",
+        "heading_size": "h5",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "body_size": "body3",
+        "text_align": "center",
+        "input_style": "solid",
+        "show_phone": false,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "split_image_banner",
+    "page",
+    "spacer_NL3Hz7",
+    "store_locator_EerA7e",
+    "contact-form"
+  ]
+}

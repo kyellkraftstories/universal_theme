@@ -1,1 +1,665 @@
-{"sections":{"172605160561a36d03":{"type":"apps","blocks":{"schema_breadcrumbs_by_bogdan_collection_block_jFJV9j":{"type":"shopify://apps/schema-breadcrumbs-by-bogdan/blocks/collection-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef","settings":{"home":"Home","home_link":"/","menu":"breadcrumbs-menu","separator":"›","custom_class":"breadcrumbs-custom","bb_show_hide":true,"unclickable":false,"enable_custom_feature":true,"bb_capitalize":false,"bb_font_size":13,"bb_padding":0,"bb_mobile_padding":0,"bb_top_padding":0,"bb_mobile_top_padding":0,"bb_margin":0,"bb_mobile_margin":0,"bb_align":"left","bb_color":"#020202","bb_hover_color":"","bb_home_color":""}}},"block_order":["schema_breadcrumbs_by_bogdan_collection_block_jFJV9j"],"settings":{"color_scheme":"default","container_size":"medium","custom_liquid":"","add_side_paddings":true,"section_spacing_top":20,"section_spacing_bottom":20}},"collection-hero-banner":{"type":"collection-hero-banner","settings":{"color_scheme":"default","enable_background_around_container":false,"container_size":"medium","desktop_ratio":0.2,"mobile_ratio":0.7,"show_collection_image":false,"show_breadcrumbs":false,"show_collection_title":true,"show_collection_description":true,"desktop_overlay_opacity":10,"mobile_overlay_opacity":10,"heading_size":"h1","body_size":"body4","desktop_content_position":"align-items:center;justify-content:center;","desktop_content_align":"left","content_max_width":1304,"content_spacing":0,"mobile_content_spacing":0,"mobile_content_position":"align-items:center;","mobile_content_align":"left","add_side_paddings":true,"section_spacing_top":0,"section_spacing_bottom":0}},"products":{"type":"products","settings":{"color_scheme":"default","container_size":"medium","enable_sorting":false,"show_product_count":true,"show_column_count_switcher":false,"enable_filtering":false,"filters_position":"left","filter_style":"closed-embed","categories_style":"expanded_tabs","option_style":"checkbox-solid","show_color_swatches":true,"show_divider":true,"enable_uppercase_title":true,"img_ratio":"square","product_card_align":"center","product_per_page":12,"desktop_columns":"3","desktop_space_between_cards":30,"mobile_columns":"1","mobile_space_between_cards":8,"pagination_type":"infinite-scroll","add_side_paddings":true,"section_spacing_top":36,"section_spacing_bottom":39}},"hotspots_pz7FMN":{"type":"hotspots","blocks":{"pin_image_FbcVgJ":{"type":"pin_image","settings":{"desktop_horizontal_position":33,"desktop_vertical_position":46,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"Tiles & Beads","heading_size":"h6","body":"<p>You will receive glass beads and glass tiles with the colors of choosen pattern.</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}},"pin_image_jBLriF":{"type":"pin_image","settings":{"desktop_horizontal_position":66,"desktop_vertical_position":51,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"Lamp Body & Glass Globe","heading_size":"h6","body":"<p>You will receive a metal lamp body of your choice with glass globe</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}},"pin_image_FPm9cN":{"type":"pin_image","settings":{"desktop_horizontal_position":51,"desktop_vertical_position":68,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"Grout","heading_size":"h6","body":"<p>You will receive grout powder, gloves, mixing cup, spoon and cleaning sponge.</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}},"pin_image_6jikVw":{"type":"pin_image","settings":{"desktop_horizontal_position":22,"desktop_vertical_position":26,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"Instructions","heading_size":"h6","body":"<p>We have written instructions manual and also video recordings.</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}},"pin_image_XtViMR":{"type":"pin_image","settings":{"desktop_horizontal_position":54,"desktop_vertical_position":46,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"Glue & Led Bulb","heading_size":"h6","body":"<p>We have a special type of glue for you to glue glass tiles and beads onto the glass globe.</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}},"pin_image_Up7EXT":{"type":"pin_image","settings":{"desktop_horizontal_position":60,"desktop_vertical_position":89,"mobile_horizontal_position":10,"mobile_vertical_position":30,"image_size":100,"image_ratio":1,"heading":"US Plug","heading_size":"h6","body":"<p>Our lamps come with US plug.</p>","body_size":"body4","content_alignment":"left","link_text":"","link":""}}},"block_order":["pin_image_FbcVgJ","pin_image_jBLriF","pin_image_FPm9cN","pin_image_6jikVw","pin_image_XtViMR","pin_image_Up7EXT"],"disabled":true,"settings":{"color_scheme":"default","container_size":"large","section_layout":"image-bottom","trigger_for_show_pin":"hover","subheading":"TERRARIUM CONTAINERS","heading":"Why our terrarium containers different","heading_size":"h2","body_richtext":"","body_size":"body3","content_alignment":"center","desktop_image":"shopify://shop_images/il_fullxfull.5768525524_n587.jpg","enable_desktop_custom_img_ratio":true,"desktop_custom_image_ratio":1.1,"enable_custom_mobile_img_ratio":true,"mobile_custom_image_ratio":1,"pin_inner_color":"#ffffff","pin_outer_color":"#000000","add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"faq_9VBkrN":{"type":"faq","blocks":{"question_6gWDAj":{"type":"question","settings":{"title":"What I will get?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>● High-quality empty glass globe<br/>● Colorful glass beads – dark blue, light blue, yellow, orange, clear, and brown (Depends on the pattern you choose)<br/>● Geometric template paper<br/>● US-based plug<br/>● Lamp body<br/>● Matching table lamp lid<br/>● Warm LED bulb<br/>● Glass-safe glue<br/>● Simplified instructions manual<br/>● Disposable gloves</p>","page":"","body_size":"body3","image_width":100}},"question_MkhxDf":{"type":"question","settings":{"title":"Can I create my own patterns?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes, you will have some creativity options. Our instructions manual covers all the options.</p>","page":"","body_size":"body3","image_width":100}},"question_97h83b":{"type":"question","settings":{"title":"Does it come with US plug?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes, we currently offer only US plug with our lamps.</p>","page":"","body_size":"body3","image_width":100}},"question_WmrX8C":{"type":"question","settings":{"title":"What happens if I receive defective kit","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>It is rare, but if you receive a defective kit due to shipping, we will promptly send you a replacement with lightning-fast shipping.</p>","page":"","body_size":"body3","image_width":100}},"question_WmCW9M":{"type":"question","settings":{"title":"Is shipping free in the USA","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes, we offer free shipping on all your orders in any value.</p>","page":"","body_size":"body3","image_width":100}},"question_xibBgG":{"type":"question","settings":{"title":"What is the expected shipping time?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>We dispatch all orders same day if you ordered before 12pm PST.</p>","page":"","body_size":"body3","image_width":100}}},"block_order":["question_6gWDAj","question_MkhxDf","question_97h83b","question_WmrX8C","question_WmCW9M","question_xibBgG"],"disabled":true,"settings":{"color_scheme":"black","enable_background_around_container":false,"color_tabs":"content_tabs_separately","container_size":"xsmall","section_layout":"bottom-tabs","expand_first_tab":false,"title":"FAQ","heading_size":"h5","text":"Find answers to most asked questions","body_size":"body3","content_alignment":"center","btn_text":"","btn_url":"","btn_style":"solid","add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"multicolumn_w8nCUF":{"type":"multicolumn","blocks":{"column_with_icon_V8V6nc":{"type":"column_with_icon","settings":{"icon":"checkmark","icon_size":64,"title":"Airtight","text":"<p>Our jars made for closed terrariums. All of our terrarium containers are designed airtight.</p>","link_text":"","link_url":""}},"column_with_icon_fqQqKy":{"type":"column_with_icon","settings":{"icon":"checkmark","icon_size":64,"title":"For Plants","text":"<p>Our containers are meticulously crafted to support tropical plants and moss. Please note that they are not suitable for succulents.</p>","link_text":"","link_url":""}},"column_with_icon_B3Fj9D":{"type":"column_with_icon","settings":{"icon":"checkmark","icon_size":64,"title":"Modern Glass Design","text":"<p>Our collection features sleek lines and innovative aesthetics, ideal for creating a chic and modern atmosphere in your home or office.</p>","link_text":"","link_url":""}}},"block_order":["column_with_icon_V8V6nc","column_with_icon_fqQqKy","column_with_icon_B3Fj9D"],"settings":{"color_scheme":"custom-1","container_size":"large","desktop_layout":"grid","mobile_layout":"one-column-grid","title":"Features","heading_size":"h5","text":"","body_size":"body3","content_alignment":"center","column_heading_size":"h6","column_body_size":"body4","column_alignment":"center","desktop_columns":"3","desktop_space_between_cards":24,"desktop_content_spacing":24,"mobile_space_between_cards":16,"mobile_content_spacing":24,"show_column_background":false,"show_navigation_on_hover":true,"btn_text":"","btn_url":"","btn_style":"outline","autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":80,"section_spacing_bottom":80}},"images_with_text_jHUjBV":{"type":"images-with-text","blocks":{"image_eQbHeQ":{"type":"image","settings":{"image":"shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg"}}},"block_order":["image_eQbHeQ"],"settings":{"color_scheme":"default","container_size":"large","content_layout":"left","image_layout":"collage","img_ratio":"1.3","rotate_images":false,"icon":"none","subheading":"","heading":"Glass Terrariums: Product Guide","heading_size":"h2","body":"<p><strong>Material:</strong> High-quality clear glass for a great view of the mini ecosystem inside.</p><p><strong>Design:</strong> Modern and elegant shapes, geometric, spherical, and cylindrical.</p><p><strong>Sizes:</strong> Various sizes to fit any space, from small desk containers to large statement pieces. Versatile glass containers are perfect for housing foliage plants and creating beautiful arrangements.</p><p><strong>Sealing:</strong> Airtight lids to keep the environment humid for plant growth.</p><p><strong>Durability:</strong> Thick and durable glass for longevity and breakage resistance.</p><p><strong>Versatility:</strong> Terrarium containers can be used for various decorative and functional purposes, such as housing curiosities, adding ambiance with candles, serving as dessert display covers, or containing candies for a buffet. They also make great gifts and decorative accents for special events or the home.</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"","first_button_style":"solid","second_button_text":"","second_button_link":"","second_button_style":"solid","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"images_with_text_AnhdAL":{"type":"images-with-text","blocks":{"image_mcK4WH":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"}}},"block_order":["image_mcK4WH"],"settings":{"color_scheme":"custom-1","container_size":"large","content_layout":"right","image_layout":"collage","img_ratio":"1.3","rotate_images":false,"icon":"none","subheading":"","heading":"Benefits","heading_size":"h2","body":"<p><strong>Aesthetics:</strong> Closed terrarium containers add a touch of greenery and sophistication to any room, to your home or office.</p><p><strong>Low Maintenance:</strong> These containers are self-sustaining, perfect for busy lives and for individuals who may not have a green thumb.</p><p><strong>Educational:</strong> Great for teaching kids and adults about ecosystems, plant care, and the beauty of nature. Check out our closed terrarium guide.</p><p><strong>Customization:</strong> Personalize your terrarium with various plants, decorative stones, figurines, and more to fit your style.</p><p><strong>Terrarium Plants:</strong> Use foliage plants to create beautiful, low-maintenance arrangements in your glass terrarium planters. <a href=\"/blogs/terrarium-tips-and-tricks/10-best-terrarium-plants-for-closed-terrariums-growth-rates\" target=\"_blank\" title=\"10 Best Terrarium Plants for Closed Terrariums | Growth Rates\">Check out our terrarium plant guide.</a></p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"","first_button_style":"solid","second_button_text":"","second_button_link":"","second_button_style":"solid","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"faq_AwqazV":{"type":"faq","blocks":{"question_NA8CTR":{"type":"question","settings":{"title":"Do I need to water my closed terrarium?","heading_size":"caption1","icon":"none","icon_size":24,"text":"<p>Closed terrariums are self-contained and rarely need watering. If the soil is dry, add a little water but be careful not to overwater.</p>","page":"","body_size":"body3","image_width":100}},"question_Mg7WYL":{"type":"question","settings":{"title":"What kind of plants can I use in a closed terrarium?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Moss, ferns, and small tropicals are ideal for closed terrariums. Don’t use plants that need dry conditions.</p>","page":"","body_size":"body3","image_width":100}},"question_zWCz3D":{"type":"question","settings":{"title":"What kind of plants can I NOT use in a closed terrarium?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Succulents and air plants are not suitable for closed terrariums as they do not thrive in constant moisture. In my experience, they tend to die in such environments. Instead, prefer tropical plants that love moisture, such as mosses, ferns, and small tropical plants.</p>","page":"","body_size":"body3","image_width":100}},"question_BmC4T6":{"type":"question","settings":{"title":"How do I prevent mold in my terrarium?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Make sure you have drainage layers, including a bit of potting soil and activated charcoal, to prevent mold. Don’t overwater and open the lid for a few minutes every now and then to air out the terrarium. <a href=\"https://kraftstories.com/blogs/terrarium-tips-and-tricks\" title=\"https://kraftstories.com/blogs/terrarium-tips-and-tricks\">Check our terrarium guide here</a></p>","page":"","body_size":"body3","image_width":100}},"question_W7TVRN":{"type":"question","settings":{"title":"Can I put animals in my closed terrarium container?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Our closed terrarium containers are for plants only and not for animals. But you can put isopods and springtails inside. </p>","page":"","body_size":"body3","image_width":100}},"question_EkKQDh":{"type":"question","settings":{"title":"How often should I clean my closed terrarium?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Clean the glass as needed to keep it clear. If you see mold or algae, clean the inside and adjust watering.</p>","page":"","body_size":"body3","image_width":100}},"question_86DWdz":{"type":"question","settings":{"title":"Do the terrariums come with plants and soil?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Our closed terrarium containers are sold separately from plants and soil so you can customize your mini garden. We do offer complete <a href=\"https://kraftstories.com/products/large-terrarium-kit\">terrarium kits</a> that include everything, and you can also choose from glass terrariums and open terrariums as part of these kits.</p>","page":"","body_size":"body3","image_width":100}},"question_yNyB8T":{"type":"question","settings":{"title":"Can I use my closed terrarium outside?","heading_size":"caption2","icon":"none","icon_size":24,"text":"<p>Yes you can use our containers indoor and outdoors as well, but please keep in mind that closed terrariums usually need indirect sunlight.</p>","page":"","body_size":"body3","image_width":100}}},"block_order":["question_NA8CTR","question_Mg7WYL","question_zWCz3D","question_BmC4T6","question_W7TVRN","question_EkKQDh","question_86DWdz","question_yNyB8T"],"settings":{"color_scheme":"black","enable_background_around_container":false,"color_tabs":"content_tabs_separately","container_size":"xsmall","section_layout":"bottom-tabs","expand_first_tab":false,"title":"FAQ","heading_size":"h3","text":"We answer to most common questions about our containers","body_size":"body3","content_alignment":"center","btn_text":"","btn_url":"","btn_style":"solid","add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}}},"order":["172605160561a36d03","collection-hero-banner","products","hotspots_pz7FMN","faq_9VBkrN","multicolumn_w8nCUF","images_with_text_jHUjBV","images_with_text_AnhdAL","faq_AwqazV"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "172605160561a36d03": {
+      "type": "apps",
+      "blocks": {
+        "schema_breadcrumbs_by_bogdan_collection_block_jFJV9j": {
+          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/collection-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "settings": {
+            "home": "Home",
+            "home_link": "/",
+            "menu": "breadcrumbs-menu",
+            "separator": "›",
+            "custom_class": "breadcrumbs-custom",
+            "bb_show_hide": true,
+            "unclickable": false,
+            "enable_custom_feature": true,
+            "bb_capitalize": false,
+            "bb_font_size": 13,
+            "bb_padding": 0,
+            "bb_mobile_padding": 0,
+            "bb_top_padding": 0,
+            "bb_mobile_top_padding": 0,
+            "bb_margin": 0,
+            "bb_mobile_margin": 0,
+            "bb_align": "left",
+            "bb_color": "#020202",
+            "bb_hover_color": "",
+            "bb_home_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "schema_breadcrumbs_by_bogdan_collection_block_jFJV9j"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "collection-hero-banner": {
+      "type": "collection-hero-banner",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.2,
+        "mobile_ratio": 0.7,
+        "show_collection_image": false,
+        "show_breadcrumbs": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "desktop_overlay_opacity": 10,
+        "mobile_overlay_opacity": 10,
+        "heading_size": "h1",
+        "body_size": "body4",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "left",
+        "content_max_width": 1304,
+        "content_spacing": 0,
+        "mobile_content_spacing": 0,
+        "mobile_content_position": "align-items:center;",
+        "mobile_content_align": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "products": {
+      "type": "products",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "enable_sorting": false,
+        "show_product_count": true,
+        "show_column_count_switcher": false,
+        "enable_filtering": false,
+        "filters_position": "left",
+        "filter_style": "closed-embed",
+        "categories_style": "expanded_tabs",
+        "option_style": "checkbox-solid",
+        "show_color_swatches": true,
+        "show_divider": true,
+        "enable_uppercase_title": true,
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "product_per_page": 12,
+        "desktop_columns": "3",
+        "desktop_space_between_cards": 30,
+        "mobile_columns": "1",
+        "mobile_space_between_cards": 8,
+        "pagination_type": "infinite-scroll",
+        "add_side_paddings": true,
+        "section_spacing_top": 36,
+        "section_spacing_bottom": 39
+      }
+    },
+    "hotspots_pz7FMN": {
+      "type": "hotspots",
+      "blocks": {
+        "pin_image_FbcVgJ": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 33,
+            "desktop_vertical_position": 46,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Tiles & Beads",
+            "heading_size": "h6",
+            "body": "<p>You will receive glass beads and glass tiles with the colors of choosen pattern.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_jBLriF": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 66,
+            "desktop_vertical_position": 51,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Lamp Body & Glass Globe",
+            "heading_size": "h6",
+            "body": "<p>You will receive a metal lamp body of your choice with glass globe</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_FPm9cN": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 51,
+            "desktop_vertical_position": 68,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Grout",
+            "heading_size": "h6",
+            "body": "<p>You will receive grout powder, gloves, mixing cup, spoon and cleaning sponge.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_6jikVw": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 22,
+            "desktop_vertical_position": 26,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Instructions",
+            "heading_size": "h6",
+            "body": "<p>We have written instructions manual and also video recordings.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_XtViMR": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 54,
+            "desktop_vertical_position": 46,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Glue & Led Bulb",
+            "heading_size": "h6",
+            "body": "<p>We have a special type of glue for you to glue glass tiles and beads onto the glass globe.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_Up7EXT": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 60,
+            "desktop_vertical_position": 89,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "US Plug",
+            "heading_size": "h6",
+            "body": "<p>Our lamps come with US plug.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "pin_image_FbcVgJ",
+        "pin_image_jBLriF",
+        "pin_image_FPm9cN",
+        "pin_image_6jikVw",
+        "pin_image_XtViMR",
+        "pin_image_Up7EXT"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_layout": "image-bottom",
+        "trigger_for_show_pin": "hover",
+        "subheading": "TERRARIUM CONTAINERS",
+        "heading": "Why our terrarium containers different",
+        "heading_size": "h2",
+        "body_richtext": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_image": "shopify://shop_images/il_fullxfull.5768525524_n587.jpg",
+        "enable_desktop_custom_img_ratio": true,
+        "desktop_custom_image_ratio": 1.1,
+        "enable_custom_mobile_img_ratio": true,
+        "mobile_custom_image_ratio": 1,
+        "pin_inner_color": "#ffffff",
+        "pin_outer_color": "#000000",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "faq_9VBkrN": {
+      "type": "faq",
+      "blocks": {
+        "question_6gWDAj": {
+          "type": "question",
+          "settings": {
+            "title": "What I will get?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>● High-quality empty glass globe<br/>● Colorful glass beads – dark blue, light blue, yellow, orange, clear, and brown (Depends on the pattern you choose)<br/>● Geometric template paper<br/>● US-based plug<br/>● Lamp body<br/>● Matching table lamp lid<br/>● Warm LED bulb<br/>● Glass-safe glue<br/>● Simplified instructions manual<br/>● Disposable gloves</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_MkhxDf": {
+          "type": "question",
+          "settings": {
+            "title": "Can I create my own patterns?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, you will have some creativity options. Our instructions manual covers all the options.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_97h83b": {
+          "type": "question",
+          "settings": {
+            "title": "Does it come with US plug?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, we currently offer only US plug with our lamps.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_WmrX8C": {
+          "type": "question",
+          "settings": {
+            "title": "What happens if I receive defective kit",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>It is rare, but if you receive a defective kit due to shipping, we will promptly send you a replacement with lightning-fast shipping.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_WmCW9M": {
+          "type": "question",
+          "settings": {
+            "title": "Is shipping free in the USA",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, we offer free shipping on all your orders in any value.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_xibBgG": {
+          "type": "question",
+          "settings": {
+            "title": "What is the expected shipping time?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>We dispatch all orders same day if you ordered before 12pm PST.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_6gWDAj",
+        "question_MkhxDf",
+        "question_97h83b",
+        "question_WmrX8C",
+        "question_WmCW9M",
+        "question_xibBgG"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h5",
+        "text": "Find answers to most asked questions",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "multicolumn_w8nCUF": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_V8V6nc": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "checkmark",
+            "icon_size": 64,
+            "title": "Airtight",
+            "text": "<p>Our jars made for closed terrariums. All of our terrarium containers are designed airtight.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_fqQqKy": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "checkmark",
+            "icon_size": 64,
+            "title": "For Plants",
+            "text": "<p>Our containers are meticulously crafted to support tropical plants and moss. Please note that they are not suitable for succulents.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_B3Fj9D": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "checkmark",
+            "icon_size": 64,
+            "title": "Modern Glass Design",
+            "text": "<p>Our collection features sleek lines and innovative aesthetics, ideal for creating a chic and modern atmosphere in your home or office.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_V8V6nc",
+        "column_with_icon_fqQqKy",
+        "column_with_icon_B3Fj9D"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Features",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "images_with_text_jHUjBV": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_eQbHeQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_eQbHeQ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Glass Terrariums: Product Guide",
+        "heading_size": "h2",
+        "body": "<p><strong>Material:</strong> High-quality clear glass for a great view of the mini ecosystem inside.</p><p><strong>Design:</strong> Modern and elegant shapes, geometric, spherical, and cylindrical.</p><p><strong>Sizes:</strong> Various sizes to fit any space, from small desk containers to large statement pieces. Versatile glass containers are perfect for housing foliage plants and creating beautiful arrangements.</p><p><strong>Sealing:</strong> Airtight lids to keep the environment humid for plant growth.</p><p><strong>Durability:</strong> Thick and durable glass for longevity and breakage resistance.</p><p><strong>Versatility:</strong> Terrarium containers can be used for various decorative and functional purposes, such as housing curiosities, adding ambiance with candles, serving as dessert display covers, or containing candies for a buffet. They also make great gifts and decorative accents for special events or the home.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "images_with_text_AnhdAL": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_mcK4WH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_mcK4WH"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Benefits",
+        "heading_size": "h2",
+        "body": "<p><strong>Aesthetics:</strong> Closed terrarium containers add a touch of greenery and sophistication to any room, to your home or office.</p><p><strong>Low Maintenance:</strong> These containers are self-sustaining, perfect for busy lives and for individuals who may not have a green thumb.</p><p><strong>Educational:</strong> Great for teaching kids and adults about ecosystems, plant care, and the beauty of nature. Check out our closed terrarium guide.</p><p><strong>Customization:</strong> Personalize your terrarium with various plants, decorative stones, figurines, and more to fit your style.</p><p><strong>Terrarium Plants:</strong> Use foliage plants to create beautiful, low-maintenance arrangements in your glass terrarium planters. <a href=\"/blogs/terrarium-tips-and-tricks/10-best-terrarium-plants-for-closed-terrariums-growth-rates\" target=\"_blank\" title=\"10 Best Terrarium Plants for Closed Terrariums | Growth Rates\">Check out our terrarium plant guide.</a></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "faq_AwqazV": {
+      "type": "faq",
+      "blocks": {
+        "question_NA8CTR": {
+          "type": "question",
+          "settings": {
+            "title": "Do I need to water my closed terrarium?",
+            "heading_size": "caption1",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Closed terrariums are self-contained and rarely need watering. If the soil is dry, add a little water but be careful not to overwater.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_Mg7WYL": {
+          "type": "question",
+          "settings": {
+            "title": "What kind of plants can I use in a closed terrarium?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Moss, ferns, and small tropicals are ideal for closed terrariums. Don’t use plants that need dry conditions.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_zWCz3D": {
+          "type": "question",
+          "settings": {
+            "title": "What kind of plants can I NOT use in a closed terrarium?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Succulents and air plants are not suitable for closed terrariums as they do not thrive in constant moisture. In my experience, they tend to die in such environments. Instead, prefer tropical plants that love moisture, such as mosses, ferns, and small tropical plants.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_BmC4T6": {
+          "type": "question",
+          "settings": {
+            "title": "How do I prevent mold in my terrarium?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Make sure you have drainage layers, including a bit of potting soil and activated charcoal, to prevent mold. Don’t overwater and open the lid for a few minutes every now and then to air out the terrarium. <a href=\"https://kraftstories.com/blogs/terrarium-tips-and-tricks\" title=\"https://kraftstories.com/blogs/terrarium-tips-and-tricks\">Check our terrarium guide here</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_W7TVRN": {
+          "type": "question",
+          "settings": {
+            "title": "Can I put animals in my closed terrarium container?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Our closed terrarium containers are for plants only and not for animals. But you can put isopods and springtails inside. </p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_EkKQDh": {
+          "type": "question",
+          "settings": {
+            "title": "How often should I clean my closed terrarium?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Clean the glass as needed to keep it clear. If you see mold or algae, clean the inside and adjust watering.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_86DWdz": {
+          "type": "question",
+          "settings": {
+            "title": "Do the terrariums come with plants and soil?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Our closed terrarium containers are sold separately from plants and soil so you can customize your mini garden. We do offer complete <a href=\"https://kraftstories.com/products/large-terrarium-kit\">terrarium kits</a> that include everything, and you can also choose from glass terrariums and open terrariums as part of these kits.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_yNyB8T": {
+          "type": "question",
+          "settings": {
+            "title": "Can I use my closed terrarium outside?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes you can use our containers indoor and outdoors as well, but please keep in mind that closed terrariums usually need indirect sunlight.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_NA8CTR",
+        "question_Mg7WYL",
+        "question_zWCz3D",
+        "question_BmC4T6",
+        "question_W7TVRN",
+        "question_EkKQDh",
+        "question_86DWdz",
+        "question_yNyB8T"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h3",
+        "text": "We answer to most common questions about our containers",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "172605160561a36d03",
+    "collection-hero-banner",
+    "products",
+    "hotspots_pz7FMN",
+    "faq_9VBkrN",
+    "multicolumn_w8nCUF",
+    "images_with_text_jHUjBV",
+    "images_with_text_AnhdAL",
+    "faq_AwqazV"
+  ]
+}

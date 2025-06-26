@@ -55,7 +55,12 @@
                 {% endif %}
               </div>
               
-              <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+              <!-- Short Description (for collection display) -->
+              {% if section.settings.use_short_description and product.event.short_description != blank %}
+                <p class="workshop-description">{{ product.event.short_description }}</p>
+              {% else %}
+                <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+              {% endif %}
               <div class="workshop-price-section">
                 <button class="book-now-btn">
                   Book Now
@@ -235,6 +240,13 @@
       "id": "add_side_paddings",
       "default": true,
       "label": "Add side paddings"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_short_description",
+      "default": true,
+      "label": "Use short description metafield",
+      "info": "If enabled, will use the 'short_description' metafield. If disabled or empty, will use the product description."
     }
   ],
   "presets": [

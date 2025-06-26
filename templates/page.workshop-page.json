@@ -1,1 +1,309 @@
-{"sections":{"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"xsmall","show_heading":true,"add_side_paddings":true,"section_spacing_top":20,"section_spacing_bottom":20}},"collage_fEhhgi":{"type":"collage","blocks":{"image_QxMdda":{"type":"image","settings":{"color_scheme":"white","desktop_columns":2,"desktop_rows":2,"image":"shopify://shop_images/Wardian_Case_terrarium_kit.jpg","overlay_opacity":20,"caption":"","title":"Image with text","heading_size":"h6","text":"","body_size":"body3","link_text":"Button label","link":"","btn_style":"link","content_position":"center-center","mobile_position":"bottom-center","hover_effect":"zoom"}},"image_Dbjj7D":{"type":"image","settings":{"color_scheme":"white","desktop_columns":2,"desktop_rows":1,"overlay_opacity":20,"caption":"","title":"Image with text","heading_size":"h6","text":"","body_size":"body3","link_text":"Button label","link":"","btn_style":"link","content_position":"center-center","mobile_position":"bottom-center","hover_effect":"zoom"}}},"block_order":["image_QxMdda","image_Dbjj7D"],"disabled":true,"settings":{"color_scheme":"default","container_size":"large","title":"Collage","heading_size":"h5","alignment":"left","columns":5,"desktop_space_between_cards":16,"mobile_layout":"carousel","mobile_row_height":500,"mobile_space_between_cards":16,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"images_with_text_rFBqtK":{"type":"images-with-text","blocks":{"image_pTcF6R":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5927728406_a8ep.jpg"}},"image_Qw7Gkd":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"}},"image_F64ttP":{"type":"image","settings":{"image":"shopify://shop_images/self-sustaining-terrarium-kit.jpg"}},"image_gTt7zH":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.4730136161_hag2_122c27a8-da8e-4b56-938e-613e923dbf39.jpg"}}},"block_order":["image_pTcF6R","image_Qw7Gkd","image_F64ttP","image_gTt7zH"],"settings":{"color_scheme":"white","container_size":"large","content_layout":"left","image_layout":"collage","img_ratio":"1.1","rotate_images":false,"icon":"love-solid","subheading":"Virtual","heading":"Self Sustaining Terrarium Workshop","heading_size":"h2","body":"<p>Join this virtual class to create a low-maintenance Wardian case moss terrarium. This workshop will guide you through the process of designing and building your own self-sustaining ecosystem. Perfect for all skill levels, this engaging and educational experience combines science and creativity.<br/><br/>$79 per person</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"","first_button_style":"solid","second_button_text":"","second_button_link":"","second_button_style":"outline","add_side_paddings":true,"section_spacing_top":50,"section_spacing_bottom":50}},"contact_form_WfkVYh":{"type":"contact-form","settings":{"color_scheme":"default","container_size":"xsmall","title":"Book Workshop","heading_size":"h5","text":"Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.","body_size":"body3","text_align":"left","input_style":"solid","show_phone":true,"show_captcha":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"multicolumn_4iF3Dk":{"type":"multicolumn","blocks":{"column_with_icon_KNLmKb":{"type":"column_with_icon","settings":{"icon":"calendar","icon_size":64,"title":"Book a Workshop","text":"<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>","link_text":"","link_url":""}},"column_with_icon_nW6xYE":{"type":"column_with_icon","settings":{"icon":"fast-delivery","icon_size":64,"title":"Receive Kits","text":"<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>","link_text":"","link_url":""}},"column_with_icon_piENTp":{"type":"column_with_icon","settings":{"icon":"mobile","icon_size":64,"title":"Meet Virtually","text":"<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>","link_text":"","link_url":""}}},"block_order":["column_with_icon_KNLmKb","column_with_icon_nW6xYE","column_with_icon_piENTp"],"settings":{"color_scheme":"secondary","container_size":"large","desktop_layout":"grid","mobile_layout":"one-column-grid","title":"How it Works","heading_size":"h5","text":"","body_size":"body3","content_alignment":"center","column_heading_size":"h6","column_body_size":"body4","column_alignment":"center","desktop_columns":3,"desktop_space_between_cards":24,"desktop_content_spacing":24,"mobile_space_between_cards":16,"mobile_content_spacing":24,"show_column_background":false,"show_navigation_on_hover":true,"btn_text":"","btn_url":"","btn_style":"outline","autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":80,"section_spacing_bottom":80}},"images_with_text_wUTEpC":{"type":"images-with-text","blocks":{"image_HCUT7G":{"type":"image","settings":{"image":"shopify://shop_images/Wardian_Case_terrarium_kit.jpg"}},"image_6GKNLq":{"type":"image","settings":{"image":"shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg"}},"image_aLeCTx":{"type":"image","settings":{"image":"shopify://shop_images/Virtual-terrarium-workshop.jpg"}},"image_cPgcGP":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.4730136161_hag2_c6ab0d86-8fcc-4261-82fc-3e6940c25d31.jpg"}}},"block_order":["image_HCUT7G","image_6GKNLq","image_aLeCTx","image_cPgcGP"],"settings":{"color_scheme":"white","container_size":"large","content_layout":"left","image_layout":"collage","img_ratio":"1.1","rotate_images":false,"icon":"love-solid","subheading":"Virtual","heading":"Terrarium Workshop in Wardian Case","heading_size":"h2","body":"<p>Join this virtual class to create a low-maintenance Wardian case moss terrarium.</p><p>$99 per person</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"Book","first_button_link":"","first_button_style":"solid","second_button_text":"Learn More","second_button_link":"","second_button_style":"outline","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}}},"order":["page","collage_fEhhgi","images_with_text_rFBqtK","contact_form_WfkVYh","multicolumn_4iF3Dk","images_with_text_wUTEpC"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "collage_fEhhgi": {
+      "type": "collage",
+      "blocks": {
+        "image_QxMdda": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_Dbjj7D": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        }
+      },
+      "block_order": [
+        "image_QxMdda",
+        "image_Dbjj7D"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Collage",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_rFBqtK": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_pTcF6R": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927728406_a8ep.jpg"
+          }
+        },
+        "image_Qw7Gkd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"
+          }
+        },
+        "image_F64ttP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/self-sustaining-terrarium-kit.jpg"
+          }
+        },
+        "image_gTt7zH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.4730136161_hag2_122c27a8-da8e-4b56-938e-613e923dbf39.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_pTcF6R",
+        "image_Qw7Gkd",
+        "image_F64ttP",
+        "image_gTt7zH"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "love-solid",
+        "subheading": "Virtual",
+        "heading": "Self Sustaining Terrarium Workshop",
+        "heading_size": "h2",
+        "body": "<p>Join this virtual class to create a low-maintenance Wardian case moss terrarium. This workshop will guide you through the process of designing and building your own self-sustaining ecosystem. Perfect for all skill levels, this engaging and educational experience combines science and creativity.<br/><br/>$79 per person</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "contact_form_WfkVYh": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Book Workshop",
+        "heading_size": "h5",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "multicolumn_4iF3Dk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_KNLmKb": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "calendar",
+            "icon_size": 64,
+            "title": "Book a Workshop",
+            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_nW6xYE": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "fast-delivery",
+            "icon_size": 64,
+            "title": "Receive Kits",
+            "text": "<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_piENTp": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "mobile",
+            "icon_size": 64,
+            "title": "Meet Virtually",
+            "text": "<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_KNLmKb",
+        "column_with_icon_nW6xYE",
+        "column_with_icon_piENTp"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "How it Works",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "images_with_text_wUTEpC": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_HCUT7G": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg"
+          }
+        },
+        "image_6GKNLq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg"
+          }
+        },
+        "image_aLeCTx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
+          }
+        },
+        "image_cPgcGP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.4730136161_hag2_c6ab0d86-8fcc-4261-82fc-3e6940c25d31.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_HCUT7G",
+        "image_6GKNLq",
+        "image_aLeCTx",
+        "image_cPgcGP"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "love-solid",
+        "subheading": "Virtual",
+        "heading": "Terrarium Workshop in Wardian Case",
+        "heading_size": "h2",
+        "body": "<p>Join this virtual class to create a low-maintenance Wardian case moss terrarium.</p><p>$99 per person</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Book",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "Learn More",
+        "second_button_link": "",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "page",
+    "collage_fEhhgi",
+    "images_with_text_rFBqtK",
+    "contact_form_WfkVYh",
+    "multicolumn_4iF3Dk",
+    "images_with_text_wUTEpC"
+  ]
+}

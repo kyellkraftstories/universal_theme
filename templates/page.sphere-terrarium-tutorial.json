@@ -1,1 +1,195 @@
-{"sections":{"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"xsmall","show_heading":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"images_with_text_EnaLfD":{"type":"images-with-text","blocks":{"image_wkFW8P":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5968097772_c6g1.jpg"}},"image_iRRKDJ":{"type":"image","settings":{"image":"shopify://shop_images/il_fullxfull.5968110356_lphj.jpg"}}},"block_order":["image_wkFW8P","image_iRRKDJ"],"settings":{"color_scheme":"default","container_size":"medium","content_layout":"left","image_layout":"collage","img_ratio":"1.3","rotate_images":false,"icon":"none","subheading":"Works for any shape of jar with metal and glass.","heading":"Sphere geometric terrarium video instructions","heading_size":"h1","body":"<p>Create a low-maintenance ecosystem with our Airtight Mars Terrarium Kit Tutorial. The sealed and airtight jars create a self-contained mini ecosystem that thrives in the closed environment. </p><p>This kit comes with a unique Mars dome-shaped container, which acts as a closed terrarium, two tropical plants and moss. The terrarium is a self-contained ecosystem, emphasizing sustainability and low maintenance.</p><p>Follow our easy steps to set up your terrarium and you'll never have to take care of it again. Selecting the right plants and materials is crucial to maintain a healthy and balanced sealed ecosystem. The kit includes Sphagnum Moss, which is essential for moisture retention. Perfect for beginners and enthusiasts, this tutorial will keep your Mars terrarium happy and self-sustaining.</p>","body_size":"body3","content_alignment":"left","desktop_content_width":360,"first_button_text":"","first_button_link":"https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e","first_button_style":"solid","second_button_text":"Buy Kit","second_button_link":"shopify://products/closed-bioactive-terrarium-kit-live-plants-airtight-container","second_button_style":"outline","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":80}},"custom_liquid_cqGFmT":{"type":"custom-liquid","settings":{"color_scheme":"default","container_size":"medium","custom_liquid":"<iframe width=\"100%\" height=\"600px\" src=\"https://www.youtube.com/embed/BOBE_08eUBo?si=S9pLU9AyPzLguQsg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"VideoObject\",\n  \"name\": \"Sphere geometric terrarium video instructions\",\n  \"description\": \"Create a low-maintenance ecosystem with our Airtight Mars Terrarium Kit Tutorial. The sealed and airtight jars create a self-contained mini ecosystem that thrives in the closed environment.\",\n  \"thumbnailUrl\": \"https://kraftstories.com/cdn/shop/images/il_fullxfull.5968097772_c6g1.jpg\",\n  \"uploadDate\": \"2024-11-09\",\n  \"duration\": \"PT5M30S\",\n  \"contentUrl\": \"https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e\",\n  \"embedUrl\": \"https://www.youtube.com/embed/BOBE_08eUBo?si=S9pLU9AyPzLguQsg\",\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Kraft Stories\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://kraftstories.com/cdn/shop/files/kraft_4x_3973574e-e137-4a2b-afd9-5038e73472c6.png?v=1718180048&width=240\"\n    }\n  }\n}\n</script>","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"featured_product_JK9QQd":{"type":"featured-product","blocks":{"vendor_GiwBTK":{"type":"vendor","settings":{}},"title_qjzqKT":{"type":"title","settings":{"heading_size":"h2"}},"price_HKwnJG":{"type":"price","settings":{"price_size":"md","show_tax_status":true,"show_sale_amount_badge":true,"highlight_sale_price":true}},"sku_cMrpEb":{"type":"sku","settings":{}},"variant_picker_hLFMEm":{"type":"variant_picker","settings":{"option_type":"button-solid","show_swatches":true,"primary_swatch_option_type":"variant-images","secondary_swatch_option_type":"swatches","hide_single_value_options":false,"option_name":"","information_drawer_button_label":"","text":"","page":"","image_width":60}},"inventory_status_YYBbnB":{"type":"inventory_status","settings":{"show_inventory_status":"always","inventory_threshhold":5,"text_when_many_in_stock":"Many in stock","text_when_few_in_stock":"Act now, few in stock!","show_inventory_counter":false,"high_level_indicator_color":"#008a00","low_level_indicator_color":"#ff0000","color_inventory_label":false}},"quantity_selector_Cxc9yt":{"type":"quantity_selector","settings":{}},"buy_buttons_wnUXbW":{"type":"buy_buttons","settings":{"show_dynamic_checkout":true,"enable_pickup_availability":true,"enable_gift_card":false,"add_to_cart_btn_style":"outline","checkout_btn_style":"solid"}},"share_GBxMdN":{"type":"share","settings":{}}},"block_order":["vendor_GiwBTK","title_qjzqKT","price_HKwnJG","sku_cMrpEb","variant_picker_hLFMEm","inventory_status_YYBbnB","quantity_selector_Cxc9yt","buy_buttons_wnUXbW","share_GBxMdN"],"settings":{"color_scheme":"default","container_size":"small","media_to_content_ratio":"fixed","product":"closed-bioactive-terrarium-kit-live-plants-airtight-container","img_ratio":"portrait","layout":"thumbnails-left","desktop_space_between_media":20,"thumbnails_size":88,"mobile_layout":"thumbnails-right","mobile_space_between_media":20,"show_only_selected_variants":false,"enable_image_zoom":true,"enable_video_looping":false,"enable_video_autoplay":false,"scale_video":true,"add_side_paddings":true,"desktop_spacing_top":32,"desktop_spacing_bottom":48,"mobile_spacing_top":12,"mobile_spacing_bottom":12}}},"order":["page","images_with_text_EnaLfD","custom_liquid_cqGFmT","featured_product_JK9QQd"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "images_with_text_EnaLfD": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_wkFW8P": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5968097772_c6g1.jpg"
+          }
+        },
+        "image_iRRKDJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5968110356_lphj.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_wkFW8P",
+        "image_iRRKDJ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "Works for any shape of jar with metal and glass.",
+        "heading": "Sphere geometric terrarium video instructions",
+        "heading_size": "h1",
+        "body": "<p>Create a low-maintenance ecosystem with our Airtight Mars Terrarium Kit Tutorial. The sealed and airtight jars create a self-contained mini ecosystem that thrives in the closed environment. </p><p>This kit comes with a unique Mars dome-shaped container, which acts as a closed terrarium, two tropical plants and moss. The terrarium is a self-contained ecosystem, emphasizing sustainability and low maintenance.</p><p>Follow our easy steps to set up your terrarium and you'll never have to take care of it again. Selecting the right plants and materials is crucial to maintain a healthy and balanced sealed ecosystem. The kit includes Sphagnum Moss, which is essential for moisture retention. Perfect for beginners and enthusiasts, this tutorial will keep your Mars terrarium happy and self-sustaining.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e",
+        "first_button_style": "solid",
+        "second_button_text": "Buy Kit",
+        "second_button_link": "shopify://products/closed-bioactive-terrarium-kit-live-plants-airtight-container",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "custom_liquid_cqGFmT": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "<iframe width=\"100%\" height=\"600px\" src=\"https://www.youtube.com/embed/BOBE_08eUBo?si=S9pLU9AyPzLguQsg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"VideoObject\",\n  \"name\": \"Sphere geometric terrarium video instructions\",\n  \"description\": \"Create a low-maintenance ecosystem with our Airtight Mars Terrarium Kit Tutorial. The sealed and airtight jars create a self-contained mini ecosystem that thrives in the closed environment.\",\n  \"thumbnailUrl\": \"https://kraftstories.com/cdn/shop/images/il_fullxfull.5968097772_c6g1.jpg\",\n  \"uploadDate\": \"2024-11-09\",\n  \"duration\": \"PT5M30S\",\n  \"contentUrl\": \"https://youtu.be/BOBE_08eUBo?si=NHoQYsjm79fonD0e\",\n  \"embedUrl\": \"https://www.youtube.com/embed/BOBE_08eUBo?si=S9pLU9AyPzLguQsg\",\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Kraft Stories\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://kraftstories.com/cdn/shop/files/kraft_4x_3973574e-e137-4a2b-afd9-5038e73472c6.png?v=1718180048&width=240\"\n    }\n  }\n}\n</script>",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_product_JK9QQd": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_GiwBTK": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_qjzqKT": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "price_HKwnJG": {
+          "type": "price",
+          "settings": {
+            "price_size": "md",
+            "show_tax_status": true,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "sku_cMrpEb": {
+          "type": "sku",
+          "settings": {}
+        },
+        "variant_picker_hLFMEm": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-solid",
+            "show_swatches": true,
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "option_name": "",
+            "information_drawer_button_label": "",
+            "text": "",
+            "page": "",
+            "image_width": 60
+          }
+        },
+        "inventory_status_YYBbnB": {
+          "type": "inventory_status",
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 5,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": false,
+            "high_level_indicator_color": "#008a00",
+            "low_level_indicator_color": "#ff0000",
+            "color_inventory_label": false
+          }
+        },
+        "quantity_selector_Cxc9yt": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_wnUXbW": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "enable_pickup_availability": true,
+            "enable_gift_card": false,
+            "add_to_cart_btn_style": "outline",
+            "checkout_btn_style": "solid"
+          }
+        },
+        "share_GBxMdN": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor_GiwBTK",
+        "title_qjzqKT",
+        "price_HKwnJG",
+        "sku_cMrpEb",
+        "variant_picker_hLFMEm",
+        "inventory_status_YYBbnB",
+        "quantity_selector_Cxc9yt",
+        "buy_buttons_wnUXbW",
+        "share_GBxMdN"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "media_to_content_ratio": "fixed",
+        "product": "closed-bioactive-terrarium-kit-live-plants-airtight-container",
+        "img_ratio": "portrait",
+        "layout": "thumbnails-left",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "thumbnails-right",
+        "mobile_space_between_media": 20,
+        "show_only_selected_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": false,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "desktop_spacing_top": 32,
+        "desktop_spacing_bottom": 48,
+        "mobile_spacing_top": 12,
+        "mobile_spacing_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "page",
+    "images_with_text_EnaLfD",
+    "custom_liquid_cqGFmT",
+    "featured_product_JK9QQd"
+  ]
+}
