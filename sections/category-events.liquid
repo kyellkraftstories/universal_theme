@@ -30,20 +30,20 @@
       {%- endfor -%}
 
       {%- if matching_count > 0 -%}
-        <div class="section-header text-center" style="margin-bottom: 48px;">
-          <h2 style="font-size: 2.8rem; font-weight: 700; margin-bottom: 16px; color: #333; text-transform: uppercase; letter-spacing: 1px;">{{ selected_category }}</h2>
+        <div class="section-header" style="margin-bottom: 48px;">
+          <div class="category-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 style="font-size: 2.8rem; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 1px; margin: 0;">{{ selected_category }}</h2>
+            {% if section.settings.show_view_all and collection.handle != blank %}
+              <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ selected_category | url_encode }}" class="view-all-btn">
+                View All
+                <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
           {% if section.settings.subheading != blank %}
-            <p style="font-size: 1.2rem; color: #666; margin-bottom: 24px; line-height: 1.5;">{{ section.settings.subheading }}</p>
-          {% endif %}
-          {% if section.settings.show_view_all and collection.handle != blank %}
-            <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ selected_category | url_encode }}" class="view-all-btn">
-              View All {{ selected_category }} Classes
-              <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="price-divider"></span>
-              <span class="button-text">Explore Collection</span>
-            </a>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 0; line-height: 1.5; text-align: center;">{{ section.settings.subheading }}</p>
           {% endif %}
         </div>
 
@@ -157,27 +157,22 @@
 .section-{{ section.id }} .view-all-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #333 0%, #555 100%);
-  color: white;
-  padding: 14px 28px;
+  background: transparent;
+  color: #333;
+  padding: 10px 20px;
   text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1.1rem;
+  border: 2px solid #333;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: none;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
 }
 
 .section-{{ section.id }} .view-all-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  background: linear-gradient(135deg, #555 0%, #777 100%);
+  background: #333;
+  color: white;
 }
 
 .section-{{ section.id }} .view-all-btn .arrow-icon {
@@ -185,19 +180,20 @@
 }
 
 .section-{{ section.id }} .view-all-btn:hover .arrow-icon {
-  transform: translateX(4px);
+  transform: translateX(2px);
 }
 
-.section-{{ section.id }} .view-all-btn .price-divider {
-  width: 1px;
-  height: 20px;
-  background-color: rgba(255, 255, 255, 0.3);
-  margin: 0 8px;
-}
-
-.section-{{ section.id }} .view-all-btn .button-text {
-  font-weight: 500;
-  opacity: 0.9;
+@media (max-width: 768px) {
+  .section-{{ section.id }} .category-title-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  
+  .section-{{ section.id }} .view-all-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
 }
 
 @media (max-width: 768px) {
