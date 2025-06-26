@@ -25,7 +25,11 @@
             </div>
             <div class="workshop-content">
               <div class="workshop-category-rating">
-                <p class="workshop-category">{{ product.type }}</p>
+                {% if product.metafields.custom.event.value.category != blank %}
+                  <p class="workshop-category">{{ product.metafields.custom.event.value.category }}</p>
+                {% else %}
+                  <p class="workshop-category">{{ product.type }}</p>
+                {% endif %}
                 <div class="rating">
                   <!-- You may need a product meta-field for ratings -->
                 </div>
