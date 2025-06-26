@@ -15,6 +15,23 @@
   <div class="category-events__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
     
     {%- if collection != blank and selected_category != blank -%}
+      {%- comment -%} Debug category filtering {%- endcomment -%}
+      <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 11px;">
+        <strong>DEBUG - Category Filtering:</strong><br>
+        Selected category: "{{ selected_category }}"<br>
+        Total products in collection: {{ collection.products.size }}<br>
+        Products with categories:<br>
+        {% for product in collection.products limit: 5 %}
+          - {{ product.title }}: 
+          {% assign product_cats = product.metafields.custom.event.value.category.value %}
+          {% if product_cats != blank %}
+            {% for cat in product_cats %}"{{ cat.name }}"{% unless forloop.last %}, {% endunless %}{% endfor %}
+          {% else %}
+            NO CATEGORIES
+          {% endif %}<br>
+        {% endfor %}
+      </div>
+      
       {%- comment -%} Filter products by selected category {%- endcomment -%}
       {%- assign category_products = '' | split: ',' -%}
       {%- for product in collection.products -%}
