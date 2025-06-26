@@ -24,22 +24,25 @@
               </div>
             </div>
             <div class="workshop-content">
-              <!-- Final debug to see what's wrong -->
+              <!-- Try different access methods -->
               <div style="background: #f0f0f0; padding: 5px; font-size: 10px; margin: 5px 0;">
-                <strong>FINAL DEBUG:</strong><br>
-                Has event metafield: {% if product.metafields.custom.event != blank %}YES{% else %}NO{% endif %}<br>
-                Has category: {% if product.metafields.custom.event.value.category != blank %}YES{% else %}NO{% endif %}<br>
-                Category count: {{ product.metafields.custom.event.value.category.size }}<br>
-                Raw loop: {% for cat in product.metafields.custom.event.value.category %}[{{ cat.name }}]{% endfor %}<br>
-                First category: {{ product.metafields.custom.event.value.category.first.name }}
+                <strong>TESTING DIFFERENT METHODS:</strong><br>
+                Method 1 - Direct: {% for item in product.metafields.custom.event.value.category %}{{ item.name }} {% endfor %}<br>
+                Method 2 - Via value: {% for item in product.metafields.custom.event.value.category.value %}{{ item.name }} {% endfor %}<br>
+                Method 3 - As array: {{ product.metafields.custom.event.value.category[0].name }} {{ product.metafields.custom.event.value.category[1].name }}<br>
+                Method 4 - JSON: {{ product.metafields.custom.event.value.category | json }}
               </div>
               
-              {% if product.metafields.custom.event.value.category %}
+              {% assign categories = product.metafields.custom.event.value.category %}
+              {% if categories != blank %}
                 <p class="workshop-category" style="background: yellow; padding: 5px;">
-                  CATEGORIES: {% for cat in product.metafields.custom.event.value.category %}{{ cat.name }}{% unless forloop.last %} • {% endunless %}{% endfor %}
+                  FOUND CATEGORIES: 
+                  {% for cat in categories %}
+                    {{ cat.name }}{% unless forloop.last %} • {% endunless %}
+                  {% endfor %}
                 </p>
               {% else %}
-                <p class="workshop-category" style="background: red; color: white;">FALLBACK: {{ product.type }}</p>
+                <p class="workshop-category" style="background: red; color: white;">NO CATEGORIES: {{ product.type }}</p>
               {% endif %}
               
               <h3 class="event-title">{{ product.title }}</h3>
