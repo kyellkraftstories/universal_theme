@@ -75,17 +75,6 @@
                   </div>
                 </div>
                 <div class="workshop-content">
-                  {% assign categories = product.metafields.custom.event.value.category.value %}
-                  {% if categories != blank %}
-                    <p class="workshop-category">
-                      {% for cat in categories %}
-                        {{ cat.name }}{% unless forloop.last %} • {% endunless %}
-                      {% endfor %}
-                    </p>
-                  {% else %}
-                    <p class="workshop-category">{{ product.type }}</p>
-                  {% endif %}
-                  
                   <h3 class="event-title">{{ product.title }}</h3>
                   
                   <!-- Short Description (for collection display) -->
@@ -165,7 +154,7 @@
   border: none;
   border-radius: 25px;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 1.5rem;
   transition: all 0.3s ease;
   cursor: pointer;
 }
@@ -191,7 +180,7 @@
   }
   
   .section-{{ section.id }} .view-all-btn {
-    font-size: 0.85rem;
+    font-size: 1.2rem;
     padding: 6px 14px;
   }
 }
