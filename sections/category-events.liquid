@@ -50,13 +50,6 @@
 
       {%- if matching_count > 0 -%}
         <div class="section-header" style="margin-bottom: 48px;">
-          {%- comment -%} Category Image {%- endcomment -%}
-          {%- if category_image != blank -%}
-            <div class="category-image-container" style="text-align: center; margin-bottom: 24px;">
-              <img src="{{ category_image | img_url: '300x200' }}" alt="{{ selected_category }} category" class="category-image" style="border-radius: 12px; max-width: 300px; height: auto;">
-            </div>
-          {%- endif -%}
-          
           <div class="category-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
             <h2 style="font-size: 2.8rem; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 1px; margin: 0;">{{ selected_category }}</h2>
             {% if section.settings.show_view_all and collection.handle != blank %}
@@ -71,10 +64,17 @@
           
           {%- comment -%} Category description or fallback subheading {%- endcomment -%}
           {% if category_description != blank %}
-            <p style="font-size: 1.2rem; color: #666; margin-bottom: 0; line-height: 1.5; text-align: center;">{{ category_description }}</p>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 24px; line-height: 1.5; text-align: center;">{{ category_description }}</p>
           {% elsif section.settings.subheading != blank %}
-            <p style="font-size: 1.2rem; color: #666; margin-bottom: 0; line-height: 1.5; text-align: center;">{{ section.settings.subheading }}</p>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 24px; line-height: 1.5; text-align: center;">{{ section.settings.subheading }}</p>
           {% endif %}
+          
+          {%- comment -%} Category Image - Full Width Under Title {%- endcomment -%}
+          {%- if category_image != blank -%}
+            <div class="category-image-container" style="margin-bottom: 0;">
+              <img src="{{ category_image | img_url: '1200x400' }}" alt="{{ selected_category }} category" class="category-image-fullwidth" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+            </div>
+          {%- endif -%}
         </div>
 
         <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
@@ -152,13 +152,19 @@
 </div>
 
 <style>
-.section-{{ section.id }} .category-image {
+.section-{{ section.id }} .category-image-fullwidth {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease;
+  display: block;
 }
 
-.section-{{ section.id }} .category-image:hover {
-  transform: scale(1.02);
+.section-{{ section.id }} .category-image-fullwidth:hover {
+  transform: scale(1.01);
+}
+
+.section-{{ section.id }} .category-image-container {
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .section-{{ section.id }} .workshop-category {
@@ -228,6 +234,11 @@
   .section-{{ section.id }} .view-all-btn {
     font-size: 1.2rem;
     padding: 6px 14px;
+  }
+  
+  .section-{{ section.id }} .category-image-fullwidth {
+    height: 180px !important;
+    border-radius: 8px !important;
   }
 }
 
