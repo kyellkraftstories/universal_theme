@@ -23,7 +23,7 @@
                 {%- endif -%}
               {%- endif -%}
               
-              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
+              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}" title="Handle: {{ item.handle }}">
                 <span class="icon">
                   {%- if item.icon -%}
                     <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
