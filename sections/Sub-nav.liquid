@@ -23,10 +23,10 @@
               {%- else -%}
                 {%- assign active_item_status = 'not blank' -%}
               {%- endif -%}
-              <!-- DEBUG: Item: {{ item.name.value }}, Item ID: {{ item.id }}, Active Item ID: {{ active_item.id }}, Active Item Status: {{ active_item_status }} -->
+              <!-- DEBUG: Item: {{ item.name.value }}, Item System ID: {{ item.system.id }}, Active Item System ID: {{ active_item.system.id }}, Active Item Status: {{ active_item_status }} -->
               
               {%- if active_item != blank -%}
-                {%- if item.id == active_item.id -%}
+                {%- if item.system.id == active_item.system.id -%}
                   {%- assign is_active = true -%}
                 {%- endif -%}
               {%- else -%}
