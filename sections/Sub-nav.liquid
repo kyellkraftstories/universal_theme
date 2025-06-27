@@ -14,16 +14,17 @@
             {%- for item in navigation_items -%}
               {%- assign is_active = false -%}
               
-              {%- comment -%} Check manual active item first, then auto-detect {%- endcomment -%}
-              {%- if active_item_handle != blank and item.handle == active_item_handle -%}
+              {%- comment -%} Check if this item should be active {%- endcomment -%}
+              {%- assign active_item_id = section.settings.active_item_id -%}
+              {%- if active_item_id != blank and item.id == active_item_id -%}
                 {%- assign is_active = true -%}
-              {%- elsif active_item_handle == blank -%}
+              {%- elsif active_item_id == blank -%}
                 {%- if item.url.value == current_url or current_url contains item.url.value -%}
                   {%- assign is_active = true -%}
                 {%- endif -%}
               {%- endif -%}
               
-              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}" title="Handle: {{ item.handle }}">
+              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
                 <span class="icon">
                   {%- if item.icon -%}
                     <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
@@ -182,11 +183,11 @@
       "info": "Select a navigation group (e.g., 'classes top menu') that contains the menu items"
     },
     {
-      "type": "text",
-      "id": "active_item",
-      "label": "Active Item Handle",
-      "info": "Enter the handle of the navigation item that should be highlighted (e.g., 'virtual', 'honolulu', 'new-york'). Leave blank for auto-detection.",
-      "placeholder": "e.g., virtual"
+      "type": "metaobject",
+      "id": "active_item_id",
+      "metaobject_type": "navigation_item",
+      "label": "Active Navigation Item",
+      "info": "Select which navigation item should be highlighted. Leave blank for auto-detection based on URL."
     }
   ],
   "presets": [
