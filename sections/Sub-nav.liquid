@@ -1,6 +1,7 @@
 {%- liquid
   assign current_url = request.path
   assign navigation_group = section.settings.navigation_group
+  assign active_item_handle = section.settings.active_item
 -%}
 
 <div class="nav-wrapper section-{{ section.id }}">
@@ -13,8 +14,10 @@
             {%- for item in navigation_items -%}
               {%- assign is_active = false -%}
               
-              {%- comment -%} Auto-detect active item based on URL matching {%- endcomment -%}
-              {%- if item.url.value == current_url or current_url contains item.url.value -%}
+              {%- comment -%} Check manual active item first, then auto-detect {%- endcomment -%}
+              {%- if active_item_handle != blank and item.handle == active_item_handle -%}
+                {%- assign is_active = true -%}
+              {%- elsif active_item_handle == blank and item.url.value == current_url or current_url contains item.url.value -%}
                 {%- assign is_active = true -%}
               {%- endif -%}
               
@@ -174,6 +177,13 @@
       "metaobject_type": "navigation_group",
       "label": "Navigation Group",
       "info": "Select a navigation group (e.g., 'classes top menu') that contains the menu items"
+    },
+    {
+      "type": "text",
+      "id": "active_item",
+      "label": "Active Item Handle",
+      "info": "Enter the handle of the navigation item that should be highlighted (e.g., 'virtual', 'honolulu', 'new-york'). Leave blank for auto-detection.",
+      "placeholder": "e.g., virtual"
     }
   ],
   "presets": [
