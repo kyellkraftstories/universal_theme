@@ -15,10 +15,10 @@
               {%- assign is_active = false -%}
               
               {%- comment -%} Check if this item should be active {%- endcomment -%}
-              {%- assign active_item_id = section.settings.active_item_id -%}
-              {%- if active_item_id != blank and item.id == active_item_id -%}
+              {%- assign active_item = section.settings.active_item_id -%}
+              {%- if active_item != blank and item == active_item -%}
                 {%- assign is_active = true -%}
-              {%- elsif active_item_id == blank -%}
+              {%- elsif active_item == blank -%}
                 {%- if item.url.value == current_url or current_url contains item.url.value -%}
                   {%- assign is_active = true -%}
                 {%- endif -%}
