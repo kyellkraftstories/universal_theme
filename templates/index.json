@@ -784,6 +784,7 @@
         "survey_card_GtNtCg",
         "workshop_xpCFac"
       ],
+      "disabled": true,
       "settings": {
         "hide_all_tags": false,
         "enable_hover_tags": true,
