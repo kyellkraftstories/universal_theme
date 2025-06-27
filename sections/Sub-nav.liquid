@@ -18,7 +18,12 @@
               {%- assign active_item = section.settings.active_item_id -%}
               
               {%- comment -%} DEBUG: Show what we're comparing {%- endcomment -%}
-              <!-- DEBUG: Item: {{ item.name.value }}, Item ID: {{ item.id }}, Active Item ID: {{ active_item.id }}, Active Item Blank: {{ active_item == blank }} -->
+              {%- if active_item == blank -%}
+                {%- assign active_item_status = 'blank' -%}
+              {%- else -%}
+                {%- assign active_item_status = 'not blank' -%}
+              {%- endif -%}
+              <!-- DEBUG: Item: {{ item.name.value }}, Item ID: {{ item.id }}, Active Item ID: {{ active_item.id }}, Active Item Status: {{ active_item_status }} -->
               
               {%- if active_item != blank -%}
                 {%- if item.id == active_item.id -%}
