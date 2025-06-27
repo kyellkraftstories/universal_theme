@@ -1,65 +1,41 @@
 {%- liquid
   assign current_url = request.path
-  assign navigation_group = section.settings.navigation_group
-  assign active_item_handle = section.settings.active_item
+  assign navigation_items = section.settings.navigation_items
 -%}
 
 <div class="nav-wrapper section-{{ section.id }}">
   <div class="nav-container">
     <nav class="main-nav">
-      {%- if navigation_group != blank -%}
-        {%- comment -%} Primary Navigation from Metaobject {%- endcomment -%}
+      {%- if navigation_items != blank -%}
         <div class="primary-nav">
-          {%- assign primary_items = navigation_group.primary_items.value -%}
-          {%- if primary_items != blank -%}
-            {%- for item in primary_items -%}
-              {%- assign is_active = false -%}
-              
-              {%- comment -%} Check if this item should be active {%- endcomment -%}
-              {%- if active_item_handle != blank and item.handle == active_item_handle -%}
-                {%- assign is_active = true -%}
-              {%- elsif item.url.value == current_url or current_url contains item.url.value -%}
-                {%- assign is_active = true -%}
-              {%- endif -%}
-              
-              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
-                <span class="icon">
-                  {%- if item.icon -%}
-                    <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.title.value }} icon" class="custom-icon" width="22" height="22" />
-                  {%- else -%}
-                    <!-- Default icon placeholder -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
-                  {%- endif -%}
-                </span>
-                <span>{{ item.title.value }}</span>
-              </a>
-            {%- endfor -%}
-          {%- endif -%}
-        </div>
-
-        {%- comment -%} Secondary Navigation from Metaobject {%- endcomment -%}
-        {%- if section.settings.show_secondary_nav -%}
-          {%- assign secondary_items = navigation_group.secondary_items.value -%}
-          {%- if secondary_items != blank -%}
-            <div class="secondary-nav">
-              {%- for item in secondary_items -%}
-                {%- assign is_secondary_active = false -%}
-                {%- if item.url.value == current_url or current_url contains item.url.value -%}
-                  {%- assign is_secondary_active = true -%}
+          {%- for item in navigation_items -%}
+            {%- assign is_active = false -%}
+            
+            {%- comment -%} Check if this item should be active {%- endcomment -%}
+            {%- if item.active.value == true -%}
+              {%- assign is_active = true -%}
+            {%- elsif item.url.value == current_url or current_url contains item.url.value -%}
+              {%- assign is_active = true -%}
+            {%- endif -%}
+            
+            <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
+              <span class="icon">
+                {%- if item.icon -%}
+                  <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
+                {%- else -%}
+                  <!-- Default icon placeholder -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
                 {%- endif -%}
-                
-                <a href="{{ item.url.value }}" class="sub-nav-item {% if is_secondary_active %}active{% endif %}">
-                  <span>{{ item.title.value }}</span>
-                </a>
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-        {%- endif -%}
+              </span>
+              <span>{{ item.name.value }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
       {%- else -%}
-        {%- comment -%} Placeholder when no navigation group is selected {%- endcomment -%}
+        {%- comment -%} Placeholder when no navigation items are selected {%- endcomment -%}
         <div class="primary-nav">
           <div class="nav-placeholder">
-            <p>Select a navigation group to display menu items</p>
+            <p>Add navigation items to display menu</p>
           </div>
         </div>
       {%- endif -%}
@@ -97,25 +73,6 @@
   display: flex;
   align-items: center;
   padding: 7px 5px;
-}
-
-.section-{{ section.id }} .secondary-nav {
-  max-height: 0;
-  padding: 0 5px;
-  display: flex;
-  justify-content: center;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  pointer-events: none;
-}
-
-.section-{{ section.id }} .main-nav:hover .secondary-nav {
-  max-height: 50px;
-  padding: 0 5px 7px;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
 }
 
 .section-{{ section.id }} .nav-item {
@@ -167,31 +124,6 @@
   filter: brightness(1.7);
 }
 
-/* Sub navigation styles */
-.section-{{ section.id }} .sub-nav-item {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 25px;
-  text-decoration: none;
-  color: #253230;
-  font-size: 12px;
-  font-weight: 400;
-  transition: background-color 0.3s ease;
-  margin: 0 2px;
-  position: relative;
-  background-color: rgb(255, 253, 245);
-}
-
-.section-{{ section.id }} .sub-nav-item:hover {
-  background-color: rgba(37, 50, 48, 0.08);
-}
-
-.section-{{ section.id }} .sub-nav-item.active {
-  background-color: rgba(37, 50, 48, 0.15);
-  font-weight: 500;
-}
-
 .section-{{ section.id }} .nav-placeholder {
   padding: 16px 24px;
   text-align: center;
@@ -213,10 +145,6 @@
     justify-content: center;
   }
   
-  .section-{{ section.id }} .secondary-nav {
-    display: none !important;
-  }
-  
   .section-{{ section.id }} .nav-item {
     padding: 9px 10px;
     font-size: 13px;
@@ -232,72 +160,23 @@
   .section-{{ section.id }} .custom-icon {
     height: 16px;
   }
-  
-  .section-{{ section.id }} .sub-nav-item {
-    padding: 4px 8px;
-    font-size: 11px;
-    white-space: nowrap;
-    margin: 0 1px;
-  }
 }
 </style>
 
 {% schema %}
 {
-  "name": "Dynamic Sub Navigation",
+  "name": "Simple Sub Navigation",
   "settings": [
     {
-      "type": "metaobject",
-      "id": "navigation_group",
-      "label": "Navigation Group",
-      "info": "Select a navigation group metaobject that contains the menu items"
-    },
-    {
-      "type": "text",
-      "id": "active_item",
-      "label": "Active Item Handle",
-      "info": "Enter the handle of the navigation item that should be highlighted as active (optional)",
-      "placeholder": "e.g., workshops, about-us"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_nav",
-      "label": "Show Secondary Navigation",
-      "default": true,
-      "info": "Display the secondary navigation items on hover"
-    },
-    {
-      "type": "header",
-      "content": "Styling Options"
-    },
-    {
-      "type": "color",
-      "id": "nav_border_color",
-      "label": "Navigation Border Color",
-      "default": "#253230"
-    },
-    {
-      "type": "color",
-      "id": "nav_text_color",
-      "label": "Navigation Text Color", 
-      "default": "#253230"
-    },
-    {
-      "type": "color",
-      "id": "nav_active_bg",
-      "label": "Active Item Background",
-      "default": "#253230"
-    },
-    {
-      "type": "color",
-      "id": "nav_active_text",
-      "label": "Active Item Text Color",
-      "default": "#ffffff"
+      "type": "metaobject_list",
+      "id": "navigation_items",
+      "label": "Navigation Items",
+      "info": "Select navigation items to display in the menu"
     }
   ],
   "presets": [
     {
-      "name": "Dynamic Sub Navigation",
+      "name": "Simple Sub Navigation",
       "category": "Navigation"
     }
   ]

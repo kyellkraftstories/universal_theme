@@ -1,6 +1,6 @@
-# Dynamic Sub-Navigation Setup Guide
+# Simple Sub-Navigation Setup Guide
 
-This guide explains how to set up the metaobjects needed for the dynamic sub-navigation system.
+This guide explains how to set up the simple navigation metaobjects for your dynamic sub-navigation.
 
 ## Step 1: Create Navigation Item Metaobject
 
@@ -13,8 +13,8 @@ In Shopify Admin → Settings → Metaobjects:
   "type": "navigation_item",
   "fields": [
     {
-      "key": "title",
-      "name": "Title",
+      "key": "name",
+      "name": "Name",
       "type": "single_line_text",
       "required": true
     },
@@ -32,89 +32,51 @@ In Shopify Admin → Settings → Metaobjects:
       "description": "Upload a square icon (44x44px recommended)"
     },
     {
-      "key": "order",
-      "name": "Display Order",
-      "type": "number_integer",
+      "key": "active",
+      "name": "Active",
+      "type": "boolean",
       "required": false,
-      "description": "Controls the order of items (lower numbers appear first)"
+      "description": "Check this to highlight this item as active"
     }
   ]
 }
 ```
 
-## Step 2: Create Navigation Group Metaobject
+## Step 2: Create Your Navigation Items
 
-### Create "Navigation Group" Definition
-```json
-{
-  "name": "Navigation Group", 
-  "type": "navigation_group",
-  "fields": [
-    {
-      "key": "name",
-      "name": "Group Name",
-      "type": "single_line_text", 
-      "required": true
-    },
-    {
-      "key": "primary_items",
-      "name": "Primary Navigation Items",
-      "type": "list.metaobject_reference",
-      "metaobject": "navigation_item",
-      "required": false
-    },
-    {
-      "key": "secondary_items", 
-      "name": "Secondary Navigation Items",
-      "type": "list.metaobject_reference",
-      "metaobject": "navigation_item", 
-      "required": false
-    },
-    {
-      "key": "description",
-      "name": "Description",
-      "type": "multi_line_text",
-      "required": false
-    }
-  ]
-}
-```
+Go to Content → Metaobjects → Navigation Items and create your menu items:
 
-## Step 3: Create Your Navigation Items
+### Example Items:
+- **Home**
+  - Name: `Home`
+  - URL: `/`
+  - Icon: Upload home icon
+  - Active: Check this on your homepage
 
-Create individual navigation items:
+- **Workshops**
+  - Name: `Workshops`
+  - URL: `/collections/workshops`
+  - Icon: Upload workshop icon
+  - Active: Check this on workshop pages
 
-### Example Primary Items:
-- **Home** (title: "Home", url: "/", icon: home-icon.png, order: 1)
-- **Workshops** (title: "Workshops", url: "/collections/workshops", icon: workshop-icon.png, order: 2)
-- **About** (title: "About", url: "/pages/about", icon: about-icon.png, order: 3)
-- **Contact** (title: "Contact", url: "/pages/contact", icon: contact-icon.png, order: 4)
+- **About**
+  - Name: `About`
+  - URL: `/pages/about`
+  - Icon: Upload about icon
+  - Active: Check this on about page
 
-### Example Secondary Items:
-- **Virtual Events** (title: "Virtual Events", url: "/collections/virtual")
-- **In-Person Classes** (title: "In-Person", url: "/collections/in-person")
-- **Corporate Events** (title: "Corporate", url: "/collections/corporate")
+- **Contact**
+  - Name: `Contact`
+  - URL: `/pages/contact`
+  - Icon: Upload contact icon
+  - Active: Check this on contact page
 
-## Step 4: Create Navigation Groups
-
-Create navigation groups and assign your items:
-
-### Main Navigation Group
-- **Group Name**: "Main Site Navigation"
-- **Primary Items**: Select your main navigation items
-- **Secondary Items**: Select your secondary navigation items
-
-### Workshop Navigation Group  
-- **Group Name**: "Workshop Navigation"
-- **Primary Items**: Workshop-specific navigation
-- **Secondary Items**: Workshop categories
-
-## Step 5: Use in Templates
+## Step 3: Use in Templates
 
 ### In your page templates:
-1. Add the "Dynamic Sub Navigation" section
-2. Select your navigation group 
-3. Set the active item handle (optional)
+1. Add the "Simple Sub Navigation" section
+2. Select your navigation items
+3. The active item will be highlighted based on the "Active" checkbox
 
 ### Example Usage:
 ```json
@@ -123,9 +85,11 @@ Create navigation groups and assign your items:
     "sub_nav": {
       "type": "Sub-nav",
       "settings": {
-        "navigation_group": "gid://shopify/Metaobject/12345678",
-        "active_item": "workshops",
-        "show_secondary_nav": true
+        "navigation_items": [
+          "gid://shopify/Metaobject/12345678",
+          "gid://shopify/Metaobject/12345679",
+          "gid://shopify/Metaobject/12345680"
+        ]
       }
     }
   }
@@ -134,19 +98,18 @@ Create navigation groups and assign your items:
 
 ## Benefits
 
-✅ **Reusable**: Same navigation can be used across multiple pages
-✅ **Dynamic**: Easy to add/remove/reorder items without code changes  
-✅ **Flexible**: Different navigation groups for different sections
-✅ **Active State**: Control which item is highlighted per page
-✅ **Icons**: Visual icons for better UX
+✅ **Super Simple**: Just 4 fields per navigation item
+✅ **Reusable**: Same navigation items across multiple pages
+✅ **Visual**: Upload custom icons for each item
+✅ **Active Control**: Check/uncheck which item is highlighted
 ✅ **Responsive**: Mobile-optimized design
+✅ **Clean**: No complex hover menus - just a simple, clean navigation bar
 
-## Active Item Examples
+## Pro Tips
 
-Set the `active_item` handle to match your navigation item handles:
-- "home" - highlights Home
-- "workshops" - highlights Workshops  
-- "about" - highlights About
-- etc.
+- **Icons**: Use 44x44px square icons for best results
+- **Active State**: Only check "Active" on one item per page
+- **URLs**: Use full URLs starting with `/` for internal links
+- **Order**: Items appear in the order you select them in the section settings
 
-The system will also auto-detect active items based on current URL matching. 
+That's it! Much simpler than before. 🎉 
