@@ -24,7 +24,8 @@
     "sub_nav_3HLcDH": {
       "type": "Sub-nav",
       "settings": {
-        "navigation_group": "classes-top-menu"
+        "navigation_group": "classes-top-menu",
+        "active_item": "virtual"
       }
     },
     "images_with_text_rFBqtK": {
