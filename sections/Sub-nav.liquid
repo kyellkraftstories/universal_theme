@@ -1,41 +1,42 @@
 {%- liquid
   assign current_url = request.path
-  assign navigation_items = section.settings.navigation_items
+  assign navigation_group = section.settings.navigation_group
 -%}
 
 <div class="nav-wrapper section-{{ section.id }}">
   <div class="nav-container">
     <nav class="main-nav">
-      {%- if navigation_items != blank -%}
+      {%- if navigation_group != blank -%}
         <div class="primary-nav">
-          {%- for item in navigation_items -%}
-            {%- assign is_active = false -%}
-            
-            {%- comment -%} Check if this item should be active {%- endcomment -%}
-            {%- if item.active.value == true -%}
-              {%- assign is_active = true -%}
-            {%- elsif item.url.value == current_url or current_url contains item.url.value -%}
-              {%- assign is_active = true -%}
-            {%- endif -%}
-            
-            <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
-              <span class="icon">
-                {%- if item.icon -%}
-                  <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
-                {%- else -%}
-                  <!-- Default icon placeholder -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
-                {%- endif -%}
-              </span>
-              <span>{{ item.name.value }}</span>
-            </a>
-          {%- endfor -%}
+          {%- assign navigation_items = navigation_group.navigation_items.value -%}
+          {%- if navigation_items != blank -%}
+            {%- for item in navigation_items -%}
+              {%- assign is_active = false -%}
+              
+              {%- comment -%} Auto-detect active item based on URL matching {%- endcomment -%}
+              {%- if item.url.value == current_url or current_url contains item.url.value -%}
+                {%- assign is_active = true -%}
+              {%- endif -%}
+              
+              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
+                <span class="icon">
+                  {%- if item.icon -%}
+                    <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
+                  {%- else -%}
+                    <!-- Default icon placeholder -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  {%- endif -%}
+                </span>
+                <span>{{ item.name.value }}</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
         </div>
       {%- else -%}
-        {%- comment -%} Placeholder when no navigation items are selected {%- endcomment -%}
+        {%- comment -%} Placeholder when no navigation group is selected {%- endcomment -%}
         <div class="primary-nav">
           <div class="nav-placeholder">
-            <p>Add navigation items to display menu</p>
+            <p>Select a navigation group to display menu</p>
           </div>
         </div>
       {%- endif -%}
@@ -165,18 +166,18 @@
 
 {% schema %}
 {
-  "name": "Simple Sub Navigation",
+  "name": "Location Sub Navigation",
   "settings": [
     {
-      "type": "metaobject_list",
-      "id": "navigation_items",
-      "label": "Navigation Items",
-      "info": "Select navigation items to display in the menu"
+      "type": "metaobject",
+      "id": "navigation_group",
+      "label": "Navigation Group",
+      "info": "Select a navigation group (e.g., 'classes top menu') that contains the menu items"
     }
   ],
   "presets": [
     {
-      "name": "Simple Sub Navigation",
+      "name": "Location Sub Navigation",
       "category": "Navigation"
     }
   ]

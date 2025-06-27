@@ -1,6 +1,6 @@
-# Simple Sub-Navigation Setup Guide
+# Location Sub-Navigation Setup Guide
 
-This guide explains how to set up the simple navigation metaobjects for your dynamic sub-navigation.
+This guide explains how to set up location-based navigation menus like "Virtual / Honolulu / New York".
 
 ## Step 1: Create Navigation Item Metaobject
 
@@ -30,86 +30,103 @@ In Shopify Admin → Settings → Metaobjects:
       "type": "file_reference",
       "required": false,
       "description": "Upload a square icon (44x44px recommended)"
-    },
-    {
-      "key": "active",
-      "name": "Active",
-      "type": "boolean",
-      "required": false,
-      "description": "Check this to highlight this item as active"
     }
   ]
 }
 ```
 
-## Step 2: Create Your Navigation Items
+## Step 2: Create Navigation Group Metaobject
 
-Go to Content → Metaobjects → Navigation Items and create your menu items:
+### Create "Navigation Group" Definition
+```json
+{
+  "name": "Navigation Group",
+  "type": "navigation_group",
+  "fields": [
+    {
+      "key": "name",
+      "name": "Menu Name",
+      "type": "single_line_text",
+      "required": true
+    },
+    {
+      "key": "navigation_items",
+      "name": "Navigation Items",
+      "type": "list.metaobject_reference",
+      "metaobject": "navigation_item",
+      "required": false
+    }
+  ]
+}
+```
 
-### Example Items:
-- **Home**
-  - Name: `Home`
-  - URL: `/`
-  - Icon: Upload home icon
-  - Active: Check this on your homepage
+## Step 3: Create Your Navigation Items
 
-- **Workshops**
-  - Name: `Workshops`
-  - URL: `/collections/workshops`
-  - Icon: Upload workshop icon
-  - Active: Check this on workshop pages
+Go to Content → Metaobjects → Navigation Items and create your location items:
 
-- **About**
-  - Name: `About`
-  - URL: `/pages/about`
-  - Icon: Upload about icon
-  - Active: Check this on about page
+### Example Location Items:
+- **Virtual**
+  - Name: `Virtual`
+  - URL: `/pages/virtual-classes` or `/collections/virtual`
+  - Icon: Upload virtual/computer icon
 
-- **Contact**
-  - Name: `Contact`
-  - URL: `/pages/contact`
-  - Icon: Upload contact icon
-  - Active: Check this on contact page
+- **Honolulu**
+  - Name: `Honolulu`
+  - URL: `/pages/honolulu-classes`
+  - Icon: Upload Hawaii/palm tree icon
 
-## Step 3: Use in Templates
+- **New York**
+  - Name: `New York`
+  - URL: `/pages/new-york-classes`
+  - Icon: Upload NYC/building icon
 
-### In your page templates:
-1. Add the "Simple Sub Navigation" section
-2. Select your navigation items
-3. The active item will be highlighted based on the "Active" checkbox
+## Step 4: Create Navigation Group
+
+Go to Content → Metaobjects → Navigation Groups:
+
+### Create "Classes Top Menu"
+- **Menu Name**: `Classes Top Menu`
+- **Navigation Items**: Select Virtual, Honolulu, New York (in that order)
+
+## Step 5: Use in Templates
+
+### Add to your Virtual, Honolulu, and New York page templates:
+1. Edit each page template (e.g., `templates/page.virtual-classes.json`)
+2. Add the "Location Sub Navigation" section
+3. Select your "Classes Top Menu" navigation group
 
 ### Example Usage:
 ```json
 {
   "sections": {
-    "sub_nav": {
+    "location_nav": {
       "type": "Sub-nav",
       "settings": {
-        "navigation_items": [
-          "gid://shopify/Metaobject/12345678",
-          "gid://shopify/Metaobject/12345679",
-          "gid://shopify/Metaobject/12345680"
-        ]
+        "navigation_group": "gid://shopify/Metaobject/12345678"
       }
     }
-  }
+  },
+  "order": ["location_nav", "...other sections..."]
 }
 ```
 
-## Benefits
+## How It Works
 
-✅ **Super Simple**: Just 4 fields per navigation item
-✅ **Reusable**: Same navigation items across multiple pages
-✅ **Visual**: Upload custom icons for each item
-✅ **Active Control**: Check/uncheck which item is highlighted
-✅ **Responsive**: Mobile-optimized design
-✅ **Clean**: No complex hover menus - just a simple, clean navigation bar
+✅ **Auto-Detection**: The current page will automatically be highlighted based on URL matching
+✅ **Same Menu Everywhere**: Use the same "Classes Top Menu" on all three pages
+✅ **Icons**: Each location gets its own custom icon
+✅ **Clean Design**: Simple horizontal navigation with active state
+
+### Example URLs and Auto-Detection:
+- If you're on `/pages/virtual-classes` → "Virtual" will be highlighted
+- If you're on `/pages/honolulu-classes` → "Honolulu" will be highlighted  
+- If you're on `/pages/new-york-classes` → "New York" will be highlighted
 
 ## Pro Tips
 
+- **URL Matching**: Make sure your page URLs contain unique identifiers (like "virtual", "honolulu", "new-york")
 - **Icons**: Use 44x44px square icons for best results
-- **Active State**: Only check "Active" on one item per page
-- **URLs**: Use full URLs starting with `/` for internal links
-- **Order**: Items appear in the order you select them in the section settings
+- **Order**: Items appear in the order you select them in the navigation group
+- **Reusable**: Create different navigation groups for different sections (e.g., "Workshop Types Menu", "Location Menu", etc.)
 
-That's it! Much simpler than before. 🎉 
+Perfect for location-based navigation! 🌴🗽💻 
