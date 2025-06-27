@@ -17,8 +17,10 @@
               {%- comment -%} Check manual active item first, then auto-detect {%- endcomment -%}
               {%- if active_item_handle != blank and item.handle == active_item_handle -%}
                 {%- assign is_active = true -%}
-              {%- elsif active_item_handle == blank and item.url.value == current_url or current_url contains item.url.value -%}
-                {%- assign is_active = true -%}
+              {%- elsif active_item_handle == blank -%}
+                {%- if item.url.value == current_url or current_url contains item.url.value -%}
+                  {%- assign is_active = true -%}
+                {%- endif -%}
               {%- endif -%}
               
               <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
@@ -99,9 +101,10 @@
 }
 
 .section-{{ section.id }} .nav-item.active {
-  background-color: #253230;
-  color: white;
+  background-color: #253230 !important;
+  color: white !important;
   border: none;
+  font-weight: 600;
 }
 
 .section-{{ section.id }} .icon {
