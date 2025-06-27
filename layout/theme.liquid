@@ -264,6 +264,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {% render 'css-variables' %}
     {{ 'bundle.js' | asset_url | preload_tag: as: 'script' }}
     {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'prefers-reduced-motion-reduce.css' | asset_url | stylesheet_tag: media: '(prefers-reduced-motion: reduce)' }}
+    {{ 'screen-and-width-768-px.css' | asset_url | stylesheet_tag: media: '(max-width: 768px)' }}
+    {{ 'screen-min-width-768-px.css' | asset_url | stylesheet_tag: media: '(min-width: 768px)' }}
+    {{ 'screen-min-width-992-px.css' | asset_url | stylesheet_tag: media: '(min-width: 992px)' }}
+    {{ 'screen-min-width-1200-px.css' | asset_url | stylesheet_tag: media: '(min-width: 1200px)' }}
+    {{ 'screen-min-width-1400-px.css' | asset_url | stylesheet_tag: media: '(min-width: 1400px)' }}
     {% render 'fonts' %}
 
     {% if template contains 'collection' %}
@@ -279,6 +285,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {% endif %}
     
     {{ content_for_header }}
+    
+    <!-- URL Structure Transformation -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Transform URLs in the address bar for display
+        const currentPath = window.location.pathname;
+        
+        // Check if we're on a collection product page that should be displayed as an event
+        const collectionMatch = currentPath.match(/^\/collections\/(virtual|hawaii|honolulu|nyc|san-francisco)\/products\/(.+)$/);
+        
+        if (collectionMatch) {
+          const [, location, productName] = collectionMatch;
+          const newDisplayURL = `/${location}/event/${productName}`;
+          
+          // Update the address bar without reloading
+          window.history.replaceState({}, '', newDisplayURL);
+          
+          // Update all internal links to use new format
+          document.querySelectorAll('a[href*="/collections/"]').forEach(link => {
+            const href = link.getAttribute('href');
+            const linkMatch = href.match(/\/collections\/(virtual|hawaii|honolulu|nyc|san-francisco)\/products\/(.+)$/);
+            if (linkMatch) {
+              const [, loc, prod] = linkMatch;
+              link.setAttribute('href', `/${loc}/event/${prod}`);
+            }
+          });
+          
+          // Set analytics metadata
+          if (typeof gtag === 'function') {
+            gtag('event', 'page_view', {
+              page_title: document.title,
+              page_location: window.location.href,
+              event_location: location,
+              page_type: 'team_event'
+            });
+          }
+        }
+        
+        // Handle clicks on transformed links
+        document.addEventListener('click', function(e) {
+          const link = e.target.closest('a[href^="/"][href*="/event/"]');
+          if (link) {
+            const href = link.getAttribute('href');
+            const eventMatch = href.match(/^\/(virtual|hawaii|honolulu|nyc|san-francisco)\/event\/(.+)$/);
+            if (eventMatch) {
+              e.preventDefault();
+              const [, location, productName] = eventMatch;
+              const actualURL = `/collections/${location}/products/${productName}`;
+              window.location.href = actualURL;
+            }
+          }
+        });
+      });
+    </script>
   </head>
   <body class='color-{{ settings.default_color_scheme }} round-level-{{ settings.round_level }} {% if settings.round_level != "0" %} round-style {% endif %}'>
 

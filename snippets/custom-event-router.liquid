@@ -1,0 +1,73 @@
+{% comment %}
+  Custom Event Router
+  Handles URLs like /virtual/event/product-name
+  
+  Usage: Include this in any page that should handle event routing
+{% endcomment %}
+
+<script>
+  (function() {
+    const path = window.location.pathname;
+    const eventMatch = path.match(/^\/(virtual|hawaii|honolulu|nyc|san-francisco)\/event\/(.+)$/);
+    
+    if (eventMatch) {
+      const [, location, productHandle] = eventMatch;
+      
+      // Fetch product data
+      fetch(`/products/${productHandle}.js`)
+        .then(response => {
+          if (!response.ok) throw new Error('Product not found');
+          return response.json();
+        })
+        .then(product => {
+          // Update page metadata
+          document.title = `${product.title} - ${location.charAt(0).toUpperCase() + location.slice(1)} Event`;
+          
+          // Update meta description
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) {
+            metaDesc.setAttribute('content', product.description.substring(0, 160));
+          }
+          
+          // Update canonical URL
+          const canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical) {
+            canonical.setAttribute('href', window.location.href);
+          }
+          
+          // Load product page content
+          return fetch(`/collections/${location}/products/${productHandle}`);
+        })
+        .then(response => response.text())
+        .then(html => {
+          // Parse and inject product content
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const productContent = doc.querySelector('main') || doc.querySelector('.main-content');
+          
+          if (productContent) {
+            const currentMain = document.querySelector('main') || document.querySelector('.main-content');
+            if (currentMain) {
+              currentMain.innerHTML = productContent.innerHTML;
+            }
+          }
+          
+          // Initialize any Shopify scripts
+          if (window.Shopify && window.Shopify.initializeProductForm) {
+            window.Shopify.initializeProductForm();
+          }
+        })
+        .catch(error => {
+          console.error('Error loading event:', error);
+          // Show error message or redirect
+          document.body.innerHTML = `
+            <div style="text-align: center; padding: 50px;">
+              <h1>Event Not Found</h1>
+              <p>The event you're looking for doesn't exist.</p>
+              <a href="/collections/${location}">Browse ${location} Events</a>
+            </div>
+          `;
+        });
+    }
+  })();
+</script> 

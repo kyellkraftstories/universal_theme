@@ -1363,7 +1363,7 @@ h3.section-title {
               <div class="sales-point-grid">
                 {% if event.sales_point_image_1.value != blank %}
                   <div class="sales-point-item">
-                    <img src="{{ event.sales_point_image_1.value | img_url: 'master' }}" 
+                    <img src="{{ event.sales_point_image_1.value | img_url: '600x400' }}" 
                          alt="{{ event.sales_point_alt_1.value | default: 'Sales point 1' }}"
                          loading="lazy">
                     {% if event.sales_point_text_1.value != blank %}
@@ -1373,7 +1373,7 @@ h3.section-title {
                 {% endif %}
                 {% if event.sales_point_image_2.value != blank %}
                   <div class="sales-point-item">
-                    <img src="{{ event.sales_point_image_2.value | img_url: 'master' }}" 
+                    <img src="{{ event.sales_point_image_2.value | img_url: '600x400' }}" 
                          alt="{{ event.sales_point_alt_2.value | default: 'Sales point 2' }}"
                          loading="lazy">
                     {% if event.sales_point_text_2.value != blank %}

@@ -208,9 +208,10 @@
   <div class="article__featured-image">
   {% if article.image %}
     <img 
-      src="{{ article.image | img_url: 'master' }}" 
+      src="{{ article.image | img_url: '1200x800' }}" 
       alt="{{ article.title | escape }}" 
       class="featured-image__img" 
+      loading="lazy"
     />
   {% else %}
     <p>No image available</p> <!-- Fallback if no image is found -->
@@ -551,7 +552,7 @@
   "@type": "Article",
   "headline": "{{ article.title | escape }}",
   "image": [
-    "{{ article.image | img_url: 'master' | prepend: shop.url }}"
+    "{{ article.image | img_url: '1200x630' | prepend: shop.url }}"
   ],
   "author": {
     "@type": "Person",
