@@ -61,13 +61,8 @@
       "type": "Sub-nav",
       "name": "Sub Nav Toggle",
       "settings": {
-        "primary_menu": "events",
-        "default_selected": "button_three",
-        "secondary_menu": "event-types",
-        "show_sub_nav": true,
-        "icon_1": "shopify://shop_images/camera.svg",
-        "icon_2": "shopify://shop_images/SF.png",
-        "icon_3": "shopify://shop_images/NYC.png"
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "new-york"
       }
     },
     "images_with_text_TYD8gp": {
