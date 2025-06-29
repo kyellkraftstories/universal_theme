@@ -289,54 +289,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- URL Structure Transformation -->
     <script>
       document.addEventListener('DOMContentLoaded', function() {
-        // Transform URLs in the address bar for display
+        // Enhanced analytics for collection product pages
         const currentPath = window.location.pathname;
         
-        // Check if we're on a collection product page that should be displayed as an event
+        // Check if we're on a collection product page for analytics
         const collectionMatch = currentPath.match(/^\/collections\/(virtual|hawaii|honolulu|nyc|san-francisco)\/products\/(.+)$/);
         
         if (collectionMatch) {
           const [, location, productName] = collectionMatch;
-          const newDisplayURL = `/${location}/event/${productName}`;
           
-          // Update the address bar without reloading
-          window.history.replaceState({}, '', newDisplayURL);
-          
-          // Update all internal links to use new format
-          document.querySelectorAll('a[href*="/collections/"]').forEach(link => {
-            const href = link.getAttribute('href');
-            const linkMatch = href.match(/\/collections\/(virtual|hawaii|honolulu|nyc|san-francisco)\/products\/(.+)$/);
-            if (linkMatch) {
-              const [, loc, prod] = linkMatch;
-              link.setAttribute('href', `/${loc}/event/${prod}`);
-            }
-          });
-          
-          // Set analytics metadata
+          // Set analytics metadata for team events
           if (typeof gtag === 'function') {
             gtag('event', 'page_view', {
               page_title: document.title,
               page_location: window.location.href,
               event_location: location,
-              page_type: 'team_event'
+              page_type: 'team_event',
+              product_handle: productName
             });
           }
         }
-        
-        // Handle clicks on transformed links
-        document.addEventListener('click', function(e) {
-          const link = e.target.closest('a[href^="/"][href*="/event/"]');
-          if (link) {
-            const href = link.getAttribute('href');
-            const eventMatch = href.match(/^\/(virtual|hawaii|honolulu|nyc|san-francisco)\/event\/(.+)$/);
-            if (eventMatch) {
-              e.preventDefault();
-              const [, location, productName] = eventMatch;
-              const actualURL = `/collections/${location}/products/${productName}`;
-              window.location.href = actualURL;
-            }
-          }
-        });
       });
     </script>
   </head>
