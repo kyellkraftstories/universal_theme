@@ -1173,6 +1173,8 @@ h3.section-title {
   margin: 0;
   flex: 0 1 auto;
   min-width: 0;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .title-with-tag-row .product-rating-summary {
@@ -1202,6 +1204,7 @@ h3.section-title {
       border-radius: 30px;
       margin-left: 0;
       margin-right: 0;
+      padding: 12px 15px;
     }
 
     .product-purchase-bar .title-with-tag {
@@ -1251,7 +1254,8 @@ h3.section-title {
     }
 
     .product-purchase-bar .product-title {
-      font-size: 1.9rem;
+      font-size: 1.7rem;
+      line-height: 1.1;
     }
   }
 
@@ -1261,12 +1265,17 @@ h3.section-title {
     }
 
     .title-with-tag-row .product-title {
-      min-width: 150px;
-      font-size: 1.6rem;
+      min-width: 120px;
+      font-size: 1.4rem;
+      line-height: 1.1;
     }
 
     .title-with-tag-row .product-rating-summary {
       margin-left: 4px;
+    }
+
+    .product-purchase-bar {
+      padding: 10px 12px;
     }
   }
 
