@@ -44,7 +44,12 @@
               
               {% if rating_count > 0 %}
                 <div class="event-rating">
-                  <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ rating_count }}" data-raters="{{ rating_reviews_count }}"></div>
+                  <div class="loox-rating" 
+                       data-id="{{ product.id }}" 
+                       data-rating="{{ rating_count }}" 
+                       data-raters="{{ rating_reviews_count }}"
+                       data-fetch="true"
+                       data-show-text="true"></div>
                 </div>
               {% endif %}
               
