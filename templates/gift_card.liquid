@@ -31,12 +31,6 @@
 
     {{ 'bundle.js' | asset_url | preload_tag: as: 'script' }}
     {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
-    {{ 'prefers-reduced-motion-reduce.css' | asset_url | stylesheet_tag: media: '(prefers-reduced-motion: reduce)' }}
-    {{ 'screen-and-width-768-px.css' | asset_url | stylesheet_tag: media: '(max-width: 768px)' }}
-    {{ 'screen-min-width-768-px.css' | asset_url | stylesheet_tag: media: '(min-width: 768px)' }}
-    {{ 'screen-min-width-992-px.css' | asset_url | stylesheet_tag: media: '(min-width: 992px)' }}
-    {{ 'screen-min-width-1200-px.css' | asset_url | stylesheet_tag: media: '(min-width: 1200px)' }}
-    {{ 'screen-min-width-1400-px.css' | asset_url | stylesheet_tag: media: '(min-width: 1400px)' }}
 
     {{ content_for_header }}
   </head>
