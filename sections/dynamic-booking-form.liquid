@@ -1027,6 +1027,7 @@ h3.section-title {
   padding: 15px 25px;
   background-color: transparent;
   border-radius: 120px;
+  border: 1px solid #f0f0f0;
   margin-bottom: 10px;
   width: auto;
   grid-column: 1 / -1; /* Span across all columns */
@@ -1298,29 +1299,8 @@ h3.section-title {
     <!-- Product Purchase Bar (Spans across both columns) -->
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
-                <div class="product-header-container" style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; margin-bottom: 20px;">
-          <div class="title-with-tag">
-            <h1 class="product-title">{{ product.title }}</h1>
-            {%- if event and event.event_type.value != blank -%}
-              {%- liquid
-                assign event_type_val = event.event_type.value | downcase
-                assign bg_color = '#4caf50'
-                if event_type_val contains 'virtual'
-                  assign bg_color = '#4caf50'
-                elsif event_type_val contains 'new york'
-                  assign bg_color = '#f44336'
-                elsif event_type_val contains 'honolulu'
-                  assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
-                elsif event_type_val contains 'san francisco'
-                  assign bg_color = '#FFA500'
-                endif
-              -%}
-              <div class="event-type" style="background: {{ bg_color }}; margin-top: 12px;">
-                {%- render 'event-icons', event_type: event.event_type.value -%}
-                <span>{{ event.event_type.value }}</span>
-              </div>
-            {%- endif -%}
-          </div>
+        <div class="title-with-tag">
+          <h1 class="product-title">{{ product.title }}</h1>
           
           <!-- Review Stars and Rating Under Title -->
           {% comment %} Use Loox metafields for rating data {% endcomment %}
@@ -1339,39 +1319,35 @@ h3.section-title {
             {%- assign rating_value = 4.8 -%}
           {%- endif -%}
           
-          <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; margin-top: 16px; display: flex; align-items: center; gap: 8px; justify-content: flex-start;">
-            <div class="rating-stars" style="display: flex; align-items: center;">
-              {%- assign full_stars = rating_value | floor -%}
-              {%- assign has_half_star = rating_value | minus: full_stars | times: 10 | round -%}
-              
-              {%- assign next_star = full_stars | plus: 1 -%}
-              {%- for i in (1..5) -%}
-                {%- if i <= full_stars -%}
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
-                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
-                  </svg>
-                {%- elsif i == next_star and has_half_star >= 5 -%}
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1">
-                    <defs>
-                      <linearGradient id="half-star">
-                        <stop offset="50%" stop-color="#FFD700"/>
-                        <stop offset="50%" stop-color="transparent"/>
-                      </linearGradient>
-                    </defs>
-                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="url(#half-star)"></polygon>
-                  </svg>
-                {%- else -%}
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DDD" stroke-width="1">
-                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
-                  </svg>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-            <span style="color: #666; font-size: 14px; font-weight: 500;">{{ rating_value }} ({{ rating_count }} reviews)</span>
+                    <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; margin-top: 12px; display: flex; align-items: center; gap: 6px; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+            </svg>
+            <span style="color: #666; font-size: 14px; font-weight: 500;">{{ rating_value }} ({{ rating_count }})</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" style="margin-left: 4px;">
               <path d="m6 9 6 6 6-6"/>
             </svg>
           </div>
+          
+          {%- if event and event.event_type.value != blank -%}
+            {%- liquid
+              assign event_type_val = event.event_type.value | downcase
+              assign bg_color = '#4caf50'
+              if event_type_val contains 'virtual'
+                assign bg_color = '#4caf50'
+              elsif event_type_val contains 'new york'
+                assign bg_color = '#f44336'
+              elsif event_type_val contains 'honolulu'
+                assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
+              elsif event_type_val contains 'san francisco'
+                assign bg_color = '#FFA500'
+              endif
+            -%}
+            <div class="event-type" style="background: {{ bg_color }}; margin-top: 12px;">
+              {%- render 'event-icons', event_type: event.event_type.value -%}
+              <span>{{ event.event_type.value }}</span>
+            </div>
+          {%- endif -%}
         </div>
           {% endif %}
       {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
