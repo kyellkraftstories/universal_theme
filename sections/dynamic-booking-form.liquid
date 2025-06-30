@@ -1483,18 +1483,14 @@ h3.section-title {
         {% assign event_title = event.title.value | default: '' | downcase %}
         {% assign event_description = event.description.value | default: '' | downcase %}
         
-        {% assign is_nyc_in_person = false %}
+        {% assign is_nyc_event = false %}
         
-        {% comment %} Only show for in-person events that are in NYC {% endcomment %}
-        {% if event_type == 'in-person' %}
-          {% if event_location contains 'new york' or event_location contains 'nyc' or event_location contains 'manhattan' or 
-               event_address contains 'new york' or event_address contains 'nyc' or event_address contains 'ny' or
-               page_handle contains 'nyc' or product_title contains 'nyc' or event_title contains 'nyc' or event_description contains 'nyc' %}
-            {% assign is_nyc_in_person = true %}
-          {% endif %}
+        {% comment %} Only show for New York events {% endcomment %}
+        {% if event_type == 'new york' %}
+          {% assign is_nyc_event = true %}
         {% endif %}
         
-        {% if is_nyc_in_person %}
+        {% if is_nyc_event %}
                       <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px;">
             <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 20px; text-align: center;">
               What Our NYC Workshop Guests Say
