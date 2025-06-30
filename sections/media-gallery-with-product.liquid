@@ -88,33 +88,41 @@
   
   <!-- Gallery Section -->
   <div class="gallery-section">
-    <button class="gallery-nav prev {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
-    <div class="media-gallery-container">
-      {% if product %}
-        {% for media in product.media %}
-          <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}">
-            <a 
-              href="#modal" 
-              class="media-gallery-open-modal" 
-              data-image-url="{{ media | img_url: '1024x' }}"
-              data-caption="{{ media.alt | escape }}">
-              <img 
-                src="{{ media | img_url: '800x' }}" 
-                alt="{{ media.alt | escape }}"
-                loading="lazy">
-            </a>
+    <!-- Desktop: Arrows on the sides -->
+    <div class="desktop-gallery-wrapper">
+      <button class="gallery-nav prev desktop-nav {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
+      <div class="media-gallery-container">
+        {% if product %}
+          {% for media in product.media %}
+            <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}">
+              <a 
+                href="#modal" 
+                class="media-gallery-open-modal" 
+                data-image-url="{{ media | img_url: '1024x' }}"
+                data-caption="{{ media.alt | escape }}">
+                <img 
+                  src="{{ media | img_url: '800x' }}" 
+                  alt="{{ media.alt | escape }}"
+                  loading="lazy">
+              </a>
+            </div>
+          {% endfor %}
+        {% else %}
+          <!-- Fallback for when no product is selected -->
+          <div class="media-gallery-image-block featured-image">
+            <div class="no-product-selected">
+              <p>Please select a product in the theme editor</p>
+            </div>
           </div>
-        {% endfor %}
-      {% else %}
-        <!-- Fallback for when no product is selected -->
-        <div class="media-gallery-image-block featured-image">
-          <div class="no-product-selected">
-            <p>Please select a product in the theme editor</p>
-          </div>
-        </div>
-      {% endif %}
+        {% endif %}
+      </div>
+      <button class="gallery-nav next desktop-nav {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
     </div>
-    <button class="gallery-nav next {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
+    
+    <!-- Mobile: Arrows positioned absolutely -->
+    <button class="gallery-nav prev mobile-nav {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
+    <button class="gallery-nav next mobile-nav {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
+    
     <div class="desktop-pagination-controls {% if product.media.size <= 5 %}hidden{% endif %}">
       <button class="desktop-page-btn prev-page" aria-label="Previous page">&lt;</button>
       <div class="pagination-dots">
@@ -429,6 +437,14 @@
     position: relative;
   }
 
+  /* Desktop Gallery Wrapper - Arrows on sides */
+  .desktop-gallery-wrapper {
+    display: none; /* Hidden on mobile */
+    align-items: center;
+    width: 100%;
+    gap: 30px; /* Space between arrows and gallery */
+  }
+
   /* Overlay Product Info */
   .product-overlay {
     position: absolute;
@@ -473,34 +489,47 @@
 
   /* Gallery Navigation */
   .gallery-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
     color: white;
     border: none;
-    padding: 10px 15px;
-    font-size: 24px;
+    padding: 15px;
+    font-size: 20px;
     cursor: pointer;
     z-index: 888;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .gallery-nav.prev {
-    left: 10px;
-  }
-
-  .gallery-nav.next {
-    right: 10px;
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Prevent arrows from shrinking */
   }
 
   .gallery-nav:hover {
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+  }
+
+  /* Desktop Navigation - Positioned on sides */
+  .gallery-nav.desktop-nav {
+    position: static; /* Remove absolute positioning */
+  }
+
+  /* Mobile Navigation - Positioned absolutely for mobile */
+  .gallery-nav.mobile-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none; /* Hidden on desktop */
+  }
+
+  .gallery-nav.mobile-nav.prev {
+    left: 10px;
+  }
+
+  .gallery-nav.mobile-nav.next {
+    right: 10px;
   }
 
   /* Hide navigation when 5 or fewer images */
@@ -572,6 +601,18 @@
   /* Mobile layout (default) */
   @media (max-width: 767px) {
 
+    .desktop-gallery-wrapper {
+      display: none; /* Hide desktop wrapper on mobile */
+    }
+
+    .gallery-nav.desktop-nav {
+      display: none; /* Hide desktop arrows on mobile */
+    }
+
+    .gallery-nav.mobile-nav {
+      display: flex; /* Show mobile arrows */
+    }
+
     .media-gallery-container {
       display: flex;
       overflow-x: auto;
@@ -640,24 +681,34 @@
     .gallery-section {
       flex-direction: column;
     }
+
+    .desktop-gallery-wrapper {
+      display: flex; /* Show on desktop */
+    }
+
+    .gallery-nav.mobile-nav {
+      display: none; /* Hide mobile arrows on desktop */
+    }
+
+    .gallery-nav.desktop-nav {
+      display: flex; /* Show desktop arrows */
+    }
     
     .media-gallery-container {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: auto auto;
+      grid-template-rows: repeat(2, minmax(200px, 1fr));
       grid-gap: 15px;
-      height: auto;
-      max-height: 950px;
+      height: 450px; /* Fixed height for consistency */
       overflow: hidden;
       white-space: normal;
     }
 
     .media-gallery-image-block {
       position: relative;
-      height: auto;
+      height: 100%;
       max-height: 100%;
       margin-right: 0;
-      aspect-ratio: 3/2.5;
       display: none;
     }
 
@@ -672,10 +723,6 @@
     .featured-image {
       grid-column: 1 / 3;
       grid-row: 1 / 3;
-    }
-
-    .gallery-nav {
-      display: none;
     }
     
     .desktop-pagination-controls {
@@ -770,10 +817,6 @@
   @media (max-width: 768px) {
     .media-gallery-container {
       padding: 0;
-    }
-
-    .gallery-nav {
-      display: none;
     }
   }
 

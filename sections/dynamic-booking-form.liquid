@@ -1472,6 +1472,34 @@ h3.section-title {
             </div>
           </div>
         {% endif %}
+
+        <!-- Google Reviews Widget for NYC Listings -->
+        {% comment %} Check if this is an NYC listing {% endcomment %}
+        {% assign page_handle = page.handle | default: '' %}
+        {% assign product_title = product.title | default: '' %}
+        {% assign event_title = event.title.value | default: '' %}
+        
+        {% if page_handle contains 'nyc' or product_title contains 'NYC' or event_title contains 'NYC' %}
+          <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px; background-color: #f9f9f9; border-radius: 12px;">
+            <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 20px; text-align: center;">What Our NYC Workshop Guests Say</h3>
+            
+            <script 
+              type="text/javascript" 
+              src="https://cdn.grw.reputon.com/assets/widget.js?shop=611249-3.myshopify.com" 
+              defer>
+            </script>
+            
+            <div class="reputon-google-reviews-widget"
+                 data-content-index="1"
+                 data-theme="light"
+                 data-type="masonry"
+                 data-review-photos-type="small"
+                 data-show-rating="true"
+                 data-write-review="true">
+            </div>
+          </div>
+        {% endif %}
+
       {% else %}
         <div class="event-not-found">
           <h2>Event not found</h2>
