@@ -1536,7 +1536,8 @@ h3.section-title {
         
         <!-- UTM tracking for Cowlendar iframe -->
         <script>
-          document.addEventListener('DOMContentLoaded', function() {
+          // Defer this to avoid interfering with Cowlendar initialization
+          setTimeout(function() {
             // Look for Cowlendar iframes in the custom booking container
             const cowlendarIframes = document.querySelectorAll('.custom-booking-container iframe[src*="cowlendar"]');
             
@@ -1675,7 +1676,7 @@ h3.section-title {
                 });
               });
             }
-          });
+          }, 2000); // Wait 2 seconds to avoid interfering with Cowlendar
         </script>
           </div>
         {% endif %}
@@ -1889,7 +1890,8 @@ emailjs.init("kvhxqkHwqm4T1227c");
 // Dynamic booking form JavaScript
 let basePrice = {{ price_per_person | default: 99 }};
 
-document.addEventListener("DOMContentLoaded", function() {
+// Use a single consolidated initialization to avoid Cowlendar conflicts
+function initializeDynamicBookingForm() {
   // Prevent multiple initialization
   if (window.dynamicBookingFormInitialized) {
     console.log('📅 Dynamic booking form already initialized, skipping duplicate initialization');
@@ -1909,21 +1911,28 @@ document.addEventListener("DOMContentLoaded", function() {
     calculatePrivateTotal();
   }
 
-  // Read more button text toggle
+  // Read more button text toggle - simplified without MutationObserver
   const bioContainer = document.querySelector('.host-bio-container');
   const readMoreBtn = document.querySelector('.read-more-btn');
   if (bioContainer && readMoreBtn) {
-    const observer = new MutationObserver(mutations => {
-      mutations.forEach(mutation => {
-        if (mutation.type === 'attributes' && mutation.attributeName === 'data-expanded') {
-          const isExpanded = bioContainer.getAttribute('data-expanded') === 'true';
-          readMoreBtn.textContent = isExpanded ? 'Read less' : 'Read more';
-        }
-      });
+    // Use direct click handler instead of MutationObserver to reduce DOM watching
+    readMoreBtn.addEventListener('click', function() {
+      const isExpanded = bioContainer.getAttribute('data-expanded') === 'true';
+      const newState = isExpanded ? 'false' : 'true';
+      bioContainer.setAttribute('data-expanded', newState);
+      this.textContent = newState === 'true' ? 'Read less' : 'Read more';
     });
-    observer.observe(bioContainer, { attributes: true });
   }
-});
+}
+
+// Use requestAnimationFrame to ensure DOM is ready but avoid conflicts
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() {
+    requestAnimationFrame(initializeDynamicBookingForm);
+  });
+} else {
+  requestAnimationFrame(initializeDynamicBookingForm);
+}
 
 function initializePrivateCalendar() {
   // Check if required elements exist

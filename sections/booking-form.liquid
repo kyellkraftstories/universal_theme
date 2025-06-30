@@ -1583,7 +1583,8 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
       
       <!-- UTM tracking for Cowlendar iframe -->
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        // Defer this to avoid interfering with Cowlendar initialization
+        setTimeout(function() {
           // Look for Cowlendar iframes in the custom booking container
           const cowlendarIframes = document.querySelectorAll('.custom-booking-container iframe[src*="cowlendar"]');
           
@@ -1713,7 +1714,7 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
               });
             });
           }
-        });
+        }, 2000); // Wait 2 seconds to avoid interfering with Cowlendar
       </script>
     </div>
     {% endif %}
@@ -1870,7 +1871,8 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
   // Initialize EmailJS
   emailjs.init("kvhxqkHwqm4T1227c");
   
-  document.addEventListener("DOMContentLoaded", function() {
+  // Use a single consolidated initialization to avoid Cowlendar conflicts
+  function initializeBookingForm() {
     // Prevent multiple initialization
     if (window.bookingFormInitialized) {
       console.log('📅 Booking form already initialized, skipping duplicate initialization');
@@ -1889,7 +1891,16 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
       participantCountElement.value = 10;
       calculatePrivateTotal();
     }
-  });
+  }
+
+  // Use requestAnimationFrame to ensure DOM is ready but avoid conflicts
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      requestAnimationFrame(initializeBookingForm);
+    });
+  } else {
+    requestAnimationFrame(initializeBookingForm);
+  }
   
   function initializePrivateCalendar() {
     // Check if required elements exist
