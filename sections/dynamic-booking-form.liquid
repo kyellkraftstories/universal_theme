@@ -1475,11 +1475,29 @@ h3.section-title {
 
         <!-- Google Reviews Widget for NYC Listings -->
         {% comment %} Check if this is an NYC listing {% endcomment %}
-        {% assign page_handle = page.handle | default: '' %}
-        {% assign product_title = product.title | default: '' %}
-        {% assign event_title = event.title.value | default: '' %}
+        {% assign page_handle = page.handle | default: '' | downcase %}
+        {% assign product_title = product.title | default: '' | downcase %}
+        {% assign event_title = event.title.value | default: '' | downcase %}
+        {% assign event_location = event.location.value | default: '' | downcase %}
+        {% assign event_description = event.description.value | default: '' | downcase %}
         
-        {% if page_handle contains 'nyc' or product_title contains 'NYC' or event_title contains 'NYC' %}
+        {% comment %} Debug info - remove after testing {% endcomment %}
+        <div style="background: yellow; padding: 10px; margin: 10px 0; font-size: 12px;">
+          DEBUG INFO:<br>
+          Page Handle: {{ page_handle }}<br>
+          Product Title: {{ product_title }}<br>
+          Event Title: {{ event_title }}<br>
+          Event Location: {{ event_location }}<br>
+          Event Description first 100 chars: {{ event_description | truncate: 100 }}<br>
+          Is NYC Listing: {{ is_nyc_listing }}<br>
+        </div>
+        
+        {% assign is_nyc_listing = false %}
+        {% if page_handle contains 'nyc' or product_title contains 'nyc' or event_title contains 'nyc' or event_location contains 'nyc' or event_description contains 'nyc' %}
+          {% assign is_nyc_listing = true %}
+        {% endif %}
+        
+        {% if is_nyc_listing %}
           <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px; background-color: #f9f9f9; border-radius: 12px;">
             <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 20px; text-align: center;">What Our NYC Workshop Guests Say</h3>
             
