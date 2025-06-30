@@ -1074,7 +1074,6 @@ h3.section-title {
 .product-purchase-bar .product-form {
   display: flex;
   align-items: center;
-  gap: 15px;
   flex-direction: row;
   width: 100%;
 }
@@ -1132,6 +1131,7 @@ h3.section-title {
   border: none;
   background-color: #fcc12b;
   color: #212529;
+  width: max-content;
 }
 
 .product-purchase-bar .add-to-cart-btn:hover {
@@ -1186,7 +1186,6 @@ h3.section-title {
 
 .title-rating-row .product-title {
   margin: 0;
-  flex: 1;
   min-width: 0;
   word-break: break-word;
   hyphens: auto;
@@ -1214,7 +1213,7 @@ h3.section-title {
     .product-purchase-bar {
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
+      gap: 18px;
       border-radius: 30px;
       margin-left: 0;
       margin-right: 0;
@@ -1232,29 +1231,24 @@ h3.section-title {
       font-size: 2.3rem;
     }
     
-    .product-purchase-bar .product-form {
-      justify-content: space-between;
-      flex-direction: row;
-      align-items: center;
-      gap: 12px;
-    }
 
     .product-purchase-bar .quantity-selector {
       flex: 0 0 auto;
     }
 
     .product-purchase-bar .add-to-cart-btn {
-      flex: 1;
       min-width: 0;
+      width: 100%;
+        margin-left: 20px;
     }
 
     .title-with-tag-column {
-      gap: 8px;
+      gap: 12px;
     }
 
     .title-rating-row {
       gap: 10px;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .title-rating-row .product-rating-summary {
@@ -1277,8 +1271,9 @@ h3.section-title {
     }
 
     .product-purchase-bar .product-title {
-      font-size: 1.7rem;
-      line-height: 1.1;
+      font-size: 2.2rem !important;
+      line-height: 1.4;
+      text-align:left;
     }
   }
 
