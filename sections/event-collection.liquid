@@ -24,10 +24,9 @@
               </div>
             </div>
             <div class="workshop-content">
-              {% assign categories = product.metafields.custom.event.value.category.value %}
-              {% if categories != blank %}
+              {% if event_obj != blank and event_obj.category != blank %}
                 <p class="workshop-category">
-                  {% for cat in categories %}
+                  {% for cat in event_obj.category %}
                     {{ cat.name }}{% unless forloop.last %} • {% endunless %}
                   {% endfor %}
                 </p>
@@ -38,19 +37,22 @@
               <h3 class="event-title">{{ product.title }}</h3>
               
               <!-- Short Description (for collection display) -->
-              {% assign short_desc = product.metafields.custom.event.value.short_description %}
-              {% assign has_event = product.metafields.custom.event %}
-              <!-- DEBUG START -->
-              <!-- Product: {{ product.title }} -->
-              <!-- Custom Metafields: {{ product.metafields.custom }} -->
-              <!-- Event Metafield: {{ product.metafields.custom.event }} -->
-              <!-- Event Value: {{ product.metafields.custom.event.value }} -->
-              <!-- Short Desc Path 1: {{ product.metafields.custom.event.value.short_description }} -->
-              <!-- Short Desc Path 2: {{ product.metafields.custom.short_description }} -->
-              <!-- Regular Description: {{ product.description | strip_html | truncatewords: 5 }} -->
-              <!-- DEBUG END -->
+              {% assign event_handle = product.metafields.custom.event_handle %}
+              {% if event_handle != blank %}
+                {% assign event_obj = shop.metaobjects.event[event_handle] %}
+                {% assign short_desc = event_obj.short_description %}
+                {% assign event_description = event_obj.event_description %}
+              {% else %}
+                {% assign short_desc = blank %}
+                {% assign event_description = blank %}
+              {% endif %}
+              
+              <!-- DEBUG: Event Handle: {{ event_handle }}, Event Obj: {{ event_obj }}, Short Desc: {{ short_desc }}, Event Desc: {{ event_description }} -->
+              
               {% if section.settings.use_short_description and short_desc != blank %}
                 <p class="workshop-description">{{ short_desc }}</p>
+              {% elsif event_description != blank %}
+                <p class="workshop-description">{{ event_description | strip_html | truncatewords: 20 }}</p>
               {% elsif product.description != blank %}
                 <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
               {% else %}
