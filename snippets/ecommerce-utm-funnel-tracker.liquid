@@ -227,6 +227,37 @@ document.addEventListener('DOMContentLoaded', function() {
         ...utmParams
       });
       
+      // Track Pinterest add to cart conversion
+      if (typeof window.trackPinterestConversion === 'function') {
+        window.trackPinterestConversion({
+          type: 'add_to_cart',
+          value: {{ product.price | money_without_currency | json }} * quantity,
+          product_id: {{ product.id | json }},
+          product_name: {{ product.title | json }},
+          quantity: parseInt(quantity)
+        });
+      }
+      
+      // Track Pinterest visitor add to cart behavior
+      const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+      if (pinterestData) {
+        gtag('event', 'pinterest_add_to_cart', {
+          event_category: 'pinterest_visitors',
+          event_type: 'add_to_cart',
+          product_id: {{ product.id | json }},
+          product_name: {{ product.title | json }},
+          product_price: {{ product.price | money_without_currency | json }},
+          quantity: parseInt(quantity),
+          cart_value: {{ product.price | money_without_currency | json }} * quantity,
+          pinterest_content_type: pinterestData.pinterest_content_type,
+          pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+          time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+          ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+        });
+        
+        console.log('📌 Pinterest add to cart tracked:', {{ product.title | json }});
+      }
+      
       console.log('AJAX Add to cart event sent to GA4');
     }
   }
@@ -254,6 +285,42 @@ document.addEventListener('DOMContentLoaded', function() {
         ],
         ...utmParams
       });
+      
+      // Track Pinterest cart view conversion
+      if (typeof window.trackPinterestConversion === 'function') {
+        window.trackPinterestConversion({
+          type: 'view_cart',
+          value: {{ cart.total_price | money_without_currency | json }},
+          cart_items_count: {{ cart.item_count | json }},
+          cart_items: [
+            {% for item in cart.items %}
+            {
+              product_id: {{ item.product_id | json }},
+              product_name: {{ item.product.title | json }},
+              quantity: {{ item.quantity | json }},
+              price: {{ item.price | money_without_currency | json }}
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        });
+      }
+      
+      // Track Pinterest visitor cart behavior
+      const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+      if (pinterestData) {
+        gtag('event', 'pinterest_cart_view', {
+          event_category: 'pinterest_visitors',
+          event_type: 'view_cart',
+          cart_value: {{ cart.total_price | money_without_currency | json }},
+          cart_items_count: {{ cart.item_count | json }},
+          pinterest_content_type: pinterestData.pinterest_content_type,
+          pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+          time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+          ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+        });
+        
+        console.log('📌 Pinterest cart view tracked');
+      }
     }
     
     // Track checkout button clicks
@@ -281,6 +348,33 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
             ...utmParams
           });
+          
+          // Track Pinterest begin checkout conversion
+          if (typeof window.trackPinterestConversion === 'function') {
+            window.trackPinterestConversion({
+              type: 'begin_checkout',
+              value: {{ cart.total_price | money_without_currency | json }},
+              cart_items_count: {{ cart.item_count | json }},
+              checkout_step: 'initiated'
+            });
+          }
+          
+          // Track Pinterest visitor checkout behavior
+          const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+          if (pinterestData) {
+            gtag('event', 'pinterest_begin_checkout', {
+              event_category: 'pinterest_visitors',
+              event_type: 'begin_checkout',
+              cart_value: {{ cart.total_price | money_without_currency | json }},
+              cart_items_count: {{ cart.item_count | json }},
+              pinterest_content_type: pinterestData.pinterest_content_type,
+              pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+              time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+              ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+            });
+            
+            console.log('📌 Pinterest begin checkout tracked');
+          }
           
           console.log('Begin checkout event sent to GA4');
         }
@@ -334,6 +428,35 @@ document.addEventListener('DOMContentLoaded', function() {
           ...utmParams
         });
         
+        // Track Pinterest collection view conversion
+        if (typeof window.trackPinterestConversion === 'function') {
+          window.trackPinterestConversion({
+            type: 'collection_view',
+            value: 0, // No direct value for browsing
+            collection_id: {{ collection.id | json }},
+            collection_name: {{ collection.title | json }},
+            products_count: {{ collection.products.size | json }}
+          });
+        }
+        
+        // Track Pinterest visitor collection behavior
+        const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+        if (pinterestData) {
+          gtag('event', 'pinterest_collection_view', {
+            event_category: 'pinterest_visitors',
+            event_type: 'collection_view',
+            collection_id: {{ collection.id | json }},
+            collection_name: {{ collection.title | json }},
+            products_count: {{ collection.products.size | json }},
+            pinterest_content_type: pinterestData.pinterest_content_type,
+            pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+            time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+            ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+          });
+          
+          console.log('📌 Pinterest collection view tracked:', {{ collection.title | json }});
+        }
+        
         console.log('GA4 view_item_list event sent for:', {{ collection.title | json }});
       }
     }
@@ -364,6 +487,44 @@ document.addEventListener('DOMContentLoaded', function() {
         ],
         ...utmParams
       });
+      
+      // Track Pinterest purchase conversion
+      if (typeof window.trackPinterestConversion === 'function') {
+        window.trackPinterestConversion({
+          type: 'purchase',
+          value: {{ order.total_price | money_without_currency | json }},
+          transaction_id: {{ order.order_number | json }},
+          items_count: {{ order.line_items.size | json }},
+          order_items: [
+            {% for line_item in order.line_items %}
+            {
+              product_id: {{ line_item.product_id | json }},
+              product_name: {{ line_item.title | json }},
+              quantity: {{ line_item.quantity | json }},
+              price: {{ line_item.price | money_without_currency | json }}
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        });
+      }
+      
+      // Track Pinterest visitor purchase behavior
+      const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+      if (pinterestData) {
+        gtag('event', 'pinterest_purchase', {
+          event_category: 'pinterest_visitors',
+          event_type: 'purchase',
+          transaction_id: {{ order.order_number | json }},
+          purchase_value: {{ order.total_price | money_without_currency | json }},
+          items_count: {{ order.line_items.size | json }},
+          pinterest_content_type: pinterestData.pinterest_content_type,
+          pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+          time_to_purchase: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+          ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+        });
+        
+        console.log('📌 Pinterest purchase tracked:', {{ order.order_number | json }});
+      }
     }
   {% endif %}
 

@@ -123,10 +123,147 @@
     
     return params;
   }
+
+  // Pinterest-specific tracking functions
+  function detectPinterestReferrer() {
+    const referrer = document.referrer.toLowerCase();
+    const pinterestDomains = [
+      'pinterest.com',
+      'pinterest.co.uk', 
+      'pinterest.ca',
+      'pinterest.fr',
+      'pinterest.de',
+      'pinterest.es',
+      'pinterest.it',
+      'pinterest.com.au',
+      'pinterest.jp',
+      'pinterest.com.mx',
+      'pin.it'
+    ];
+    
+    return pinterestDomains.some(domain => referrer.includes(domain));
+  }
+  
+  function getPinterestTrafficData() {
+    if (!detectPinterestReferrer()) return null;
+    
+    const referrer = document.referrer;
+    const url = new URL(window.location.href);
+    
+    // Extract Pinterest-specific information
+    const pinterestData = {
+      referrer_platform: 'pinterest',
+      referrer_url: referrer,
+      landing_page: window.location.pathname,
+      landing_timestamp: new Date().toISOString()
+    };
+    
+    // Detect Pinterest campaign type based on URL structure
+    if (referrer.includes('/pin/')) {
+      pinterestData.pinterest_content_type = 'pin';
+      // Extract pin ID if possible
+      const pinMatch = referrer.match(/\/pin\/(\d+)/);
+      if (pinMatch) {
+        pinterestData.pinterest_pin_id = pinMatch[1];
+      }
+    } else if (referrer.includes('/board/')) {
+      pinterestData.pinterest_content_type = 'board';
+    } else if (referrer.includes('/search/')) {
+      pinterestData.pinterest_content_type = 'search';
+    } else {
+      pinterestData.pinterest_content_type = 'other';
+    }
+    
+    // Check if this looks like a Pinterest ad click
+    if (url.searchParams.has('utm_source') && 
+        url.searchParams.get('utm_source').toLowerCase().includes('pinterest')) {
+      pinterestData.pinterest_campaign_type = 'paid';
+    } else {
+      pinterestData.pinterest_campaign_type = 'organic';
+    }
+    
+    return pinterestData;
+  }
+  
+  function trackPinterestEngagement() {
+    const pinterestData = getPinterestTrafficData();
+    if (!pinterestData) return false;
+    
+    // Store Pinterest session data
+    sessionStorage.setItem('pinterest_referral_data', JSON.stringify(pinterestData));
+    
+    // Set GA4 user properties for Pinterest visitors
+    if (typeof gtag === 'function') {
+      gtag('set', 'user_properties', {
+        traffic_source_platform: 'pinterest',
+        first_pinterest_visit: new Date().toISOString().split('T')[0], // YYYY-MM-DD format
+        pinterest_campaign_type: pinterestData.pinterest_campaign_type
+      });
+    }
+    
+    // Send Pinterest-specific page view event
+    const eventData = {
+      event_category: 'social_traffic',
+      event_type: 'pinterest_landing',
+      referrer_platform: 'pinterest',
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      landing_page: pinterestData.landing_page
+    };
+    
+    // Add pin ID if available
+    if (pinterestData.pinterest_pin_id) {
+      eventData.pinterest_pin_id = pinterestData.pinterest_pin_id;
+    }
+    
+    // Send the event
+    if (typeof window.sendEventWithUtm === 'function') {
+      window.sendEventWithUtm('pinterest_traffic', eventData);
+    } else if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_traffic', eventData);
+    }
+    
+    console.log('📌 Pinterest referral tracked:', pinterestData);
+    return true;
+  }
+  
+  function trackPinterestConversion(conversionData = {}) {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return false;
+    
+    const conversionEvent = {
+      event_category: 'conversions',
+      event_type: 'pinterest_conversion',
+      referrer_platform: 'pinterest',
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      conversion_type: conversionData.type || 'unknown',
+      conversion_value: conversionData.value || 0,
+      time_to_conversion: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000) // seconds
+    };
+    
+    // Add pin ID if available
+    if (pinterestData.pinterest_pin_id) {
+      conversionEvent.pinterest_pin_id = pinterestData.pinterest_pin_id;
+    }
+    
+    // Send conversion event
+    if (typeof window.sendEventWithUtm === 'function') {
+      window.sendEventWithUtm('pinterest_conversion', conversionEvent);
+    } else if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_conversion', conversionEvent);
+    }
+    
+    console.log('📌 Pinterest conversion tracked:', conversionEvent);
+    return true;
+  }
   
   // Store UTM parameters in session storage for cross-page tracking
   function storeUtmParams() {
     const utmParams = extractUtmParams();
+    
+    // Check for Pinterest traffic first
+    trackPinterestEngagement();
     
     // Only store if we have UTM parameters
     if (Object.keys(utmParams).length > 0) {
@@ -464,6 +601,91 @@
     });
   };
   
+  // Expose Pinterest tracking function globally
+  window.trackPinterestConversion = trackPinterestConversion;
+  
+  // Add Pinterest visitor page engagement tracking
+  window.trackPinterestPageEngagement = function() {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return false;
+    
+    const pageData = {
+      event_category: 'pinterest_visitors',
+      event_type: 'page_engagement',
+      page_url: window.location.href,
+      page_title: document.title,
+      page_type: getPageMetaData().pageType,
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+      ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+    };
+    
+    if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_page_engagement', pageData);
+    }
+    
+    console.log('📌 Pinterest page engagement tracked:', window.location.pathname);
+    return true;
+  };
+  
+  // Track Pinterest visitor session behavior on page load
+  function trackPinterestSessionBehavior() {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return;
+    
+    // Track scroll behavior
+    let maxScroll = 0;
+    let scrollEvents = 0;
+    
+    function trackScroll() {
+      const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+      if (scrollPercent > maxScroll) {
+        maxScroll = scrollPercent;
+        scrollEvents++;
+      }
+    }
+    
+    window.addEventListener('scroll', trackScroll);
+    
+    // Track link clicks
+    let internalLinksClicked = 0;
+    let externalLinksClicked = 0;
+    
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a');
+      if (link && link.href) {
+        if (link.hostname === window.location.hostname) {
+          internalLinksClicked++;
+        } else {
+          externalLinksClicked++;
+        }
+      }
+    });
+    
+    // Send session summary when leaving page
+    window.addEventListener('beforeunload', function() {
+      const sessionDuration = Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000);
+      
+      if (sessionDuration > 10) { // Only track sessions longer than 10 seconds
+        if (typeof gtag === 'function') {
+          gtag('event', 'pinterest_session_summary', {
+            event_category: 'pinterest_visitors',
+            event_type: 'session_behavior',
+            session_duration: sessionDuration,
+            max_scroll_percent: maxScroll,
+            scroll_events: scrollEvents,
+            internal_links_clicked: internalLinksClicked,
+            external_links_clicked: externalLinksClicked,
+            pinterest_content_type: pinterestData.pinterest_content_type,
+            pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+            ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+          });
+        }
+      }
+    });
+  }
+  
   // Helper function to determine top segment
   function determineTopSegment() {
     const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
@@ -474,19 +696,15 @@
     return 'mixed';
   }
   
-  // Helper function to calculate conversion by segment
   function calculateConversionBySegment() {
-    const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
-    const individualViews = parseInt(localStorage.getItem('individual_page_views') || '0');
     const teamBookings = parseInt(localStorage.getItem('team_booking_count') || '0');
     const individualBookings = parseInt(localStorage.getItem('individual_booking_count') || '0');
-    
-    const teamConversion = teamViews > 0 ? (teamBookings / teamViews) * 100 : 0;
-    const individualConversion = individualViews > 0 ? (individualBookings / individualViews) * 100 : 0;
+    const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
+    const individualViews = parseInt(localStorage.getItem('individual_page_views') || '0');
     
     return {
-      team: teamConversion.toFixed(2) + '%',
-      individual: individualConversion.toFixed(2) + '%'
+      team_conversion_rate: teamViews > 0 ? (teamBookings / teamViews * 100).toFixed(2) : 0,
+      individual_conversion_rate: individualViews > 0 ? (individualBookings / individualViews * 100).toFixed(2) : 0
     };
   }
   
@@ -506,7 +724,7 @@
     localStorage.setItem('individual_page_views', individualViews + 1);
   }
   
-  // Execute when page loads
+  // Run when page loads
   document.addEventListener('DOMContentLoaded', function() {
     // Check and store UTM parameters
     storeUtmParams();
@@ -516,6 +734,16 @@
     
     // Check if returning from Cowlendar
     trackCowlendarReturn();
+    
+    // Track Pinterest visitor session behavior
+    trackPinterestSessionBehavior();
+    
+    // Track Pinterest page engagement for all pages
+    setTimeout(() => {
+      if (typeof window.trackPinterestPageEngagement === 'function') {
+        window.trackPinterestPageEngagement();
+      }
+    }, 2000); // Track after 2 seconds to ensure meaningful engagement
     
     // Try to process any pending events
     processPendingEvents();

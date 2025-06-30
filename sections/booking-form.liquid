@@ -1699,6 +1699,15 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
                   });
                 }
                 
+                // Track Pinterest engagement if this is a Pinterest visitor
+                if (typeof window.trackPinterestConversion === 'function') {
+                  window.trackPinterestConversion({
+                    type: 'booking_initiated',
+                    value: 0, // Will be filled in after booking completion
+                    booking_type: 'individual'
+                  });
+                }
+                
                 // Redirect to Cowlendar with UTM parameters
                 window.location.href = finalUrl.toString();
               });
@@ -2135,24 +2144,24 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
     
     // Track using our custom function if available (preferred method)
     if (typeof window.trackBookingRequest === 'function') {
-      console.log('Using trackBookingRequest function');
-      try {
-        window.trackBookingRequest({
-          title: updatedEventTitle,
-          format: eventFormat,
-          participantCount: parseInt(participantCount),
-          totalAmount: parseFloat(totalAmount)
-        });
-        console.log('trackBookingRequest successful');
-        
-        // Increment team booking count in localStorage for segment analysis
-        const teamBookingCount = parseInt(localStorage.getItem('team_booking_count') || '0');
-        localStorage.setItem('team_booking_count', teamBookingCount + 1);
-      } catch (e) {
-        console.error('Error with trackBookingRequest:', e);
-      }
-    } else {
-      console.warn('trackBookingRequest function not available, using only direct gtag tracking');
+      console.log('🎯 Using trackBookingRequest function');
+      window.trackBookingRequest({
+        title: updatedEventTitle,
+        format: eventFormat,
+        participantCount: parseInt(participantCount),
+        totalAmount: parseFloat(totalAmount)
+      });
+      console.log('✅ Team booking tracked via trackBookingRequest function');
+    }
+    
+    // Track Pinterest conversion for team bookings
+    if (typeof window.trackPinterestConversion === 'function') {
+      window.trackPinterestConversion({
+        type: 'team_booking_request',
+        value: parseFloat(totalAmount),
+        booking_type: 'team',
+        participants: parseInt(participantCount)
+      });
     }
     
     // Send email

@@ -1572,6 +1572,15 @@ h3.section-title {
                         workshopName: document.querySelector('h1.event-title-h1')?.textContent || 'Unknown Workshop'
                       });
                     }
+                    
+                    // Track Pinterest engagement if this is a Pinterest visitor
+                    if (typeof window.trackPinterestConversion === 'function') {
+                      window.trackPinterestConversion({
+                        type: 'booking_initiated',
+                        value: 0, // Will be filled in after booking completion
+                        booking_type: 'individual'
+                      });
+                    }
                   } catch (e) {
                     console.error('Error updating Cowlendar iframe with UTM parameters:', e);
                   }
@@ -1649,6 +1658,15 @@ h3.section-title {
                   if (typeof window.trackIndividualBooking === 'function') {
                     window.trackIndividualBooking({
                       workshopName: document.querySelector('h1.event-title-h1')?.textContent || 'Unknown Workshop'
+                    });
+                  }
+                  
+                  // Track Pinterest engagement if this is a Pinterest visitor
+                  if (typeof window.trackPinterestConversion === 'function') {
+                    window.trackPinterestConversion({
+                      type: 'booking_initiated',
+                      value: 0, // Will be filled in after booking completion
+                      booking_type: 'individual'
                     });
                   }
                   

@@ -63,6 +63,16 @@ document.addEventListener('DOMContentLoaded', function() {
       // Send the event
       window.sendEventWithUtm('booking_confirmed', eventParams);
       
+      // Track Pinterest conversion if this booking came from Pinterest
+      if (typeof window.trackPinterestConversion === 'function') {
+        window.trackPinterestConversion({
+          type: 'booking',
+          value: parseFloat(urlParams.get('booking_value') || urlParams.get('total_amount') || '0'),
+          booking_type: bookingType,
+          participants: parseInt(urlParams.get('participants') || urlParams.get('participant_count') || '1')
+        });
+      }
+      
       // If it's a Cowlendar booking, increment the counter
       if (bookingSystem === 'cowlendar') {
         const individualBookingCount = parseInt(localStorage.getItem('individual_booking_count') || '0');
