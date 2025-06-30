@@ -88,11 +88,11 @@
   
   <!-- Gallery Section -->
   <div class="gallery-section">
+    <!-- Navigation Arrows positioned on gallery section -->
+    <button class="gallery-nav prev {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
+    <button class="gallery-nav next {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
+    
     <div class="media-gallery-container">
-      <!-- Navigation Arrows positioned on container -->
-      <button class="gallery-nav prev {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
-      <button class="gallery-nav next {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
-      
       {% if product %}
         {% for media in product.media %}
           <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}">
@@ -118,11 +118,7 @@
       {% endif %}
     </div>
     
-    <div class="desktop-pagination-controls {% if product.media.size <= 5 %}hidden{% endif %}">
-      <div class="pagination-dots">
-        <!-- Dots will be created dynamically via JavaScript -->
-      </div>
-    </div>
+
   </div>
 </div>
 
@@ -514,7 +510,6 @@
 
   /* Gallery Container */
   .media-gallery-container {
-    position: relative;
     width: 100%;
     height: auto;
     padding: 10px;
@@ -533,29 +528,7 @@
 
 
 
-  .pagination-dots {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
 
-  .pagination-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.3);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-  }
-
-  .pagination-dot:hover {
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-
-  .pagination-dot.active {
-    background-color: rgba(0, 0, 0, 0.8);
-    transform: scale(1.2);
-  }
 
   /* Mobile layout (default) */
   @media (max-width: 767px) {
@@ -658,10 +631,6 @@
     .featured-image {
       grid-column: 1 / 3;
       grid-row: 1 / 3;
-    }
-    
-    .desktop-pagination-controls {
-      display: flex;
     }
   }
 
@@ -884,17 +853,7 @@
       });
     }
     
-    // Create pagination dots only if more than 5 images
-    const paginationDots = document.querySelector('.pagination-dots');
-    if (paginationDots && totalImages > 5) {
-      for (let i = 0; i < Math.ceil(totalImages / 5); i++) {
-        const dot = document.createElement('div');
-        dot.className = 'pagination-dot';
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToPage(i));
-        paginationDots.appendChild(dot);
-      }
-    }
+    // Pagination dots removed - using arrows only
     
     // Navigation functions
     function goToPage(pageIndex) {
@@ -911,10 +870,7 @@
         }
       }
       
-      // Update pagination dots
-      document.querySelectorAll('.pagination-dot').forEach((dot, index) => {
-        dot.classList.toggle('active', index === pageIndex);
-      });
+      // Pagination dots removed
       
       currentIndex = pageIndex;
     }
@@ -959,7 +915,7 @@
       });
     }
     
-    // Pagination dots remain for visual indicators
+
     
     // Modal functionality
     const modal = document.getElementById('media-gallery-modal');
