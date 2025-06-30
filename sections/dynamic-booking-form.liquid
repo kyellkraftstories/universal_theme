@@ -1484,22 +1484,37 @@ h3.section-title {
         {% comment %} Debug info - remove after testing {% endcomment %}
         <div style="background: yellow; padding: 10px; margin: 10px 0; font-size: 12px;">
           DEBUG INFO:<br>
+          Event Handle: {{ event_handle }}<br>
+          Event Object Exists: {% if event %}YES{% else %}NO{% endif %}<br>
           Page Handle: {{ page_handle }}<br>
           Product Title: {{ product_title }}<br>
+          Product Metafield event_handle: {{ product.metafields.custom.event_handle }}<br>
+          Section Setting event_handle: {{ section.settings.event_handle }}<br>
           Event Title: {{ event_title }}<br>
           Event Location: {{ event_location }}<br>
           Event Description first 100 chars: {{ event_description | truncate: 100 }}<br>
           Is NYC Listing: {{ is_nyc_listing }}<br>
+          Is Test Page: {{ is_test_page }}<br>
+          Should Show Widget: {% if is_nyc_listing or is_test_page %}YES{% else %}NO{% endif %}<br>
         </div>
         
         {% assign is_nyc_listing = false %}
+        {% assign is_test_page = false %}
+        
         {% if page_handle contains 'nyc' or product_title contains 'nyc' or event_title contains 'nyc' or event_location contains 'nyc' or event_description contains 'nyc' %}
           {% assign is_nyc_listing = true %}
         {% endif %}
         
-        {% if is_nyc_listing %}
+        {% comment %} Temporary: Also show on terrarium/mosaic pages for testing {% endcomment %}
+        {% if product_title contains 'terrarium' or product_title contains 'mosaic' or event_title contains 'terrarium' or event_title contains 'mosaic' %}
+          {% assign is_test_page = true %}
+        {% endif %}
+        
+        {% if is_nyc_listing or is_test_page %}
           <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px; background-color: #f9f9f9; border-radius: 12px;">
-            <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 20px; text-align: center;">What Our NYC Workshop Guests Say</h3>
+            <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 20px; text-align: center;">
+              {% if is_nyc_listing %}What Our NYC Workshop Guests Say{% else %}What Our Workshop Guests Say{% endif %}
+            </h3>
             
             <script 
               type="text/javascript" 
