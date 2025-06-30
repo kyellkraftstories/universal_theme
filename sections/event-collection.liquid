@@ -36,7 +36,7 @@
               
               <h3 class="event-title">{{ product.title }}</h3>
               
-              <!-- Loox Reviews Integration -->
+              <!-- Loox Native Rating Widget -->
               {% liquid
                 assign rating_count = product.metafields.loox.avg_rating | plus: 0
                 assign rating_reviews_count = product.metafields.loox.num_reviews | plus: 0
@@ -44,12 +44,7 @@
               
               {% if rating_count > 0 %}
                 <div class="event-rating">
-                  {% render 'rating',
-                    rating_style: 'review_count_and_stars',
-                    rating_count: rating_count,
-                    rating_reviews_count: rating_reviews_count,
-                    class: 'event-loox-rating'
-                  %}
+                  <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ rating_count }}" data-raters="{{ rating_reviews_count }}"></div>
                 </div>
               {% endif %}
               
@@ -101,6 +96,8 @@
     </div>
   </div>
 </div>
+
+<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
 
 <style>
 .section-{{ section.id }} .workshop-category {
