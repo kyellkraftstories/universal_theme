@@ -1300,7 +1300,7 @@ h3.section-title {
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
         <div class="title-with-tag">
-          <h2 class="product-title">{{ product.title }}</h2>
+          <h1 class="product-title">{{ product.title }}</h1>
           
           <!-- Review Stars and Rating Under Title -->
           {% comment %} Use Loox metafields for rating data {% endcomment %}
@@ -1400,8 +1400,7 @@ h3.section-title {
       <div class="event-details">
         
       {% if event %}
-        <!-- This title is hidden because the product title is already displayed -->
-        <h1 class="event-title-h1" style="display: none;">{{ event.event_title.value | default: "Event Title" }}</h1>
+
         
         <!-- Event Description (using the simplified and correct rendering method) -->
         {% if event.event_description %}
