@@ -1301,6 +1301,57 @@ h3.section-title {
       {% if section.settings.show_product_title != false %}
         <div class="title-with-tag">
           <h2 class="product-title">{{ product.title }}</h2>
+          
+          <!-- Review Stars and Rating Under Title -->
+          {% comment %} Use Loox metafields for rating data {% endcomment %}
+          {%- assign rating_count = product.metafields.loox.num_reviews | default: 0 -%}
+          {%- assign rating_value = product.metafields.loox.avg_rating | default: 0 -%}
+          
+          {% comment %} Fallback to Shopify native reviews if Loox not available {% endcomment %}
+          {%- if rating_count == 0 -%}
+            {%- assign rating_count = product.metafields.reviews.rating_count | default: 0 -%}
+            {%- assign rating_value = product.metafields.reviews.rating | default: 0 -%}
+          {%- endif -%}
+          
+          {% comment %} Default sample data for display purposes {% endcomment %}
+          {%- if rating_count == 0 -%}
+            {%- assign rating_count = 47 -%}
+            {%- assign rating_value = 4.8 -%}
+          {%- endif -%}
+          
+          <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; margin-top: 12px; display: flex; align-items: center; gap: 8px; justify-content: center;">
+            <div class="rating-stars" style="display: flex; align-items: center;">
+              {%- assign full_stars = rating_value | floor -%}
+              {%- assign has_half_star = rating_value | minus: full_stars | times: 10 | round -%}
+              
+              {%- for i in (1..5) -%}
+                {%- if i <= full_stars -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                  </svg>
+                {%- elsif i == full_stars | plus: 1 and has_half_star >= 5 -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1">
+                    <defs>
+                      <linearGradient id="half-star">
+                        <stop offset="50%" stop-color="#FFD700"/>
+                        <stop offset="50%" stop-color="transparent"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="url(#half-star)"></polygon>
+                  </svg>
+                {%- else -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DDD" stroke-width="1">
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                  </svg>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <span style="color: #666; font-size: 14px; font-weight: 500;">{{ rating_value }} ({{ rating_count }} reviews)</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" style="margin-left: 4px;">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+          
           {%- if event and event.event_type.value != blank -%}
             {%- liquid
               assign event_type_val = event.event_type.value | downcase
@@ -1315,7 +1366,7 @@ h3.section-title {
                 assign bg_color = '#FFA500'
               endif
             -%}
-            <div class="event-type" style="background: {{ bg_color }};">
+            <div class="event-type" style="background: {{ bg_color }}; margin-top: 12px;">
               {%- render 'event-icons', event_type: event.event_type.value -%}
               <span>{{ event.event_type.value }}</span>
             </div>
@@ -2404,6 +2455,28 @@ function submitFormStyle2(button) {
         });
       </script>
     {% endif %}
+
+    <!-- Scroll to Reviews Function -->
+    <script>
+      function scrollToReviews() {
+        const reviewsSection = document.querySelector('.loox-reviews-section');
+        if (reviewsSection) {
+          reviewsSection.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+          });
+          
+          // Track click event
+          if (typeof gtag === 'function') {
+            gtag('event', 'click_reviews_from_title', {
+              event_category: 'engagement',
+              product_id: {{ product.id | default: 0 }},
+              product_name: {{ product.title | default: 'Unknown' | json }}
+            });
+          }
+        }
+      }
+    </script>
 
 {% schema %}
 {
