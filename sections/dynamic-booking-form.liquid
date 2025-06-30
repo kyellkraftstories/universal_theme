@@ -1160,30 +1160,40 @@ h3.section-title {
   animation: tilt 2s ease-in-out 3s 1;
 }
 
-/* Title with Tag Row Layout - Compact One Line */
-.title-with-tag-row {
+/* Title with Tag Column Layout - Tag on Top */
+.title-with-tag-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-tag-top {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.title-rating-row {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: space-between;
 }
 
-.title-with-tag-row .product-title {
+.title-rating-row .product-title {
   margin: 0;
-  flex: 0 1 auto;
+  flex: 1;
   min-width: 0;
   word-break: break-word;
   hyphens: auto;
 }
 
-.title-with-tag-row .product-rating-summary {
+.title-rating-row .product-rating-summary {
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 6px;
   flex: 0 0 auto;
-  margin-left: auto;
 }
 
 .rating-text {
@@ -1219,28 +1229,37 @@ h3.section-title {
     }
     
     .product-purchase-bar .product-form {
-      justify-content: flex-start;
-      flex-direction: column;
-      align-items: flex-start;
+      justify-content: space-between;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
     }
 
     .product-purchase-bar .quantity-selector {
-      align-self: flex-start;
-    }
-
-    .title-with-tag-row {
-      gap: 6px;
-      justify-content: flex-start;
-    }
-
-    .title-with-tag-row .product-rating-summary {
-      margin-left: 8px;
       flex: 0 0 auto;
     }
 
-    .title-with-tag-row .product-title {
-      flex: 1 1 auto;
-      min-width: 200px;
+    .product-purchase-bar .add-to-cart-btn {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title-with-tag-column {
+      gap: 6px;
+    }
+
+    .title-rating-row {
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .title-rating-row .product-rating-summary {
+      flex: 0 0 auto;
+    }
+
+    .title-rating-row .product-title {
+      flex: 1;
+      min-width: 180px;
     }
 
     .booking__container.container--with-aside-paddings {
@@ -1260,22 +1279,30 @@ h3.section-title {
   }
 
   @media (max-width: 480px) {
-    .title-with-tag-row {
+    .title-with-tag-column {
       gap: 4px;
     }
 
-    .title-with-tag-row .product-title {
+    .title-rating-row {
+      gap: 6px;
+    }
+
+    .title-rating-row .product-title {
       min-width: 120px;
       font-size: 1.4rem;
       line-height: 1.1;
     }
 
-    .title-with-tag-row .product-rating-summary {
-      margin-left: 4px;
+    .title-rating-row .product-rating-summary {
+      flex: 0 0 auto;
     }
 
     .product-purchase-bar {
       padding: 10px 12px;
+    }
+
+    .product-purchase-bar .product-form {
+      gap: 10px;
     }
   }
 
@@ -1391,7 +1418,8 @@ h3.section-title {
     <!-- Product Purchase Bar (Spans across both columns) -->
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
-                <div class="title-with-tag-row">
+                <div class="title-with-tag-column">
+          <!-- Event Tag on Top -->
           {%- if event and event.event_type.value != blank -%}
             {%- liquid
               assign event_type_val = event.event_type.value | downcase
@@ -1406,39 +1434,44 @@ h3.section-title {
                 assign bg_color = '#FFA500'
               endif
             -%}
-            <div class="event-type" style="background: {{ bg_color }};">
-              {%- render 'event-icons', event_type: event.event_type.value -%}
-              <span>{{ event.event_type.value }}</span>
+            <div class="event-tag-top">
+              <div class="event-type" style="background: {{ bg_color }};">
+                {%- render 'event-icons', event_type: event.event_type.value -%}
+                <span>{{ event.event_type.value }}</span>
+              </div>
             </div>
           {%- endif -%}
           
-          <h1 class="product-title">{{ product.title }}</h1>
-          
-          <!-- Review Stars and Rating -->
-          {% comment %} Use Loox metafields for rating data {% endcomment %}
-          {%- assign rating_count = product.metafields.loox.num_reviews | default: 0 -%}
-          {%- assign rating_value = product.metafields.loox.avg_rating | default: 0 -%}
-          
-          {% comment %} Fallback to Shopify native reviews if Loox not available {% endcomment %}
-          {%- if rating_count == 0 -%}
-            {%- assign rating_count = product.metafields.reviews.rating_count | default: 0 -%}
-            {%- assign rating_value = product.metafields.reviews.rating | default: 0 -%}
-          {%- endif -%}
-          
-          {% comment %} Default sample data for display purposes {% endcomment %}
-          {%- if rating_count == 0 -%}
-            {%- assign rating_count = 47 -%}
-            {%- assign rating_value = 4.8 -%}
-          {%- endif -%}
-          
-          <div class="product-rating-summary" onclick="scrollToReviews()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
-              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
-            </svg>
-            <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
-            <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+          <!-- Title and Rating Row -->
+          <div class="title-rating-row">
+            <h1 class="product-title">{{ product.title }}</h1>
+            
+            <!-- Review Stars and Rating -->
+            {% comment %} Use Loox metafields for rating data {% endcomment %}
+            {%- assign rating_count = product.metafields.loox.num_reviews | default: 0 -%}
+            {%- assign rating_value = product.metafields.loox.avg_rating | default: 0 -%}
+            
+            {% comment %} Fallback to Shopify native reviews if Loox not available {% endcomment %}
+            {%- if rating_count == 0 -%}
+              {%- assign rating_count = product.metafields.reviews.rating_count | default: 0 -%}
+              {%- assign rating_value = product.metafields.reviews.rating | default: 0 -%}
+            {%- endif -%}
+            
+            {% comment %} Default sample data for display purposes {% endcomment %}
+            {%- if rating_count == 0 -%}
+              {%- assign rating_count = 47 -%}
+              {%- assign rating_value = 4.8 -%}
+            {%- endif -%}
+            
+            <div class="product-rating-summary" onclick="scrollToReviews()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+              </svg>
+              <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
+              <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
           </div>
           
         </div>
