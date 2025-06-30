@@ -1299,10 +1299,34 @@ h3.section-title {
     <!-- Product Purchase Bar (Spans across both columns) -->
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
-        <div class="title-with-tag">
-          <h1 class="product-title">{{ product.title }}</h1>
+                <div class="title-with-tag" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
           
-          <!-- Review Stars and Rating Under Title -->
+          <!-- Title Row with Tag on Left -->
+          <div style="display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            {%- if event and event.event_type.value != blank -%}
+              {%- liquid
+                assign event_type_val = event.event_type.value | downcase
+                assign bg_color = '#4caf50'
+                if event_type_val contains 'virtual'
+                  assign bg_color = '#4caf50'
+                elsif event_type_val contains 'new york'
+                  assign bg_color = '#f44336'
+                elsif event_type_val contains 'honolulu'
+                  assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
+                elsif event_type_val contains 'san francisco'
+                  assign bg_color = '#FFA500'
+                endif
+              -%}
+              <div class="event-type" style="background: {{ bg_color }};">
+                {%- render 'event-icons', event_type: event.event_type.value -%}
+                <span>{{ event.event_type.value }}</span>
+              </div>
+            {%- endif -%}
+            
+            <h1 class="product-title" style="margin: 0;">{{ product.title }}</h1>
+          </div>
+          
+          <!-- Review Stars and Rating -->
           {% comment %} Use Loox metafields for rating data {% endcomment %}
           {%- assign rating_count = product.metafields.loox.num_reviews | default: 0 -%}
           {%- assign rating_value = product.metafields.loox.avg_rating | default: 0 -%}
@@ -1319,7 +1343,7 @@ h3.section-title {
             {%- assign rating_value = 4.8 -%}
           {%- endif -%}
           
-                    <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; margin-top: 12px; display: flex; align-items: center; gap: 6px; justify-content: center;">
+          <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; display: flex; align-items: center; gap: 6px; justify-content: center;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
               <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
             </svg>
@@ -1329,25 +1353,6 @@ h3.section-title {
             </svg>
           </div>
           
-          {%- if event and event.event_type.value != blank -%}
-            {%- liquid
-              assign event_type_val = event.event_type.value | downcase
-              assign bg_color = '#4caf50'
-              if event_type_val contains 'virtual'
-                assign bg_color = '#4caf50'
-              elsif event_type_val contains 'new york'
-                assign bg_color = '#f44336'
-              elsif event_type_val contains 'honolulu'
-                assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
-              elsif event_type_val contains 'san francisco'
-                assign bg_color = '#FFA500'
-              endif
-            -%}
-            <div class="event-type" style="background: {{ bg_color }}; margin-top: 12px;">
-              {%- render 'event-icons', event_type: event.event_type.value -%}
-              <span>{{ event.event_type.value }}</span>
-            </div>
-          {%- endif -%}
         </div>
           {% endif %}
       {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
