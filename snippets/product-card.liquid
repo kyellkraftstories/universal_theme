@@ -699,8 +699,7 @@
               {{ product.description | strip_html | truncatewords: 15 }}
             </div>
           {%- endif -%}
-          {%- comment -%} DEBUG: Show metafield access {%- endcomment -%}
-          <!-- DEBUG: Product: {{ product.title }}, Short Desc: "{{ short_desc }}", Description: "{{ product.description | strip_html | truncatewords: 5 }}" -->
+
           
           {%- if show_vendor -%}
             <a
