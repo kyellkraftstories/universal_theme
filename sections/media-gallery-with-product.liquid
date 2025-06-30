@@ -119,11 +119,9 @@
     </div>
     
     <div class="desktop-pagination-controls {% if product.media.size <= 5 %}hidden{% endif %}">
-      <button class="desktop-page-btn prev-page" aria-label="Previous page">&lt;</button>
       <div class="pagination-dots">
         <!-- Dots will be created dynamically via JavaScript -->
       </div>
-      <button class="desktop-page-btn next-page" aria-label="Next page">&gt;</button>
     </div>
   </div>
 </div>
@@ -533,23 +531,7 @@
     margin-top: 15px;
   }
 
-  .desktop-page-btn {
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    border: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
 
-  .desktop-page-btn:hover {
-    background: rgba(0, 0, 0, 0.8);
-  }
 
   .pagination-dots {
     display: flex;
@@ -937,43 +919,47 @@
       currentIndex = pageIndex;
     }
     
-    // Mobile navigation
+    // Gallery navigation (works for both mobile and desktop)
     const prevBtn = document.querySelector('.gallery-nav.prev');
     const nextBtn = document.querySelector('.gallery-nav.next');
     
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
+        // Check if we're on desktop (grid layout) or mobile (scroll layout)
         const container = document.querySelector('.media-gallery-container');
-        container.scrollBy({ left: -300, behavior: 'smooth' });
+        const isDesktop = window.innerWidth >= 768;
+        
+        if (isDesktop && totalImages > 5) {
+          // Desktop: Use pagination logic
+          if (currentIndex > 0) {
+            goToPage(currentIndex - 1);
+          }
+        } else {
+          // Mobile: Use scroll logic
+          container.scrollBy({ left: -300, behavior: 'smooth' });
+        }
       });
     }
     
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        // Check if we're on desktop (grid layout) or mobile (scroll layout)
         const container = document.querySelector('.media-gallery-container');
-        container.scrollBy({ left: 300, behavior: 'smooth' });
-      });
-    }
-    
-    // Desktop pagination
-    const prevPageBtn = document.querySelector('.prev-page');
-    const nextPageBtn = document.querySelector('.next-page');
-    
-    if (prevPageBtn) {
-      prevPageBtn.addEventListener('click', () => {
-        if (currentIndex > 0) {
-          goToPage(currentIndex - 1);
+        const isDesktop = window.innerWidth >= 768;
+        
+        if (isDesktop && totalImages > 5) {
+          // Desktop: Use pagination logic
+          if (currentIndex < Math.ceil(totalImages / 5) - 1) {
+            goToPage(currentIndex + 1);
+          }
+        } else {
+          // Mobile: Use scroll logic
+          container.scrollBy({ left: 300, behavior: 'smooth' });
         }
       });
     }
     
-    if (nextPageBtn) {
-      nextPageBtn.addEventListener('click', () => {
-        if (currentIndex < Math.ceil(totalImages / 5) - 1) {
-          goToPage(currentIndex + 1);
-        }
-      });
-    }
+    // Pagination dots remain for visual indicators
     
     // Modal functionality
     const modal = document.getElementById('media-gallery-modal');
