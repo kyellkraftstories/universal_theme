@@ -1160,6 +1160,37 @@ h3.section-title {
   animation: tilt 2s ease-in-out 3s 1;
 }
 
+/* Title with Tag Row Layout */
+.title-with-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title-with-tag-row .product-title {
+  margin: 0;
+  flex: 1;
+}
+
+.title-with-tag-row .product-rating-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.rating-text {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rating-arrow {
+  margin-left: 4px;
+}
+
   @media (max-width: 768px) {
     .product-purchase-bar {
       flex-direction: column;
@@ -1184,6 +1215,17 @@ h3.section-title {
     .product-purchase-bar .product-form {
       justify-content: center;
       flex-direction: column;
+    }
+
+    .title-with-tag-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .title-with-tag-row .product-rating-summary {
+      margin-left: 0;
+      align-self: flex-start;
     }
   }
 
@@ -1299,32 +1341,28 @@ h3.section-title {
     <!-- Product Purchase Bar (Spans across both columns) -->
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
-                <div class="title-with-tag" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
-          
-          <!-- Title Row with Tag on Left -->
-          <div style="display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            {%- if event and event.event_type.value != blank -%}
-              {%- liquid
-                assign event_type_val = event.event_type.value | downcase
+                <div class="title-with-tag-row">
+          {%- if event and event.event_type.value != blank -%}
+            {%- liquid
+              assign event_type_val = event.event_type.value | downcase
+              assign bg_color = '#4caf50'
+              if event_type_val contains 'virtual'
                 assign bg_color = '#4caf50'
-                if event_type_val contains 'virtual'
-                  assign bg_color = '#4caf50'
-                elsif event_type_val contains 'new york'
-                  assign bg_color = '#f44336'
-                elsif event_type_val contains 'honolulu'
-                  assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
-                elsif event_type_val contains 'san francisco'
-                  assign bg_color = '#FFA500'
-                endif
-              -%}
-              <div class="event-type" style="background: {{ bg_color }};">
-                {%- render 'event-icons', event_type: event.event_type.value -%}
-                <span>{{ event.event_type.value }}</span>
-              </div>
-            {%- endif -%}
-            
-            <h1 class="product-title" style="margin: 0;">{{ product.title }}</h1>
-          </div>
+              elsif event_type_val contains 'new york'
+                assign bg_color = '#f44336'
+              elsif event_type_val contains 'honolulu'
+                assign bg_color = 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF)'
+              elsif event_type_val contains 'san francisco'
+                assign bg_color = '#FFA500'
+              endif
+            -%}
+            <div class="event-type" style="background: {{ bg_color }};">
+              {%- render 'event-icons', event_type: event.event_type.value -%}
+              <span>{{ event.event_type.value }}</span>
+            </div>
+          {%- endif -%}
+          
+          <h1 class="product-title">{{ product.title }}</h1>
           
           <!-- Review Stars and Rating -->
           {% comment %} Use Loox metafields for rating data {% endcomment %}
@@ -1343,12 +1381,12 @@ h3.section-title {
             {%- assign rating_value = 4.8 -%}
           {%- endif -%}
           
-          <div class="product-rating-summary" onclick="scrollToReviews()" style="cursor: pointer; display: flex; align-items: center; gap: 6px; justify-content: center;">
+          <div class="product-rating-summary" onclick="scrollToReviews()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
               <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
             </svg>
-            <span style="color: #666; font-size: 14px; font-weight: 500;">{{ rating_value }} ({{ rating_count }})</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" style="margin-left: 4px;">
+            <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
+            <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
               <path d="m6 9 6 6 6-6"/>
             </svg>
           </div>
