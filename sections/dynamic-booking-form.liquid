@@ -1197,8 +1197,8 @@ h3.section-title {
       align-items: stretch;
       gap: 15px;
       border-radius: 30px;
-      margin-left: 15px;
-      margin-right: 15px;
+      margin-left: 0;
+      margin-right: 0;
     }
 
     .product-purchase-bar .title-with-tag {
@@ -1213,8 +1213,13 @@ h3.section-title {
     }
     
     .product-purchase-bar .product-form {
-      justify-content: center;
+      justify-content: flex-start;
       flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .product-purchase-bar .quantity-selector {
+      align-self: flex-start;
     }
 
     .title-with-tag-row {
@@ -1226,6 +1231,11 @@ h3.section-title {
     .title-with-tag-row .product-rating-summary {
       margin-left: 0;
       align-self: flex-start;
+    }
+
+    .booking__container.container--with-aside-paddings {
+      padding-left: 15px;
+      padding-right: 15px;
     }
   }
 
