@@ -40,7 +40,15 @@
               <!-- Short Description (for collection display) -->
               {% assign short_desc = product.metafields.custom.event.value.short_description %}
               {% assign has_event = product.metafields.custom.event %}
-              <!-- DEBUG: Product: {{ product.title }}, Short Desc: "{{ short_desc }}", Regular Desc: "{{ product.description | strip_html | truncatewords: 5 }}", Event Object: "{{ product.metafields.custom.event.value }}", Has Event: "{{ has_event }}", All Metafields: "{{ product.metafields }}" -->
+              <!-- DEBUG START -->
+              <!-- Product: {{ product.title }} -->
+              <!-- Custom Metafields: {{ product.metafields.custom }} -->
+              <!-- Event Metafield: {{ product.metafields.custom.event }} -->
+              <!-- Event Value: {{ product.metafields.custom.event.value }} -->
+              <!-- Short Desc Path 1: {{ product.metafields.custom.event.value.short_description }} -->
+              <!-- Short Desc Path 2: {{ product.metafields.custom.short_description }} -->
+              <!-- Regular Description: {{ product.description | strip_html | truncatewords: 5 }} -->
+              <!-- DEBUG END -->
               {% if section.settings.use_short_description and short_desc != blank %}
                 <p class="workshop-description">{{ short_desc }}</p>
               {% elsif product.description != blank %}
