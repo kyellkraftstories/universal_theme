@@ -1429,17 +1429,29 @@ h3.section-title {
 
         <!-- Host Details -->
         {% if event.host_name.value != blank %}
-          <h3 class="section-title" style="font-size: 1.25em;">Meet Your Host</h3>
+          {% assign host_bio = event.host_bio.value %}
+          {% if host_bio != blank %}
+            <h3 class="section-title" style="font-size: 1.25em;">Meet Your Host</h3>
+          {% else %}
+            <h3 class="section-title" style="font-size: 1.25em;">
+              <a href="https://kraftstories.com/pages/workshop-instructors" style="color: inherit; text-decoration: none;">Meet Your Host</a>
+            </h3>
+          {% endif %}
           <div class="host-details-container">
               <div class="host-photo-container">
               <img class="host-photo" src="{{ event.host_photo.value | img_url: 'master' }}" alt="Photo of {{ event.host_name.value }}">
               </div>
             <div class="host-info">
-              <h3 class="host-name">{{ event.host_name.value | default: "Host" }}</h3>
-              {% assign host_bio = event.host_bio.value %}
-              <div class="host-bio-container" data-expanded="false">
-                <div class="host-bio-truncated">
-              {% if host_bio %}
+              {% if host_bio != blank %}
+                <h3 class="host-name">{{ event.host_name.value | default: "Host" }}</h3>
+              {% else %}
+                <h3 class="host-name">
+                  <a href="https://kraftstories.com/pages/workshop-instructors" style="color: inherit; text-decoration: none;">{{ event.host_name.value | default: "Host" }}</a>
+                </h3>
+              {% endif %}
+              {% if host_bio != blank %}
+                <div class="host-bio-container" data-expanded="false">
+                  <div class="host-bio-truncated">
                     {% if host_bio contains '"type":"doc"' %}
                       {% assign bio_parts = host_bio | split: '"text":"' %}
                       {% for part in bio_parts %}
@@ -1451,10 +1463,12 @@ h3.section-title {
                     {% else %}
                       <p>{{ host_bio }}</p>
                     {% endif %}
-              {% endif %}
+                  </div>
+                  <button class="read-more-btn" onclick="this.parentElement.setAttribute('data-expanded', this.parentElement.getAttribute('data-expanded') === 'false' ? 'true' : 'false')">Read more</button>
                 </div>
-                <button class="read-more-btn" onclick="this.parentElement.setAttribute('data-expanded', this.parentElement.getAttribute('data-expanded') === 'false' ? 'true' : 'false')">Read more</button>
-              </div>
+              {% else %}
+                <p><a href="https://kraftstories.com/pages/workshop-instructors" style="color: #3498db; text-decoration: none;">Learn more about our workshop instructors →</a></p>
+              {% endif %}
             </div>
           </div>
         {% endif %}
