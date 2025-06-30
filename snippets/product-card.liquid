@@ -690,11 +690,11 @@
           
           {%- comment -%} Short Description {%- endcomment -%}
           {%- if product.metafields.custom.event.value.short_description != blank -%}
-            <div class='product-card__description body-color'>
+            <div class='product-card__description body-color' style='margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.4; color: #666; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;'>
               {{ product.metafields.custom.event.value.short_description | truncatewords: 15 }}
             </div>
           {%- elsif product.description != blank -%}
-            <div class='product-card__description body-color'>
+            <div class='product-card__description body-color' style='margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.4; color: #666; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;'>
               {{ product.description | strip_html | truncatewords: 15 }}
             </div>
           {%- endif -%}
