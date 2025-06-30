@@ -1,1 +1,319 @@
-{"type":"aside","name":"Aside Group","sections":{"cart-drawer":{"type":"cart-drawer","blocks":{"items":{"type":"items","settings":{}},"8af29191-dec1-42b5-9036-192e1b749009":{"type":"on_side_cart_related","settings":{"hide_for_empty_cart":true,"hide_on_mobile":false,"color_scheme":"default","enable_color_background":false,"heading":"You may also like","heading_size":"h6","heading_alignment":"left","heading_alignment_mobile":"left","recommendations_type":"manually","featured_collection":"best-craft-kits-for-adults-and-kids","featured_products":[],"img_ratio":"inherited","in_cart_related_layout_desktop":"horizontal-cards","in_cart_related_layout":"carousel-with-horizontal-cards","content_alignment":"left","cards_to_show":10,"desktop_space_between_cards":12,"mobile_space_between_cards":12,"cards_color_background":false,"show_arrows_on_hover":true,"autoplay_mode":"disabled","autoplay_interval":3}},"726aa933-7826-412d-a292-9f29cba62205":{"type":"in_cart_banner","settings":{"hide_for_empty_cart":false,"color_scheme":"black","subheading":"IN-CART","heading":"We ship same day!","heading_size":"h5","text":"<p>Receive your order in 3-7 business day. We ship same day if you order before 12pm PST.<\/p>","body_size":"body3","content_align":"center","btn_text":"","btn_url":"","btn_style":"solid"}}},"block_order":["items","8af29191-dec1-42b5-9036-192e1b749009","726aa933-7826-412d-a292-9f29cba62205"],"settings":{"color_scheme":"default","img_ratio":"default","show_cart_note":true,"show_taxes_and_shipping_costs":true,"show_currency_code":true}},"search-sidebar":{"type":"search-sidebar","settings":{"color_scheme":"default","img_ratio":"default","results_per_category":10,"enable_extended_search":true,"recommendations_title":"","recommendations_queries":""}},"featured_collection_MyXVBm":{"type":"featured-collection","disabled":true,"settings":{"color_scheme":"default","container_size":"medium","desktop_layout":"carousel","mobile_layout":"carousel","title":"Wholesale Terrarium Supplies","heading_size":"h2","alignment":"center","collection":"wholesale-terrarium-supplies","featured_products":[],"img_ratio":"square","product_card_align":"left","cards_to_show":16,"desktop_columns":4,"desktop_space_between_cards":16,"mobile_space_between_cards":16,"show_navigation_on_hover":true,"collection_card_position":"before-all-items","collection_card_content_position":"on-image-bottom","collection_card_content_align":"left","collection_card_heading_size":"h6","collection_card_show_product_count":"caption","collection_card_overlay_opacity":89,"autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":30}},"featured_collection_4kY4hz":{"type":"featured-collection","disabled":true,"settings":{"color_scheme":"default","container_size":"medium","desktop_layout":"carousel","mobile_layout":"carousel","title":"Wholesale DIY Turkish Mosaic Lamp Kits","heading_size":"h5","alignment":"center","collection":"wholesale","featured_products":[],"img_ratio":"square","product_card_align":"left","cards_to_show":16,"desktop_columns":4,"desktop_space_between_cards":16,"mobile_space_between_cards":16,"show_navigation_on_hover":true,"collection_card_position":"before-all-items","collection_card_content_position":"on-image-bottom","collection_card_content_align":"left","collection_card_heading_size":"h6","collection_card_show_product_count":"superscript","collection_card_overlay_opacity":61,"autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":58,"section_spacing_bottom":30}},"collection_list_PnifDR":{"type":"collection-list","disabled":true,"settings":{"color_scheme":"default","container_size":"medium","desktop_layout":"carousel","mobile_layout":"carousel","title":"Wholesale Craft Kits","heading_size":"h1","alignment":"center","collection_list":["wholesale-terrarium-supplies","wholesale"],"img_ratio":"landscape","text_style":"under-image","collection_card_content_align":"center","collection_card_heading_size":"h6","show_product_count":"caption","desktop_columns":2,"desktop_space_between_cards":16,"mobile_space_between_cards":16,"show_navigation_on_hover":true,"collection_card_overlay_opacity":10,"collection_card_overlay_color":"#000000","collection_card_title_color":"#ffffff","autoplay_mode":"disabled","autoplay_interval":3,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"17483383921a96b934":{"type":"apps","blocks":{"loox_reviews_loox_video_slider_YzjY6Y":{"type":"shopify:\/\/apps\/loox-reviews\/blocks\/loox-video-slider\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e","settings":{"show-by-tag":false,"layout":"spotlight","shadow":"","show-rating":true,"show-reviewer-name":true,"hide-arrows-mobile":true,"auto-play":true,"show-border":false,"border-width":1,"border-radius":16,"text-color":"","rating-icon-color":"","border-color":"","play-button-color":"","shadow-color":"","product-id":""}}},"block_order":["loox_reviews_loox_video_slider_YzjY6Y"],"disabled":true,"settings":{"color_scheme":"default","container_size":"large","custom_liquid":"","add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}},"scrolling_text_QMz6zR":{"type":"scrolling-text","blocks":{"announcement_NwTa9G":{"type":"announcement","settings":{"announcement_text":"See All Reviews","font_family":"body","font_style":"solid","font_size":24,"letter_spacing":0,"spacing_between_messages":40,"top_and_bottom_spacing":20,"link":"https:\/\/kraftstories.com\/","icon":"star-solid","icon_size":40,"scrolling_direction":"right_to_left","scrolling_speed":30,"background_color":"#ffffff","background_color_gradient":"","text_color":"#000000","text_color_gradient":""}}},"block_order":["announcement_NwTa9G"],"disabled":true,"name":"t:sections.scrolling-text.name","settings":{"color_scheme":"default","container_size":"full-screen","section_layout":"parallel","inclination_degree":0,"crossing_point_position":0,"overlay_opacity":0,"add_side_paddings":false,"section_spacing_top":48,"section_spacing_bottom":48}},"1748338361914be306":{"type":"apps","blocks":{"loox_reviews_loox_snippets_widget_haqmGw":{"type":"shopify:\/\/apps\/loox-reviews\/blocks\/loox-snippets-widget\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e","settings":{"alignment":"left","max-width":"","color-scheme":"default","shadow":"","show-rating":true,"show-image":true,"hide-arrows-mobile":false,"font-size":14,"show-border":false,"border-radius":16,"background-color":"","text-color":"","name-color":"","rating-icon-color":"","border-color":"","shadow-color":"","reviews-limit":10}}},"block_order":["loox_reviews_loox_snippets_widget_haqmGw"],"settings":{"color_scheme":"default","container_size":"large","custom_liquid":"","add_side_paddings":true,"section_spacing_top":0,"section_spacing_bottom":0}}},"order":["cart-drawer","search-sidebar","featured_collection_MyXVBm","featured_collection_4kY4hz","collection_list_PnifDR","17483383921a96b934","scrolling_text_QMz6zR","1748338361914be306"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "aside",
+  "name": "Aside Group",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "blocks": {
+        "items": {
+          "type": "items",
+          "settings": {}
+        },
+        "8af29191-dec1-42b5-9036-192e1b749009": {
+          "type": "on_side_cart_related",
+          "settings": {
+            "hide_for_empty_cart": true,
+            "hide_on_mobile": false,
+            "color_scheme": "default",
+            "enable_color_background": false,
+            "heading": "You may also like",
+            "heading_size": "h6",
+            "heading_alignment": "left",
+            "heading_alignment_mobile": "left",
+            "recommendations_type": "manually",
+            "featured_collection": "best-craft-kits-for-adults-and-kids",
+            "featured_products": [],
+            "img_ratio": "inherited",
+            "in_cart_related_layout_desktop": "horizontal-cards",
+            "in_cart_related_layout": "carousel-with-horizontal-cards",
+            "content_alignment": "left",
+            "cards_to_show": 10,
+            "desktop_space_between_cards": 12,
+            "mobile_space_between_cards": 12,
+            "cards_color_background": false,
+            "show_arrows_on_hover": true,
+            "autoplay_mode": "disabled",
+            "autoplay_interval": 3
+          }
+        },
+        "726aa933-7826-412d-a292-9f29cba62205": {
+          "type": "in_cart_banner",
+          "settings": {
+            "hide_for_empty_cart": false,
+            "color_scheme": "black",
+            "subheading": "IN-CART",
+            "heading": "We ship same day!",
+            "heading_size": "h5",
+            "text": "<p>Receive your order in 3-7 business day. We ship same day if you order before 12pm PST.</p>",
+            "body_size": "body3",
+            "content_align": "center",
+            "btn_text": "",
+            "btn_url": "",
+            "btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "items",
+        "8af29191-dec1-42b5-9036-192e1b749009",
+        "726aa933-7826-412d-a292-9f29cba62205"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "img_ratio": "default",
+        "show_cart_note": true,
+        "show_taxes_and_shipping_costs": true,
+        "show_currency_code": true
+      }
+    },
+    "search-sidebar": {
+      "type": "search-sidebar",
+      "settings": {
+        "color_scheme": "default",
+        "img_ratio": "default",
+        "results_per_category": 10,
+        "enable_extended_search": true,
+        "recommendations_title": "",
+        "recommendations_queries": ""
+      }
+    },
+    "featured_collection_MyXVBm": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Wholesale Terrarium Supplies",
+        "heading_size": "h2",
+        "alignment": "center",
+        "collection": "wholesale-terrarium-supplies",
+        "featured_products": [],
+        "img_ratio": "square",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "before-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "caption",
+        "collection_card_overlay_opacity": 89,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 30
+      }
+    },
+    "featured_collection_4kY4hz": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Wholesale DIY Turkish Mosaic Lamp Kits",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "wholesale",
+        "featured_products": [],
+        "img_ratio": "square",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "before-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "superscript",
+        "collection_card_overlay_opacity": 61,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 58,
+        "section_spacing_bottom": 30
+      }
+    },
+    "collection_list_PnifDR": {
+      "type": "collection-list",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Wholesale Craft Kits",
+        "heading_size": "h1",
+        "alignment": "center",
+        "collection_list": [
+          "wholesale-terrarium-supplies",
+          "wholesale"
+        ],
+        "img_ratio": "landscape",
+        "text_style": "under-image",
+        "collection_card_content_align": "center",
+        "collection_card_heading_size": "h6",
+        "show_product_count": "caption",
+        "desktop_columns": 2,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_overlay_opacity": 10,
+        "collection_card_overlay_color": "#000000",
+        "collection_card_title_color": "#ffffff",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "17483383921a96b934": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_video_slider_YzjY6Y": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-video-slider/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "show-by-tag": false,
+            "layout": "spotlight",
+            "shadow": "",
+            "show-rating": true,
+            "show-reviewer-name": true,
+            "hide-arrows-mobile": true,
+            "auto-play": true,
+            "show-border": false,
+            "border-width": 1,
+            "border-radius": 16,
+            "text-color": "",
+            "rating-icon-color": "",
+            "border-color": "",
+            "play-button-color": "",
+            "shadow-color": "",
+            "product-id": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_video_slider_YzjY6Y"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "scrolling_text_QMz6zR": {
+      "type": "scrolling-text",
+      "blocks": {
+        "announcement_NwTa9G": {
+          "type": "announcement",
+          "settings": {
+            "announcement_text": "See All Reviews",
+            "font_family": "body",
+            "font_style": "solid",
+            "font_size": 24,
+            "letter_spacing": 0,
+            "spacing_between_messages": 40,
+            "top_and_bottom_spacing": 20,
+            "link": "https://kraftstories.com/",
+            "icon": "star-solid",
+            "icon_size": 40,
+            "scrolling_direction": "right_to_left",
+            "scrolling_speed": 30,
+            "background_color": "#ffffff",
+            "background_color_gradient": "",
+            "text_color": "#000000",
+            "text_color_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_NwTa9G"
+      ],
+      "disabled": true,
+      "name": "t:sections.scrolling-text.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "section_layout": "parallel",
+        "inclination_degree": 0,
+        "crossing_point_position": 0,
+        "overlay_opacity": 0,
+        "add_side_paddings": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "1748338361914be306": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_snippets_widget_haqmGw": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-snippets-widget/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "alignment": "left",
+            "max-width": "",
+            "color-scheme": "default",
+            "shadow": "",
+            "show-rating": true,
+            "show-image": true,
+            "hide-arrows-mobile": false,
+            "font-size": 14,
+            "show-border": false,
+            "border-radius": 16,
+            "background-color": "",
+            "text-color": "",
+            "name-color": "",
+            "rating-icon-color": "",
+            "border-color": "",
+            "shadow-color": "",
+            "reviews-limit": 10
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_snippets_widget_haqmGw"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "cart-drawer",
+    "search-sidebar",
+    "featured_collection_MyXVBm",
+    "featured_collection_4kY4hz",
+    "collection_list_PnifDR",
+    "17483383921a96b934",
+    "scrolling_text_QMz6zR",
+    "1748338361914be306"
+  ]
+}

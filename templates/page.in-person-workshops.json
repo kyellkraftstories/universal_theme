@@ -24,12 +24,7 @@
     "sub_nav_3HLcDH": {
       "type": "Sub-nav",
       "disabled": true,
-      "settings": {
-        "primary_menu": "main-menu",
-        "default_selected": "button_two",
-        "secondary_menu": "",
-        "show_sub_nav": true
-      }
+      "settings": {}
     },
     "images_with_text_rFBqtK": {
       "type": "images-with-text",
