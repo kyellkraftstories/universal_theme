@@ -1863,6 +1863,139 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
 
 
 </div>
+
+    <!-- Product-Specific Loox Reviews Section -->
+    {% if product %}
+      <div class="loox-reviews-section" style="margin-top: 60px; padding: 40px 0; border-top: 1px solid #e0e0e0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+          
+          <!-- Reviews Header -->
+          <div class="reviews-header" style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 2.4rem; font-weight: bold; color: #333; margin-bottom: 16px;">
+              Customer Reviews
+            </h2>
+            
+            <!-- Loox Rating Summary -->
+            {% liquid
+              assign rating_count = product.metafields.loox.avg_rating | plus: 0
+              assign rating_reviews_count = product.metafields.loox.num_reviews | plus: 0
+            %}
+            
+            {% if rating_count > 0 %}
+              <div class="rating-summary" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px;">
+                <div class="loox-rating" 
+                     data-id="{{ product.id }}" 
+                     data-rating="{{ rating_count }}" 
+                     data-raters="{{ rating_reviews_count }}"
+                     data-fetch="true"
+                     data-show-text="true"
+                     style="font-size: 18px;"></div>
+                <span style="color: #666; font-size: 16px;">Based on {{ rating_reviews_count }} review{{ rating_reviews_count | pluralize: '', 's' }}</span>
+              </div>
+            {% endif %}
+            
+            <p style="color: #666; font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.5;">
+              See what our customers say about this {{ product.type | default: 'workshop' | downcase }}
+            </p>
+          </div>
+
+          <!-- Loox Dynamic Reviews Widget (Product-Specific) -->
+          <div class="loox-reviews-widget-container">
+            <div class="loox-reviews-widget" 
+                 data-product-id="{{ product.id }}"
+                 data-shop="{{ shop.permanent_domain }}"
+                 data-only-photos="false"
+                 data-aggregated="false"
+                 data-limit="8"
+                 data-hide-thumbnails="false"
+                 data-max-width="1200"
+                 style="width: 100%;">
+              
+              <!-- Loox Widget will load here automatically -->
+              <div id="loox-product-reviews-{{ product.id }}" 
+                   class="loox-reviews-container"
+                   style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; color: #666;">
+                  <p>Loading reviews...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Enhanced Loox Script Loading for Booking Form -->
+      <script>
+        // Ensure Loox widget loads after DOM is ready for booking form
+        document.addEventListener('DOMContentLoaded', function() {
+          setTimeout(function() {
+            // Load Loox script if not already loaded
+            if (!window.loox) {
+              const looxScript = document.createElement('script');
+              looxScript.src = '//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}';
+              looxScript.async = true;
+              looxScript.onload = function() {
+                initializeLooxReviewsBookingForm();
+              };
+              document.head.appendChild(looxScript);
+            } else {
+              initializeLooxReviewsBookingForm();
+            }
+          }, 3000); // Wait 3 seconds to load after other scripts
+        });
+
+        function initializeLooxReviewsBookingForm() {
+          // Initialize product-specific Loox reviews for booking form
+          if (window.loox && window.loox.init) {
+            window.loox.init({
+              product_id: {{ product.id }},
+              shop: '{{ shop.permanent_domain }}',
+              container: '#loox-product-reviews-{{ product.id }}',
+              only_photos: false,
+              aggregated: false,
+              limit: 8,
+              hide_thumbnails: false
+            });
+          }
+          
+          // Pinterest tracking for review engagement in booking form
+          const reviewsContainer = document.querySelector('.loox-reviews-section');
+          if (reviewsContainer) {
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  // Track Pinterest visitor review engagement
+                  if (typeof window.trackPinterestConversion === 'function') {
+                    window.trackPinterestConversion({
+                      type: 'reviews_viewed',
+                      value: 0,
+                      product_id: {{ product.id }},
+                      content_type: 'social_proof_booking_form'
+                    });
+                  }
+                  
+                  // Track general review engagement for booking form
+                  if (typeof gtag === 'function') {
+                    gtag('event', 'view_reviews_booking_form', {
+                      event_category: 'engagement',
+                      product_id: {{ product.id }},
+                      product_name: {{ product.title | json }},
+                      page_type: 'booking_form'
+                    });
+                  }
+                  
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.5 });
+            
+            observer.observe(reviewsContainer);
+          }
+        }
+      </script>
+    {% endif %}
+
 <!--  -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <!-- JavaScript for EmailJS and Total Calculation -->
