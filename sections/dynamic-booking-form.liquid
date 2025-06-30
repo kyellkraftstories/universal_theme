@@ -1160,17 +1160,19 @@ h3.section-title {
   animation: tilt 2s ease-in-out 3s 1;
 }
 
-/* Title with Tag Row Layout */
+/* Title with Tag Row Layout - Compact One Line */
 .title-with-tag-row {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
 .title-with-tag-row .product-title {
   margin: 0;
-  flex: 1;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .title-with-tag-row .product-rating-summary {
@@ -1178,6 +1180,7 @@ h3.section-title {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: 0 0 auto;
   margin-left: auto;
 }
 
@@ -1223,19 +1226,38 @@ h3.section-title {
     }
 
     .title-with-tag-row {
-      flex-direction: column;
-      align-items: flex-start;
       gap: 8px;
+      justify-content: flex-start;
     }
 
     .title-with-tag-row .product-rating-summary {
-      margin-left: 0;
-      align-self: flex-start;
+      margin-left: 8px;
+      flex: 0 0 auto;
+    }
+
+    .title-with-tag-row .product-title {
+      flex: 1 1 auto;
+      min-width: 200px;
     }
 
     .booking__container.container--with-aside-paddings {
       padding-left: 15px;
       padding-right: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .title-with-tag-row {
+      gap: 6px;
+    }
+
+    .title-with-tag-row .product-title {
+      min-width: 150px;
+      font-size: 1.8rem;
+    }
+
+    .title-with-tag-row .product-rating-summary {
+      margin-left: 4px;
     }
   }
 
