@@ -2318,36 +2318,9 @@ function submitFormStyle2(button) {
               What Our Customers Say
             </h2>
             
-            <!-- Loox Rating Summary -->
-            {% liquid
-              assign rating_count = product.metafields.loox.avg_rating | plus: 0
-              assign rating_reviews_count = product.metafields.loox.num_reviews | plus: 0
-            %}
-            
-            {% if rating_count > 0 %}
-              <div class="rating-summary" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px;">
-                <div class="loox-rating" 
-                     data-id="{{ product.id }}" 
-                     data-rating="{{ rating_count }}" 
-                     data-raters="{{ rating_reviews_count }}"
-                     data-fetch="true"
-                     data-show-text="true"
-                     style="font-size: 18px;"></div>
-                <span style="color: #666; font-size: 16px;">Based on {{ rating_reviews_count }} review{{ rating_reviews_count | pluralize: '', 's' }}</span>
-              </div>
-            {% else %}
-              <div class="rating-summary" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px;">
-                <div class="loox-rating" 
-                     data-id="{{ product.id }}" 
-                     data-fetch="true"
-                     data-show-text="true"
-                     style="font-size: 18px;"></div>
-                <span style="color: #666; font-size: 16px;">Be the first to review this {{ product.type | default: 'workshop' | downcase }}</span>
-              </div>
-            {% endif %}
-            
-            <p style="color: #666; font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.5;">
-              See what our customers say about this {{ product.type | default: 'workshop' | downcase }}
+            <!-- Simple description without redundant rating display -->
+            <p style="color: #666; font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.5; margin-bottom: 30px;">
+              Real feedback from workshop participants
             </p>
           </div>
 
@@ -2364,10 +2337,7 @@ function submitFormStyle2(button) {
                    data-hide-thumbnails="false"
                    data-maxwidth="1200"
                    data-is-sample="true">
-                <!-- Loox will populate this automatically -->
-                <div style="text-align: center; padding: 40px 20px; color: #666;">
-                  <p>Loading customer reviews...</p>
-                </div>
+                                 <!-- Loox will populate this automatically -->
               </div>
             </div>
           </div>
