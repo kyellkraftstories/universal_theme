@@ -1871,15 +1871,46 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
   emailjs.init("kvhxqkHwqm4T1227c");
   
   document.addEventListener("DOMContentLoaded", function() {
+    // Prevent multiple initialization
+    if (window.bookingFormInitialized) {
+      console.log('📅 Booking form already initialized, skipping duplicate initialization');
+      return;
+    }
+    window.bookingFormInitialized = true;
+    
+    console.log('📅 Initializing booking form');
+    
     // Initialize the private calendar
     initializePrivateCalendar();
     
     // Set default participant count and calculate total
-    document.getElementById("private_participant_count").value = 10;
-    calculatePrivateTotal();
+    const participantCountElement = document.getElementById("private_participant_count");
+    if (participantCountElement) {
+      participantCountElement.value = 10;
+      calculatePrivateTotal();
+    }
   });
   
   function initializePrivateCalendar() {
+    // Check if required elements exist
+    const prevButton = document.getElementById('prev-month');
+    const nextButton = document.getElementById('next-month');
+    const monthDisplay = document.getElementById('current-month-display');
+    const calendarGrid = document.getElementById('calendar-days-grid');
+    
+    if (!prevButton || !nextButton || !monthDisplay || !calendarGrid) {
+      console.warn('📅 Calendar elements not found, skipping calendar initialization');
+      console.warn('Missing elements:', {
+        prevButton: !!prevButton,
+        nextButton: !!nextButton,
+        monthDisplay: !!monthDisplay,
+        calendarGrid: !!calendarGrid
+      });
+      return;
+    }
+    
+    console.log('📅 Calendar elements found, initializing calendar');
+    
     const today = new Date();
     const leadTimeDays = parseInt("{{ section.settings.lead_time | default: 7 }}");
     let currentMonth = new Date(today);
@@ -1893,12 +1924,12 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
     renderCalendar(currentMonth, minBookableDate);
     
     // Add event listeners for month navigation
-    document.getElementById('prev-month').addEventListener('click', function() {
+    prevButton.addEventListener('click', function() {
       currentMonth.setMonth(currentMonth.getMonth() - 1);
       renderCalendar(currentMonth, minBookableDate);
     });
     
-    document.getElementById('next-month').addEventListener('click', function() {
+    nextButton.addEventListener('click', function() {
       currentMonth.setMonth(currentMonth.getMonth() + 1);
       renderCalendar(currentMonth, minBookableDate);
     });
@@ -1906,9 +1937,24 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
 
   function renderCalendar(date, minBookableDate) {
     const monthYear = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    document.getElementById('current-month-display').textContent = monthYear;
+    const monthDisplayElement = document.getElementById('current-month-display');
+    
+    // Add null check to prevent error
+    if (!monthDisplayElement) {
+      console.warn('Calendar month display element not found');
+      return;
+    }
+    
+    monthDisplayElement.textContent = monthYear;
     
     const calendarGrid = document.getElementById('calendar-days-grid');
+    
+    // Add null check for calendar grid
+    if (!calendarGrid) {
+      console.warn('Calendar grid element not found');
+      return;
+    }
+    
     calendarGrid.innerHTML = '';
     
     // Get first day of month and total days in month
@@ -1948,8 +1994,11 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
           // Add selected class to this day
           this.classList.add('selected');
           
-          // Update hidden input with selected date
-          document.getElementById('private_event_date').value = this.dataset.date;
+          // Update hidden input with selected date - add null check
+          const dateInput = document.getElementById('private_event_date');
+          if (dateInput) {
+            dateInput.value = this.dataset.date;
+          }
         });
       } else {
         dayElement.className = 'calendar-day unavailable';
@@ -1961,7 +2010,10 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
     // If today + lead time is in this month, select it by default
     if (minBookableDate.getMonth() === date.getMonth() && minBookableDate.getFullYear() === date.getFullYear()) {
       const defaultDateStr = minBookableDate.toISOString().split('T')[0];
-      document.getElementById('private_event_date').value = defaultDateStr;
+      const dateInput = document.getElementById('private_event_date');
+      if (dateInput) {
+        dateInput.value = defaultDateStr;
+      }
       
       // Find and select the day
       setTimeout(() => {

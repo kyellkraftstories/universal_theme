@@ -726,6 +726,15 @@
   
   // Run when page loads
   document.addEventListener('DOMContentLoaded', function() {
+    // Prevent multiple initialization
+    if (window.ga4TrackingInitialized) {
+      console.log('📊 GA4 tracking already initialized, skipping duplicate initialization');
+      return;
+    }
+    window.ga4TrackingInitialized = true;
+    
+    console.log('📊 Initializing GA4 tracking and Pinterest analytics');
+    
     // Check and store UTM parameters
     storeUtmParams();
     
