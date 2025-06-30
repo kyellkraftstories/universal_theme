@@ -42,8 +42,10 @@
               <!-- DEBUG: Product: {{ product.title }}, Short Desc: {{ short_desc }}, Regular Desc: {{ product.description | strip_html | truncatewords: 5 }} -->
               {% if section.settings.use_short_description and short_desc != blank %}
                 <p class="workshop-description">{{ short_desc }}</p>
-              {% else %}
+              {% elsif product.description != blank %}
                 <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+              {% else %}
+                <p class="workshop-description">No description available for this workshop.</p>
               {% endif %}
               
               <div class="workshop-price-section">
