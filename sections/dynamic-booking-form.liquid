@@ -346,9 +346,24 @@
 }
 
 .details-container {
-  display: inline-flex;
-    height: fit-content;
-    margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .details-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .details-container {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
 }
 
 .detail-box {
@@ -356,8 +371,15 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   text-align: left;
-  margin-right: 10px;
-  margin-bottom: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .detail-box {
+    padding: 12px;
+    font-size: 0.9em;
+  }
 }
 
 .detail-label {
@@ -370,6 +392,18 @@
   font-size: 1em;
   font-weight: bold;
   color: #000;
+}
+
+@media (max-width: 767px) {
+  .detail-label {
+    font-size: 0.75em;
+    margin-bottom: 4px;
+  }
+  
+  .detail-value {
+    font-size: 0.9em;
+    line-height: 1.2;
+  }
 }
 
 .contact-us-in-listing {
