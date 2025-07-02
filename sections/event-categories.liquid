@@ -105,7 +105,7 @@
             
             <div class="category-events" style="--events-per-row: {{ events_per_row }};">
               {%- for product in category_products limit: events_per_row -%}
-                <a href="{{ product.url | within: collection }}" class="event-card">
+                <a href="{{ product.url }}" class="event-card">
                   <div class="event-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title | escape }}" class="event-image">
                   </div>

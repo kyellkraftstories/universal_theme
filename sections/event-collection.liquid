@@ -14,7 +14,7 @@
     <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
       {%- if collection != blank -%}
         {%- for product in collection.products -%}
-          <a href="{{ product.url | within: collection }}" class="workshop-item" style="text-decoration: none; color: inherit;">
+          <a href="{{ product.url }}" class="workshop-item" style="text-decoration: none; color: inherit;">
             <div class="workshop-thumbnail">
               <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
               <div class="tags">
