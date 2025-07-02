@@ -95,17 +95,45 @@
     <div class="media-gallery-container">
       {% if product %}
         {% for media in product.media %}
-          <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}">
-            <a 
-              href="#modal" 
-              class="media-gallery-open-modal" 
-              data-image-url="{{ media | img_url: '1024x' }}"
-              data-caption="{{ media.alt | escape }}">
-              <img 
-                src="{{ media | img_url: '800x' }}" 
-                alt="{{ media.alt | escape }}"
-                loading="lazy">
-            </a>
+          <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}" data-media-type="{{ media.media_type }}">
+            {% if media.media_type == 'video' %}
+              <div class="media-gallery-video-container">
+                <video 
+                  autoplay 
+                  muted 
+                  loop 
+                  playsinline
+                  preload="auto"
+                  poster="{{ media.preview_image | img_url: '800x' }}"
+                  class="media-gallery-video">
+                  {% for source in media.sources %}
+                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {% endfor %}
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-play-pause-overlay" onclick="toggleVideoPlayback(this)">
+                  <div class="play-pause-icon">⏸️</div>
+                </div>
+              </div>
+            {% elsif media.media_type == 'external_video' %}
+              <div class="media-gallery-video-container">
+                {{ media | external_video_tag: autoplay: true, loop: true, muted: true, class: "media-gallery-external-video" }}
+                <div class="video-play-pause-overlay" onclick="toggleExternalVideoPlayback(this)">
+                  <div class="play-pause-icon">⏸️</div>
+                </div>
+              </div>
+            {% else %}
+              <a 
+                href="#modal" 
+                class="media-gallery-open-modal" 
+                data-image-url="{{ media | img_url: '1024x' }}"
+                data-caption="{{ media.alt | escape }}">
+                <img 
+                  src="{{ media | img_url: '800x' }}" 
+                  alt="{{ media.alt | escape }}"
+                  loading="lazy">
+              </a>
+            {% endif %}
           </div>
         {% endfor %}
       {% else %}
@@ -652,6 +680,60 @@
     filter: brightness(1.03);
   }
 
+  /* Video Styles */
+  .media-gallery-video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  .media-gallery-video,
+  .media-gallery-external-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+  }
+
+  .media-gallery-image-block:hover .media-gallery-video,
+  .media-gallery-image-block:hover .media-gallery-external-video {
+    transform: scale(1.015) translateY(-2px);
+  }
+
+  .video-play-pause-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+    z-index: 10;
+  }
+
+  .video-play-pause-overlay:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+  }
+
+  .play-pause-icon {
+    font-size: 16px;
+    color: white;
+    line-height: 1;
+  }
+
   /* Caption Overlay */
   .media-gallery-caption {
     position: absolute;
@@ -956,5 +1038,51 @@
         modal.style.display = 'none';
       }
     });
+    
+    // Auto-start all videos when page loads
+    setTimeout(() => {
+      const videos = document.querySelectorAll('.media-gallery-video');
+      videos.forEach(video => {
+        video.play().catch(e => {
+          console.log('Autoplay prevented for video:', e);
+        });
+      });
+    }, 500);
   });
+
+  // Video Control Functions
+  function toggleVideoPlayback(overlay) {
+    const videoContainer = overlay.parentElement;
+    const video = videoContainer.querySelector('.media-gallery-video');
+    const icon = overlay.querySelector('.play-pause-icon');
+    
+    if (video) {
+      if (video.paused) {
+        video.play();
+        icon.textContent = '⏸️';
+      } else {
+        video.pause();
+        icon.textContent = '▶️';
+      }
+    }
+  }
+  
+  function toggleExternalVideoPlayback(overlay) {
+    const videoContainer = overlay.parentElement;
+    const iframe = videoContainer.querySelector('iframe');
+    const icon = overlay.querySelector('.play-pause-icon');
+    
+    if (iframe) {
+      // For external videos (YouTube, Vimeo), we need to use their APIs
+      // This is a basic implementation - more complex for full control
+      const src = iframe.src;
+      if (src.includes('autoplay=1')) {
+        iframe.src = src.replace('autoplay=1', 'autoplay=0');
+        icon.textContent = '▶️';
+      } else {
+        iframe.src = src.includes('?') ? src + '&autoplay=1' : src + '?autoplay=1';
+        icon.textContent = '⏸️';
+      }
+    }
+  }
 </script> 

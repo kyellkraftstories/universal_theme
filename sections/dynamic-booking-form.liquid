@@ -1490,7 +1490,36 @@ h3.section-title {
         {% endif %}
 
         <!-- Event Highlights -->
-        {%- render 'event-highlights', event: event -%}
+        <div class="details-container">
+          {% if event.event_duration.value != blank %}
+            <div class="detail-box">
+              <div class="detail-label">Duration</div>
+              <div class="detail-value">{{ event.event_duration.value }} mins</div>
+            </div>
+          {% endif %}
+          {% if event.group_size.value != blank %}
+            <div class="detail-box">
+              <div class="detail-label">Group Size</div>
+              <div class="detail-value">{{ event.group_size.value }}</div>
+            </div>
+          {% endif %}
+          {% if event.lead_time.value != blank %}
+            <div class="detail-box">
+              <div class="detail-label">Lead time</div>
+              <div class="detail-value">{{ event.lead_time.value }}</div>
+            </div>
+          {% endif %}
+          {% unless event.event_type.value == "In-person" %}
+            <div class="detail-box">
+              <div class="detail-label">Kit delivery</div>
+              <div class="detail-value">USA & International</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Join remotely</div>
+              <div class="detail-value">Any platform</div>
+            </div>
+          {% endunless %}
+        </div>
         
         <!-- All other Rich Text Sections (What to Expect, Kit Content, etc.) -->
         {%- assign collapsible_fields = "kit_content,how_to_join,what_to_bring,cancellation_policy" | split: ',' -%}
