@@ -55,7 +55,7 @@
 
   assign show_content = false
 
-  if subheading != blank or heading != blank or body != blank or first_button_text != blank or call_button_text != blank or custom_icon_image != blank or icon != 'none'
+  if subheading != blank or heading != blank or body != blank or first_button_text != blank or call_button_phone != blank or custom_icon_image != blank or icon != 'none'
     assign show_content = true
   endif
 -%}
@@ -142,7 +142,7 @@
         {{ body }}
       </div>
     {%- endif -%}
-    {%- if first_button_text != blank or call_button_text != blank -%}
+    {%- if first_button_text != blank or call_button_phone != blank -%}
       <div class='images-with-text__buttons {% if is_first_link %} images-with-text__buttons--with-first-button-link {% endif %} {% if is_call_link %} images-with-text__buttons--with-call-button-link {% endif %} {% if with_only_links %} images-with-text__buttons--with-only-links {% endif %}'>
         {%- if first_button_text != blank -%}
           {%- if first_button_style == 'link' -%}
@@ -166,26 +166,26 @@
             </a>
           {%- endif -%}
         {%- endif -%}
-        {%- if call_button_text != blank -%}
+        {%- if call_button_phone != blank -%}
           {% if call_button_style == 'link' -%}
             <a
               class='link'
-              href='{% if call_button_phone != blank %}tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}{% else %}#{% endif %}'
-              aria-label='{% if call_button_text != blank %}{{ call_button_text | strip_html | escape }}{% else %}Call us{% endif %}'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
               <span class="link-parent-for-hover">
-                <span class='link__text'>{{ call_button_text }}</span>
+                <span class='link__text'>{{ call_button_text }} {{ call_button_phone }}</span>
               </span>
               {%- render 'icon', icon_name: 'phone', class: 'link__phone-icon' -%}
             </a>
           {%- else -%}
             <a
               class='btn btn--{{ call_button_style }} images-with-text__button'
-              href='{% if call_button_phone != blank %}tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}{% else %}#{% endif %}'
-              aria-label='{% if call_button_text != blank %}{{ call_button_text | strip_html | escape }}{% else %}Call us{% endif %}'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
               {%- render 'icon', icon_name: 'phone', class: 'btn__phone-icon' -%}
-              {{- call_button_text -}}
+              {{- call_button_text }} {{ call_button_phone -}}
             </a>
           {%- endif -%}
         {%- endif -%}
