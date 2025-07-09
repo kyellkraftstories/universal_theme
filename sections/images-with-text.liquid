@@ -22,9 +22,9 @@
   assign first_button_link = options.first_button_link
   assign first_button_style = options.first_button_style
 
-  assign second_button_text = options.second_button_text
-  assign second_button_link = options.second_button_link
-  assign second_button_style = options.second_button_style
+  assign call_button_text = options.call_button_text
+  assign call_button_phone = options.call_button_phone
+  assign call_button_style = options.call_button_style
 
   assign rotate_images = options.rotate_images
   assign img_ratio = options.img_ratio
@@ -37,16 +37,16 @@
 
   assign with_only_links = true
   assign is_first_link = true
-  assign is_second_link = true
+  assign is_call_link = true
 
   if first_button_text != blank and first_button_style != 'link'
     assign with_only_links = false
     assign is_first_link = false
   endif
 
-  if second_button_text != blank and second_button_style != 'link'
+  if call_button_text != blank and call_button_style != 'link'
     assign with_only_links = false
-    assign is_second_link = false
+    assign is_call_link = false
   endif
 
   if body != blank
@@ -55,7 +55,7 @@
 
   assign show_content = false
 
-  if subheading != blank or heading != blank or body != blank or first_button_text != blank or second_button_text != blank or custom_icon_image != blank or icon != 'none'
+  if subheading != blank or heading != blank or body != blank or first_button_text != blank or call_button_phone != blank or custom_icon_image != blank or icon != 'none'
     assign show_content = true
   endif
 -%}
@@ -108,6 +108,15 @@
           order: 2;
         }
       }
+      
+      .section-{{ section.id }} .btn__phone-icon,
+      .section-{{ section.id }} .link__phone-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-right: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+      }
     {% endstyle %}
 {% endcapture %}
 
@@ -133,8 +142,8 @@
         {{ body }}
       </div>
     {%- endif -%}
-    {%- if first_button_text != blank or second_button_text != blank -%}
-      <div class='images-with-text__buttons {% if is_first_link %} images-with-text__buttons--with-first-button-link {% endif %} {% if is_second_link %} images-with-text__buttons--with-second-button-link {% endif %} {% if with_only_links %} images-with-text__buttons--with-only-links {% endif %}'>
+    {%- if first_button_text != blank or call_button_phone != blank -%}
+      <div class='images-with-text__buttons {% if is_first_link %} images-with-text__buttons--with-first-button-link {% endif %} {% if is_call_link %} images-with-text__buttons--with-call-button-link {% endif %} {% if with_only_links %} images-with-text__buttons--with-only-links {% endif %}'>
         {%- if first_button_text != blank -%}
           {%- if first_button_style == 'link' -%}
             <a
@@ -157,25 +166,26 @@
             </a>
           {%- endif -%}
         {%- endif -%}
-        {%- if second_button_text != blank -%}
-          {% if second_button_style == 'link' -%}
+        {%- if call_button_phone != blank -%}
+          {% if call_button_style == 'link' -%}
             <a
               class='link'
-              href='{% if second_button_link != blank %}{{ second_button_link }}{% else %}#{% endif %}'
-              aria-label='{% if second_button_text != blank %}{{ second_button_text | strip_html | escape }}{% elsif second_button_link.title != blank %}{{ second_button_link.title | strip_html | escape }}{% else %}#{% endif %}'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
               <span class="link-parent-for-hover">
-                <span class='link__text'>{{ second_button_text }}</span>
+                <span class='link__text'>{{ call_button_text }} {{ call_button_phone }}</span>
               </span>
-              {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              {%- render 'icon', icon_name: 'phone', class: 'link__phone-icon' -%}
             </a>
           {%- else -%}
             <a
-              class='btn btn--{{ second_button_style }} images-with-text__button'
-              href='{% if second_button_link != blank %}{{ second_button_link }}{% else %}#{% endif %}'
-              aria-label='{% if second_button_text != blank %}{{ second_button_text | strip_html | escape }}{% elsif second_button_link.title != blank %}{{ second_button_link.title | strip_html | escape }}{% else %}#{% endif %}'
+              class='btn btn--{{ call_button_style }} images-with-text__button'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
-              {{- second_button_text -}}
+              {%- render 'icon', icon_name: 'phone', class: 'btn__phone-icon' -%}
+              {{- call_button_text }} {{ call_button_phone -}}
             </a>
           {%- endif -%}
         {%- endif -%}
@@ -1099,33 +1109,35 @@
     },
     {
       "type": "text",
-      "id": "second_button_text",
-      "label": "t:sections.images_with_text.second_button_text.label"
+      "id": "call_button_text",
+      "default": "Call us",
+      "label": "Call Button Text"
     },
     {
-      "type": "url",
-      "id": "second_button_link",
-      "label": "t:sections.images_with_text.second_button_link.label"
+      "type": "text",
+      "id": "call_button_phone",
+      "label": "Phone Number",
+      "info": "Enter phone number (e.g., +1-555-123-4567)"
     },
     {
       "type": "select",
-      "id": "second_button_style",
+      "id": "call_button_style",
       "options": [
         {
           "value": "solid",
-          "label": "t:sections.images_with_text.second_button_style.solid_option_label"
+          "label": "Solid"
         },
         {
           "value": "outline",
-          "label": "t:sections.images_with_text.second_button_style.outline_option_label"
+          "label": "Outline"
         },
         {
           "value": "link",
-          "label": "t:sections.images_with_text.second_button_style.link_option_label"
+          "label": "Link"
         }
       ],
       "default": "solid",
-      "label": "t:sections.images_with_text.second_button_style.label"
+      "label": "Call Button Style"
     },
     {
       "type": "header",
