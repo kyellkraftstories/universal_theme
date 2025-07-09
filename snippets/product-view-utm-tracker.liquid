@@ -1,0 +1,133 @@
+{% comment %}
+  GA4 Product View Tracker with UTM Parameters and Pinterest Attribution
+  Tracks product views and includes UTM attribution data with Pinterest-specific metrics
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Track product view with GA4 and include UTM parameters
+    if (typeof gtag === 'function') {
+      try {
+        // Get UTM parameters from session storage if available
+        const storedParams = sessionStorage.getItem('ga4_utm_params');
+        const utmParams = storedParams ? JSON.parse(storedParams) : {};
+        
+        // Product information
+        const product = {{ product | json }};
+        const price = parseFloat({{ product.price | money_without_currency | json }});
+        
+        // Ensure event is only sent once per page load
+        if (!window.productViewTracked) {
+          window.productViewTracked = true;
+          
+          gtag('event', 'view_item', {
+            currency: {{ shop.currency | json }},
+            value: price,
+            items: [{
+              item_id: {{ product.id | json }},
+              item_name: {{ product.title | json }},
+              price: price,
+              currency: {{ shop.currency | json }},
+              variant: {{ product.selected_or_first_available_variant.title | json }}
+            }],
+            ...utmParams
+          });
+          
+          // Track Pinterest-specific product engagement
+          if (typeof window.trackPinterestConversion === 'function') {
+            window.trackPinterestConversion({
+              type: 'product_view',
+              value: price,
+              product_id: {{ product.id | json }},
+              product_name: {{ product.title | json }},
+              product_category: {{ product.type | json }},
+              product_vendor: {{ product.vendor | json }}
+            });
+          }
+          
+          // Track Pinterest visitor product engagement
+          const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+          if (pinterestData) {
+            gtag('event', 'pinterest_product_engagement', {
+              event_category: 'pinterest_visitors',
+              event_type: 'product_view',
+              product_id: {{ product.id | json }},
+              product_name: {{ product.title | json }},
+              product_price: price,
+              product_category: {{ product.type | json }},
+              pinterest_content_type: pinterestData.pinterest_content_type,
+              pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+              time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+              ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+            });
+            
+            console.log('📌 Pinterest product view tracked:', {{ product.title | json }});
+          }
+          
+          console.log('GA4 product view tracked for: {{ product.title | escape }}');
+        }
+      } catch (e) {
+        console.error('Error tracking product view:', e);
+      }
+    }
+    
+    // Track Pinterest visitor engagement behaviors
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (pinterestData) {
+      // Track time spent on product page
+      let startTime = Date.now();
+      let maxScroll = 0;
+      let imagesViewed = 0;
+      
+      // Track scroll depth
+      function trackScroll() {
+        const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        if (scrollPercent > maxScroll) {
+          maxScroll = scrollPercent;
+        }
+      }
+      
+      // Track image interactions
+      const productImages = document.querySelectorAll('img[src*="product"], .product-image img, .product__media img');
+      productImages.forEach((img, index) => {
+        img.addEventListener('load', () => {
+          if (img.getBoundingClientRect().top < window.innerHeight) {
+            imagesViewed++;
+          }
+        });
+        
+        img.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'pinterest_image_interaction', {
+              event_category: 'pinterest_visitors',
+              event_type: 'image_click',
+              product_id: {{ product.id | json }},
+              image_index: index,
+              pinterest_content_type: pinterestData.pinterest_content_type
+            });
+          }
+        });
+      });
+      
+      window.addEventListener('scroll', trackScroll);
+      
+      // Send engagement data when leaving page
+      window.addEventListener('beforeunload', () => {
+        const timeSpent = Math.round((Date.now() - startTime) / 1000);
+        
+        if (typeof gtag === 'function' && timeSpent > 5) { // Only track if spent more than 5 seconds
+          gtag('event', 'pinterest_product_engagement_depth', {
+            event_category: 'pinterest_visitors',
+            event_type: 'engagement_summary',
+            product_id: {{ product.id | json }},
+            time_spent_seconds: timeSpent,
+            max_scroll_percent: maxScroll,
+            images_viewed: imagesViewed,
+            pinterest_content_type: pinterestData.pinterest_content_type,
+            pinterest_campaign_type: pinterestData.pinterest_campaign_type
+          });
+        }
+      });
+    }
+  });
+</script> 

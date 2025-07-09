@@ -1,0 +1,13 @@
+{%- comment -%}
+  Event Highlights Snippet
+  Displays event highlights from metaobject data
+{%- endcomment -%}
+
+{% if event.event_highlights != blank %}
+  <div class="event-highlights">
+    <h3 class="section-title">Event Highlights</h3>
+    <div class="highlights-content rte">
+      {{ event.event_highlights | metafield_tag }}
+    </div>
+  </div>
+{% endif %} 

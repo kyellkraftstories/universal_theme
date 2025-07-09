@@ -1,0 +1,669 @@
+{% schema %}
+{
+  "name": "Gift Finder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "dynamic_title",
+      "label": "Dynamic Title",
+      "default": "Find Your Perfect Gift"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover the perfect gift with just a few simple questions—crafted uniquely for you or someone special."
+    },
+    {
+      "type": "image_picker",
+      "id": "left_column_image",
+      "label": "Left Column Image"
+    },
+    {
+      "type": "color",
+      "id": "left_column_text_color",
+      "label": "Left Column Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "url",
+      "id": "shop_all_link",
+      "label": "Shop All Button Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping_tag",
+      "label": "Show Free Shipping Tag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_same_day_dispatch_tag",
+      "label": "Show Same Day Dispatch Tag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_box_tag",
+      "label": "Show Gift Box Tag",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        { "value": "full-screen", "label": "Full Screen" },
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add Side Paddings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top Padding (px)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom Padding (px)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Finder",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+
+<div class="gift-finder-container section section-{{ section.id }}" ">
+<div class="gift-finder-inner__container container container--{{ section.settings.container_size }} section-spacing 
+      {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}"
+      style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">   
+      <div class="left-column{% if section.settings.left_column_image %} left-column--with-image{% endif %}" 
+           style="background-image: url('{{ section.settings.left_column_image | img_url: '2048x' }}');">
+      <h3 style="color: {{ section.settings.left_column_text_color }}" >{{ section.settings.dynamic_title }}</h3>
+      <p style="color: {{ section.settings.left_column_text_color }}" >{{ section.settings.description }}</p>
+      {% if section.settings.dynamic_image != blank %}
+        <div class="gift-finder__image">
+          <img src="{{ section.settings.dynamic_image | img_url: 'medium' }}" alt="Gift Finder Image">
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="gift-finder__right-column">
+      <div class="gift-finder__step">
+        <span>Budget</span>
+        <div class="button-group" id="budget-options">
+          <button data-value="under-50">Under $50</button>
+          <button data-value="50-100" class="selected">$50 - $100</button>
+          <button data-value="100-plus">$100+</button>
+        </div>
+      </div>
+      <div class="gift-finder__step">
+        <span>Category</span>
+        <div class="button-group" id="benefit-options">
+          <button data-value="nature" class="selected">Nature</button>
+          <button data-value="creative">Creative</button>
+          <button data-value="unique">Unique</button>
+        </div>
+      </div>
+      <div class="gift-finder__step">
+        <span>Occasion</span>
+        <div class="button-group" id="occasion-options">
+          <button data-value="for-myself">For myself</button>
+          <button data-value="birthday" class="selected">Birthday</button>
+          <button data-value="anniversary">Anniversary</button>
+        </div>
+      </div>
+      <div class="gift-finder__step">
+        <span>For</span>
+        <div class="button-group" id="recipient-options">
+          <button data-value="kid">Kids</button>
+          <button data-value="adult" class="selected">Adults</button>
+        </div>
+      </div>
+
+      <div class="find-gift-buttons">
+        <button id="find-gift" class="find-gift-button" onclick="findGift()">Find Gifts</button>
+        <a href="{{ section.settings.shop_all_link }}" class="shop-all-button">Shop All</a>
+      </div>
+      
+    </div>
+  </div>
+<div class="gift-finder-inner__container flex-direction-column container container--{{ section.settings.container_size }} section-spacing 
+      {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}"
+      style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">   
+  <div id="product-result"></div>
+  <div class="gift-finder-products" id="gift-finder-products">
+  {% for product in collections.all.products %}
+
+    {% capture budget_tags %}
+      {% for tag in product.tags %}
+        {% if tag == 'under-50' or tag == '50-100' or tag == '100-plus' %}
+          {{ tag }}{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+
+    {% capture benefit_tags %}
+      {% for tag in product.tags %}
+        {% if tag == 'nature' or tag == 'creative' or tag == 'unique' %}
+          {{ tag }}{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+
+    {% capture occasion_tags %}
+      {% for tag in product.tags %}
+        {% if tag == 'for-myself' or tag == 'birthday' or tag == 'anniversary' %}
+          {{ tag }}{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+
+    {% capture recipient_tags %}
+      {% for tag in product.tags %}
+        {% if tag == 'kid' or tag == 'adult' %}
+          {{ tag }}{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+
+    <div class="product-item collection__card" 
+         data-budget="{{ budget_tags | strip }}"
+         data-benefit="{{ benefit_tags | strip }}"
+         data-occasion="{{ occasion_tags | strip }}"
+         data-recipient="{{ recipient_tags | strip }}">
+
+      <a href="{{ product.url }}" class="product-link">
+        <div class="finder-product-image collection__image">
+          <div class="product-tags">
+            {% if section.settings.show_free_shipping_tag %}
+              <span class="tag">Free Shipping</span>
+            {% endif %}
+              <span class="tag shipping-message">Calculating shipping...</span>
+
+            {% if section.settings.show_gift_box_tag %}
+              <span class="tag">Gift Box</span>
+            {% endif %}
+          </div>
+          <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title }}">
+        </div>
+        
+        <div class="product-info collection__content">
+          <span class="product-title collection__title">{{ product.title }}</span>
+          <p class="product-price collection__price">From {{ product.price | money }}</p>
+          <!-- <div class="product-rating collection__rating">
+            <span class="star">★</span> 
+            <span class="rating-value">{{ product.metafields.custom.rating | default: "4.9" }}</span>
+            <span class="review-count">({{ product.metafields.custom.review_count | default: "78" }} reviews)</span>
+          </div> -->
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+  </div>
+
+</div>
+
+<style>
+  .gift-finder-products {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  scroll-snap-type: x mandatory; /* Optional: Smooth snapping for each product */
+  padding: 20px 0; /* Optional padding for spacing */
+}
+
+
+ .gift-finder-inner__container {
+    display: flex;
+    flex-direction: row;
+}
+
+.flex-direction-column{
+  display: flex;
+    flex-direction: column;
+}
+
+.gift-finder-container {
+    display: flex;
+    gap: 20px;
+    color: #000;
+    flex-direction: column;
+}
+
+.gift-finder__left-column {
+    flex: 1;
+    padding: 40px;
+    margin-right: 40px;
+    border: 2px solid #DBDAD7;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    max-width: 350px;
+}
+
+.gift-finder__dynamic-title {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.gift-finder__description {
+    font-size: 1.2em;
+}
+
+.gift-finder__right-column {
+    flex: 2;
+}
+
+.gift-finder__step {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.gift-finder__step span {
+    font-size: 1.2em;
+    font-weight: 400;
+    min-width: 80px;
+}
+/* Default button group styles (Desktop and Larger Screens) */
+.button-group {
+  display: flex;
+  flex-wrap: wrap; /* Allow buttons to wrap */
+  gap: 15px;
+  padding: 5px;
+}
+
+.button-group button {
+  padding: 10px 20px;
+  border: 2px solid #000;
+  border-radius: 20px;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.button-group button.selected {
+  background-color: #ffd814;
+  color: black;
+  border-color: #FFBF00;
+}
+
+.button-group button:hover {
+  transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+
+.find-gift-buttons {
+    flex-direction: column; /* Stack buttons vertically on smaller screens */
+    align-items: stretch;
+  }
+
+.find-gift-button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ffa41c;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 20px;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.find-gift-button::after {
+    content: '→';
+    margin-left: 8px;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.find-gift-button:hover {
+    //background-color: #333; /* Darker background on hover */
+    transform: scale(1.05); /* Slightly larger on hover */
+}
+
+.find-gift-button:hover::after {
+    transform: translateX(5px); /* Moves the arrow slightly to the right on hover */
+}
+
+
+.shop-all-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    color: #000000;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background 0.3s ease;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.shop-all-button:hover {
+    background: #ddd;
+}
+
+.product-item {
+    display: none; /* Hide all products initially */
+  width: 300px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+
+.product-item a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.finder-product-image {
+    height: 350px; /* Fixed height for uniform image display */
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+.finder-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the container */
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover .finder-product-image img {
+    transform: scale(1.1); /* Zooms the image on hover */
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 5px;
+}
+
+.product-price {
+    font-size: 16px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #f4a261; /* Star color */
+    margin-bottom: 10px;
+}
+
+.product-rating .star {
+    color: #f4a261;
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.product-rating .review-count {
+    color: #888;
+    margin-left: 5px;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    position: absolute;
+    left: 10px;
+    z-index: 1;
+}
+
+.product-tags .tag {
+    background-color: #ffffff;
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.container--with-aside-paddings {
+    /* padding-left: 40px;
+    padding-right: 20px; */
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) { /* iPad landscape */
+    .gift-finder-inner__container {
+        flex-direction: column;
+    }
+    .gift-finder__left-column, .gift-finder__right-column {
+        max-width: 100%;
+        margin-right: 0;
+        padding: 0px;
+      margin-bottom:0px;
+      border:0;
+    }
+  .gift-finder__dynamic-title {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+    .find-gift-button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+  .gift-finder__step {
+    display:flex;
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .gift-finder__step .button-group button{
+    width:auto;
+    color:black;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 768px) { /* iPad portrait and iPhone landscape */
+   .button-group {
+    flex-wrap: nowrap; /* Prevent wrapping */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    gap: 5px; /* Reduce gap between buttons */
+    padding-bottom: 5px; /* Optional: Add padding to avoid clipping */
+  }
+  
+
+  .button-group button {
+    flex: 0 0 auto; /* Prevent buttons from resizing or wrapping */
+    min-width: 90px; /* Maintain readability */
+    padding: 8px 16px; /* Compact padding */
+    font-size: 14px; /* Slightly smaller text size */
+  }
+    .gift-finder-inner__container {
+        flex-direction: column;
+    }
+    .gift-finder__left-column, .gift-finder__right-column {
+        max-width: 100%;
+        margin-right: 0;
+        padding: 0px;
+      border:0;
+    }
+    .gift-finder__description {
+        font-size: 1em;
+      margin-bottom:0;
+    }
+    .find-gift-button {
+        font-size: 16px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 480px) { /* iPhone portrait */
+    .gift-finder-inner__container {
+        flex-direction: column;
+    }
+    .gift-finder__left-column, .gift-finder__right-column {
+        max-width: 100%;
+        margin-right: 0;
+        padding: 10px;
+    }
+    .gift-finder__dynamic-title {
+        font-size: 1.8em;
+    }
+    .gift-finder__description {
+        font-size: 0.9em;
+      margin-bottom:0;
+    }
+    .button-group button {
+    padding: 6px 12px; /* Further reduce padding */
+    font-size: 14px; /* Compact text size for smaller screens */
+    min-width: 80px; /* Adjust minimum width for compact display */
+  }
+
+  .button-group {
+    gap: 4px; /* Reduce gap further for extra-small screens */
+  }
+    
+}
+
+</style>
+
+<script>
+// Initialize selections with default values
+const selections = {
+  'budget-options': '50-100',
+  'benefit-options': 'nature',
+  'occasion-options': 'birthday',
+  'recipient-options': 'adult'
+};
+
+// Add event listeners for button groups
+document.querySelectorAll('.button-group button').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.parentElement.id;
+
+    // Remove 'selected' class from all buttons in the same group
+    document.querySelectorAll(`#${group} button`).forEach(btn => btn.classList.remove('selected'));
+
+    // Add 'selected' class to the clicked button
+    button.classList.add('selected');
+
+    // Update selection in the 'selections' object
+    selections[group] = button.getAttribute('data-value');
+  });
+});
+
+function findGift() {
+  const { 'budget-options': budget, 'benefit-options': benefit, 'occasion-options': occasion, 'recipient-options': recipient } = selections;
+
+  console.log(`Selected Criteria - Budget: ${budget}, Benefit: ${benefit}, Occasion: ${occasion}, Recipient: ${recipient}`);
+
+  // Reset all product items to be hidden initially
+  const allProducts = document.querySelectorAll('.product-item');
+  allProducts.forEach(item => item.style.display = 'none');
+
+  let matchesFound = 0; // Counter for matching products
+
+  // Iterate over each product to check if it matches all selected criteria
+  allProducts.forEach(item => {
+    const productBudget = item.dataset.budget ? item.dataset.budget.split(/\s*,\s*/) : [];
+    const productBenefit = item.dataset.benefit ? item.dataset.benefit.split(/\s*,\s*/) : [];
+    const productOccasion = item.dataset.occasion ? item.dataset.occasion.split(/\s*,\s*/) : [];
+    const productRecipient = item.dataset.recipient ? item.dataset.recipient.split(/\s*,\s*/) : [];
+
+    const matchesBudget = productBudget.includes(budget);
+    const matchesBenefit = productBenefit.includes(benefit);
+    const matchesOccasion = productOccasion.includes(occasion);
+    const matchesRecipient = productRecipient.includes(recipient);
+
+    if (matchesBudget && matchesBenefit && matchesOccasion && matchesRecipient) {
+      item.style.display = 'block'; // Show only matching products
+      matchesFound++;
+    }
+  });
+
+  const resultMessage = matchesFound === 0 ? 'No matching products found.' : `${matchesFound} matching products found.`;
+  document.getElementById('product-result').innerText = resultMessage;
+
+  // Scroll to the product list section with an 80px offset
+  const productsSection = document.getElementById('gift-finder-products');
+  const offsetTop = productsSection.getBoundingClientRect().top + window.pageYOffset - 105;
+  window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+
+  console.log(resultMessage);
+}
+
+
+// Bind the `findGift` function to the "Find Gifts" button
+document.getElementById('find-gift').addEventListener('click', findGift);
+
+
+// Shipping message logic
+function getShippingMessage() {
+  const now = new Date();
+  const pstTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+  const day = pstTime.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+  const hour = pstTime.getHours();
+
+  if (day >= 1 && day <= 6) { // Monday to Saturday
+    if (hour < 12) {
+      return "Ships Today";
+    } else if (day === 6) { // Saturday afternoon
+      return "Ships Monday";
+    } else {
+      return "Ships Tomorrow";
+    }
+  } else { // Sunday
+    return "Ships Monday";
+  }
+}
+
+function updateShippingMessage() {
+  const shippingMessageElements = document.querySelectorAll(".shipping-message");
+  const message = getShippingMessage();
+  shippingMessageElements.forEach(el => el.innerText = message);
+}
+
+// Update shipping message on page load
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(updateShippingMessage, 50);
+});
+
+
+</script>

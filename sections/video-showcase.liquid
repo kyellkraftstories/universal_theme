@@ -1,0 +1,1286 @@
+{%- liquid
+  assign options = section.settings
+
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign title = options.title
+  assign text = options.text
+  assign space_between_cards = options.space_between_cards | times: 0.1
+  assign btn_text = options.btn_text
+  assign btn_url = options.btn_url
+  assign btn_style = options.btn_style
+  assign container_size = options.container_size
+  assign content_alignment = options.content_alignment
+  assign body_size = options.body_size
+  assign heading_size = options.heading_size
+  assign heading_tag = options.heading_tag
+  assign progress_indicator = options.progress_indicator
+  assign autoplay_videos = options.autoplay_videos
+  assign autoplay_interval = options.autoplay_interval
+  assign show_controls = options.show_controls
+  assign enable_sound = options.enable_sound
+  assign border_radius = options.border_radius
+  assign selected_item_scale = options.selected_item_scale | times: 0.01
+  assign item_width = options.item_width | times: 0.01
+  assign max_height = options.max_height
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}}{
+        --stories-space-between-cards: {{ space_between_cards }}rem;
+        --stories-section-spacing-top: {{ section_spacing_top }}px;
+        --stories-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --stories-border-radius: {{ border_radius }}px;
+        --stories-selected-scale: {{ selected_item_scale }};
+        --stories-item-width: {{ item_width }}%;
+        --stories-max-height: {{ max_height }}px;
+    }
+    
+    .stories-showcase {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stories-showcase__carousel {
+      position: relative;
+    }
+    
+    .stories-showcase__viewport {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+    
+    .stories-showcase__container {
+      display: flex;
+      align-items: center;
+      height: 80vh;
+      max-height: calc(var(--stories-max-height) + 100px);
+      min-height: 500px;
+      padding: 20px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+      -webkit-overflow-scrolling: touch;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0.1, 1);
+    }
+    
+    .stories-showcase__container.programmatic-scroll {
+      scroll-snap-type: x mandatory;
+    }
+    
+    .stories-showcase__container.transitioning.next {
+      transform: translateX(-8px);
+    }
+    
+    .stories-showcase__container.transitioning.prev {
+      transform: translateX(8px);
+    }
+    
+    /* Hide scrollbar */
+    .stories-showcase__container::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .stories-showcase__item {
+      flex: 0 0 var(--stories-item-width);
+      max-width: var(--stories-item-width);
+      position: relative;
+      margin: 0 calc(var(--stories-space-between-cards) / 2);
+      transition: transform 0.3s cubic-bezier(0.2, 0, 0.1, 1),
+                  opacity 0.3s cubic-bezier(0.2, 0, 0.1, 1),
+                  filter 0.3s cubic-bezier(0.2, 0, 0.1, 1),
+                  box-shadow 0.3s cubic-bezier(0.2, 0, 0.1, 1);
+      opacity: 0.4;
+      height: 90%;
+      min-width: 350px;
+      max-height: var(--stories-max-height);
+      border-radius: var(--stories-border-radius);
+      overflow: hidden;
+      transform: scale(0.8) translateZ(0);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      perspective: 1000px;
+      filter: blur(1px) brightness(0.8);
+      cursor: pointer;
+    }
+    
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0.7;
+        transform: scale(0.95) translateZ(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(var(--stories-selected-scale)) translateZ(0);
+      }
+    }
+    
+    .stories-showcase__item.is-selected {
+      opacity: 1;
+      transform: scale(var(--stories-selected-scale)) translateZ(0);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      /* iPhone-like appearance */
+      border: 1px solid rgba(180, 180, 180, 0.3);
+      filter: blur(0) brightness(1);
+      z-index: 2;
+      animation: fadeInScale 0.4s cubic-bezier(0.15, 1, 0.3, 1) forwards;
+    }
+    
+    /* Make non-selected items look better with more differentiation */
+    .stories-showcase__item:not(.is-selected) {
+      transform-origin: center center;
+      opacity: 0.6;
+      filter: blur(0.5px) brightness(0.9);
+    }
+    
+    /* Create a staggered effect for items based on distance from selected */
+    .stories-showcase__item.distance-1 {
+      opacity: 0.7;
+      filter: blur(0.5px) brightness(0.9);
+      transform: scale(0.9) translateZ(0);
+    }
+    
+    .stories-showcase__item.distance-2 {
+      opacity: 0.5;
+      filter: blur(0.7px) brightness(0.85);
+      transform: scale(0.85) translateZ(0);
+    }
+    
+    .stories-showcase__image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--stories-border-radius);
+      overflow: hidden;
+    }
+    
+    .stories-showcase__image,
+    .stories-showcase__video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--stories-border-radius);
+    }
+    
+    /* Hide the image when the item is selected and has a video */
+    .stories-showcase__item.is-selected .stories-showcase__image-wrapper video ~ img,
+    .stories-showcase__item.is-selected .stories-showcase__image-wrapper .stories-showcase__video ~ img,
+    .stories-showcase__item.is-selected .stories-showcase__image-wrapper.has-video img.stories-showcase__image {
+      display: none;
+    }
+    
+    /* Ensure video is displayed and positioned correctly */
+    .stories-showcase__item.is-selected .stories-showcase__video {
+      z-index: 2;
+      position: relative;
+      display: block !important;
+    }
+    
+    /* Use the images as thumbnails for non-selected items */
+    .stories-showcase__item:not(.is-selected) .stories-showcase__video {
+      opacity: 0;
+    }
+    
+    /* Ensure proper positioning within the wrapper */
+    .stories-showcase__image-wrapper img,
+    .stories-showcase__image-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-position: center;
+    }
+    
+    .stories-showcase__progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      z-index: 2;
+    }
+    
+    .stories-showcase__progress-item {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      margin: 0 2px;
+      flex-grow: 1;
+      flex-basis: 0;
+      max-width: 50px;
+    }
+    
+    .stories-showcase__progress-item.is-active {
+      background: #FFFFFF;
+    }
+    
+    .stories-showcase__progress-item-inner {
+      height: 100%;
+      width: 0;
+      background: #FFFFFF;
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+    
+    .stories-showcase__navigation {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    
+    .stories-showcase__nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.3s;
+    }
+    
+    .stories-showcase__nav-button:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+    
+    .stories-showcase__nav-button--prev {
+      left: 20px;
+    }
+    
+    .stories-showcase__nav-button--next {
+      right: 20px;
+    }
+    
+    .stories-showcase__sound-toggle {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 6;
+      pointer-events: auto;
+      transition: background 0.3s;
+    }
+    
+    .stories-showcase__caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 60px;
+      color: #fff;
+      z-index: 5;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    @media screen and (max-width: 767px) {
+      .stories-showcase__container {
+        height: 75vh;
+        min-height: 500px;
+      }
+      
+      .stories-showcase__item {
+        flex: 0 0 75%;
+        max-width: 75%;
+        min-width: 280px;
+        height: 85%;
+        max-height: calc(var(--stories-max-height) * 0.9);
+      }
+    }
+    
+    /* Ensure proper handling of proportions */
+    .stories-showcase__image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--stories-border-radius);
+      overflow: hidden;
+    }
+    
+    /* Ensure vertical videos display properly */
+    .stories-showcase__video {
+      object-fit: cover;
+    }
+    
+    /* Add padding to first and last items to allow proper centering */
+    .stories-showcase__container > .stories-showcase__item:first-child {
+      margin-left: calc(50% - var(--stories-item-width) / 2);
+    }
+    
+    .stories-showcase__container > .stories-showcase__item:last-child {
+      margin-right: calc(50% - var(--stories-item-width) / 2);
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class="stories-showcase section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="stories-showcase__container-wrapper container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}">
+    {%- if text != blank or title != blank -%}
+      <div class="stories-showcase__content stories-showcase__content--with-{{ content_alignment }}-alignment">
+        {%- if title != blank -%}
+          <{{ heading_tag | default: 'h2' }} class="stories-showcase__title {{ heading_size }}">{{ title }}</{{ heading_tag | default: 'h2' }}>
+        {%- endif -%}
+        {%- if text != blank -%}
+          <div class="rte stories-showcase__text body-font-weight-from-global-settings {{ body_size }} {% if title != blank %} body-color {% endif %}">
+            {{ text }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="stories-showcase__carousel" data-stories-showcase>
+        {% if progress_indicator %}
+          <div class="stories-showcase__progress">
+            {%- for block in section.blocks -%}
+              <div class="stories-showcase__progress-item {% if forloop.index == 1 %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+                <div class="stories-showcase__progress-item-inner"></div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {% endif %}
+
+        <div class="stories-showcase__viewport">
+          <div class="stories-showcase__container" data-stories-container>
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign image = block.settings.image
+                assign video = block.settings.video
+                assign link = block.settings.link
+                assign caption = block.settings.caption
+              -%}
+              <div 
+                class="stories-showcase__item {% if forloop.index == 1 %}is-selected{% endif %}" 
+                {{ block.shopify_attributes }}
+                data-stories-item
+                data-index="{{ forloop.index0 }}"
+              >
+                <div class="stories-showcase__image-wrapper">
+                  {%- if link != blank -%}
+                    <a
+                      class="overlay stories-showcase__link-overlay unstyled-link"
+                      href="{{ link }}"
+                      aria-label="{{ caption | strip_html | escape | default: 'View story' }}"
+                    ></a>
+                  {%- endif -%}
+                  
+                  {%- if image != blank -%}
+                    <img
+                      {% render 'image-attributes', image: image, size: 'large', class: 'stories-showcase__image' %}
+                      loading="lazy"
+                      alt="{{ image.alt | escape | default: caption | strip_html | escape }}"
+                    >
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'stories-showcase__image placeholder-image' }}
+                  {%- endif -%}
+                  
+                  {%- if video != blank -%}
+                    {% render 'video-with-alt',
+                      video: video,
+                      alt: caption,
+                      autoplay: true,
+                      loop: true,
+                      muted: true,
+                      controls: false,
+                      cover: true,
+                      play_on_hover: false,
+                      class: 'stories-showcase__video',
+                      data_attribute: 'data-stories-video',
+                      playsinline: true
+                    %}
+                  {%- endif -%}
+                  
+                  {%- if caption != blank -%}
+                    <div class="stories-showcase__caption">
+                      <p>{{ caption }}</p>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="stories-showcase__navigation">
+          <button class="stories-showcase__nav-button stories-showcase__nav-button--prev" data-stories-prev aria-label="{{ 'general.accessibility.previous' | t }}">
+            {% render 'icon', icon_name: 'chevron', class: 'x-flip' %}
+          </button>
+          <button class="stories-showcase__nav-button stories-showcase__nav-button--next" data-stories-next aria-label="{{ 'general.accessibility.next' | t }}">
+            {% render 'icon', icon_name: 'chevron' %}
+          </button>
+        </div>
+
+        {% if enable_sound %}
+          <button class="stories-showcase__sound-toggle" data-stories-sound-toggle aria-label="{{ 'general.accessibility.toggle_sound' | t }}">
+            <span class="stories-showcase__sound-icon--on" style="display: none;">
+              {% render 'icon-pack', icon: 'volume-up' %}
+            </span>
+            <span class="stories-showcase__sound-icon--off">
+              {% render 'icon-pack', icon: 'volume-off' %}
+            </span>
+          </button>
+        {% endif %}
+      </div>
+    {%- endif -%}
+
+    {%- if btn_text != blank -%}
+      <a
+        {% if btn_url != blank %}
+          href="{{ btn_url }}"
+        {% endif %}
+        class="btn btn--{{ btn_style }} stories-showcase__btn"
+        aria-label="{{ btn_text | strip_html | escape }}"
+      >
+        {{- btn_text -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  class StoriesShowcase {
+    constructor(element) {
+      this.container = element;
+      this.storyItems = Array.from(this.container.querySelectorAll('[data-stories-item]'));
+      this.storyVideos = Array.from(this.container.querySelectorAll('video[data-stories-video], [data-stories-video] video'));
+      this.progressItems = Array.from(this.container.querySelectorAll('.stories-showcase__progress-item'));
+      this.progressBars = Array.from(this.container.querySelectorAll('.stories-showcase__progress-item-inner'));
+      this.prevButton = this.container.querySelector('[data-stories-prev]');
+      this.nextButton = this.container.querySelector('[data-stories-next]');
+      this.soundToggle = this.container.querySelector('[data-stories-sound-toggle]');
+      
+      this.currentIndex = 0;
+      this.autoplayInterval = {{ autoplay_interval | times: 1000 }};
+      this.autoplayEnabled = {{ autoplay_videos | json }};
+      this.isSoundOn = false;
+      this.timer = null;
+      this.progress = 0;
+      this.isTransitioning = false;
+      this.userSelected = false;
+      
+      this.init();
+    }
+    
+    init() {
+      // Mark image wrappers that have videos
+      this.storyItems.forEach(item => {
+        const video = item.querySelector('video[data-stories-video], [data-stories-video] video');
+        const imageWrapper = item.querySelector('.stories-showcase__image-wrapper');
+        
+        if (video && imageWrapper) {
+          imageWrapper.classList.add('has-video');
+          
+          // Add ended event listener to videos to restart autoplay
+          if (video) {
+            video.addEventListener('ended', () => {
+              // If video ends naturally, restart autoplay if it was originally enabled
+              if (this.autoplayEnabled && this.userSelected) {
+                this.userSelected = false; // Reset user selection flag
+                this.startAutoplay();
+              }
+            });
+          }
+        }
+        
+        // Add click event listener to all items
+        item.addEventListener('click', (e) => {
+          // Don't trigger if clicking on a link inside the item
+          if (e.target.closest('a.stories-showcase__link-overlay')) {
+            return;
+          }
+          
+          const index = parseInt(item.dataset.index, 10);
+          if (index !== this.currentIndex) {
+            this.userSelected = true; // Mark as user-selected
+            if (this.timer) {
+              clearInterval(this.timer);
+              this.timer = null;
+            }
+            this.setActiveItem(index);
+          }
+        });
+      });
+      
+      // Ensure container is scrollable
+      const container = this.container.querySelector('[data-stories-container]');
+      if (container) {
+        container.style.scrollSnapType = 'none';
+      }
+      
+      // Set initial state
+      this.setActiveItem(this.currentIndex);
+      
+      // Center the first item after a short delay to ensure layout is complete
+      setTimeout(() => {
+        if (this.storyItems.length > 0) {
+          this.centerSelectedItem(this.storyItems[this.currentIndex]);
+        }
+      }, 100);
+      
+      // Add event listeners
+      if (this.prevButton) {
+        this.prevButton.addEventListener('click', () => {
+          this.userSelected = true; // Mark as user-selected when using navigation buttons
+          this.goToPrev();
+        });
+      }
+      
+      if (this.nextButton) {
+        this.nextButton.addEventListener('click', () => {
+          this.userSelected = true; // Mark as user-selected when using navigation buttons
+          this.goToNext();
+        });
+      }
+      
+      if (this.soundToggle) {
+        this.soundToggle.addEventListener('click', () => this.toggleSound());
+      }
+      
+      // Touch events for mobile
+      let startX, endX;
+      const threshold = 50;
+      
+      this.container.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      
+      this.container.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        
+        if (startX - endX > threshold || endX - startX > threshold) {
+          this.userSelected = true; // Mark as user-selected for swipe gestures
+        }
+        
+        if (startX - endX > threshold) {
+          this.goToNext();
+        } else if (endX - startX > threshold) {
+          this.goToPrev();
+        }
+      }, { passive: true });
+      
+      // Start autoplay if enabled
+      if (this.autoplayEnabled) {
+        this.startAutoplay();
+      }
+      
+      // Lazy loading with Intersection Observer
+      if ('IntersectionObserver' in window) {
+        this.setupLazyLoading();
+      } else {
+        this.storyVideos.forEach(video => {
+          video.preload = 'auto';
+        });
+      }
+      
+      // Pause when not visible
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+              this.pauseAllVideos();
+              if (this.timer) {
+                clearInterval(this.timer);
+                this.timer = null;
+              }
+            } else if (this.autoplayEnabled && !this.timer && !this.userSelected) {
+              // Only restart autoplay if user hasn't manually selected an item
+              this.startAutoplay();
+            }
+          });
+        }, { threshold: 0.1 });
+        
+        observer.observe(this.container);
+      }
+      
+      // Ensure initial video plays (after a slight delay to allow for rendering)
+      setTimeout(() => {
+        this.playCurrentVideo();
+      }, 100);
+    }
+    
+    setupLazyLoading() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '150px',
+        threshold: 0.1
+      };
+
+      const handleIntersection = (entries) => {
+        entries.forEach(entry => {
+          const item = entry.target;
+          const video = item.querySelector('video[data-stories-video], [data-stories-video] video');
+          
+          if (video && entry.isIntersecting && video.preload === 'none') {
+            video.preload = 'auto';
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(handleIntersection, observerOptions);
+      
+      this.storyItems.forEach(item => {
+        observer.observe(item);
+      });
+    }
+    
+    setActiveItem(index) {
+      this.currentIndex = index;
+      
+      // Update active classes and apply distance classes for better transitions
+      this.storyItems.forEach((item, i) => {
+        // Remove all possible classes first
+        item.classList.remove('is-selected', 'distance-1', 'distance-2', 'distance-3');
+        
+        if (i === index) {
+          item.classList.add('is-selected');
+          
+          // Add has-video class to image wrapper if it contains a video
+          const video = item.querySelector('video[data-stories-video], [data-stories-video] video');
+          const imageWrapper = item.querySelector('.stories-showcase__image-wrapper');
+          
+          if (video && imageWrapper) {
+            imageWrapper.classList.add('has-video');
+          }
+          
+          // Center this item in the viewport with improved timing
+          this.centerSelectedItem(item);
+        } else {
+          // Calculate distance from current item and add appropriate classes
+          const distance = Math.abs(i - index);
+          if (distance <= 2) {
+            item.classList.add(`distance-${distance}`);
+          }
+        }
+      });
+      
+      // Update progress indicators
+      this.progressItems.forEach((item, i) => {
+        if (i === index) {
+          item.classList.add('is-active');
+        } else {
+          item.classList.remove('is-active');
+        }
+      });
+      
+      // Reset progress animation
+      this.resetProgressBar();
+      
+      // Handle videos
+      this.pauseAllVideos();
+      this.playCurrentVideo();
+    }
+    
+    centerSelectedItem(item) {
+      const container = this.container.querySelector('[data-stories-container]');
+      if (!container) return;
+      
+      const containerWidth = container.offsetWidth;
+      const itemLeft = item.offsetLeft;
+      const itemWidth = item.offsetWidth;
+      
+      // Calculate the scroll position that centers the item
+      const scrollPosition = itemLeft - (containerWidth / 2) + (itemWidth / 2);
+      
+      // First, add a class to indicate this is a programmatic scroll
+      container.classList.add('programmatic-scroll');
+      
+      // Reduce delay for faster response
+      setTimeout(() => {
+        // Scroll the container smoothly with enhanced animation
+        container.scrollTo({
+          left: scrollPosition,
+          behavior: 'smooth'
+        });
+        
+        // Remove the class after animation completes - shorter time
+        setTimeout(() => {
+          container.classList.remove('programmatic-scroll');
+        }, 350);
+      }, 30);
+    }
+    
+    goToNext() {
+      if (this.isTransitioning) return;
+      
+      this.isTransitioning = true;
+      
+      // Add a direction class to the container for transition effects
+      const container = this.container.querySelector('[data-stories-container]');
+      if (container) {
+        container.classList.add('transitioning', 'next');
+      }
+      
+      const nextIndex = (this.currentIndex + 1) % this.storyItems.length;
+      this.setActiveItem(nextIndex);
+      
+      // Use shorter transition time for quicker animations
+      setTimeout(() => {
+        this.isTransitioning = false;
+        if (container) {
+          container.classList.remove('transitioning', 'next');
+        }
+      }, 300);
+    }
+    
+    goToPrev() {
+      if (this.isTransitioning) return;
+      
+      this.isTransitioning = true;
+      
+      // Add a direction class to the container for transition effects
+      const container = this.container.querySelector('[data-stories-container]');
+      if (container) {
+        container.classList.add('transitioning', 'prev');
+      }
+      
+      const prevIndex = (this.currentIndex - 1 + this.storyItems.length) % this.storyItems.length;
+      this.setActiveItem(prevIndex);
+      
+      // Use shorter transition time for quicker animations
+      setTimeout(() => {
+        this.isTransitioning = false;
+        if (container) {
+          container.classList.remove('transitioning', 'prev');
+        }
+      }, 300);
+    }
+    
+    playCurrentVideo() {
+      // With autoplay:true in the video-with-alt snippet, videos will automatically
+      // play when they become visible and pause when hidden due to CSS
+      
+      // We only need to manage sound
+      if (this.isSoundOn) {
+        const currentItem = this.storyItems[this.currentIndex];
+        const video = currentItem.querySelector('video[data-stories-video], [data-stories-video] video');
+        
+        if (video && typeof video.muted !== 'undefined') {
+          video.muted = false;
+        }
+      }
+    }
+    
+    pauseAllVideos() {
+      // With autoplay videos, we just need to mute them when not visible
+      this.storyItems.forEach(item => {
+        const video = item.querySelector('video[data-stories-video], [data-stories-video] video');
+        
+        if (video && typeof video.muted !== 'undefined') {
+          video.muted = true;
+        }
+      });
+    }
+    
+    toggleSound() {
+      this.isSoundOn = !this.isSoundOn;
+      
+      // Update sound icon
+      if (this.soundToggle) {
+        const onIcon = this.soundToggle.querySelector('.stories-showcase__sound-icon--on');
+        const offIcon = this.soundToggle.querySelector('.stories-showcase__sound-icon--off');
+        
+        if (this.isSoundOn) {
+          onIcon.style.display = 'block';
+          offIcon.style.display = 'none';
+        } else {
+          onIcon.style.display = 'none';
+          offIcon.style.display = 'block';
+        }
+      }
+      
+      // Update current video
+      const currentVideo = this.storyItems[this.currentIndex].querySelector('video[data-stories-video], [data-stories-video] video');
+      if (currentVideo && typeof currentVideo.muted !== 'undefined') {
+        currentVideo.muted = !this.isSoundOn;
+      }
+    }
+    
+    startAutoplay() {
+      // Don't start autoplay if user manually selected an item
+      if (this.userSelected) return;
+      
+      if (this.timer) {
+        clearInterval(this.timer);
+      }
+      
+      this.progress = 0;
+      
+      const tick = 100; // 100ms per tick
+      const totalTicks = this.autoplayInterval / tick;
+      
+      this.timer = setInterval(() => {
+        this.progress += 1 / totalTicks;
+        
+        // Update progress bar
+        if (this.progressBars[this.currentIndex]) {
+          this.progressBars[this.currentIndex].style.width = `${this.progress * 100}%`;
+        }
+        
+        if (this.progress >= 1) {
+          this.goToNext();
+        }
+      }, tick);
+    }
+    
+    resetProgressBar() {
+      this.progress = 0;
+      
+      // Reset all progress bars
+      this.progressBars.forEach(bar => {
+        bar.style.width = '0%';
+      });
+      
+      // Reset and restart timer only if autoplay is enabled and user hasn't manually selected
+      if (this.autoplayEnabled && !this.userSelected) {
+        if (this.timer) {
+          clearInterval(this.timer);
+        }
+        this.startAutoplay();
+      }
+    }
+  }
+  
+  // Initialize all story showcases on the page
+  document.addEventListener('DOMContentLoaded', () => {
+    const showcases = document.querySelectorAll('[data-stories-showcase]');
+    showcases.forEach(showcase => {
+      new StoriesShowcase(showcase);
+    });
+  });
+</script>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Video Stories Showcase",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        },
+        {
+          "value": "white",
+          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+        },
+        {
+          "value": "black",
+          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
+        },
+        {
+          "value": "custom-5",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label",
+      "info": "t:sections.general_section_settings.color_scheme_tip"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "t:sections.general_section_settings.container_size.screen_width_option"
+        },
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.general_section_settings.container_size.small_width_option"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:sections.general_section_settings.container_size.extra_small_width_option"
+        }
+      ],
+      "default": "page-width",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Video Stories"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "display1",
+          "label": "t:sections.general_section_settings.display_size_1_option"
+        },
+        {
+          "value": "display2",
+          "label": "t:sections.general_section_settings.display_size_2_option"
+        },
+        {
+          "value": "display3",
+          "label": "t:sections.general_section_settings.display_size_3_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Showcase your story videos in an engaging, Instagram-like format.",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "Description Text Size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "t:sections.general_section_settings.body_size_1_option"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.general_section_settings.body_size_4_option"
+        }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Video Stories Settings"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px",
+      "label": "Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "selected_item_scale",
+      "min": 100,
+      "max": 115,
+      "step": 1,
+      "default": 105,
+      "unit": "%",
+      "label": "Selected Item Scale"
+    },
+    {
+      "type": "range",
+      "id": "space_between_cards",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 8,
+      "unit": "px",
+      "label": "Space Between Items"
+    },
+    {
+      "type": "range",
+      "id": "item_width",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "label": "Item Width"
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "min": 500,
+      "max": 1000,
+      "step": 100,
+      "default": 800,
+      "unit": "px",
+      "label": "Max Height"
+    },
+    {
+      "type": "checkbox",
+      "id": "progress_indicator",
+      "default": true,
+      "label": "Show Progress Indicator"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_videos",
+      "default": true,
+      "label": "Auto-advance Stories"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "unit": "sec",
+      "label": "Auto-advance Interval"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "default": false,
+      "label": "Show Video Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sound",
+      "default": false,
+      "label": "Enable Sound Controls"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "btn_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "solid",
+      "label": "Button Style"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Top Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Bottom Spacing"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Stories Showcase",
+      "blocks": [
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

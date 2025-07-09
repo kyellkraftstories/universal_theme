@@ -1,0 +1,37 @@
+{%- comment -%}
+  Event Icons Snippet
+  This snippet returns the appropriate SVG icon and color based on the event type.
+
+  Usage:
+  {% render 'event-icons', event_type: event.event_type.value %}
+
+  The snippet will set two variables:
+  - event_icon_svg: The SVG code for the icon.
+  - event_icon_color: The hex color code for the icon background.
+{%- endcomment -%}
+
+{%- liquid
+  assign event_type_val = event_type | downcase
+  assign icon_class = 'icon-virtual'
+
+  if event_type_val contains 'virtual'
+    assign icon_class = 'icon-virtual'
+  elsif event_type_val contains 'new york'
+    assign icon_class = 'icon-nyc'
+  elsif event_type_val contains 'honolulu'
+    assign icon_class = 'icon-honolulu'
+  elsif event_type_val contains 'san francisco'
+    assign icon_class = 'icon-sf'
+  endif
+-%}
+
+{%- case icon_class -%}
+  {%- when 'icon-virtual' -%}
+    <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/camera.svg?v=1747180151" alt="Virtual icon" class="custom-icon" width="22" height="22">
+  {%- when 'icon-nyc' -%}
+    <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/NYC.png?v=1747046588" alt="New York icon" class="custom-icon" width="22" height="22">
+  {%- when 'icon-honolulu' -%}
+    <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/hawaii.png?v=1750641565" alt="Honolulu icon" class="custom-icon" width="22" height="22">
+  {%- when 'icon-sf' -%}
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-icon"><path d="M22 22H2"/><path d="M2 12h20"/><path d="M5 12V7a7 7 0 0 1 14 0v5"/><path d="M5 22V12"/><path d="M19 22V12"/></svg>
+{%- endcase -%} 

@@ -1,0 +1,212 @@
+{%- liquid
+  assign current_url = request.path
+  assign navigation_group = section.settings.navigation_group
+  assign active_item_handle = section.settings.active_item
+-%}
+
+<div class="nav-wrapper section-{{ section.id }}">
+  <div class="nav-container">
+    <nav class="main-nav">
+      {%- if navigation_group != blank -%}
+        <div class="primary-nav">
+          {%- assign navigation_items = navigation_group.navigation_items.value -%}
+          {%- if navigation_items != blank -%}
+            {%- for item in navigation_items -%}
+              {%- assign is_active = false -%}
+              
+              {%- comment -%} Check if this item should be active {%- endcomment -%}
+              {%- assign active_item = section.settings.active_item_id -%}
+              
+              {%- comment -%} DEBUG: Show what we're comparing {%- endcomment -%}
+              {%- if active_item == blank -%}
+                {%- assign active_item_status = 'blank' -%}
+              {%- else -%}
+                {%- assign active_item_status = 'not blank' -%}
+              {%- endif -%}
+              <!-- DEBUG: Item: {{ item.name.value }}, Item System ID: {{ item.system.id }}, Active Item System ID: {{ active_item.system.id }}, Active Item Status: {{ active_item_status }} -->
+              
+              {%- if active_item != blank -%}
+                {%- if item.system.id == active_item.system.id -%}
+                  {%- assign is_active = true -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- comment -%} Auto-detect based on URL if no manual selection {%- endcomment -%}
+                {%- if item.url.value == current_url or current_url contains item.url.value -%}
+                  {%- assign is_active = true -%}
+                {%- endif -%}
+              {%- endif -%}
+              
+              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
+                <span class="icon">
+                  {%- if item.icon -%}
+                    <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
+                  {%- else -%}
+                    <!-- Default icon placeholder -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  {%- endif -%}
+                </span>
+                <span>{{ item.name.value }}</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        {%- comment -%} Placeholder when no navigation group is selected {%- endcomment -%}
+        <div class="primary-nav">
+          <div class="nav-placeholder">
+            <p>Select a navigation group to display menu</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </nav>
+  </div>
+</div>
+
+<style>
+/* Navigation styles */
+.section-{{ section.id }} .nav-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.section-{{ section.id }} .nav-container {
+  display: flex;
+  justify-content: center;
+}
+
+.section-{{ section.id }} .main-nav {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  border-radius: 30px;
+  border: 1px solid #253230;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.section-{{ section.id }} .primary-nav {
+  display: flex;
+  align-items: center;
+  padding: 7px 5px;
+}
+
+.section-{{ section.id }} .nav-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #253230;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  margin: 0 2px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.section-{{ section.id }} .nav-item:not(.active):hover {
+  background-color: rgba(37, 50, 48, 0.08);
+}
+
+.section-{{ section.id }} .nav-item.active {
+  background-color: #253230 !important;
+  color: white !important;
+  border: none;
+  font-weight: 600;
+}
+
+.section-{{ section.id }} .icon {
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+}
+
+.section-{{ section.id }} .custom-icon {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* When nav item is active, change the SVG stroke color */
+.section-{{ section.id }} .nav-item.active .icon svg {
+  stroke: #f3fc81;
+}
+
+/* Active state for custom icon */
+.section-{{ section.id }} .nav-item.active .icon img {
+  filter: brightness(1.7);
+}
+
+.section-{{ section.id }} .nav-placeholder {
+  padding: 16px 24px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .section-{{ section.id }} .nav-wrapper {
+    padding: 8px 12px 4px;
+  }
+  
+  .section-{{ section.id }} .primary-nav {
+    padding: 4px;
+    width: auto;
+    min-width: min-content;
+    max-width: 90%;
+    overflow-x: auto;
+    justify-content: center;
+  }
+  
+  .section-{{ section.id }} .nav-item {
+    padding: 9px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+  
+  .section-{{ section.id }} .icon {
+    margin-right: 5px;
+    height: 16px;
+  }
+  
+  .section-{{ section.id }} .custom-icon {
+    height: 16px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Location Sub Navigation",
+  "settings": [
+    {
+      "type": "metaobject",
+      "id": "navigation_group",
+      "metaobject_type": "navigation_group",
+      "label": "Navigation Group",
+      "info": "Select a navigation group (e.g., 'classes top menu') that contains the menu items"
+    },
+    {
+      "type": "metaobject",
+      "id": "active_item_id",
+      "metaobject_type": "navigation_item",
+      "label": "Active Navigation Item",
+      "info": "Select which navigation item should be highlighted. Leave blank for auto-detection based on URL."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Location Sub Navigation",
+      "category": "Navigation"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,393 @@
+{% comment %}
+  This section displays events grouped by categories in separate rows.
+  Each category shows a few events horizontally with a "View All" link.
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign color_scheme = options.color_scheme
+  assign events_per_row = options.events_per_row
+-%}
+
+<div class="event-categories-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="event-categories__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    {% if section.settings.heading != blank %}
+      <div class="section-header text-center">
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="section-subtitle">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {%- if collection != blank -%}
+      {%- comment -%} Group events by category {%- endcomment -%}
+      {%- assign categorized_events = collection.products | group_by: 'metafields.custom.event.value.category.value' -%}
+      
+      {%- comment -%} Get all unique categories and their data {%- endcomment -%}
+      {%- assign all_categories = '' | split: ',' -%}
+      {%- assign category_data = blank -%}
+      {%- for product in collection.products -%}
+        {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+        {%- if product_categories != blank -%}
+          {%- for cat in product_categories -%}
+            {%- if cat.name -%}
+              {%- assign cat_name = cat.name -%}
+            {%- else -%}
+              {%- assign cat_name = cat -%}
+            {%- endif -%}
+            {%- unless all_categories contains cat_name -%}
+              {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
+              {%- if cat.image or cat.description -%}
+                {%- assign category_data = category_data | append: cat_name | append: '::' | append: cat.image | append: '::' | append: cat.description | append: '||' -%}
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- for category_name in all_categories -%}
+        {%- assign category_products = '' | split: ',' -%}
+        {%- assign category_image = blank -%}
+        {%- assign category_description = blank -%}
+        
+        {%- comment -%} Extract category image and description from stored data {%- endcomment -%}
+        {%- assign category_entries = category_data | split: '||' -%}
+        {%- for entry in category_entries -%}
+          {%- assign entry_parts = entry | split: '::' -%}
+          {%- if entry_parts[0] == category_name -%}
+            {%- assign category_image = entry_parts[1] -%}
+            {%- assign category_description = entry_parts[2] -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        
+        {%- for product in collection.products -%}
+          {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+          {%- if product_categories != blank -%}
+            {%- for cat in product_categories -%}
+              {%- if cat.name -%}
+                {%- assign cat_name = cat.name -%}
+              {%- else -%}
+                {%- assign cat_name = cat -%}
+              {%- endif -%}
+              {%- if cat_name == category_name -%}
+                {%- assign category_products = category_products | concat: product -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if category_products.size > 0 -%}
+          <div class="category-row" data-category="{{ category_name | handle }}">
+            <div class="category-header">
+              {%- if category_image != blank -%}
+                <div class="category-header-with-image">
+                  <img src="{{ category_image | img_url: '60x60' }}" alt="{{ category_name }} category" class="category-header-image">
+                  <h3 class="category-title">{{ category_name }}</h3>
+                </div>
+              {%- else -%}
+                <h3 class="category-title">{{ category_name }}</h3>
+              {%- endif -%}
+              <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ category_name | url_encode }}" class="view-all-link">
+                View All ({{ category_products.size }})
+                <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            {%- if category_description != blank -%}
+              <p class="category-description">{{ category_description }}</p>
+            {%- endif -%}
+            
+            <div class="category-events" style="--events-per-row: {{ events_per_row }};">
+              {%- for product in category_products limit: events_per_row -%}
+                <a href="{{ product.url }}" class="event-card">
+                  <div class="event-thumbnail">
+                    <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title | escape }}" class="event-image">
+                  </div>
+                  <div class="event-content">
+                    <h4 class="event-title">{{ product.title }}</h4>
+                    {% if section.settings.show_short_description and product.metafields.custom.event.value.short_description != blank %}
+                      <p class="event-description">{{ product.metafields.custom.event.value.short_description | truncatewords: 15 }}</p>
+                    {% endif %}
+                    <div class="event-price">{{ product.price | money_without_trailing_zeros }}</div>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <div class="placeholder-content">
+        <h3>Select a collection to display events by category</h3>
+        <p>Events will be grouped by their categories and displayed in rows.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.section-{{ section.id }} .section-header {
+  margin-bottom: 48px;
+}
+
+.section-{{ section.id }} .section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.section-{{ section.id }} .section-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 0;
+}
+
+.section-{{ section.id }} .category-row {
+  margin-bottom: 48px;
+}
+
+.section-{{ section.id }} .category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.section-{{ section.id }} .category-header-with-image {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-{{ section.id }} .category-header-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #f0f0f0;
+}
+
+.section-{{ section.id }} .category-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .category-description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.section-{{ section.id }} .view-all-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.section-{{ section.id }} .view-all-link:hover {
+  color: #333;
+}
+
+.section-{{ section.id }} .category-events {
+  display: grid;
+  grid-template-columns: repeat(var(--events-per-row), 1fr);
+  gap: 24px;
+}
+
+.section-{{ section.id }} .event-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease;
+}
+
+.section-{{ section.id }} .event-card:hover {
+  transform: translateY(-4px);
+}
+
+.section-{{ section.id }} .event-thumbnail {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.section-{{ section.id }} .event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-{{ section.id }} .event-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  color: #333;
+}
+
+.section-{{ section.id }} .event-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.section-{{ section.id }} .event-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-{{ section.id }} .placeholder-content {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .section-{{ section.id }} .category-events {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-{{ section.id }} .section-title {
+    font-size: 2rem;
+  }
+  
+  .section-{{ section.id }} .category-title {
+    font-size: 1.5rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Event Categories",
+  "tag": "section",
+  "class": "event-categories-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Browse by Category"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Discover workshops organized by experience type"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Event Collection"
+    },
+    {
+      "type": "range",
+      "id": "events_per_row",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "Events per row"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_short_description",
+      "default": true,
+      "label": "Show short description"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.all.container_size.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.container_size.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.container_size.options__3.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container_size.options__4.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.all.container_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Event Categories"
+    }
+  ]
+}
+{% endschema %} 

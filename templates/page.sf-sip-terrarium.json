@@ -1,0 +1,586 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1726650484a7d54ab0": {
+      "type": "apps",
+      "blocks": {
+        "schema_breadcrumbs_by_bogdan_page_block_KYTfty": {
+          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "settings": {
+            "home": "Home",
+            "home_link": "/",
+            "menu": "breadcrumbs-menu",
+            "separator": "›",
+            "custom_class": "breadcrumbs-custom",
+            "bb_show_hide": true,
+            "bb_capitalize": false,
+            "bb_font_size": 13,
+            "bb_padding": 0,
+            "bb_top_padding": 0,
+            "bb_margin": 0,
+            "bb_align": "left",
+            "bb_color": "#000000",
+            "bb_hover_color": "",
+            "bb_home_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "schema_breadcrumbs_by_bogdan_page_block_KYTfty"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "collage_BRqL7g": {
+      "type": "collage",
+      "blocks": {
+        "image_Q3ytT4": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "video": "shopify://files/videos/Sip-and-terrarium-workshop-San-Francisco_44ab8ce9-ad2b-4714-bbac-cf45c79de118.mp4",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_3aFhnV": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/Wardian_Terrarium_Kit5_f6382e46-3248-4731-a8ae-ad665d370968.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_BigRiy": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/sip_and_terrarium_in_san_francisco.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        }
+      },
+      "block_order": [
+        "image_Q3ytT4",
+        "image_3aFhnV",
+        "image_BigRiy"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "title": "Sip & Terrarium Workshop in San Francisco",
+        "heading_size": "h1",
+        "alignment": "left",
+        "columns": 6,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "booking_form_pgqxgj": {
+      "type": "booking-form",
+      "settings": {
+        "featured_image": "shopify://shop_images/Sip_and_terrarium_workshop_for_teams_offiste_in_San_Francisco.jpg",
+        "lead_time": 7,
+        "public_event_day": "6",
+        "public_event_time": "4:00 PM PST",
+        "host_name": "Nur Gokdogan",
+        "host_bio": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I’m passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.",
+        "price_per_person": 149,
+        "discount_threshold_1": 10,
+        "discount_rate_1": 10,
+        "discount_threshold_2": 20,
+        "discount_rate_2": 15,
+        "event_title": "Sip & Terrarium Workshop San Francisco",
+        "event_type": "In-person",
+        "location_address_1": "440 9th Street, Suite B, San Francisco, CA 94103",
+        "location_address_2": "",
+        "star_rating": "5.0",
+        "review_count": 17,
+        "is_new": false,
+        "event_description": "<p>A terrarium is essentially a miniature garden planted in a closed, airtight environment, presenting its own unique set of challenges. In this workshop, we will guide you through every step to create a truly self-sustaining terrarium. To enhance your experience, we offer wine, non-alcoholic drinks, and cheese platters, allowing you to relax and chat with your colleagues beforehand. </p>",
+        "what_to_expect": "<p>We provide everything you need, including live plants, soil, decorations, and expert help. You don't need any gardening experience. Wardian cases, which are indoor gardens in glass containers, are easy to take care of and perfect for busy city life and plant lovers.</p><p>Enjoy a variety of drinks, both alcoholic and non-alcoholic, and tasty snacks – all included in the workshop price. Sip on your favorite drink and enjoy snacks while you create your terrarium.</p><p>Our terrarium workshop is great for corporate events, offering a fun and relaxing activity that promotes teamwork. Join us in San Francisco for a memorable experience that will leave you with a beautiful terrarium and a sense of creative accomplishment.</p>",
+        "kit_content_image_alt": "Image for kit content",
+        "kit_content": "<p>Includes everything you need to participate in the trivia night.</p>",
+        "how_to_join": "<p>You will receive a link to join via Zoom or Google Meet.</p>",
+        "what_to_bring": "<p>Just bring your competitive spirit!</p>",
+        "cancellation_policy": "<p>Cancellations are allowed up to 2 weeks before the booking date.</p>",
+        "event_duration": 90,
+        "group_size": "10 - 80 people",
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
+    },
+    "rich_text_3mEy64": {
+      "type": "rich-text",
+      "blocks": {
+        "icon_weqB8P": {
+          "type": "icon",
+          "settings": {
+            "icon": "none",
+            "icon_size": 48
+          }
+        },
+        "caption_dfMdkJ": {
+          "type": "caption",
+          "settings": {
+            "caption": "Location"
+          }
+        },
+        "heading_k8p3xR": {
+          "type": "heading",
+          "settings": {
+            "title": "We offer team events in Bay Area",
+            "heading_size": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "icon_weqB8P",
+        "caption_dfMdkJ",
+        "heading_k8p3xR"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 20
+      }
+    },
+    "custom_liquid_PeJtQA": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2011299.0956174664!2d-122.42033749999999!3d37.87863795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xac588f2afe5f801f%3A0xdd63e7805fabee8e!2sKraftStories%20Craft%20Studio%20for%20Teams!5e1!3m2!1sen!2sus!4v1732008402602!5m2!1sen!2sus\" width=\"100%\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 48
+      }
+    },
+    "testimonials_cHcmYV": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_TeGRxp": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>This terrarium workshop was absolutely mind-blowing. From the moment I stepped into the workshop area, the vibe was fantastic. The experience began with red wine, a delicious Italian caprese salad, and a top-notch cheese board. Chiara made it exceptionally special for us, and Nur's extensive knowledge about terrariums was impressive. I learned so many valuable tips and tricks. My team had an incredible time, and this high-quality activity is something we definitely want to make an annual tradition.</p>",
+            "author_name": "Luna Keskin • Jun 2024",
+            "author_details": "",
+            "quote_product": "",
+            "quote_image": "shopify://shop_images/terrarium-workshop-sip-and-plant-review-6892-4-300.jpg",
+            "link": ""
+          }
+        },
+        "quote_AaFwgU": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Nur and Chiara were wonderful hosts! Nur had a lot of knowledge and they made the process so fun. The materials they provided were delightful - great quality and well thought out. The terrarium we completed was so beautiful and I can tell they've really put so much effort into preparing the class. I'd highly recommend it.</p>",
+            "author_name": "Devony Schmidt • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_p7y9jd": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Our summer intern group went to this class together with some other people from our firm and we loved this class! Nur was so friendly and welcoming and the food/drink he prepared for us was amazing. The terrarium class itself was so much fun -- easy to make, fun to decorate, and made for a great keepsake. I would absolutely recommend Nur's class to anyone who's looking for an engaging group activity!</p>",
+            "author_name": "Caro Carothers • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_mnjjDF": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>This event was so well thought out - and led by very passionate people! Really appreciate the experience</p>",
+            "author_name": "Anika Kharkar • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_bnyqVA": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Great class! Would 10/10 recommend again for summer associates. Thanks for hosting this class.</p>",
+            "author_name": "Emily Rehemt • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_W7CR46": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>The teacher was so informative and fun to listen to! The materials were all super high quality. I thoroughly enjoyed my time!</p>",
+            "author_name": "Christine Chong • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        },
+        "quote_WeeAT9": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "text": "<p>The terrarium making class was very fun! I enjoyed that some of the history and science behind terrariums was woven into the class.</p>",
+            "author_name": "Yungjee Kim • May 2024",
+            "author_details": "",
+            "quote_product": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "quote_TeGRxp",
+        "quote_AaFwgU",
+        "quote_p7y9jd",
+        "quote_mnjjDF",
+        "quote_bnyqVA",
+        "quote_W7CR46",
+        "quote_WeeAT9"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "color_testimonials": false,
+        "container_size": "medium",
+        "desktop_layout": "bottom-grid",
+        "mobile_layout": "slideshow",
+        "cards_per_slide": 2,
+        "desktop_space_between_cards": 16,
+        "desktop_quote_alignment": "left",
+        "mobile_quote_alignment": "left",
+        "show_rating": true,
+        "stars_color": "#f49a13",
+        "caption": "TESTIMONIALS",
+        "title": "Customer Reviews (5.0 ⭐)",
+        "heading_size": "h3",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "overlay_opacity": 20,
+        "image_size": 100,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "instagram_rpbx6X": {
+      "type": "instagram",
+      "blocks": {
+        "post_QqBkW3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_workshop_in_san_francisco_for_team_offsite2.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_di8gbp": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_workshop_in_san_francisco_for_team_offsite8.webp",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_PhdnX7": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_workshop_in_san_francisco_for_team_offsite4.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_cxi9xX": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/terrarium_workshop_in_san_francisco_for_team_offsite5.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_QqBkW3",
+        "post_di8gbp",
+        "post_PhdnX7",
+        "post_cxi9xX"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Customer Creations",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.0,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_arrows_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 64
+      }
+    },
+    "featured_navigation_MHEQE7": {
+      "type": "featured-navigation",
+      "blocks": {
+        "navigation_item_TyEi7n": {
+          "type": "navigation-item",
+          "settings": {
+            "heading": "Meet Instructors",
+            "collection": "",
+            "image": "shopify://shop_images/Workshop-instructor.jpg",
+            "enable_custom_image_ratio": true,
+            "custom_image_ratio": 1.4,
+            "button_label": "",
+            "button_link": "shopify://pages/workshop-instructors",
+            "button_style": "solid",
+            "icon": "none",
+            "icon_size": 40,
+            "line_direction": "right_to_left"
+          }
+        }
+      },
+      "block_order": [
+        "navigation_item_TyEi7n"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "font_family": "body",
+        "font_style": "mixed",
+        "font_size": 42,
+        "letter_spacing": 0,
+        "spacing_between_messages": 56,
+        "top_and_bottom_spacing": 20,
+        "show_separators": false,
+        "scrolling_type": "always",
+        "scrolling_speed": 30,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_nT34Jx": {
+      "type": "faq",
+      "blocks": {
+        "question_zTrmpJ": {
+          "type": "question",
+          "settings": {
+            "title": "What is the breakdown of how the event will go?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<ul><li>Choose a drink and sip</li><li>Wardian case history & material overview</li><li>Demo</li><li>Creative terrarium building time</li><li>Q&A + socializing</li></ul>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_JgVH4N": {
+          "type": "question",
+          "settings": {
+            "title": "Can we add more guests?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, you can add or subtract guests up to 3 days before the booking starts.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fgcfyy": {
+          "type": "question",
+          "settings": {
+            "title": "Can we customize the event?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, please contact us if you need to customize the event..</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_pz3jDA": {
+          "type": "question",
+          "settings": {
+            "title": "What prior knowledge is required for the event?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>It is designed for complete beginners. No prior knowleged needed.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fidfmJ": {
+          "type": "question",
+          "settings": {
+            "title": "What we will get?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Wardian Case (Terrarium Jar)</p><p>Tropical Plant</p><p>Fresh Moss</p><p>Soil (lava rocks, and sand)</p><p>Peat Moss</p><p>Sphagnum Moss</p><p>Activated carbon</p><p>Rocks (gravel and pebbles)</p><p>Terrarium Landscaping Tools</p><p>Burlap</p><p>Scissor</p><p>Wooden stick</p><p>Cleaner</p><p>Decorations</p><p>Alcoholic Drinks</p><p>Non Alcoholic Drinks</p><p>Snacks</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_zTrmpJ",
+        "question_JgVH4N",
+        "question_fgcfyy",
+        "question_pz3jDA",
+        "question_fidfmJ"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h3",
+        "text": "Answers to most common questions about products, orders, shipments, and payments.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "contact_form_bbHaXW": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Contact us",
+        "heading_size": "h5",
+        "text": "Contact us for booking or asking questions.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "1726650484a7d54ab0",
+    "page",
+    "collage_BRqL7g",
+    "booking_form_pgqxgj",
+    "rich_text_3mEy64",
+    "custom_liquid_PeJtQA",
+    "testimonials_cHcmYV",
+    "instagram_rpbx6X",
+    "featured_navigation_MHEQE7",
+    "faq_nT34Jx",
+    "contact_form_bbHaXW"
+  ]
+}

@@ -1,0 +1,314 @@
+{% comment %}
+  This section dynamically displays events from a selected collection,
+  mimicking the style of the original class-offerings section.
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign color_scheme = options.color_scheme
+-%}
+
+<div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+      {%- if collection != blank -%}
+        {%- for product in collection.products -%}
+          <a href="{{ product.url }}" class="workshop-item" style="text-decoration: none; color: inherit;">
+            <div class="workshop-thumbnail">
+              <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+              <div class="tags">
+                {% for tag in product.tags %}
+                  <span class="tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="workshop-content">
+              {% if event_obj != blank and event_obj.category != blank %}
+                <p class="workshop-category">
+                  {% for cat in event_obj.category %}
+                    {{ cat.name }}{% unless forloop.last %} • {% endunless %}
+                  {% endfor %}
+                </p>
+              {% else %}
+                <p class="workshop-category">{{ product.type }}</p>
+              {% endif %}
+              
+              <h3 class="event-title">{{ product.title }}</h3>
+              
+              <!-- Loox Native Rating Widget -->
+              {% liquid
+                assign rating_count = product.metafields.loox.avg_rating | plus: 0
+                assign rating_reviews_count = product.metafields.loox.num_reviews | plus: 0
+              %}
+              
+              {% if rating_count > 0 %}
+                <div class="event-rating">
+                  <div class="loox-rating" 
+                       data-id="{{ product.id }}" 
+                       data-rating="{{ rating_count }}" 
+                       data-raters="{{ rating_reviews_count }}"
+                       data-fetch="true"
+                       data-show-text="true"></div>
+                </div>
+              {% endif %}
+              
+              <!-- Short Description (for collection display) -->
+              {% assign event_handle = product.metafields.custom.event_handle %}
+              {% if event_handle != blank %}
+                {% assign event_obj = shop.metaobjects.event[event_handle] %}
+                {% assign short_desc = event_obj.short_description %}
+                {% assign event_description = event_obj.event_description %}
+              {% else %}
+                {% assign short_desc = blank %}
+                {% assign event_description = blank %}
+              {% endif %}
+              
+              {% if section.settings.use_short_description and short_desc != blank %}
+                <p class="workshop-description">{{ short_desc | truncatewords: 12 }}</p>
+              {% elsif event_description != blank %}
+                <p class="workshop-description">{{ event_description | strip_html | truncatewords: 12 }}</p>
+              {% elsif product.description != blank %}
+                <p class="workshop-description">{{ product.description | strip_html | truncatewords: 12 }}</p>
+              {% else %}
+                <p class="workshop-description">No description available for this workshop.</p>
+              {% endif %}
+              
+              <div class="workshop-price-section">
+                <button class="book-now-btn">
+                  See Workshop
+                  <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.columns) -%}
+          <div class="workshop-item">
+            <div class="workshop-thumbnail">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <div class="workshop-content">
+              <h3 class="event-title">{{ 'Event Title' | t }}</h3>
+              <p>{{ 'Event description placeholder.' | t }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
+
+<style>
+.section-{{ section.id }} .workshop-category {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+
+.section-{{ section.id }} .event-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.2;
+  color: #333;
+}
+
+.section-{{ section.id }} .event-rating {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.section-{{ section.id }} .workshop-description {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  font-size: 1.9rem;
+  line-height: 1.5;
+  color: #555;
+  font-style: italic;
+}
+
+.section-{{ section.id }} .workshop-price-section {
+  margin-top: 10px;
+}
+
+.section-{{ section.id }} .book-now-btn {
+  background: transparent;
+  color: #004c3f;
+  padding: 8px 16px;
+  border: 1px solid #004c3f;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.section-{{ section.id }} .book-now-btn .arrow-icon {
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+  left: 0;
+  transition: left 0.3s ease;
+}
+
+.section-{{ section.id }} .price-divider {
+  height: 16px;
+  width: 1px;
+  background-color: #004c3f;
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.section-{{ section.id }} .button-price {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.section-{{ section.id }} .book-now-btn:hover {
+  border-color: #003b31;
+  color: #003b31;
+}
+
+.section-{{ section.id }} .book-now-btn:hover .arrow-icon {
+  left: 4px;
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-category {
+    font-size: 1.1rem;
+  }
+  
+  .section-{{ section.id }} .event-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-{{ section.id }} .workshop-description {
+    font-size: 1.4rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Event Collection",
+  "tag": "section",
+  "class": "event-collection-section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Event Collection"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop Columns"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px",
+      "label": "Grid Gap"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.all.container_size.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.container_size.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.container_size.options__3.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container_size.options__4.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.all.container_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_short_description",
+      "default": true,
+      "label": "Use short description metafield",
+      "info": "If enabled, will use the 'short_description' metafield. If disabled or empty, will use the product description."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Event Collection"
+    }
+  ]
+}
+{% endschema %} 

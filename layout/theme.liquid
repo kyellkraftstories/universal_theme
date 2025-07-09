@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang='{{ request.locale.iso_code }}'>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <head>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WPXPSPHD');</script>
+<!-- End Google Tag Manager -->
+    {% render 'ultimate-datalayer' %}
+    
+  {% if template contains 'collection' %}
+  <!-- CRITICAL: Early collection variable definition to prevent errors -->
+  <script>
+    // Define collection variable globally before any other scripts run
+    window.collection = {
+      title: {{ collection.title | json }},
+      id: {{ collection.id | json }},
+      handle: {{ collection.handle | json }}
+    };
+    // Also define collection directly to catch raw variable references
+    try {
+      collection = window.collection;
+    } catch(e) {
+      console.log('Note: Defined collection in window object only');
+    }
+  </script>
+  {% endif %}
+  {% include 'shop-sheriff-amp' %}
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <meta name='theme-color' content='{{ settings.default_color_scheme }}'>
+    <meta name="google-site-verification" content="b9XKpTI0odmkFj58xxGy6rmsEpRbE6j12QF8aLxRivE" />
+    <!-- Diagnostic script for tracking -->
+    <script>
+      // Initialize safe global objects FIRST
+      if (typeof page === 'undefined') {
+        window.page = {
+          title: {{ page.title | json | default: '""' }},
+          handle: {{ page.handle | json | default: '""' }},
+          id: {{ page.id | json | default: '""' }},
+          template: {{ template.name | json | default: '""' }}
+        };
+      }
+      
+      // Enhanced Tracking Diagnostics - Comprehensive GA4 Debugging
+      window.trackingDiagnostics = {
+        events: [],
+        errors: [],
+        templatesChecked: {},
+        ga4Status: 'unknown', // unknown, loading, loaded, error
+        startTime: new Date().getTime()
+      };
+      
+      window.trackingDiagnostics.log = function(level, message, data) {
+        var event = {
+          level: level,
+          message: message,
+          data: data,
+          timestamp: new Date().toISOString(),
+          timeFromStart: new Date().getTime() - this.startTime
+        };
+        
+        this.events.push(event);
+        
+        if (level === 'error') {
+          this.errors.push(event);
+          console.error('📊 TRACKING DIAGNOSTIC:', message, data || '');
+        } else {
+          console.log('📊 TRACKING DIAGNOSTIC:', message, data || '');
+        }
+        
+        return event;
+      };
+      
+      // Track template info
+      window.trackingDiagnostics.checkTemplate = function(templateName, hasCondition) {
+        this.templatesChecked[templateName] = {
+          checked: true,
+          hasCondition: hasCondition,
+          timestamp: new Date().toISOString()
+        };
+        this.log('info', 'Template check: ' + templateName, { hasCondition: hasCondition });
+      };
+      
+      // Add dynamic protection for ALL undefined variables
+      window.addEventListener('error', function(e) {
+        // Check if this is a "variable is not defined" error
+        if (e.message && e.message.includes('is not defined')) {
+          // Extract the variable name from the error message
+          var match = e.message.match(/(\w+) is not defined/);
+          if (match && match[1]) {
+            var varName = match[1];
+            // Define it globally to prevent future errors
+            window[varName] = '';
+            console.log('🔧 Auto-protected undefined variable:', varName);
+            // Prevent the error from showing in console
+            e.preventDefault();
+            return true;
+          }
+        }
+      });
+      
+      // Backup protection for common collection handles (just in case)
+      try {
+        ['amaretti', 'wardian', 'terrarium', 'candle', 'workshop', 'turkish', 'mosaic', 'lamp'].forEach(function(varName) {
+          if (typeof window[varName] === 'undefined') {
+            window[varName] = '';
+          }
+        });
+      } catch(e) {
+        // Silently handle any errors in variable protection
+      }
+      
+      // Log initial diagnostic info
+      window.trackingDiagnostics.log('info', 'Diagnostic script loaded');
+      window.trackingDiagnostics.log('info', 'Current template: {{ template.name }}');
+      
+      // Check if we're on a collection page (this part is safe)
+      var isOnCollectionPage = {{ template contains 'collection' }};
+      window.trackingDiagnostics.isCollectionPage = isOnCollectionPage;
+      window.trackingDiagnostics.log('info', 'Is collection page (from template variable): ' + isOnCollectionPage);
+      
+      // DEFER any collection-specific diagnostics until the main tracker can provide safe data
+      // We will log collection details from within collection-utm-tracker.liquid instead
+
+      // Monitor for GA4 loading
+      var originalGtag = window.gtag;
+      window.gtag = function() {
+        if (window.trackingDiagnostics.ga4Status === 'unknown') {
+          window.trackingDiagnostics.ga4Status = 'loaded';
+          window.trackingDiagnostics.log('info', 'GA4 initialized');
+        }
+        
+        if (originalGtag) {
+          return originalGtag.apply(this, arguments);
+        }
+      };
+    </script>
+    <!-- Hotjar Tracking Code for KraftStories -->
+<script type='application/javascript'>
+  ;(function () {
+    window.Zigpoll = {
+      accountId: "67ac6dd12aea16183b876c4f"
+    };
+
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.charset = "utf-8";
+    script.src = "https://cdn.zigpoll.com/zigpoll.js";
+
+    document.head.appendChild(script);
+  }());
+</script>
+    <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:5059237,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+    
+    <!-- Google Analytics 4 Integration -->
+    <script>
+      window.ga4_measurement_id = "G-FRP3YH3J98";
+      // Ensure GA4 is loading correctly
+      console.log('GA4 Measurement ID set to: ' + window.ga4_measurement_id);
+      
+      // Simple fallback for any page references
+      if (typeof page === 'undefined') {
+        window.page = { title: '', handle: '', id: '', template: '' };
+      }
+    </script>
+    {% assign settings.ga4_measurement_id = "G-FRP3YH3J98" %}
+    {% if settings.ga4_measurement_id != blank %}
+      {% include 'google-analytics4' %}
+    {% endif %}
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KraftStories",
+  "url": "https://kraftstories.com",
+  "logo": "https://kraftstories.com/cdn/shop/files/kraft_4x_3973574e-e137-4a2b-afd9-5038e73472c6.png?v=1718180048&width=240",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+1-201-989-5382",
+      "email": "hello@kraftstories.com",
+      "contactType": "Customer Service",
+      "areaServed": "US",
+      "availableLanguage": "English"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/kraftstoriesofficial",
+    "https://www.pinterest.com/kraftstories",
+    "https://www.youtube.com/@kraftstoriesofficial"
+  ],
+  "department": [
+    {
+      "@type": "Organization",
+      "name": "KraftStories",
+      "url": "https://kraftstories.com",
+      "department": [
+        {
+          "@type": "Organization",
+          "name": "Team Building Events",
+          "url": "https://kraftstories.com/pages/virtual-team-building-events",
+          "description": "Engaging and creative workshops for teams and individuals."
+        },
+        {
+          "@type": "Organization",
+          "name": "Craft Kit Shop",
+          "url": "https://kraftstories.com/collections/craft-kits-for-adults",
+          "description": "Unique, craft kits for adults available for purchase online."
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "https://kraftstories.com/",
+  "name": "KraftStories",
+  "description": "Creative workshops and craft kits for adults.",
+  "inLanguage": "en-US",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://kraftstories.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+    {%- if page_description -%}
+      <meta name='description' content='{{ page_description | escape }}'>
+    {%- endif -%}
+    {%- if settings.favicon != blank -%}
+      <link rel='icon' type='image/png' href='{{ settings.favicon | image_url: width: 32, height: 32 }}'>
+    {%- endif -%}
+    {% render 'meta-tags' %}
+    <link rel='canonical' href='{{ canonical_url }}'>
+    <link rel='preconnect' href='https://cdn.shopify.com' crossorigin>
+    <link rel='preconnect' href='https://fonts.shopifycdn.com' crossorigin>
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      
+    </title>
+
+    {% render 'css-variables' %}
+    {{ 'bundle.js' | asset_url | preload_tag: as: 'script' }}
+    {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'fonts' %}
+
+    {% if template contains 'collection' %}
+    <script>
+      // Protect against "collection is not defined" errors
+      // This must be defined before content_for_header
+      window.collection = {
+        title: {{ collection.title | json }},
+        id: {{ collection.id | json }},
+        handle: {{ collection.handle | json }}
+      };
+    </script>
+    {% endif %}
+    
+    {{ content_for_header }}
+    
+    <!-- URL Structure Transformation -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Enhanced analytics for collection product pages
+        const currentPath = window.location.pathname;
+        
+        // Check if we're on a collection product page for analytics
+        const collectionMatch = currentPath.match(/^\/collections\/(virtual|hawaii|honolulu|nyc|san-francisco)\/products\/(.+)$/);
+        
+        if (collectionMatch) {
+          const [, location, productName] = collectionMatch;
+          
+          // Set analytics metadata for team events
+          if (typeof gtag === 'function') {
+            gtag('event', 'page_view', {
+              page_title: document.title,
+              page_location: window.location.href,
+              event_location: location,
+              page_type: 'team_event',
+              product_handle: productName
+            });
+          }
+        }
+      });
+    </script>
+  </head>
+  <body class='color-{{ settings.default_color_scheme }} round-level-{{ settings.round_level }} {% if settings.round_level != "0" %} round-style {% endif %}'>
+
+    <a id='SkipContent' class='visually-hidden skip-to-content-link btn btn--lg btn--solid' href='#MainContent'>
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+
+    {% if template.name == 'password' %}
+      {% sections 'password-header-group' %}
+    {% else %}
+      {% sections 'main-header-group' %}
+      {% sections 'main-aside-group' %}
+    {% endif %}
+
+    {% sections 'popup-group' %}
+
+    <main id='MainContent'>
+      {{ content_for_layout }}
+    </main>
+
+    {%- if template.name == 'password' -%}
+      {% sections 'password-footer-group' %}
+    {%- else -%}
+      {% sections 'main-footer-group' %}
+    {%- endif -%}
+
+    {%- render 'dialog-components' -%}
+    {%- render 'interface-controls' -%}
+    {%- render 'page-overlays' -%}
+
+    <div id='Portal'></div>
+    {%- render 'inject-routes' -%}
+    {%- render 'save-global-data-in-global-scope' -%}
+    <script>
+      window.lazySizesConfig = window.lazySizesConfig || {}
+      window.lazySizesConfig.loadMode = 1
+    </script>
+    
+    <script src='{{ 'bundle.js' | asset_url }}' defer='defer'></script>
+
+    {% if settings.ga4_measurement_id != blank %}
+      {% include 'ecommerce-utm-funnel-tracker' %}
+      {% if template contains 'collection' %}
+        <script>
+          if (typeof window.trackingDiagnostics !== 'undefined') {
+            window.trackingDiagnostics.checkTemplate('collection-condition', true);
+            window.trackingDiagnostics.log('info', 'Collection template condition passed');
+            window.trackingDiagnostics.log('info', 'Using dedicated collection-utm-tracker.liquid for collection view tracking');
+          }
+        </script>
+        <!-- DIRECT COLLECTION TRACKING - GUARANTEED TO RUN -->
+        <script>
+          console.log('⚡ DIRECT COLLECTION TRACKING RUNNING');
+          (function() {
+            try {
+              // Send tracking pixel directly
+              var collectionData = window.collection || {
+                title: {{ collection.title | json }},
+                id: {{ collection.id | json }},
+                handle: {{ collection.handle | json }}
+              };
+              
+              console.log('📊 Tracking collection view for:', collectionData.title);
+              
+              // Generate client ID
+              var clientId;
+              try {
+                clientId = localStorage.getItem('ga4_client_id');
+                if (!clientId) {
+                  clientId = Math.floor(Math.random() * 1000000000) + '.' + new Date().getTime();
+                  localStorage.setItem('ga4_client_id', clientId);
+                }
+              } catch(e) {
+                clientId = Math.floor(Math.random() * 1000000000) + '.' + new Date().getTime();
+              }
+              
+              // Get UTM parameters
+              var utmParams = {};
+              try {
+                var searchParams = window.location.search.substring(1).split('&');
+                for (var i = 0; i < searchParams.length; i++) {
+                  var param = searchParams[i].split('=');
+                  if (param[0] && param[0].indexOf('utm_') === 0) {
+                    utmParams[param[0]] = decodeURIComponent(param[1] || '');
+                  }
+                }
+                console.log('UTM parameters detected:', utmParams);
+              } catch(e) {
+                console.log('Error parsing UTM params:', e);
+              }
+              
+              // Send pixel tracking
+              var measurementId = "{{ settings.ga4_measurement_id }}";
+              var img = new Image();
+              
+              var trackingUrl = 'https://www.google-analytics.com/g/collect?v=2' + 
+                '&tid=' + encodeURIComponent(measurementId) + 
+                '&cid=' + encodeURIComponent(clientId) +
+                '&_p=' + Math.floor(Math.random() * 1000000).toString() + 
+                '&_z=' + new Date().getTime() + 
+                '&en=view_collections_list' + 
+                '&_et=' + Math.floor(new Date().getTime() / 1000) +
+                '&dl=' + encodeURIComponent(window.location.href) + 
+                '&dt=' + encodeURIComponent(collectionData.title);
+              
+              // Add UTM parameters to tracking URL
+              for (var key in utmParams) {
+                if (utmParams.hasOwnProperty(key)) {
+                  trackingUrl += '&up.' + encodeURIComponent(key) + '=' + 
+                    encodeURIComponent(utmParams[key]);
+                }
+              }
+              
+              img.src = trackingUrl;
+              document.body.appendChild(img);
+              console.log('✅ Collection tracking sent via direct pixel');
+              
+
+              
+              // Also try standard GA4 if available
+              if (typeof window.gtag === 'function') {
+                var gtagData = {
+                  event_category: 'ecommerce',
+                  item_list_id: collectionData.id,
+                  item_list_name: collectionData.title
+                };
+                
+                // Add UTM parameters
+                for (var key in utmParams) {
+                  if (utmParams.hasOwnProperty(key)) {
+                    gtagData[key] = utmParams[key];
+                  }
+                }
+                
+                window.gtag('event', 'view_collections_list', gtagData);
+                console.log('✅ Collection tracking sent via gtag');
+              }
+            } catch(err) {
+              console.log('❌ Collection tracking error:', err);
+            }
+          })();
+        </script>
+        {% include 'collection-utm-tracker' %}
+      {% endif %}
+      {% if template contains 'checkout' %}
+        {% include 'checkout-utm-tracker' %}
+      {% endif %}
+    {% endif %}
+    {% include 'booking-confirmation-tracking' %}
+    
+
+  </body>
+</html>

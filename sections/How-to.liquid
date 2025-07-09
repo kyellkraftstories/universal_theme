@@ -1,0 +1,172 @@
+{% schema %}
+{
+  "name": "Terrarium Tutorial",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tutorial_title",
+      "label": "Tutorial Title",
+      "default": "How to Make a Tropical Terrarium"
+    },
+    {
+      "type": "richtext",
+      "id": "tutorial_description",
+      "label": "Tutorial Description",
+      "default": "<p>Create your own tropical terrarium in a few easy steps. This guide works for any container type, whether it's a mason jar, fishbowl, or glass vase. Follow these steps for a lush, vibrant terrarium!</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_schema",
+      "label": "Enable HowTo Schema",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "step_image",
+          "label": "Step Image"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title",
+          "default": "Add the Drainage Layer"
+        },
+        {
+          "type": "richtext",
+          "id": "step_description",
+          "label": "Step Description",
+          "default": "<p>Add a <strong>1-2 inch layer</strong> of pebbles or small stones to the bottom of your container to collect excess water. This helps prevent overwatering and ensures proper drainage.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How To",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .how-to-tutorial {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .how-to-tutorial h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .tutorial-description {
+    text-align: center;
+    font-size: 1.125rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+  .how-to-steps {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+  }
+  .how-to-steps .step {
+    flex: 0 0 300px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  .how-to-steps .step img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    margin: 0 auto 10px;
+    display: block;
+    border-radius: 5px;
+  }
+  .how-to-steps .step .step-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007ACC;
+    margin-bottom: 10px;
+  }
+  .how-to-steps .step span {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  .how-to-steps .step .step-description {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+  }
+  /* Scrollbar customization */
+  .how-to-steps::-webkit-scrollbar {
+    height: 8px;
+  }
+  .how-to-steps::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 4px;
+  }
+  .how-to-steps::-webkit-scrollbar-thumb:hover {
+    background: #999999;
+  }
+</style>
+
+<div class="how-to-tutorial">
+  <h1>{{ section.settings.tutorial_title }}</h1>
+  <div class="tutorial-description">
+    {{ section.settings.tutorial_description }}
+  </div>
+  
+  <div class="how-to-steps">
+    {% for block in section.blocks %}
+      <div class="step">
+        <div class="step-number">Step {{ forloop.index }}</div>
+        {% if block.settings.step_image %}
+          <img src="{{ block.settings.step_image | img_url: '360x360' }}" alt="{{ block.settings.step_title | escape }}">
+        {% endif %}
+        <span>{{ block.settings.step_title }}</span>
+        <div class="step-description">
+          {{ block.settings.step_description }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if section.settings.add_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "{{ section.settings.tutorial_title | escape }}",
+  "description": "{{ section.settings.tutorial_description | strip_html | escape }}",
+  "step": [
+    {% for block in section.blocks %}
+    {
+      "@type": "HowToStep",
+      "name": "{{ block.settings.step_title | escape }}",
+      "text": "{{ block.settings.step_description | strip_html | escape }}",
+      {% if block.settings.step_image %}
+      "image": "{{ block.settings.step_image | img_url: 'master' }}"
+      {% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

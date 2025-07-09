@@ -1,0 +1,127 @@
+<button type="button" onclick="addToCart()">Add Simple Product to Cart</button>
+
+<script>
+function addToCart() {
+  const productId = '44618863247549'; // Replace with your confirmed product ID
+  const formData = {
+    items: [{
+      id: productId,
+      quantity: 1
+    }]
+  };
+
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(response => {
+    if (response.ok) {
+      console.log('Item added to cart. Redirecting to checkout...');
+      window.location.href = '/checkout'; // Redirect to checkout
+    } else {
+      console.error('Failed to add item to cart. Response:', response);
+      response.json().then(data => console.error('Error details:', data));
+    }
+  })
+  .catch(error => console.error('Error adding to cart:', error));
+}
+</script>
+
+
+{% schema %}
+{
+  "name": "Custom Kit Builder",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "container",
+      "name": "Container",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Container Title",
+          "id": "container_title"
+        },
+        {
+          "type": "text",
+          "label": "Container Value",
+          "id": "container_value"
+        }
+      ]
+    },
+    {
+      "type": "kit_type",
+      "name": "Kit Type",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Kit Title",
+          "id": "kit_title"
+        },
+        {
+          "type": "text",
+          "label": "Kit Value",
+          "id": "kit_value"
+        }
+      ]
+    },
+    {
+      "type": "soil_type",
+      "name": "Soil Type",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Soil Title",
+          "id": "soil_title"
+        },
+        {
+          "type": "text",
+          "label": "Soil Value",
+          "id": "soil_value"
+        }
+      ]
+    },
+    {
+      "type": "plant_option",
+      "name": "Plant Option",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Plant Title",
+          "id": "plant_title"
+        },
+        {
+          "type": "text",
+          "label": "Plant Value",
+          "id": "plant_value"
+        }
+      ]
+    },
+    {
+      "type": "decoration",
+      "name": "Decoration",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Decoration Title",
+          "id": "decoration_title"
+        },
+        {
+          "type": "text",
+          "label": "Decoration Value",
+          "id": "decoration_value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Kit Builder",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

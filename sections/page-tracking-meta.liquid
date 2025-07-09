@@ -1,0 +1,107 @@
+{% comment %}
+  Page Tracking Meta Tags Section
+  
+  This section is invisible on the page but adds meta tags for analytics tracking.
+  Add this section to any page where you want to customize tracking parameters.
+{% endcomment %}
+
+<div class="page-tracking-meta" style="display:none;" data-event-type="{{ section.settings.event_type }}" data-event-location="{{ section.settings.event_location }}">
+  <!-- Hidden meta tags for tracking purposes -->
+  <meta name="page-type" content="{{ section.settings.event_type }}">
+  <meta name="event-location" content="{{ section.settings.event_location }}">
+  {% if section.settings.is_featured %}
+    <meta name="is-featured" content="true">
+  {% endif %}
+  {% if section.settings.custom_tracking_id != blank %}
+    <meta name="tracking-id" content="{{ section.settings.custom_tracking_id }}">
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Page Tracking Settings",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Analytics Tracking Configuration"
+    },
+    {
+      "type": "select",
+      "id": "event_type",
+      "label": "Page Type",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard Page"
+        },
+        {
+          "value": "team_event",
+          "label": "Team Event Page"
+        },
+        {
+          "value": "product",
+          "label": "Product Page"
+        },
+        {
+          "value": "landing_page",
+          "label": "Landing Page"
+        }
+      ],
+      "default": "standard",
+      "info": "Select the type of page for analytics tracking"
+    },
+    {
+      "type": "select",
+      "id": "event_location",
+      "label": "Event Location",
+      "options": [
+        {
+          "value": "none",
+          "label": "Not Applicable"
+        },
+        {
+          "value": "virtual",
+          "label": "Virtual"
+        },
+        {
+          "value": "san_francisco",
+          "label": "San Francisco"
+        },
+        {
+          "value": "nyc",
+          "label": "New York City"
+        },
+        {
+          "value": "brooklyn",
+          "label": "Brooklyn"
+        },
+        {
+          "value": "hawaii",
+          "label": "Hawaii"
+        }
+      ],
+      "default": "none",
+      "info": "Select the location for this event (if applicable)"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_featured",
+      "label": "Featured Event",
+      "default": false,
+      "info": "Mark this as a featured event for tracking purposes"
+    },
+    {
+      "type": "text",
+      "id": "custom_tracking_id",
+      "label": "Custom Tracking ID",
+      "info": "Optional: Add a custom identifier for more specific tracking"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Tracking Settings",
+      "category": "Analytics"
+    }
+  ]
+}
+{% endschema %} 

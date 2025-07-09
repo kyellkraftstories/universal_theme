@@ -1,0 +1,840 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Google Reviews carousel CSS code                                                                                                                                                                                                                                                                                                                         </title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2221f124-0f19-805b-8faf-e43d84aa1f12" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/chrome_638bQsnRqC.png"/></div><h1 class="page-title">Google Reviews carousel CSS code                                                                                                                                                                                                                                                                                                                         </h1><p class="page-description"></p></header><div class="page-body"><nav id="2221f124-0f19-8181-9381-c1560e66f7f6" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81d3-9889-cf56ce6bf1bd">Return design to the legacy version</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-813b-93cf-f77fde21e129">Change rating color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8159-9ca8-fd1242c6bb2b">Change name color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81d3-b698-ebbeb00396eb">Change review text color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81b1-987c-c5e969ca7007">Change publishing date color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81d9-9b2f-db19c5b953b1">Change reviews counter color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81ac-96d7-d0ebed3051f9">Change <strong>border width, style and color</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8158-96e6-e93912e14684">Change review card background color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8155-b99b-fd42ec87705b">Change header background color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8100-912a-f93a7b46398f">Change “Leave a Review” button</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-814f-b4c3-c879ac7a9df9">Change “Verified” icon color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8129-933f-d1f934fd155d">Change widget font</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81b2-b0db-c184afc5640b">Change review text font</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-814b-9439-c6a01c3b3597">Change  navigation arrows</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-812a-94e1-fe5176a77c30"><strong>Center header contents</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8176-8162-dccd80d196f4">Hide customer avatar</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8197-979f-c569d81880bf">Hide customer name</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81b4-b0a7-d1e66e7e9762">Hide review posting date</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-816b-9a40-e9c53b4e8da5">Remove “Show more” button</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8191-83c5-c14b08f988a7">Change “Show more” button</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8159-b7c3-e717939c2074"><strong>Hide header content</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-812a-b2bb-f42488a9e22f">Add margin above widget</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-816d-8327-e5211c356cd5">Add margin below the widget</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8155-8468-e8c37f5035c1">Change widget width</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81d4-996c-edb47486bd6c"><strong>Hide widget on mobile</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81ab-89de-e8b2fa4187c2"><strong>Move heder below widget</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8165-9dbe-d6b41a83ba22">Change widget color</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-81cf-af3d-f604f2806373">Hide Google logo from reviews</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-811b-b4f6-def236a2473f">Change top part of reviews</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2221f124-0f19-8154-baa4-f3d467b60e4a">Apply black-and-white filter</a></div></nav><p id="2221f124-0f19-815c-9421-cc733b6ea025" class="">
+</p><h2 id="2221f124-0f19-81d3-9889-cf56ce6bf1bd" class="">Return design to the legacy version</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8158-8a53-dd4c6e4faa5c" class="code"><code class="language-CSS">Add CSS at the top of the custom CSS block
+/* hide new elements */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head {display: none;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviewer-info {display: none;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-bottom-navigation-btns {display: none;}
+
+/* move Google logo */
+.reputon-google-reviews-widget .reputon-carousel .reputon-review-header
+{position: absolute;right: 30px;}
+
+/* show hidden elements */
+.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-footer {display: block;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-bottom-part {display:flex !important;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-buttons-holder {display: flex !important;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev {display: block;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next {display: block;}
+
+.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-holder {gap: 5px;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-top-part::before {
+	content: &quot;&quot;;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: -1;
+  transform: skewY(-45deg) translateY(-11px);
+  top: 100%;
+  left: 50px; 
+  background: rgb(243, 246, 249);}
+ 
+/* change avatar size */
+.reputon-google-reviews-widget .reputon-carousel .reputon-image {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+}</code></pre><figure id="2221f124-0f19-81c4-8375-f82d06c68fd6" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image.png"><img style="width:710px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image.png"/></a></figure><hr id="2221f124-0f19-81b4-a42a-c78b2f8179e4"/><h2 id="2221f124-0f19-813b-93cf-f77fde21e129" class="">Change rating color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-814b-9edb-c6ed693e2408" class="code"><code class="language-CSS">/* сhange rating color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-rating-stars {color: green;}
+
+/* сhange review rating color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-card .reputon-rating-stars {color: green;}
+
+/* сhange header rating color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head .reputon-rating-stars {color: green;}
+
+/* сhange header rating counter color*/
+.reputon-google-reviews-widget .reputon-carousel .reputon-count-number {color: green;}
+
+/* сhange header rating stars color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-count-text {color: green;}</code></pre><figure id="2221f124-0f19-812c-a9af-d256b3b249dc" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%201.png"><img style="width:710px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%201.png"/></a></figure><hr id="2221f124-0f19-8187-8716-e3bb67e4ca2c"/><h2 id="2221f124-0f19-8159-9ca8-fd1242c6bb2b" class="">Change name color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81d8-a990-f6a70d9c69cf" class="code"><code class="language-CSS">/* change name color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-name {color: red;}
+
+/* change reviews name only */
+.reputon-google-reviews-widget .reputon-carousel .swiper-horizontal .reputon-name 
+{color: red;}
+
+/* change header name only */
+.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-footer .reputon-name 
+{color: red;}</code></pre><figure id="2221f124-0f19-8136-ab29-c7b0b9e1b812" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%202.png"><img style="width:709.9375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%202.png"/></a></figure><hr id="2221f124-0f19-81ed-8678-f362284b13be"/><h2 id="2221f124-0f19-81d3-b698-ebbeb00396eb" class="">Change review text color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8180-91fd-d1e83a350ad7" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-text {color: red;}</code></pre><figure id="2221f124-0f19-81d4-b2b2-eb4b11c24926" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%203.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%203.png"/></a></figure><hr id="2221f124-0f19-8137-93e6-f88cf2aedae8"/><h2 id="2221f124-0f19-81b1-987c-c5e969ca7007" class="">Change publishing date color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81fd-8d6e-f876a60d5397" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-date {color: red;}</code></pre><figure id="2221f124-0f19-81d0-9da2-ea4fda22b5fc" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%204.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%204.png"/></a></figure><hr id="2221f124-0f19-8149-a253-e8471cdc5467"/><h2 id="2221f124-0f19-81d9-9b2f-db19c5b953b1" class="">Change reviews counter color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-818b-b96e-e6630c66deba" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-count {color: red;}</code></pre><figure id="2221f124-0f19-81fd-8abd-d0ee69a82685" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%205.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%205.png"/></a></figure><hr id="2221f124-0f19-810f-bb1c-f1ff91a9a7e6"/><h2 id="2221f124-0f19-81ac-96d7-d0ebed3051f9" class="">Change <strong>border width, style and color</strong></h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8199-879d-c8eb9643e146" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-top-part {border: 3px solid red;}</code></pre><figure id="2221f124-0f19-81a7-a9ab-d49ab3075efb" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%206.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%206.png"/></a></figure><hr id="2221f124-0f19-81af-88d6-f253303d903f"/><h2 id="2221f124-0f19-8158-96e6-e93912e14684" class="">Change review card background color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81ff-b335-f68a6252dd91" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-top-part {background: #eed5d5;}</code></pre><figure id="2221f124-0f19-81d2-8eda-e4ec972f9660" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%207.png"><img style="width:709.9375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%207.png"/></a></figure><hr id="2221f124-0f19-81b3-b059-c87f435f2e71"/><h2 id="2221f124-0f19-8155-b99b-fd42ec87705b" class="">Change header background color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8143-b882-f66ff8dbfa1f" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head {background: #eed5d5;}</code></pre><figure id="2221f124-0f19-81bc-a5ef-eb469eb5277d" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%208.png"><img style="width:709.9715576171875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%208.png"/></a></figure><hr id="2221f124-0f19-81d4-867b-f4058221957b"/><h2 id="2221f124-0f19-8100-912a-f93a7b46398f" class="">Change “Leave a Review” button</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81cc-8be7-d317ba579e0b" class="code"><code class="language-CSS">/* regular state color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review 
+{color: #fff; background: red;}
+
+/* borders */
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review 
+{border: 3px solid red;}
+
+/* hover, active states color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review:hover,
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review:not([disabled]):active,
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review:not([disabled]):active 
+{color: #fff; background: brown;}
+
+/* customize text */
+.reputon-google-reviews-widget .reputon-carousel .reputon-leave-review.editable:after 
+{content: &#x27;your text&#x27;;} 
+
+/* &#x27;load more&#x27; button font */
+.reputon-google-reviews-widget .reputon-carousel 
+.reputon-leave-review {font-family: Comic Sans MS;}</code></pre><figure id="2221f124-0f19-81d7-9083-e39c4c82b419" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%209.png"><img style="width:709.859375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%209.png"/></a><figcaption>Change color</figcaption></figure><figure id="2221f124-0f19-811d-909b-fa2b6e6e27f9" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2010.png"><img style="width:709.828125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2010.png"/></a><figcaption>Change border</figcaption></figure><figure id="2221f124-0f19-816e-b6d0-d221f8cb0612" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2011.png"><img style="width:709.9375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2011.png"/></a><figcaption>Change text</figcaption></figure><figure id="2221f124-0f19-8117-802d-eeab8f92abe8" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2012.png"><img style="width:709.84375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2012.png"/></a><figcaption>Change font</figcaption></figure><hr id="2221f124-0f19-8186-977b-c305e446f54d"/><h2 id="2221f124-0f19-814f-b4c3-c879ac7a9df9" class="">Change “Verified” icon color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81c7-8acb-ed112cf9b4cc" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-verified-icon {color: red;}</code></pre><figure id="2221f124-0f19-818b-a99f-d2e7f5c8a0ca" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2013.png"><img style="width:709.953125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2013.png"/></a></figure><hr id="2221f124-0f19-8118-93f4-d0fe75002d27"/><h2 id="2221f124-0f19-8129-933f-d1f934fd155d" class="">Change widget font</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81af-bb11-c3c1a7975135" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-container {font-family: Comic Sans MS;}</code></pre><figure id="2221f124-0f19-81a9-9477-f73184edf655" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2014.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2014.png"/></a></figure><hr id="2221f124-0f19-8193-9609-d3d082c84d72"/><h2 id="2221f124-0f19-81b2-b0db-c184afc5640b" class="">Change review text font</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81b2-b721-c859376cba37" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-text-holder 
+{font-family: Comic Sans MS;}</code></pre><figure id="2221f124-0f19-8111-bb65-ef4edf260990" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2015.png"><img style="width:709.953125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2015.png"/></a></figure><hr id="2221f124-0f19-8132-b7bc-c4b8ff316e8b"/><h2 id="2221f124-0f19-814b-9439-c6a01c3b3597" class="">Change  navigation arrows</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81d4-a705-fafd951c4597" class="code"><code class="language-CSS">/* change size */
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next,  
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev 
+{min-width: 80px; height: 80px;}
+
+/* hide arrows */
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next,  
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev 
+{display: none;}
+
+/* hide arrows only on mobile */
+@media(max-width: 760px) {
+	.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next,  
+	.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev 
+	{display: none;}}
+
+/* color arrows */
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next,  
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev {color: red; background: yellow;}
+
+/* adjust arrows (use negative numbers to raise position) */
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-next,  
+.reputon-google-reviews-widget .reputon-carousel .reputon-swiper-button-prev 
+{margin-top: 200px;}</code></pre><figure id="2221f124-0f19-81ed-a5dc-ed579148d034" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2016.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2016.png"/></a><figcaption>Change size</figcaption></figure><figure id="2221f124-0f19-81b9-b10e-dbae29aea8f3" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2017.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2017.png"/></a><figcaption>Change color</figcaption></figure><hr id="2221f124-0f19-81e9-be38-cbe9920c636b"/><h2 id="2221f124-0f19-812a-94e1-fe5176a77c30" class=""><strong>Center header contents</strong></h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8156-b5ba-ed6c3fb54389" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head 
+.reputon-content {align-items: center;}</code></pre><figure id="2221f124-0f19-81c7-8ad7-e235a2ff6ce0" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2018.png"><img style="width:709.9375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2018.png"/></a></figure><hr id="2221f124-0f19-8106-81f5-ea4c7445c2ca"/><h2 id="2221f124-0f19-8176-8162-dccd80d196f4" class="">Hide customer avatar</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81ef-bf91-e2b5eb19e2c5" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-single-review .reputon-image 
+{display: none;}</code></pre><figure id="2221f124-0f19-819d-9c79-eea1652a8c7e" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2019.png"><img style="width:709.9573364257812px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2019.png"/></a></figure><hr id="2221f124-0f19-81a6-a5b9-d652cdd62267"/><h2 id="2221f124-0f19-8197-979f-c569d81880bf" class="">Hide customer name</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-812c-8b01-d893ea33f631" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-single-review .reputon-name 
+{display: none;}</code></pre><figure id="2221f124-0f19-813d-952c-d86ca5c8f5f6" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2020.png"><img style="width:709.9715576171875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2020.png"/></a></figure><hr id="2221f124-0f19-818e-8e1f-f2a708f9428d"/><h2 id="2221f124-0f19-81b4-b0a7-d1e66e7e9762" class="">Hide review posting date</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81d9-9b94-cc7559353a3f" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-date {display: none;}</code></pre><figure id="2221f124-0f19-8144-9e23-ebad67115931" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2021.png"><img style="width:709.9573364257812px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2021.png"/></a></figure><hr id="2221f124-0f19-81b2-a3bf-d88e212e1eed"/><h2 id="2221f124-0f19-816b-9a40-e9c53b4e8da5" class="">Remove “Show more” button</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81c5-ba4d-c11e0b152d60" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-show-more 
+{display: none;}
+.reputon-google-reviews-widget .reputon-carousel .reputon-text
+{-webkit-line-clamp: unset;
+  mask-image: none;}</code></pre><figure id="2221f124-0f19-81ce-8dbe-ca778485146e" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2022.png"><img style="width:709.9573364257812px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2022.png"/></a></figure><hr id="2221f124-0f19-81f4-8754-c28f6a65fb4d"/><h2 id="2221f124-0f19-8191-83c5-c14b08f988a7" class="">Change “Show more” button</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81ca-bde0-c8ea0ad06055" class="code"><code class="language-CSS">/* change color */
+.reputon-google-reviews-widget .reputon-carousel .reputon-show-more span
+{color: red;}
+
+/* remove underline */
+.reputon-google-reviews-widget .reputon-carousel .reputon-show-more span 
+{text-decoration: none;}
+
+/* change font */
+.reputon-google-reviews-widget .reputon-carousel .reputon-show-more span
+{font-family: Comic Sans MS;}</code></pre><figure id="2221f124-0f19-8173-99ec-fba5cb37f47a" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2023.png"><img style="width:709.953125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2023.png"/></a></figure><hr id="2221f124-0f19-8197-892d-cfcdb84fa788"/><h2 id="2221f124-0f19-8159-b7c3-e717939c2074" class=""><strong>Hide header content</strong></h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8188-9448-d0c38cae19d9" class="code"><code class="language-CSS">/* hide entire header */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head
+{display: none;}
+
+/* hide reviews counter */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head
+.reputon-reviews-count {display: none;}
+
+/* hide seller name */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head
+.reputon-name {display: none;}
+
+/* hide rating */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head
+.reputon-rating-stars {display: none;}
+
+/* hide seller avatar */
+.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head
+.reputon-image {display: none;}</code></pre><figure id="2221f124-0f19-815e-8bcc-dbcbe78c2e74" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2024.png"><img style="width:709.953125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2024.png"/></a></figure><figure id="2221f124-0f19-8108-8f2b-e02c6f0b1cfc" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2025.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2025.png"/></a><figcaption>Hide reviews counter</figcaption></figure><figure id="2221f124-0f19-81ce-ad1b-c6a33926d7a7" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2026.png"><img style="width:709.90625px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2026.png"/></a><figcaption>Hide seller name</figcaption></figure><figure id="2221f124-0f19-810a-9a2d-f5254a2c7355" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2027.png"><img style="width:709.875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2027.png"/></a><figcaption>Hide rating</figcaption></figure><figure id="2221f124-0f19-814f-902c-e8b4cb454011" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2028.png"><img style="width:709.84375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2028.png"/></a><figcaption>Hide avatar</figcaption></figure><hr id="2221f124-0f19-81ea-a28c-c411d26aa52d"/><h2 id="2221f124-0f19-812a-b2bb-f42488a9e22f" class="">Add margin above widget</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81da-8ca5-e2e3d50be31d" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-container
+{margin-top: 100px;}</code></pre><figure id="2221f124-0f19-8111-94e1-f359d2e7e4b3" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2029.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2029.png"/></a></figure><hr id="2221f124-0f19-8107-8e05-f972a3ec32c8"/><h2 id="2221f124-0f19-816d-8327-e5211c356cd5" class="">Add margin below the widget</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8199-9d8f-cdf1d1e29424" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-container 
+{margin-bottom: 100px;}</code></pre><figure id="2221f124-0f19-8124-bb1b-f610849bb324" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2030.png"><img style="width:709.953125px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2030.png"/></a></figure><hr id="2221f124-0f19-81aa-ba5e-c5663874f761"/><h2 id="2221f124-0f19-8155-8468-e8c37f5035c1" class="">Change widget width</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81cf-aca4-c74ea6379871" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-carousel-container {
+	max-width: 500px;
+	margin-left: auto;
+	margin-right: auto}</code></pre><figure id="2221f124-0f19-8110-b721-f88b83b6c4b8" class="image" style="text-align:left"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2031.png"><img style="width:533px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2031.png"/></a></figure><hr id="2221f124-0f19-8121-955c-e217fcdfea62"/><h2 id="2221f124-0f19-81d4-996c-edb47486bd6c" class=""><strong>Hide widget on mobile</strong></h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8108-83e5-cb5cf6e37cf8" class="code"><code class="language-CSS">@media (max-width: 460px) { 
+	.reputon-google-reviews-widget .reputon-carousel { 
+		display: none !important; }}</code></pre><hr id="2221f124-0f19-81ac-9570-ce385dc8424f"/><h2 id="2221f124-0f19-81ab-89de-e8b2fa4187c2" class=""><strong>Move heder below widget</strong></h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8104-9a37-c497e44ab80c" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-reviews-head {order: 2;}</code></pre><figure id="2221f124-0f19-81f7-919f-f5fbe90e659c" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2032.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2032.png"/></a></figure><hr id="2221f124-0f19-8141-9274-ea72d8cc7190"/><h2 id="2221f124-0f19-8165-9dbe-d6b41a83ba22" class="">Change widget color</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81bb-b63d-dab3bd9ef879" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel {
+  background: bisque;}
+
+/* To change the widget section color, add this code to theme.liquid */
+&lt;style&gt; 
+	section:has(.reputon-google-reviews-widget .reputon-carousel) {
+	  background: bisque;}
+&lt;/style&gt; </code></pre><figure id="2221f124-0f19-8132-a758-f2892a5e49d6" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2033.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2033.png"/></a></figure><hr id="2221f124-0f19-8128-afe4-f9292aabb962"/><h2 id="2221f124-0f19-81cf-af3d-f604f2806373" class="">Hide Google logo from reviews</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-8151-aca8-e38edec371e1" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel .reputon-review-logo {display: none;}</code></pre><figure id="2221f124-0f19-81bb-82c7-c068f5b58216" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2034.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2034.png"/></a></figure><hr id="2221f124-0f19-816f-9b1e-c5ea74fcf78d"/><h2 id="2221f124-0f19-811b-b4f6-def236a2473f" class="">Change top part of reviews</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-810a-912c-e7746986efc9" class="code"><code class="language-CSS">/* Hide top part */
+.reputon-google-reviews-widget .reputon-carousel .reputon-single-review 
+.reputon-review-header {display: none;}
+
+/* Move to the bottom */
+.reputon-google-reviews-widget .reputon-carousel .reputon-single-review .reputon-review-header 
+{order: 5;}</code></pre><figure id="2221f124-0f19-81be-bd07-e9aae7057170" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2035.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2035.png"/></a><figcaption>Hide top part of reviews</figcaption></figure><figure id="2221f124-0f19-816c-917f-edc13516aa6e" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2036.png"><img style="width:709.984375px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2036.png"/></a><figcaption>Move to the bottom</figcaption></figure><hr id="2221f124-0f19-81a2-809e-dccde6a3170d"/><h2 id="2221f124-0f19-8154-baa4-f3d467b60e4a" class="">Apply black-and-white filter</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2221f124-0f19-81b2-ba10-fdf43d08d4fc" class="code"><code class="language-CSS">.reputon-google-reviews-widget .reputon-carousel  {filter: grayscale(100%);}</code></pre><figure id="2221f124-0f19-8175-8af6-d127dd4e07e2" class="image"><a href="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2037.png"><img style="width:709.96875px" src="Google%20Reviews%20carousel%20CSS%20code%202221f1240f19805b8fafe43d84aa1f12/image%2037.png"/></a></figure><hr id="2221f124-0f19-81c2-81fc-f681bf5988ed"/><p id="2221f124-0f19-81df-b9f4-ebad5563e58a" class=""><strong>Have questions or need help with the codes?</strong> <mark class="highlight-gray"><strong>We&#x27;re excited to help at </strong></mark><mark class="highlight-red"><strong><a href="mailto:support@reputon.com">support@reputon.com</a></strong></mark></p><p id="2221f124-0f19-8184-aa27-c63f170f45b5" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

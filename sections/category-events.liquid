@@ -1,0 +1,462 @@
+{% comment %}
+  This section displays events from a single selected category.
+  The category name becomes the section title.
+  Uses the same styling as event-collection.liquid
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign selected_category = options.selected_category
+  assign color_scheme = options.color_scheme
+-%}
+
+<div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    {%- if collection != blank and selected_category != blank -%}
+      {%- comment -%} Count matching products first and find category metaobject {%- endcomment -%}
+      {%- assign matching_count = 0 -%}
+      {%- assign category_image = blank -%}
+      {%- assign category_description = blank -%}
+      
+      {%- for product in collection.products -%}
+        {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+        {%- if product_categories != blank -%}
+          {%- for cat in product_categories -%}
+            {%- comment -%} Check if category is a metaobject reference or just text {%- endcomment -%}
+            {%- if cat.name -%}
+              {%- assign cat_name = cat.name -%}
+            {%- else -%}
+              {%- assign cat_name = cat -%}
+            {%- endif -%}
+            
+            {%- if cat_name == selected_category -%}
+              {%- assign matching_count = matching_count | plus: 1 -%}
+              
+              {%- comment -%} Try to get category image and description if it's a metaobject {%- endcomment -%}
+              {%- if cat.image and category_image == blank -%}
+                {%- assign category_image = cat.image -%}
+              {%- endif -%}
+              {%- if cat.description and category_description == blank -%}
+                {%- assign category_description = cat.description -%}
+              {%- endif -%}
+              
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if matching_count > 0 -%}
+        <div class="section-header" style="margin-bottom: 48px;">
+          <div class="category-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 style="font-size: 2.8rem; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 1px; margin: 0;">{{ selected_category }}</h2>
+            {% if section.settings.show_view_all and collection.handle != blank %}
+              <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ selected_category | url_encode }}" class="view-all-btn">
+                View All
+                <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+          
+          {%- comment -%} Category description or fallback subheading {%- endcomment -%}
+          {% if category_description != blank %}
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 24px; line-height: 1.5; text-align: center;">{{ category_description }}</p>
+          {% elsif section.settings.subheading != blank %}
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 24px; line-height: 1.5; text-align: center;">{{ section.settings.subheading }}</p>
+          {% endif %}
+          
+          {%- comment -%} Category Image - Full Width Under Title {%- endcomment -%}
+          {%- if category_image != blank -%}
+            <div class="category-image-container" style="margin-bottom: 0;">
+              <img src="{{ category_image | img_url: '1200x400' }}" alt="{{ selected_category }} category" class="category-image-fullwidth" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+          {%- assign rendered_count = 0 -%}
+          {%- for product in collection.products -%}
+            {%- if rendered_count >= section.settings.max_events -%}
+              {%- break -%}
+            {%- endif -%}
+            {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+            {%- assign should_render = false -%}
+            {%- if product_categories != blank -%}
+              {%- for cat in product_categories -%}
+                {%- comment -%} Handle both metaobject references and text {%- endcomment -%}
+                {%- if cat.name -%}
+                  {%- assign cat_name = cat.name -%}
+                {%- else -%}
+                  {%- assign cat_name = cat -%}
+                {%- endif -%}
+                
+                {%- if cat_name == selected_category -%}
+                  {%- assign should_render = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- if should_render -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+              <a href="{{ product.url | within: collection }}" class="workshop-item" style="text-decoration: none; color: inherit;">
+                <div class="workshop-thumbnail">
+                  <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                  <div class="tags">
+                    {% for tag in product.tags %}
+                      <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="workshop-content">
+                  <h3 class="event-title">{{ product.title }}</h3>
+                  
+                  <!-- Short Description (for collection display) -->
+                  {% if section.settings.use_short_description and product.metafields.custom.event.value.short_description != blank %}
+                    <p class="workshop-description">{{ product.metafields.custom.event.value.short_description }}</p>
+                  {% else %}
+                    <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+                  {% endif %}
+                  
+                  <div class="workshop-price-section">
+                    <button class="book-now-btn">
+                      Book Now
+                      <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="price-divider"></span>
+                      <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                    </button>
+                  </div>
+                </div>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div style="text-align: center; padding: 48px 24px; color: #666;">
+          <h3>No {{ selected_category }} classes found</h3>
+          <p>There are currently no events in the "{{ selected_category }}" category.</p>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div style="text-align: center; padding: 48px 24px; color: #666;">
+        <h3>Configure Category Events Section</h3>
+        <p>Select a collection and category to display events.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.section-{{ section.id }} .category-image-fullwidth {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.section-{{ section.id }} .category-image-fullwidth:hover {
+  transform: scale(1.01);
+}
+
+.section-{{ section.id }} .category-image-container {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.section-{{ section.id }} .workshop-category {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .event-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.2;
+  color: #333;
+}
+
+.section-{{ section.id }} .workshop-description {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  font-size: 1.9rem;
+  line-height: 1.5;
+  color: #555;
+  font-style: italic;
+}
+
+.section-{{ section.id }} .view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #6B9B8A;
+  color: white;
+  padding: 8px 18px;
+  text-decoration: none;
+  border: none;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.section-{{ section.id }} .view-all-btn:hover {
+  background: #5A8A79;
+  transform: translateY(-1px);
+}
+
+.section-{{ section.id }} .view-all-btn .arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.section-{{ section.id }} .view-all-btn:hover .arrow-icon {
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .category-title-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  
+  .section-{{ section.id }} .view-all-btn {
+    font-size: 1.2rem;
+    padding: 6px 14px;
+  }
+  
+  .section-{{ section.id }} .category-image-fullwidth {
+    height: 180px !important;
+    border-radius: 8px !important;
+  }
+}
+
+.section-{{ section.id }} .workshop-price-section {
+  margin-top: 10px;
+}
+
+.section-{{ section.id }} .book-now-btn {
+  background: transparent;
+  color: #004c3f;
+  padding: 8px 16px;
+  border: 1px solid #004c3f;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.section-{{ section.id }} .book-now-btn .arrow-icon {
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+  left: 0;
+  transition: left 0.3s ease;
+}
+
+.section-{{ section.id }} .price-divider {
+  height: 16px;
+  width: 1px;
+  background-color: #004c3f;
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.section-{{ section.id }} .button-price {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.section-{{ section.id }} .book-now-btn:hover {
+  border-color: #003b31;
+  color: #003b31;
+}
+
+.section-{{ section.id }} .book-now-btn:hover .arrow-icon {
+  left: 4px;
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-category {
+    font-size: 1.1rem;
+  }
+  
+  .section-{{ section.id }} .event-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-{{ section.id }} .workshop-description {
+    font-size: 1.4rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Category Events",
+  "tag": "section",
+  "class": "category-events-section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Event Collection"
+    },
+    {
+      "type": "select",
+      "id": "selected_category",
+      "label": "Category",
+      "options": [
+        {
+          "value": "Social & Fun",
+          "label": "Social & Fun"
+        },
+        {
+          "value": "Creative & Hands-On",
+          "label": "Creative & Hands-On"
+        },
+        {
+          "value": "Educational & Enriching",
+          "label": "Educational & Enriching"
+        },
+        {
+          "value": "Relaxing & Mindful",
+          "label": "Relaxing & Mindful"
+        }
+      ],
+      "default": "Social & Fun",
+      "info": "Select a category to display. Categories with images will show their photo above the title."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "info": "Optional text below the category title"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop Columns"
+    },
+    {
+      "type": "range",
+      "id": "max_events",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum events to show"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px",
+      "label": "Grid Gap"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_short_description",
+      "default": true,
+      "label": "Use short description metafield",
+      "info": "If enabled, will use the 'short_description' metafield. If disabled or empty, will use the product description."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Show 'View All' button"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.all.container_size.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.container_size.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.container_size.options__3.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container_size.options__4.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.all.container_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Events"
+    }
+  ]
+}
+{% endschema %} 

@@ -1,0 +1,125 @@
+<!-- Booking Confirmation Tracking for Both Systems -->
+{% comment %}
+Include this in your theme.liquid or on your thank-you/confirmation pages to track conversions.
+This handles both team booking confirmations and returns from Cowlendar.
+{% endcomment %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Check if this is a confirmation or thank-you page
+  const isConfirmationPage = 
+    window.location.pathname.includes('/thank-you') || 
+    window.location.pathname.includes('/confirmation') || 
+    window.location.search.includes('confirmation=true') ||
+    window.location.search.includes('status=success');
+  
+  if (isConfirmationPage) {
+    // Get the URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Determine booking type based on parameters or path
+    const bookingSystem = urlParams.get('booking_system') || 
+                         (window.location.pathname.includes('team') ? 'custom' : 
+                          (document.referrer.includes('cowlendar') ? 'cowlendar' : 'unknown'));
+    
+    const bookingType = urlParams.get('booking_type') || 
+                       (bookingSystem === 'custom' ? 'team' : 
+                        (bookingSystem === 'cowlendar' ? 'individual' : 'unknown'));
+    
+    // Get session ID if it exists
+    const sessionId = urlParams.get('session_id');
+    let storedUtmParams = {};
+    
+    // If we have a session ID, retrieve the stored UTM parameters
+    if (sessionId) {
+      const storedSession = localStorage.getItem(sessionId);
+      if (storedSession) {
+        try {
+          const sessionData = JSON.parse(storedSession);
+          storedUtmParams = sessionData.utmParams || {};
+        } catch (e) {
+          console.error('Error retrieving stored session:', e);
+        }
+      }
+    }
+    
+    // Send the confirmation event
+    if (typeof window.sendEventWithUtm === 'function') {
+      // Create the event parameters
+      const eventParams = {
+        booking_system: bookingSystem,
+        booking_type: bookingType,
+        booking_id: urlParams.get('booking_id') || urlParams.get('order_id') || Date.now().toString(),
+        booking_value: urlParams.get('booking_value') || urlParams.get('total_amount') || '0',
+        participants: urlParams.get('participants') || urlParams.get('participant_count') || '1'
+      };
+      
+      // Add any stored UTM parameters
+      if (Object.keys(storedUtmParams).length > 0) {
+        // This will be used instead of the sessionStorage UTM params
+        eventParams.stored_utm_params = storedUtmParams;
+      }
+      
+      // Send the event
+      window.sendEventWithUtm('booking_confirmed', eventParams);
+      
+      // Track Pinterest conversion if this booking came from Pinterest
+      if (typeof window.trackPinterestConversion === 'function') {
+        window.trackPinterestConversion({
+          type: 'booking',
+          value: parseFloat(urlParams.get('booking_value') || urlParams.get('total_amount') || '0'),
+          booking_type: bookingType,
+          participants: parseInt(urlParams.get('participants') || urlParams.get('participant_count') || '1')
+        });
+      }
+      
+      // If it's a Cowlendar booking, increment the counter
+      if (bookingSystem === 'cowlendar') {
+        const individualBookingCount = parseInt(localStorage.getItem('individual_booking_count') || '0');
+        localStorage.setItem('individual_booking_count', individualBookingCount + 1);
+      } 
+      // If it's a team booking
+      else if (bookingSystem === 'custom') {
+        const teamBookingCount = parseInt(localStorage.getItem('team_booking_count') || '0');
+        localStorage.setItem('team_booking_count', teamBookingCount + 1);
+      }
+      
+      // For Google Analytics standard purchase event
+      if (typeof gtag === 'function') {
+        gtag('event', 'purchase', {
+          transaction_id: urlParams.get('booking_id') || urlParams.get('order_id') || Date.now().toString(),
+          value: parseFloat(urlParams.get('booking_value') || urlParams.get('total_amount') || '0'),
+          currency: 'USD',
+          items: [{
+            item_name: urlParams.get('workshop_name') || document.title || 'Workshop Booking',
+            item_category: bookingType === 'team' ? 'Team Workshop' : 'Individual Workshop',
+            quantity: parseInt(urlParams.get('participants') || urlParams.get('participant_count') || '1')
+          }],
+          ...(Object.keys(storedUtmParams).length > 0 ? storedUtmParams : {})
+        });
+      }
+      
+      console.log('Tracked booking confirmation:', eventParams);
+    }
+  }
+  
+  // Always check if returning from Cowlendar
+  const isReturnFromCowlendar = document.referrer.includes('cowlendar');
+  
+  if (isReturnFromCowlendar && typeof window.trackCowlendarReturn === 'function') {
+    window.trackCowlendarReturn();
+    console.log('Tracked return from Cowlendar');
+  }
+  
+  // Run segment comparison every 7 days or on confirmation pages
+  const lastSegmentAnalysis = localStorage.getItem('last_segment_analysis');
+  const daysSinceLastAnalysis = lastSegmentAnalysis ? 
+    Math.floor((Date.now() - parseInt(lastSegmentAnalysis)) / (1000 * 60 * 60 * 24)) : 999;
+    
+  if ((daysSinceLastAnalysis >= 7 || isConfirmationPage) && typeof window.trackSegmentComparison === 'function') {
+    window.trackSegmentComparison();
+    localStorage.setItem('last_segment_analysis', Date.now().toString());
+    console.log('Tracked segment comparison');
+  }
+});
+</script> 

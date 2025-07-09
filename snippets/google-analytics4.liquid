@@ -1,0 +1,956 @@
+<!-- Include this snippet in theme.liquid's <head> section -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4_measurement_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ settings.ga4_measurement_id }}', {
+    send_page_view: true,
+    {% if settings.anonymize_ip %}
+    anonymize_ip: true,
+    {% endif %}
+    {% if customer %}
+    user_id: '{{ customer.id }}',
+    {% endif %}
+    currency: '{{ shop.currency }}',
+    link_attribution: true,
+    allow_google_signals: true,
+    allow_ad_personalization_signals: true
+  });
+
+  // Page Type Detection Functions
+  function getPageMetaData() {
+    // Get page metadata from meta tags (added by page-tracking-meta section)
+    const metadata = {
+      pageType: 'standard', // Default value
+      location: 'none',     // Default value
+      isFeatured: false,    // Default value
+      trackingId: ''        // Default empty
+    };
+    
+    // Check for page type meta tag
+    const pageTypeMeta = document.querySelector('meta[name="page-type"]');
+    if (pageTypeMeta) {
+      metadata.pageType = pageTypeMeta.getAttribute('content');
+    }
+    
+    // Check for event location meta tag
+    const locationMeta = document.querySelector('meta[name="event-location"]');
+    if (locationMeta) {
+      metadata.location = locationMeta.getAttribute('content');
+    }
+    
+    // Check for featured flag
+    const featuredMeta = document.querySelector('meta[name="is-featured"]');
+    if (featuredMeta) {
+      metadata.isFeatured = true;
+    }
+    
+    // Check for custom tracking ID
+    const trackingIdMeta = document.querySelector('meta[name="tracking-id"]');
+    if (trackingIdMeta) {
+      metadata.trackingId = trackingIdMeta.getAttribute('content');
+    }
+    
+    // Try to infer page type from URL or title if not set explicitly
+    if (metadata.pageType === 'standard') {
+      const path = window.location.pathname;
+      const title = document.title.toLowerCase();
+      
+      // Team event detection
+      if (path.includes('/team') || 
+          path.includes('/virtual-team') || 
+          title.includes('team building') || 
+          title.includes('for teams')) {
+        metadata.pageType = 'team_event';
+        
+        // Try to infer location if not set
+        if (metadata.location === 'none') {
+          if (path.includes('virtual') || title.includes('virtual')) {
+            metadata.location = 'virtual';
+          } else if (path.includes('san-francisco') || path.includes('sf')) {
+            metadata.location = 'san_francisco';
+          } else if (path.includes('nyc') || path.includes('new-york')) {
+            metadata.location = 'nyc';
+          } else if (path.includes('brooklyn')) {
+            metadata.location = 'brooklyn';
+          } else if (path.includes('hawaii')) {
+            metadata.location = 'hawaii';
+          }
+        }
+      }
+    }
+    
+    // Log detected metadata in debug mode
+    if (window.location.search.includes('debug_tracking=true')) {
+      console.log('📊 Page metadata detected:', metadata);
+    }
+    
+    return metadata;
+  }
+  
+  function isTeamEventPage() {
+    const metadata = getPageMetaData();
+    return metadata.pageType === 'team_event';
+  }
+  
+  function isIndividualEventPage() {
+    const metadata = getPageMetaData();
+    return metadata.pageType === 'individual_event';
+  }
+
+  // UTM Parameter Tracking Functions
+  function extractUtmParams() {
+    const params = {};
+    const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id'];
+    const url = new URL(window.location.href);
+    
+    // Extract UTM parameters from URL
+    utmParams.forEach(param => {
+      if (url.searchParams.has(param)) {
+        params[param] = url.searchParams.get(param);
+      }
+    });
+    
+    // Add additional booking-specific parameters if present
+    if (url.searchParams.has('booking_system')) {
+      params['booking_system'] = url.searchParams.get('booking_system');
+    }
+    
+    if (url.searchParams.has('booking_type')) {
+      params['booking_type'] = url.searchParams.get('booking_type');
+    }
+    
+    return params;
+  }
+
+  // Pinterest-specific tracking functions
+  function detectPinterestReferrer() {
+    const referrer = document.referrer.toLowerCase();
+    const pinterestDomains = [
+      'pinterest.com',
+      'pinterest.co.uk', 
+      'pinterest.ca',
+      'pinterest.fr',
+      'pinterest.de',
+      'pinterest.es',
+      'pinterest.it',
+      'pinterest.com.au',
+      'pinterest.jp',
+      'pinterest.com.mx',
+      'pin.it'
+    ];
+    
+    return pinterestDomains.some(domain => referrer.includes(domain));
+  }
+  
+  function getPinterestTrafficData() {
+    if (!detectPinterestReferrer()) return null;
+    
+    const referrer = document.referrer;
+    const url = new URL(window.location.href);
+    
+    // Extract Pinterest-specific information
+    const pinterestData = {
+      referrer_platform: 'pinterest',
+      referrer_url: referrer,
+      landing_page: window.location.pathname,
+      landing_timestamp: new Date().toISOString()
+    };
+    
+    // Detect Pinterest campaign type based on URL structure
+    if (referrer.includes('/pin/')) {
+      pinterestData.pinterest_content_type = 'pin';
+      // Extract pin ID if possible
+      const pinMatch = referrer.match(/\/pin\/(\d+)/);
+      if (pinMatch) {
+        pinterestData.pinterest_pin_id = pinMatch[1];
+      }
+    } else if (referrer.includes('/board/')) {
+      pinterestData.pinterest_content_type = 'board';
+    } else if (referrer.includes('/search/')) {
+      pinterestData.pinterest_content_type = 'search';
+    } else {
+      pinterestData.pinterest_content_type = 'other';
+    }
+    
+    // Check if this looks like a Pinterest ad click
+    if (url.searchParams.has('utm_source') && 
+        url.searchParams.get('utm_source').toLowerCase().includes('pinterest')) {
+      pinterestData.pinterest_campaign_type = 'paid';
+    } else {
+      pinterestData.pinterest_campaign_type = 'organic';
+    }
+    
+    return pinterestData;
+  }
+  
+  function trackPinterestEngagement() {
+    const pinterestData = getPinterestTrafficData();
+    if (!pinterestData) return false;
+    
+    // Store Pinterest session data
+    sessionStorage.setItem('pinterest_referral_data', JSON.stringify(pinterestData));
+    
+    // Set GA4 user properties for Pinterest visitors
+    if (typeof gtag === 'function') {
+      gtag('set', 'user_properties', {
+        traffic_source_platform: 'pinterest',
+        first_pinterest_visit: new Date().toISOString().split('T')[0], // YYYY-MM-DD format
+        pinterest_campaign_type: pinterestData.pinterest_campaign_type
+      });
+    }
+    
+    // Send Pinterest-specific page view event
+    const eventData = {
+      event_category: 'social_traffic',
+      event_type: 'pinterest_landing',
+      referrer_platform: 'pinterest',
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      landing_page: pinterestData.landing_page
+    };
+    
+    // Add pin ID if available
+    if (pinterestData.pinterest_pin_id) {
+      eventData.pinterest_pin_id = pinterestData.pinterest_pin_id;
+    }
+    
+    // Send the event
+    if (typeof window.sendEventWithUtm === 'function') {
+      window.sendEventWithUtm('pinterest_traffic', eventData);
+    } else if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_traffic', eventData);
+    }
+    
+    console.log('📌 Pinterest referral tracked:', pinterestData);
+    return true;
+  }
+  
+  function trackPinterestConversion(conversionData = {}) {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return false;
+    
+    const conversionEvent = {
+      event_category: 'conversions',
+      event_type: 'pinterest_conversion',
+      referrer_platform: 'pinterest',
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      conversion_type: conversionData.type || 'unknown',
+      conversion_value: conversionData.value || 0,
+      time_to_conversion: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000) // seconds
+    };
+    
+    // Add pin ID if available
+    if (pinterestData.pinterest_pin_id) {
+      conversionEvent.pinterest_pin_id = pinterestData.pinterest_pin_id;
+    }
+    
+    // Send conversion event
+    if (typeof window.sendEventWithUtm === 'function') {
+      window.sendEventWithUtm('pinterest_conversion', conversionEvent);
+    } else if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_conversion', conversionEvent);
+    }
+    
+    console.log('📌 Pinterest conversion tracked:', conversionEvent);
+    return true;
+  }
+  
+  // Store UTM parameters in session storage for cross-page tracking
+  function storeUtmParams() {
+    const utmParams = extractUtmParams();
+    
+    // Check for Pinterest traffic first
+    trackPinterestEngagement();
+    
+    // Only store if we have UTM parameters
+    if (Object.keys(utmParams).length > 0) {
+      // Log UTM parameters found for debugging
+      console.log('📊 UTM Parameters detected:', utmParams);
+      
+      sessionStorage.setItem('ga4_utm_params', JSON.stringify(utmParams));
+      
+      // Send a page view event with UTM data
+      if (Object.keys(utmParams).length > 0) {
+        gtag('event', 'utm_visit', {
+          ...utmParams,
+          page_location: window.location.href,
+          page_title: document.title
+        });
+        
+        // Set user properties in GA4 for attribution
+        if (typeof gtag === 'function') {
+          // Map UTM parameters to user properties for better attribution
+          const userProperties = {};
+          
+          if (utmParams.utm_source) userProperties.source = utmParams.utm_source;
+          if (utmParams.utm_medium) userProperties.medium = utmParams.utm_medium;
+          if (utmParams.utm_campaign) userProperties.campaign = utmParams.utm_campaign;
+          
+          // Set user properties if we have any
+          if (Object.keys(userProperties).length > 0) {
+            gtag('set', 'user_properties', userProperties);
+            console.log('📊 Set GA4 user properties:', userProperties);
+          }
+        }
+      }
+    }
+    
+    return utmParams;
+  }
+  
+  // Get stored UTM parameters
+  function getStoredUtmParams() {
+    const storedParams = sessionStorage.getItem('ga4_utm_params');
+    return storedParams ? JSON.parse(storedParams) : {};
+  }
+  
+  // Combine current UTMs with stored UTMs (current takes precedence)
+  function getCombinedUtmParams() {
+    const storedParams = getStoredUtmParams();
+    const currentParams = extractUtmParams();
+    return { ...storedParams, ...currentParams };
+  }
+  
+  // Enhanced event tracking function that includes UTM parameters
+  window.sendEventWithUtm = function(eventName, eventParams = {}) {
+    try {
+      // Log that the function was called for debugging
+      console.log(`📊 sendEventWithUtm called: ${eventName}`);
+      
+      // Get UTM parameters with fallbacks 
+      let utmParams = {};
+      try {
+        // Try session storage first
+        const storedParams = sessionStorage.getItem('ga4_utm_params');
+        if (storedParams) {
+          utmParams = JSON.parse(storedParams);
+        } else {
+          // Fallback to URL parameters if nothing in session storage
+          utmParams = extractUtmParams();
+          // Store the extracted params for future use
+          if (Object.keys(utmParams).length > 0) {
+            sessionStorage.setItem('ga4_utm_params', JSON.stringify(utmParams));
+          }
+        }
+      } catch (e) {
+        console.error('Error getting UTM params:', e);
+      }
+      
+      const combinedParams = { ...eventParams };
+      
+      // Map UTM parameters to both standard UTM format and GA4 parameter format
+      if (utmParams.utm_source) {
+        combinedParams.utm_source = utmParams.utm_source;
+        combinedParams.source = utmParams.utm_source; // GA4 format
+      }
+      if (utmParams.utm_medium) {
+        combinedParams.utm_medium = utmParams.utm_medium;
+        combinedParams.medium = utmParams.utm_medium; // GA4 format
+      }
+      if (utmParams.utm_campaign) {
+        combinedParams.utm_campaign = utmParams.utm_campaign;
+        combinedParams.campaign = utmParams.utm_campaign; // GA4 format
+      }
+      if (utmParams.utm_content) {
+        combinedParams.utm_content = utmParams.utm_content;
+        combinedParams.content = utmParams.utm_content; // GA4 format
+      }
+      if (utmParams.utm_term) {
+        combinedParams.utm_term = utmParams.utm_term;
+        combinedParams.term = utmParams.utm_term; // GA4 format
+      }
+      if (utmParams.utm_id) {
+        combinedParams.utm_id = utmParams.utm_id;
+        combinedParams.campaign_id = utmParams.utm_id; // GA4 format
+      }
+      
+      // Add booking system info if not provided
+      if (!combinedParams.booking_system) {
+        // Try to detect if it's from Cowlendar or custom booking
+        combinedParams.booking_system = document.referrer.includes('cowlendar') ? 
+          'cowlendar' : 'custom';
+      }
+      
+      // Add timestamp and page information
+      combinedParams.event_time = new Date().toISOString();
+      combinedParams.page_location = window.location.href;
+      combinedParams.page_title = document.title;
+      
+      // Debug log all parameters
+      console.log('📊 Event parameters with UTM:', combinedParams);
+      
+      // APPROACH 1: Send event to GA4 via gtag if available
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, combinedParams);
+        console.log(`✅ Event ${eventName} sent to GA4 via gtag`);
+      } 
+      // APPROACH 2: Try dataLayer push if gtag is not available
+      else if (window.dataLayer && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({
+          'event': eventName,
+          ...combinedParams
+        });
+        console.log(`✅ Event ${eventName} sent to GA4 via dataLayer`);
+      } 
+      // APPROACH 3: Store for later if offline or tracking unavailable
+      else {
+        // Store in localStorage for later processing
+        try {
+          const pendingEvents = JSON.parse(localStorage.getItem('pending_ga_events') || '[]');
+          pendingEvents.push({
+            eventName: eventName,
+            params: combinedParams,
+            timestamp: new Date().toISOString()
+          });
+          localStorage.setItem('pending_ga_events', JSON.stringify(pendingEvents));
+          console.log(`📝 Event ${eventName} stored for later processing`);
+          
+          // Set up a future retry when back online
+          window.addEventListener('online', function() {
+            processPendingEvents();
+          });
+        } catch (e) {
+          console.error('Failed to store event for later:', e);
+        }
+      }
+      
+      return combinedParams;
+    } catch (e) {
+      console.error(`Error in sendEventWithUtm for ${eventName}:`, e);
+      return eventParams; // Return original params on error
+    }
+  };
+  
+  // Process any pending events from localStorage
+  function processPendingEvents() {
+    try {
+      if (typeof gtag !== 'function' && (!window.dataLayer || !Array.isArray(window.dataLayer))) {
+        return; // Still can't process events
+      }
+      
+      const pendingEvents = JSON.parse(localStorage.getItem('pending_ga_events') || '[]');
+      if (pendingEvents.length === 0) return;
+      
+      console.log(`🔄 Processing ${pendingEvents.length} pending events`);
+      
+      pendingEvents.forEach(event => {
+        if (typeof gtag === 'function') {
+          gtag('event', event.eventName, event.params);
+        } else if (window.dataLayer && Array.isArray(window.dataLayer)) {
+          window.dataLayer.push({
+            'event': event.eventName,
+            ...event.params
+          });
+        }
+      });
+      
+      // Clear processed events
+      localStorage.setItem('pending_ga_events', '[]');
+      console.log('✅ All pending events processed');
+    } catch (e) {
+      console.error('Error processing pending events:', e);
+    }
+  }
+  
+  // Enhanced page view tracking with metadata
+  window.trackPageView = function() {
+    // Get page metadata
+    const metadata = getPageMetaData();
+    
+    // Get stored UTM parameters
+    let utmParams = getStoredUtmParams();
+    
+    // Create default UTM parameters if none exist and this is a special page
+    if (Object.keys(utmParams).length === 0 && metadata.pageType !== 'standard') {
+      utmParams = {
+        utm_source: 'website',
+        utm_medium: 'internal',
+        utm_campaign: metadata.pageType + '_tracking',
+        utm_content: 'page_view'
+      };
+      
+      // Store these parameters for cross-page tracking
+      sessionStorage.setItem('ga4_utm_params', JSON.stringify(utmParams));
+    }
+    
+    // Send appropriate event based on page type
+    switch(metadata.pageType) {
+      case 'team_event':
+        return window.sendEventWithUtm('team_event_page_view', {
+          event_category: 'team_events',
+          event_type: 'page_view',
+          event_location: metadata.location,
+          is_featured: metadata.isFeatured,
+          tracking_id: metadata.trackingId,
+          page_path: window.location.pathname
+        });
+        
+      case 'landing_page':
+        return window.sendEventWithUtm('landing_page_view', {
+          event_category: 'marketing',
+          event_type: 'page_view',
+          is_featured: metadata.isFeatured,
+          tracking_id: metadata.trackingId,
+          page_path: window.location.pathname
+        });
+        
+      default:
+        // Standard page view already tracked by GA4 base code
+        // Only add enhanced tracking if there's metadata
+        if (metadata.trackingId || metadata.isFeatured) {
+          return window.sendEventWithUtm('enhanced_page_view', {
+            event_category: 'content',
+            event_type: 'page_view',
+            is_featured: metadata.isFeatured,
+            tracking_id: metadata.trackingId,
+            page_path: window.location.pathname
+          });
+        }
+        return false;
+    }
+  };
+  
+  // Team booking tracking function
+  window.trackBookingRequest = function(bookingData) {
+    // Get page metadata for enhanced context
+    const metadata = getPageMetaData();
+    
+    return window.sendEventWithUtm('booking_request', {
+      booking_system: 'custom',
+      booking_type: 'team',
+      title: bookingData.title || '',
+      format: bookingData.format || '',
+      participant_count: bookingData.participantCount || 0,
+      total_amount: bookingData.totalAmount || 0,
+      event_location: metadata.location,
+      tracking_id: metadata.trackingId
+    });
+  };
+  
+  // Individual booking tracking function (for Cowlendar)
+  window.trackIndividualBooking = function(bookingData) {
+    // Get page metadata for enhanced context
+    const metadata = getPageMetaData();
+    
+    return window.sendEventWithUtm('individual_booking_initiated', {
+      booking_system: 'cowlendar', 
+      booking_type: 'individual',
+      workshop_name: bookingData.workshopName || '',
+      source: 'website',
+      event_location: metadata.location,
+      tracking_id: metadata.trackingId
+    });
+  };
+  
+  // General form submission tracking
+  window.trackContactForm = function(formData) {
+    return window.sendEventWithUtm('form_submit', {
+      form_name: formData.formName || '',
+      form_score: formData.formScore || 0
+    });
+  };
+  
+  // CTA click tracking
+  window.trackCTAClick = function(ctaData) {
+    return window.sendEventWithUtm('cta_click', {
+      cta_text: ctaData.text || '',
+      cta_url: ctaData.url || '',
+      cta_location: ctaData.location || ''
+    });
+  };
+  
+  // Track cross-system conversions
+  window.trackCowlendarReturn = function() {
+    if (document.referrer.includes('cowlendar')) {
+      // Try to get booking ID and other params from URL
+      const url = new URL(window.location.href);
+      const bookingId = url.searchParams.get('booking_id') || '';
+      const confirmationStatus = url.searchParams.get('confirmation') || '';
+      
+      return window.sendEventWithUtm('cowlendar_return', {
+        booking_system: 'cowlendar',
+        booking_type: 'individual',
+        booking_id: bookingId,
+        confirmation_status: confirmationStatus,
+        landing_page: window.location.pathname
+      });
+    }
+    return false;
+  };
+  
+  // Segment comparison metrics
+  window.trackSegmentComparison = function() {
+    // Calculate days since first visit
+    const firstVisit = localStorage.getItem('first_visit_date');
+    const daysSinceFirstVisit = firstVisit ? 
+      Math.floor((Date.now() - new Date(firstVisit).getTime()) / (1000 * 60 * 60 * 24)) : 0;
+    
+    // Get segment engagement metrics
+    const teamBookingCount = parseInt(localStorage.getItem('team_booking_count') || '0');
+    const individualBookingCount = parseInt(localStorage.getItem('individual_booking_count') || '0');
+    
+    return window.sendEventWithUtm('business_segment_comparison', {
+      days_since_first_visit: daysSinceFirstVisit,
+      most_frequent_segment: determineTopSegment(),
+      team_booking_count: teamBookingCount,
+      individual_booking_count: individualBookingCount,
+      conversion_by_segment: calculateConversionBySegment()
+    });
+  };
+  
+  // Expose Pinterest tracking function globally
+  window.trackPinterestConversion = trackPinterestConversion;
+  
+  // Add Pinterest visitor page engagement tracking
+  window.trackPinterestPageEngagement = function() {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return false;
+    
+    const pageData = {
+      event_category: 'pinterest_visitors',
+      event_type: 'page_engagement',
+      page_url: window.location.href,
+      page_title: document.title,
+      page_type: getPageMetaData().pageType,
+      pinterest_content_type: pinterestData.pinterest_content_type,
+      pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+      time_since_pinterest_landing: Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000),
+      ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+    };
+    
+    if (typeof gtag === 'function') {
+      gtag('event', 'pinterest_page_engagement', pageData);
+    }
+    
+    console.log('📌 Pinterest page engagement tracked:', window.location.pathname);
+    return true;
+  };
+  
+  // Track Pinterest visitor session behavior on page load
+  function trackPinterestSessionBehavior() {
+    const pinterestData = JSON.parse(sessionStorage.getItem('pinterest_referral_data') || 'null');
+    if (!pinterestData) return;
+    
+    // Track scroll behavior
+    let maxScroll = 0;
+    let scrollEvents = 0;
+    
+    function trackScroll() {
+      const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+      if (scrollPercent > maxScroll) {
+        maxScroll = scrollPercent;
+        scrollEvents++;
+      }
+    }
+    
+    window.addEventListener('scroll', trackScroll);
+    
+    // Track link clicks
+    let internalLinksClicked = 0;
+    let externalLinksClicked = 0;
+    
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a');
+      if (link && link.href) {
+        if (link.hostname === window.location.hostname) {
+          internalLinksClicked++;
+        } else {
+          externalLinksClicked++;
+        }
+      }
+    });
+    
+    // Send session summary when leaving page
+    window.addEventListener('beforeunload', function() {
+      const sessionDuration = Math.round((Date.now() - new Date(pinterestData.landing_timestamp).getTime()) / 1000);
+      
+      if (sessionDuration > 10) { // Only track sessions longer than 10 seconds
+        if (typeof gtag === 'function') {
+          gtag('event', 'pinterest_session_summary', {
+            event_category: 'pinterest_visitors',
+            event_type: 'session_behavior',
+            session_duration: sessionDuration,
+            max_scroll_percent: maxScroll,
+            scroll_events: scrollEvents,
+            internal_links_clicked: internalLinksClicked,
+            external_links_clicked: externalLinksClicked,
+            pinterest_content_type: pinterestData.pinterest_content_type,
+            pinterest_campaign_type: pinterestData.pinterest_campaign_type,
+            ...(pinterestData.pinterest_pin_id && { pinterest_pin_id: pinterestData.pinterest_pin_id })
+          });
+        }
+      }
+    });
+  }
+  
+  // Helper function to determine top segment
+  function determineTopSegment() {
+    const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
+    const individualViews = parseInt(localStorage.getItem('individual_page_views') || '0');
+    
+    if (teamViews > individualViews) return 'team';
+    if (individualViews > teamViews) return 'individual';
+    return 'mixed';
+  }
+  
+  function calculateConversionBySegment() {
+    const teamBookings = parseInt(localStorage.getItem('team_booking_count') || '0');
+    const individualBookings = parseInt(localStorage.getItem('individual_booking_count') || '0');
+    const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
+    const individualViews = parseInt(localStorage.getItem('individual_page_views') || '0');
+    
+    return {
+      team_conversion_rate: teamViews > 0 ? (teamBookings / teamViews * 100).toFixed(2) : 0,
+      individual_conversion_rate: individualViews > 0 ? (individualBookings / individualViews * 100).toFixed(2) : 0
+    };
+  }
+  
+  // Store first visit date if not already stored
+  if (!localStorage.getItem('first_visit_date')) {
+    localStorage.setItem('first_visit_date', new Date().toISOString());
+  }
+  
+  // Increment page view counters based on the current page
+  if (window.location.pathname.includes('/team') || 
+      document.title.toLowerCase().includes('team')) {
+    const teamViews = parseInt(localStorage.getItem('team_page_views') || '0');
+    localStorage.setItem('team_page_views', teamViews + 1);
+  } else if (window.location.pathname.includes('/individual') || 
+             document.title.toLowerCase().includes('individual')) {
+    const individualViews = parseInt(localStorage.getItem('individual_page_views') || '0');
+    localStorage.setItem('individual_page_views', individualViews + 1);
+  }
+  
+  // Run when page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    // Prevent multiple initialization
+    if (window.ga4TrackingInitialized) {
+      console.log('📊 GA4 tracking already initialized, skipping duplicate initialization');
+      return;
+    }
+    window.ga4TrackingInitialized = true;
+    
+    console.log('📊 Initializing GA4 tracking and Pinterest analytics');
+    
+    // Check and store UTM parameters
+    storeUtmParams();
+    
+    // Track page view with enhanced metadata
+    trackPageView();
+    
+    // Check if returning from Cowlendar
+    trackCowlendarReturn();
+    
+    // Track Pinterest visitor session behavior
+    trackPinterestSessionBehavior();
+    
+    // Track Pinterest page engagement for all pages
+    setTimeout(() => {
+      if (typeof window.trackPinterestPageEngagement === 'function') {
+        window.trackPinterestPageEngagement();
+      }
+    }, 2000); // Track after 2 seconds to ensure meaningful engagement
+    
+    // Try to process any pending events
+    processPendingEvents();
+    
+    // Add debug button if in debug mode
+    if (window.location.search.includes('debug_tracking=true')) {
+      addUtmDebugTools();
+    }
+  });
+  
+  // Add debugging tools to help troubleshoot UTM tracking issues
+  function addUtmDebugTools() {
+    // Create debug panel
+    const debugPanel = document.createElement('div');
+    debugPanel.style.position = 'fixed';
+    debugPanel.style.bottom = '10px';
+    debugPanel.style.right = '10px';
+    debugPanel.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+    debugPanel.style.color = 'white';
+    debugPanel.style.padding = '15px';
+    debugPanel.style.borderRadius = '5px';
+    debugPanel.style.zIndex = '9999999';
+    debugPanel.style.fontSize = '12px';
+    debugPanel.style.fontFamily = 'monospace';
+    debugPanel.style.maxWidth = '400px';
+    debugPanel.style.maxHeight = '80vh';
+    debugPanel.style.overflow = 'auto';
+    
+    // Add title
+    const title = document.createElement('h3');
+    title.textContent = 'UTM & GA4 Debug Panel';
+    title.style.margin = '0 0 10px 0';
+    title.style.fontSize = '14px';
+    debugPanel.appendChild(title);
+    
+    // Add current UTM parameters
+    const utmSection = document.createElement('div');
+    utmSection.style.marginBottom = '15px';
+    
+    const utmTitle = document.createElement('div');
+    utmTitle.textContent = 'Current UTM Parameters:';
+    utmTitle.style.fontWeight = 'bold';
+    utmTitle.style.marginBottom = '5px';
+    utmSection.appendChild(utmTitle);
+    
+    const storedParams = sessionStorage.getItem('ga4_utm_params');
+    const utmParams = storedParams ? JSON.parse(storedParams) : {};
+    
+    if (Object.keys(utmParams).length === 0) {
+      const noParams = document.createElement('div');
+      noParams.textContent = 'No UTM parameters detected';
+      noParams.style.color = '#ff9999';
+      utmSection.appendChild(noParams);
+    } else {
+      const paramsList = document.createElement('ul');
+      paramsList.style.margin = '0';
+      paramsList.style.paddingLeft = '20px';
+      
+      for (const [key, value] of Object.entries(utmParams)) {
+        const item = document.createElement('li');
+        item.textContent = `${key}: ${value}`;
+        paramsList.appendChild(item);
+      }
+      
+      utmSection.appendChild(paramsList);
+    }
+    
+    debugPanel.appendChild(utmSection);
+    
+    // Add page metadata
+    const metadataSection = document.createElement('div');
+    metadataSection.style.marginBottom = '15px';
+    
+    const metadataTitle = document.createElement('div');
+    metadataTitle.textContent = 'Page Tracking Metadata:';
+    metadataTitle.style.fontWeight = 'bold';
+    metadataTitle.style.marginBottom = '5px';
+    metadataSection.appendChild(metadataTitle);
+    
+    const metadata = getPageMetaData();
+    const metadataList = document.createElement('ul');
+    metadataList.style.margin = '0';
+    metadataList.style.paddingLeft = '20px';
+    
+    for (const [key, value] of Object.entries(metadata)) {
+      const item = document.createElement('li');
+      item.textContent = `${key}: ${value}`;
+      metadataList.appendChild(item);
+    }
+    
+    metadataSection.appendChild(metadataList);
+    debugPanel.appendChild(metadataSection);
+    
+    // Add test buttons
+    const buttonSection = document.createElement('div');
+    buttonSection.style.marginTop = '15px';
+    
+    // Test UTM event button
+    const testButton = document.createElement('button');
+    testButton.textContent = 'Test UTM Event';
+    testButton.style.backgroundColor = '#007bff';
+    testButton.style.color = 'white';
+    testButton.style.border = 'none';
+    testButton.style.padding = '8px 12px';
+    testButton.style.marginRight = '10px';
+    testButton.style.borderRadius = '4px';
+    testButton.style.cursor = 'pointer';
+    
+    testButton.addEventListener('click', function() {
+      // Send a test event with UTM parameters
+      window.sendEventWithUtm('test_utm_event', {
+        test_source: 'debug_panel',
+        test_time: new Date().toISOString()
+      });
+      
+      // Show success message
+      const resultDiv = document.createElement('div');
+      resultDiv.textContent = '✅ Test event sent! Check GA4 debug view.';
+      resultDiv.style.marginTop = '10px';
+      resultDiv.style.color = '#99ff99';
+      buttonSection.appendChild(resultDiv);
+      
+      // Remove message after 3 seconds
+      setTimeout(() => {
+        if (buttonSection.contains(resultDiv)) {
+          buttonSection.removeChild(resultDiv);
+        }
+      }, 3000);
+    });
+    
+    buttonSection.appendChild(testButton);
+    
+    // Add UTM button
+    const addUtmButton = document.createElement('button');
+    addUtmButton.textContent = 'Add Test UTM Params';
+    addUtmButton.style.backgroundColor = '#28a745';
+    addUtmButton.style.color = 'white';
+    addUtmButton.style.border = 'none';
+    addUtmButton.style.padding = '8px 12px';
+    addUtmButton.style.borderRadius = '4px';
+    addUtmButton.style.cursor = 'pointer';
+    
+    addUtmButton.addEventListener('click', function() {
+      // Create test UTM parameters
+      const testUtmParams = {
+        utm_source: 'test_source',
+        utm_medium: 'test_medium',
+        utm_campaign: 'test_campaign',
+        utm_content: 'debug_panel'
+      };
+      
+      // Store in session storage
+      sessionStorage.setItem('ga4_utm_params', JSON.stringify(testUtmParams));
+      
+      // Set GA4 user properties
+      if (typeof gtag === 'function') {
+        gtag('set', 'user_properties', {
+          source: testUtmParams.utm_source,
+          medium: testUtmParams.utm_medium,
+          campaign: testUtmParams.utm_campaign
+        });
+      }
+      
+      // Show success message and reload
+      const resultDiv = document.createElement('div');
+      resultDiv.textContent = '✅ Test UTM params added! Reloading page...';
+      resultDiv.style.marginTop = '10px';
+      resultDiv.style.color = '#99ff99';
+      buttonSection.appendChild(resultDiv);
+      
+      // Reload after 1.5 seconds
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    });
+    
+    buttonSection.appendChild(addUtmButton);
+    debugPanel.appendChild(buttonSection);
+    
+    // Add close button
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'Close';
+    closeButton.style.position = 'absolute';
+    closeButton.style.top = '5px';
+    closeButton.style.right = '5px';
+    closeButton.style.backgroundColor = 'transparent';
+    closeButton.style.color = 'white';
+    closeButton.style.border = 'none';
+    closeButton.style.fontSize = '12px';
+    closeButton.style.cursor = 'pointer';
+    
+    closeButton.addEventListener('click', function() {
+      document.body.removeChild(debugPanel);
+    });
+    
+    debugPanel.appendChild(closeButton);
+    
+    // Add panel to body
+    document.body.appendChild(debugPanel);
+  }
+</script> 

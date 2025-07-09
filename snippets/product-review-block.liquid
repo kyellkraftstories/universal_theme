@@ -1,0 +1,115 @@
+{%- liquid
+  assign sample_review = product.metafields.custom.sample_review
+  assign max_length = 300
+  assign show_read_more = false
+
+  if sample_review != blank
+    assign sample_review = sample_review | strip_newlines | strip
+    assign review_title = sample_review | split: "Title:" | last | split: "Review:" | first | strip
+    assign review_text = sample_review | split: "Review:" | last | split: "Author:" | first | strip
+    assign review_author = sample_review | split: "Author:" | last | strip
+
+    assign review_text = review_text | strip_html
+    assign review_length = review_text.size
+    if review_length > max_length
+      assign show_read_more = true
+    endif
+    assign review_truncated = review_text | slice: 0, max_length
+  endif
+-%}
+
+{% if sample_review != blank %}
+  <div class="product-review">
+    <span class="product-review__title">
+      <span class="review-title-text">{{ review_title | default: 'Customer Review' }}</span>
+    </span>
+    <div class="product-review__content">
+      <p class="product-review__text">
+        <span class="review-short">
+          {{ review_truncated }}{% if show_read_more %}...{% endif %}
+        </span>
+        {% if show_read_more %}
+          <span class="review-full" style="display: none;">
+            {{ review_text }}
+          </span>
+          <button class="review-read-more-btn" onclick="toggleReviewContent(this)">Read More</button>
+        {% endif %}
+        {% if review_author %}
+      <span class="product-review__author">by {{ review_author }}</span>
+    {% endif %}
+      </p>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  function toggleReviewContent(button) {
+    const reviewShort = button.previousElementSibling.previousElementSibling;
+    const reviewFull = button.previousElementSibling;
+    if (reviewFull.style.display === 'none') {
+      reviewFull.style.display = 'inline';
+      reviewShort.style.display = 'none';
+      button.textContent = 'Read Less';
+    } else {
+      reviewFull.style.display = 'none';
+      reviewShort.style.display = 'inline';
+      button.textContent = 'Read More';
+    }
+  }
+</script>
+
+<style>
+.product-review {
+  margin-top: 20px;
+  padding: 15px;
+  border: 2px solid #28a745;
+  background-color: #f2fff642;
+  border-radius: 10px;
+}
+
+.product-review__title {
+  font-size: 1em; /* Smaller font size */
+  margin-bottom: 5px; /* Slightly smaller gap */
+  font-weight: normal; /* Not bold */
+  color:black;
+}
+
+.product-review__author {
+  font-size: 0.9em; /* Slightly smaller */
+  font-weight: normal; /* Keep it normal */
+  color: #777;
+  display: block; /* Moves the author to a new line */
+  margin-top: 10px; /* Small gap from the title */
+  margin-bottom:5px
+}
+
+.product-review__content {
+  font-size: 0.9em; /* Slightly smaller font for review text */
+  color: #555;
+  line-height: 1.5;
+}
+
+.review-read-more-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: #555;
+  background: none;
+  border: none;
+  font-size: 0.8em; /* Smaller font for button */
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.review-read-more-btn:hover {
+  text-decoration: none;
+  color: #0056b3;
+}
+
+.review-title-text {
+  color: #28a745; /* Golden yellow for the title */
+  margin-bottom:10px;
+  font-weight:500;
+  display:block;
+}
+</style>

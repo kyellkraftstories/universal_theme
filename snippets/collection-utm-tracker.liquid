@@ -1,0 +1,282 @@
+{% comment %}
+  SIMPLE COLLECTION TRACKER
+  - Just tracks which collection is being viewed
+  - No complex logic or dependencies
+  - Direct GA4 implementation
+{% endcomment %}
+
+<script>
+(function() {
+  // 1. Get collection information directly from Liquid
+  var collectionData = window.collectionData || {
+    title: {{ collection.title | json }},
+    id: {{ collection.id | json }},
+    handle: {{ collection.handle | json }},
+    url: window.location.href
+  };
+  
+  // Log that our script is running
+  console.log('🔍 Collection tracker script running for:', collectionData.title);
+  
+  // Update tracking diagnostics status if available
+  if (window.trackingDiagnostics) {
+    window.trackingDiagnostics.collectionTrackerStatus = 'running';
+    window.trackingDiagnostics.log('info', 'Collection tracker is running', collectionData);
+  }
+  
+  // 2. Get UTM parameters from URL (simple approach)
+  var utmParams = {};
+  var searchParams = window.location.search.substring(1).split('&');
+  for (var i = 0; i < searchParams.length; i++) {
+    var param = searchParams[i].split('=');
+    if (param[0].indexOf('utm_') === 0) {
+      utmParams[param[0]] = decodeURIComponent(param[1] || '');
+    }
+  }
+  
+  // Store UTM parameters in session storage for later use
+  try {
+    sessionStorage.setItem('ga4_utm_params', JSON.stringify(utmParams));
+  } catch(e) {
+    // Silent fail - not critical
+  }
+  
+  // 3. Debug mode check (for testing)
+  var isDebug = window.location.search.indexOf('debug_tracking=true') !== -1;
+  
+  // Safe console logger
+  function log(message, data) {
+    if (!isDebug) return;
+    if (window.console && window.console.log) {
+      if (data) {
+        console.log('🔍 COLLECTION VIEW:', message, data);
+      } else {
+        console.log('🔍 COLLECTION VIEW:', message);
+      }
+    }
+  }
+  
+  // Check if GA4 is properly loaded
+  function checkGA4Status() {
+    if (typeof window.gtag === 'function') {
+      log('✅ GA4 is available (gtag function exists)');
+      return true;
+    } else if (window.dataLayer && Array.isArray(window.dataLayer)) {
+      log('⚠️ GA4 might be partially available (dataLayer exists but no gtag function)');
+      return false;
+    } else {
+      log('❌ GA4 is NOT available (neither gtag nor dataLayer found)');
+      return false;
+    }
+  }
+  
+  // 4. Simple direct tracking function (multiple approaches)
+  function trackCollectionView() {
+    log('Tracking collection view', collectionData);
+    
+    // Check GA4 status
+    var ga4Available = checkGA4Status();
+    
+    // A. First try standard GA4 gtag approach
+    if (typeof window.gtag === 'function') {
+      var eventData = {
+        event_category: 'ecommerce',
+        item_list_id: collectionData.id,
+        item_list_name: collectionData.title
+      };
+      
+      // Add UTM parameters
+      for (var key in utmParams) {
+        if (utmParams.hasOwnProperty(key)) {
+          eventData[key] = utmParams[key];
+        }
+      }
+      
+      // Add product items if available
+      {% if collection.products.size > 0 %}
+      eventData.items = [
+        {% assign max_products = collection.products | slice: 0, 10 %}
+        {% for product in max_products %}
+        {
+          item_id: {{ product.id | json }},
+          item_name: {{ product.title | json }},
+          price: {{ product.price | money_without_currency | json }},
+          currency: {{ shop.currency | json }},
+          index: {{ forloop.index }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ];
+      {% endif %}
+      
+      window.gtag('event', 'view_collections_list', eventData);
+      log('Sent via gtag');
+      
+      // Report success to diagnostics
+      if (window.trackingDiagnostics) {
+        window.trackingDiagnostics.collectionTrackerStatus = 'success';
+        window.trackingDiagnostics.log('info', 'Collection view event sent via gtag', eventData);
+      }
+      
+      return;
+    }
+    
+    // B. Try dataLayer as fallback
+    if (window.dataLayer && Array.isArray(window.dataLayer)) {
+      var dataLayerEvent = {
+        event: 'view_collections_list',
+        event_category: 'ecommerce',
+        item_list_id: collectionData.id,
+        item_list_name: collectionData.title
+      };
+      
+      // Add UTM parameters
+      for (var key in utmParams) {
+        if (utmParams.hasOwnProperty(key)) {
+          dataLayerEvent[key] = utmParams[key];
+        }
+      }
+      
+      // Add product items if available
+      {% if collection.products.size > 0 %}
+      dataLayerEvent.items = [
+        {% assign max_products = collection.products | slice: 0, 10 %}
+        {% for product in max_products %}
+        {
+          item_id: {{ product.id | json }},
+          item_name: {{ product.title | json }},
+          price: {{ product.price | money_without_currency | json }},
+          currency: {{ shop.currency | json }},
+          index: {{ forloop.index }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ];
+      {% endif %}
+      
+      window.dataLayer.push(dataLayerEvent);
+      log('Sent via dataLayer');
+      
+      // Report success to diagnostics
+      if (window.trackingDiagnostics) {
+        window.trackingDiagnostics.collectionTrackerStatus = 'success-datalayer';
+        window.trackingDiagnostics.log('info', 'Collection view event sent via dataLayer', dataLayerEvent);
+      }
+      
+      return;
+    }
+    
+    // C. Last resort - pixel fallback
+    try {
+      var measurementId = "{{ settings.ga4_measurement_id }}";
+      if (!measurementId) return;
+      
+      var pixel = document.createElement('img');
+      pixel.style.position = 'absolute';
+      pixel.style.width = '1px';
+      pixel.style.height = '1px';
+      pixel.style.opacity = '0.01';
+      
+      // Build simple tracking URL
+      var trackingUrl = 'https://www.google-analytics.com/collect?v=2' + 
+        '&tid=' + encodeURIComponent(measurementId) + 
+        '&_p=' + Math.floor(Math.random() * 1000000).toString() + 
+        '&_z=' + new Date().getTime() + 
+        '&en=view_collections_list' + 
+        '&dl=' + encodeURIComponent(window.location.href) + 
+        '&dt=' + encodeURIComponent(collectionData.title);
+      
+      // Add collection data
+      trackingUrl += '&il1nm=' + encodeURIComponent(collectionData.title);
+      
+      // Add UTM parameters
+      for (var key in utmParams) {
+        if (utmParams.hasOwnProperty(key)) {
+          trackingUrl += '&up.' + encodeURIComponent(key) + '=' + 
+            encodeURIComponent(utmParams[key]);
+        }
+      }
+      
+      // Add to page and send
+      pixel.src = trackingUrl;
+      document.body.appendChild(pixel);
+      log('Sent via pixel');
+    } catch(e) {
+      log('Fallback failed', e);
+    }
+  }
+  
+  // 5. Execute tracking when page is ready (with simple retry mechanism)
+  function runTracking() {
+    trackCollectionView();
+    
+    // Also track product clicks with a simple implementation
+    setTimeout(function() {
+      var productLinks = document.querySelectorAll('a[href*="/products/"]');
+      log('Found ' + productLinks.length + ' product links');
+      
+      for (var i = 0; i < productLinks.length; i++) {
+        (function(link, index) {
+          link.addEventListener('click', function() {
+            if (typeof gtag === 'function') {
+              gtag('event', 'select_item', {
+                item_list_name: collectionData.title,
+                item_list_id: collectionData.id,
+                items: [{
+                  item_name: link.getAttribute('title') || ('Product ' + (index + 1)),
+                  index: index + 1
+                }]
+              });
+              log('Product click tracked', index + 1);
+            }
+          });
+        })(productLinks[i], i);
+      }
+    }, 1000);
+  }
+  
+  // Run when DOM is ready, or now if already loaded
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    runTracking();
+  } else {
+    document.addEventListener('DOMContentLoaded', runTracking);
+  }
+  
+  // Backup in case DOMContentLoaded doesn't fire
+  window.addEventListener('load', function() {
+    runTracking();
+  });
+  
+  // Add debug indicator if in debug mode
+  if (isDebug) {
+    window.addEventListener('load', function() {
+      var badge = document.createElement('div');
+      badge.style.position = 'fixed';
+      badge.style.bottom = '10px';
+      badge.style.right = '10px';
+      badge.style.backgroundColor = 'rgba(0, 128, 255, 0.8)';
+      badge.style.color = 'white';
+      badge.style.padding = '8px 12px';
+      badge.style.borderRadius = '4px';
+      badge.style.fontSize = '12px';
+      badge.style.zIndex = '9999';
+      badge.style.fontFamily = 'Arial, sans-serif';
+      
+      // Check GA4 availability
+      var ga4Available = typeof window.gtag === 'function';
+      var eventName = 'view_collections_list';
+      
+      badge.innerHTML = 
+        '🔍 Collection: ' + collectionData.title + '<br>' +
+        'Event: ' + eventName + '<br>' +
+        'GA4: ' + (ga4Available ? '✅ Available' : '❌ Not Available');
+      
+      document.body.appendChild(badge);
+    });
+  }
+})();
+</script>
+
+<!-- Simple fallback for browsers with JavaScript disabled -->
+<noscript>
+  <img src="https://www.google-analytics.com/collect?v=2&tid={{ settings.ga4_measurement_id }}&en=view_collections_list&dl={{ request.url | url_encode }}&dt={{ collection.title | url_encode }}" 
+       style="position:absolute; width:1px; height:1px; opacity:0.01;" alt="" />
+</noscript> 

@@ -1,0 +1,386 @@
+{% schema %}
+{
+  "name": "Header Showcase Section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        { "value": "full-screen", "label": "Full Screen" },
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Explore Our Projects"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card Height (px)",
+      "min": 200,
+      "max": 600,
+      "default": 350,
+      "step": 10
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.1
+    },
+    {
+      "type": "range",
+      "id": "number_of_cards",
+      "label": "Number of Cards",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_grid",
+      "label": "Override Automatic Grid Layout",
+      "default": false,
+      "info": "Enable to manually set the grid layout instead of automatic adjustment"
+    },
+    {
+      "type": "select",
+      "id": "grid_layout",
+      "label": "Grid Layout",
+      "options": [
+        { "value": "2-1-1", "label": "2fr-1fr-1fr (Default)" },
+        { "value": "1-1-1", "label": "1fr-1fr-1fr (Equal)" },
+        { "value": "1-1", "label": "1fr-1fr (Two columns)" },
+        { "value": "2-1", "label": "2fr-1fr (Two columns)" },
+        { "value": "1", "label": "1fr (One column)" }
+      ],
+      "default": "2-1-1",
+      "info": "Choose from predefined grid layouts"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_card_wide",
+      "label": "First Card Wider",
+      "default": true,
+      "info": "Make the first card twice as wide as others"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header_card",
+      "name": "Header Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Project Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Brief description of the project."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "tag1",
+          "label": "Tag 1",
+          "default": "15 June"
+        },
+        {
+          "type": "text",
+          "id": "tag2",
+          "label": "Tag 2",
+          "default": "Business Center"
+        },
+        {
+          "type": "text",
+          "id": "tag3",
+          "label": "Tag 3",
+          "default": "Downtown Business District"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Start a Project"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header Showcase Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="header-showcase section section-{{ section.id }}">
+  <div class="header-showcase__container container container--{{ section.settings.container_size }} section-spacing 
+        {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}"
+        style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+        
+    <h2>{{ section.settings.section_title }}</h2>
+    
+    <div class="header-cards {% if section.settings.use_custom_grid %}header-cards--{{ section.settings.grid_layout }}{% else %}header-cards--auto{% endif %}" data-block-count="{{ section.blocks.size }}">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.button_link }}" class="header-card {% if forloop.first and section.settings.first_card_wide %}header-card--wide{% endif %}">
+          <div class="header-image" style="background-image: url({{ block.settings.image | img_url: 'large' }}); height: {{ section.settings.card_height }}px;">
+            <div class="header-image-overlay" style="background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity }});"></div>
+            
+            <div class="header-info">
+              <div class="header-tags">
+                {% if block.settings.tag1 != blank %}
+                  <span class="header-tag">{{ block.settings.tag1 }}</span>
+                {% endif %}
+                {% if block.settings.tag2 != blank %}
+                  <span class="header-tag">{{ block.settings.tag2 }}</span>
+                {% endif %}
+                {% if block.settings.tag3 != blank %}
+                  <span class="header-tag">{{ block.settings.tag3 }}</span>
+                {% endif %}
+              </div>
+
+              {% if forloop.first %}
+                <h2 class="header-title" id="animated-title">{{ block.settings.title }}</h2>
+              {% else %}
+                <h2 class="header-title-secondary">{{ block.settings.title }}</h2>
+              {% endif %}
+              
+              <p class="header-description">{{ block.settings.description }}</p>
+              <div class="header-button-container">
+                <span class="header-button-overlay">{{ block.settings.button_text }}<span class="arrow">→</span></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+/* Header showcase styles */
+.header-showcase {
+  padding: 20px;
+  color: #fff;
+}
+
+/* Base grid layout */
+.header-cards {
+  display: grid;
+  gap: 20px;
+}
+
+/* Predefined grid layouts */
+.header-cards--2-1-1 {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.header-cards--1-1-1 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.header-cards--1-1 {
+  grid-template-columns: 1fr 1fr;
+}
+.header-cards--2-1 {
+  grid-template-columns: 2fr 1fr;
+}
+.header-cards--1 {
+  grid-template-columns: 1fr;
+}
+
+/* Auto grid based on number of blocks */
+.header-cards--auto {
+  grid-template-columns: 1fr;
+}
+.header-cards--auto[data-block-count="2"] {
+  grid-template-columns: 1fr 1fr;
+}
+.header-cards--auto[data-block-count="3"] {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.header-cards--auto[data-block-count="4"] {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+.header-cards--auto[data-block-count="5"] {
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+}
+.header-cards--auto[data-block-count="6"] {
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.header-card {
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+.header-card:hover {
+  transform: scale(1.02);
+}
+.header-image {
+  position: relative;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 40px;
+  display: flex;
+  align-items: flex-end;
+}
+.header-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  border-radius: 40px;
+}
+.header-info {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  color: #fff;
+}
+.header-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.header-tag {
+  background-color: rgb(255 255 255 / 80%);
+    color: #000000;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.75em;
+}
+.header-title {
+  color: white;
+  font-size: 1.8em;
+  margin: 5px 0;
+  position: relative;
+}
+.header-title-secondary {
+  color: white;
+  font-size: 1em;
+  margin: 5px 0;
+}
+.header-description {
+  font-size: 1em;
+  margin-bottom: 15px;
+}
+
+/* CTA Button Styling */
+.header-button-container {
+  margin-top: 10px;
+}
+.header-button-overlay {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #000;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1em;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.header-button-overlay .arrow {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+.header-button-overlay:hover .arrow {
+  transform: translateX(5px);
+}
+
+.emoji {
+  position: absolute;
+  font-size: 1.2em;
+  opacity: 0;
+  animation: floatEmoji 3s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes floatEmoji {
+  0% { transform: translate(0, 0); opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { transform: translate(calc(-20px + 40px * var(--direction)), -200px); opacity: 0; }
+}
+@media (max-width: 1024px) {
+  .header-showcase{
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+@media (max-width: 768px) {
+  /* Responsive grid - override all custom grid layouts on mobile */
+  .header-cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.getElementById("animated-title");
+  const emojiArray = ["😊", "🥳", "😜", "🙃", "😍", "🤩", "😇", "😻", "😎", "🎉"];
+  const maxEmojis = 5;
+  let emojiCount = 0;
+
+  title.addEventListener("mousemove", (e) => {
+    if (emojiCount < maxEmojis) {
+      createFloatingEmoji(e.clientX, e.clientY);
+      emojiCount++;
+    }
+  });
+
+  function createFloatingEmoji(x, y) {
+    const emoji = document.createElement("span");
+    emoji.classList.add("emoji");
+    emoji.style.left = `${x}px`;
+    emoji.style.top = `${y}px`;
+    emoji.style.setProperty("--direction", Math.random() * 2 - 1); // Random left/right drift
+    emoji.innerText = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+    document.body.appendChild(emoji);
+
+    // Remove the emoji after animation completes and decrease count
+    setTimeout(() => {
+      emoji.remove();
+      emojiCount--;
+    }, 3000);
+  }
+});
+</script>

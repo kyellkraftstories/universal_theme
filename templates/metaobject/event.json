@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "media_gallery_fDWadP": {
+      "type": "media-gallery",
+      "name": "Default Media Gallery",
+      "settings": {
+        "container_size": "medium",
+        "top_padding": 10,
+        "bottom_padding": 10,
+        "add_side_paddings": false
+      }
+    },
+    "dynamic_booking_form_QKdEJH": {
+      "type": "dynamic-booking-form",
+      "name": "Dynamic Booking Form",
+      "settings": {
+        "event_handle": "",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "custom_booking_code": "",
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "media_gallery_fDWadP",
+    "dynamic_booking_form_QKdEJH"
+  ]
+}
