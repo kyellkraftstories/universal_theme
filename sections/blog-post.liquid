@@ -295,6 +295,70 @@
 
   <!-- Right Column -->
   <div class="article__aside-content">
+    <style>
+      .fun-team-box {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .fun-team-box h4 {
+        margin: 0 0 16px 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+      }
+      .recommended-products-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .recommended-product-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .recommended-product-item:last-child {
+        margin-bottom: 0;
+      }
+      .recommended-product-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+        width: 100%;
+      }
+      .recommended-product-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-right: 14px;
+        border: 1px solid #eee;
+        background: #fafafa;
+      }
+      .recommended-product-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .recommended-product-title {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.3;
+        margin-bottom: 4px;
+        transition: color 0.2s ease;
+      }
+      .recommended-product-link:hover .recommended-product-title {
+        color: #007acc;
+      }
+      .recommended-product-price {
+        font-size: 13px;
+        color: #666;
+        font-weight: 600;
+      }
+    </style>
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
     {%- assign article_slug = article.handle -%}
     {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}

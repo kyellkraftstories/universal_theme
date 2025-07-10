@@ -70,18 +70,6 @@
             "body_size": "body1"
           }
         },
-        "card_6Lxkr4": {
-          "type": "card",
-          "settings": {
-            "card_title": "",
-            "card_description": "",
-            "card_image": "shopify://shop_images/fun_team_building_workshops_banner.png",
-            "card_image_link": "shopify://pages/virtual-team-building-events",
-            "card_image_link_target": true,
-            "card_link": "",
-            "custom_code": ""
-          }
-        },
         "card_pkpY4j": {
           "type": "card",
           "disabled": true,
@@ -100,7 +88,6 @@
         "featured_image",
         "title",
         "content",
-        "card_6Lxkr4",
         "card_pkpY4j"
       ],
       "settings": {
