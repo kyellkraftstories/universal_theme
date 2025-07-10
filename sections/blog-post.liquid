@@ -679,55 +679,57 @@
         <div class="product-carousel">
           <div class="product-carousel-container auto-scroll-carousel">
             <div class="product-carousel-grid infinite-scroll">
-              {%- for handle in auto_matched_product_handles limit: 4 -%}
-                {%- assign product = all_products[handle] -%}
-                {%- if product != nil -%}
-                  <a href="{{ product.url | within: collections.all }}" class="product-carousel-item">
-                    {%- assign product_image = product.featured_image -%}
-                    {%- if product_image == blank and product.images.size > 0 -%}
-                      {%- assign product_image = product.images[0] -%}
-                    {%- endif -%}
-                    {%- if product_image != blank -%}
-                      <img src="{{ product_image | img_url: '400x' }}" 
-                           alt="{{ product.title | escape }}" 
-                           class="product-carousel-image" 
-                           onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDE4MCAxNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzAiIHI9IjIwIiBmaWxsPSIjRDBEMEQwIi8+Cjwvc3ZnPg=='; this.onerror=null;" />
-                    {%- else -%}
-                      <div class="product-carousel-image recommended-product-image--placeholder">
-                        <svg width="178" height="138" viewBox="0 0 178 138" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <rect width="178" height="138" fill="#F5F5F5"/>
-                          <circle cx="89" cy="69" r="19" fill="#D0D0D0"/>
-                        </svg>
+              {%- for i in (1..2) -%}
+                {%- for handle in auto_matched_product_handles limit: 4 -%}
+                  {%- assign product = all_products[handle] -%}
+                  {%- if product != nil -%}
+                    <a href="{{ product.url | within: collections.all }}" class="product-carousel-item">
+                      {%- assign product_image = product.featured_image -%}
+                      {%- if product_image == blank and product.images.size > 0 -%}
+                        {%- assign product_image = product.images[0] -%}
+                      {%- endif -%}
+                      {%- if product_image != blank -%}
+                        <img src="{{ product_image | img_url: '400x' }}" 
+                             alt="{{ product.title | escape }}" 
+                             class="product-carousel-image" 
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcwIiBoZWlnaHQ9IjEzMCIgdmlld0JveD0iMCAwIDE3MCAxMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNzAiIGhlaWdodD0iMTMwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9Ijg1IiBjeT0iNjUiIHI9IjE3IiBmaWxsPSIjRDBEMEQwIi8+Cjwvc3ZnPg=='; this.onerror=null;" />
+                      {%- else -%}
+                        <div class="product-carousel-image recommended-product-image--placeholder">
+                          <svg width="170" height="130" viewBox="0 0 170 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="170" height="130" fill="#F5F5F5"/>
+                            <circle cx="85" cy="65" r="17" fill="#D0D0D0"/>
+                          </svg>
+                        </div>
+                      {%- endif -%}
+                      <div class="product-carousel-info">
+                        <h4 class="product-carousel-title">{{ product.title }}</h4>
+                        <div class="product-carousel-price">
+                          {%- if product.compare_at_price > product.price -%}
+                            <span style="text-decoration: line-through; color: #999; margin-right: 8px; font-size: 14px; font-weight: 400;">{{ product.compare_at_price | money }}</span>
+                          {%- endif -%}
+                          {{ product.price | money }}
+                        </div>
+                        <div class="product-carousel-rating">
+                          <span class="rating-stars">★★★★★</span>
+                          {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
+                          {%- if review_count > 0 -%}
+                            <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
+                          {%- else -%}
+                            <span>(No reviews)</span>
+                          {%- endif -%}
+                        </div>
                       </div>
-                    {%- endif -%}
-                    <div class="product-carousel-info">
-                      <h4 class="product-carousel-title">{{ product.title }}</h4>
-                      <div class="product-carousel-price">
-                        {%- if product.compare_at_price > product.price -%}
-                          <span style="text-decoration: line-through; color: #999; margin-right: 8px; font-size: 14px; font-weight: 400;">{{ product.compare_at_price | money }}</span>
-                        {%- endif -%}
-                        {{ product.price | money }}
-                      </div>
-                      <div class="product-carousel-rating">
-                        <span class="rating-stars">★★★★★</span>
-                        {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
-                        {%- if review_count > 0 -%}
-                          <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
-                        {%- else -%}
-                          <span>(No reviews)</span>
-                        {%- endif -%}
-                      </div>
-                    </div>
-                  </a>
-                {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                {%- endfor -%}
+                <a href="{{ matched_collection.url }}" class="product-carousel-item view-all-card">
+                  <div class="product-carousel-info" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:128px;">
+                    <span style="font-size:20px;display:block;margin-bottom:10px;">🛒</span>
+                    <span style="font-size:14px;font-weight:600;margin-bottom:6px;">View All Products</span>
+                    <span style="font-size:12px;color:#007acc;">See the full collection</span>
+                  </div>
+                </a>
               {%- endfor -%}
-              <a href="{{ matched_collection.url }}" class="product-carousel-item view-all-card">
-                <div class="product-carousel-info" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:178px;">
-                  <span style="font-size:22px;display:block;margin-bottom:12px;">🛒</span>
-                  <span style="font-size:15px;font-weight:600;margin-bottom:8px;">View All Products</span>
-                  <span style="font-size:13px;color:#007acc;">See the full collection</span>
-                </div>
-              </a>
             </div>
           </div>
         </div>
