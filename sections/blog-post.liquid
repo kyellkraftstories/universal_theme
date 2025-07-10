@@ -242,6 +242,28 @@
 
   <!-- Right Column -->
   <div class="article__aside-content">
+    {%- assign recommended_products = article.metafields.custom.recommended_products -%}
+    {%- if recommended_products and recommended_products != blank -%}
+      <aside class="fun-team-box">
+        <h4>Fun Team Building Events</h4>
+        <ul class="recommended-products-list">
+          {%- for product_handle in recommended_products.value -%}
+            {%- assign product = all_products[product_handle] -%}
+            {%- if product != nil -%}
+              <li class="recommended-product-item">
+                <a href="{{ product.url }}" class="recommended-product-link">
+                  <img src="{{ product.featured_image | img_url: '200x200' }}" alt="{{ product.title }}" class="recommended-product-image" />
+                  <div class="recommended-product-info">
+                    <span class="recommended-product-title">{{ product.title }}</span>
+                    <span class="recommended-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </aside>
+    {%- endif -%}
     <div class="dynamic-cards-section">
       {%- for block in section.blocks -%}
         {%- if block.type == 'card' -%}
