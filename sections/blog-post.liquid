@@ -535,7 +535,7 @@
     {%- assign article_slug = article.handle -%}
     
     {%- comment -%} Otomatik ürün eşleştirme sistemi {%- endcomment -%}
-    {%- assign auto_matched_products = blank -%}
+    {%- assign auto_matched_product_handles = blank -%}
     {%- assign matched_collection_handle = blank -%}
     {%- assign fun_box_title = "Fun Team Building Events" -%}
     
@@ -570,7 +570,7 @@
       {%- comment -%} Seçilen koleksiyondan ürünleri al {%- endcomment -%}
       {%- assign matched_collection = collections[matched_collection_handle] -%}
       {%- if matched_collection and matched_collection.products.size > 0 -%}
-        {%- assign auto_matched_products = matched_collection.products | slice: 0, 8 -%}
+        {%- assign auto_matched_product_handles = matched_collection.products | map: 'handle' | slice: 0, 8 -%}
       {%- endif -%}
     {%- endif -%}
     
@@ -628,52 +628,55 @@
           </div>
         </div>
       </aside>
-    {%- elsif auto_matched_products and auto_matched_products.size > 0 -%}
+    {%- elsif auto_matched_product_handles and auto_matched_product_handles.size > 0 -%}
       <aside class="fun-team-box">
         <div style="font-size:12px;color:#888;margin-bottom:4px;">Handle: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
         <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
           <div class="product-carousel-container">
             <div class="product-carousel-grid">
-              {%- for product in auto_matched_products -%}
-                <a href="{{ product.url | within: collections.all }}" class="product-carousel-item">
-                  {%- comment -%} Ürün görseli için fallback sistemi {%- endcomment -%}
-                  {%- assign product_image = product.featured_image -%}
-                  {%- if product_image == blank and product.images.size > 0 -%}
-                    {%- assign product_image = product.images[0] -%}
-                  {%- endif -%}
-                  {%- if product_image != blank -%}
-                    <img src="{{ product_image | img_url: '400x' }}" 
-                         alt="{{ product.title | escape }}" 
-                         class="product-carousel-image" 
-                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDE4MCAxNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzAiIHI9IjIwIiBmaWxsPSIjRDBEMEQwIi8+Cjwvc3ZnPg=='; this.onerror=null;" />
-                  {%- else -%}
-                    <div class="product-carousel-image recommended-product-image--placeholder">
-                      <svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="180" height="140" fill="#F5F5F5"/>
-                        <circle cx="90" cy="70" r="20" fill="#D0D0D0"/>
-                      </svg>
+              {%- for handle in auto_matched_product_handles -%}
+                {%- assign product = all_products[handle] -%}
+                {%- if product != nil -%}
+                  <a href="{{ product.url | within: collections.all }}" class="product-carousel-item">
+                    {%- comment -%} Ürün görseli için fallback sistemi {%- endcomment -%}
+                    {%- assign product_image = product.featured_image -%}
+                    {%- if product_image == blank and product.images.size > 0 -%}
+                      {%- assign product_image = product.images[0] -%}
+                    {%- endif -%}
+                    {%- if product_image != blank -%}
+                      <img src="{{ product_image | img_url: '400x' }}" 
+                           alt="{{ product.title | escape }}" 
+                           class="product-carousel-image" 
+                           onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDE4MCAxNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzAiIHI9IjIwIiBmaWxsPSIjRDBEMEQwIi8+Cjwvc3ZnPg=='; this.onerror=null;" />
+                    {%- else -%}
+                      <div class="product-carousel-image recommended-product-image--placeholder">
+                        <svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="180" height="140" fill="#F5F5F5"/>
+                          <circle cx="90" cy="70" r="20" fill="#D0D0D0"/>
+                        </svg>
+                      </div>
+                    {%- endif -%}
+                    <div class="product-carousel-info">
+                      <h4 class="product-carousel-title">{{ product.title }}</h4>
+                      <div class="product-carousel-price">
+                        {%- if product.compare_at_price > product.price -%}
+                          <span style="text-decoration: line-through; color: #999; margin-right: 8px; font-size: 14px; font-weight: 400;">{{ product.compare_at_price | money }}</span>
+                        {%- endif -%}
+                        {{ product.price | money }}
+                      </div>
+                      <div class="product-carousel-rating">
+                        <span class="rating-stars">★★★★★</span>
+                        {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
+                        {%- if review_count > 0 -%}
+                          <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
+                        {%- else -%}
+                          <span>(No reviews)</span>
+                        {%- endif -%}
+                      </div>
                     </div>
-                  {%- endif -%}
-                  <div class="product-carousel-info">
-                    <h4 class="product-carousel-title">{{ product.title }}</h4>
-                    <div class="product-carousel-price">
-                      {%- if product.compare_at_price > product.price -%}
-                        <span style="text-decoration: line-through; color: #999; margin-right: 8px; font-size: 14px; font-weight: 400;">{{ product.compare_at_price | money }}</span>
-                      {%- endif -%}
-                      {{ product.price | money }}
-                    </div>
-                    <div class="product-carousel-rating">
-                      <span class="rating-stars">★★★★★</span>
-                      {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
-                      {%- if review_count > 0 -%}
-                        <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
-                      {%- else -%}
-                        <span>(No reviews)</span>
-                      {%- endif -%}
-                    </div>
-                  </div>
-                </a>
+                  </a>
+                {%- endif -%}
               {%- endfor -%}
             </div>
           </div>
