@@ -585,7 +585,6 @@
                 {%- assign product = all_products[product_handle] -%}
                 {%- if product != nil -%}
                   <a href="{{ product.url | within: collections.all }}" class="product-carousel-item">
-                    {%- comment -%} Ürün görseli için fallback sistemi {%- endcomment -%}
                     {%- assign product_image = product.featured_image -%}
                     {%- if product_image == blank and product.images.size > 0 -%}
                       {%- assign product_image = product.images[0] -%}
@@ -613,7 +612,12 @@
                       </div>
                       <div class="product-carousel-rating">
                         <span class="rating-stars">★★★★★</span>
-                        <span>({{ product.variants.size | default: 1 }}+ seçenek)</span>
+                        {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
+                        {%- if review_count > 0 -%}
+                          <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
+                        {%- else -%}
+                          <span>(No reviews)</span>
+                        {%- endif -%}
                       </div>
                     </div>
                   </a>
@@ -625,7 +629,7 @@
       </aside>
     {%- elsif auto_matched_products and auto_matched_products.size > 0 -%}
       <aside class="fun-team-box">
-        <h4>{{ fun_box_title }} ({{ auto_matched_products.size }} ürün)</h4>
+        <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
           <div class="product-carousel-container">
             <div class="product-carousel-grid">
@@ -659,7 +663,12 @@
                     </div>
                     <div class="product-carousel-rating">
                       <span class="rating-stars">★★★★★</span>
-                      <span>({{ product.variants.size | default: 1 }}+ seçenek)</span>
+                      {%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
+                      {%- if review_count > 0 -%}
+                        <span>({{ review_count }} review{% if review_count > 1 %}s{% endif %})</span>
+                      {%- else -%}
+                        <span>(No reviews)</span>
+                      {%- endif -%}
                     </div>
                   </div>
                 </a>
