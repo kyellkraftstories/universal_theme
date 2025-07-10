@@ -361,9 +361,51 @@
     </style>
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
     {%- assign article_slug = article.handle -%}
+    
+    {%- comment -%} Otomatik ürün eşleştirme sistemi {%- endcomment -%}
+    {%- assign auto_matched_products = blank -%}
+    {%- assign matched_collection_handle = blank -%}
+    {%- assign fun_box_title = "Fun Team Building Events" -%}
+    
+    {%- comment -%} Eğer metafield yoksa, otomatik eşleştirme yap {%- endcomment -%}
+    {%- if recommended_products == blank or recommended_products.value.size == 0 -%}
+      
+      {%- comment -%} Blog içeriğini analiz et {%- endcomment -%}
+      {%- assign article_content_lower = article.title | append: ' ' | append: article.content | append: ' ' | append: article.tags | join: ' ' | downcase -%}
+      
+      {%- comment -%} Anahtar kelime eşleştirmeleri {%- endcomment -%}
+      {%- if article_content_lower contains 'mosaic' or article_content_lower contains 'tile' or article_content_lower contains 'lamp' or article_content_lower contains 'turkish' -%}
+        {%- assign matched_collection_handle = 'turkish-mosaic-lamp-kits' -%}
+        {%- assign fun_box_title = "Turkish Mosaic Workshops" -%}
+      {%- elsif article_content_lower contains 'terrarium' or article_content_lower contains 'plant' or article_content_lower contains 'garden' or article_content_lower contains 'green' -%}
+        {%- assign matched_collection_handle = 'closed-terrarium-kits' -%}
+        {%- assign fun_box_title = "Terrarium Making Events" -%}
+      {%- elsif article_content_lower contains 'candle' or article_content_lower contains 'wax' or article_content_lower contains 'light' -%}
+        {%- assign matched_collection_handle = 'best-selling-kits' -%}
+        {%- assign fun_box_title = "Candle Making Workshops" -%}
+      {%- elsif article_content_lower contains 'craft' or article_content_lower contains 'diy' or article_content_lower contains 'handmade' or article_content_lower contains 'art' -%}
+        {%- assign matched_collection_handle = 'craft-kit-for-adults' -%}
+        {%- assign fun_box_title = "Creative Craft Events" -%}
+      {%- elsif article_content_lower contains 'team' or article_content_lower contains 'workshop' or article_content_lower contains 'event' or article_content_lower contains 'building' -%}
+        {%- assign matched_collection_handle = 'best-selling-kits' -%}
+        {%- assign fun_box_title = "Team Building Workshops" -%}
+      {%- else -%}
+        {%- comment -%} Varsayılan koleksiyon {%- endcomment -%}
+        {%- assign matched_collection_handle = 'best-selling-kits' -%}
+        {%- assign fun_box_title = "Popular Craft Kits" -%}
+      {%- endif -%}
+      
+      {%- comment -%} Seçilen koleksiyondan ürünleri al {%- endcomment -%}
+      {%- assign matched_collection = collections[matched_collection_handle] -%}
+      {%- if matched_collection and matched_collection.products.size > 0 -%}
+        {%- assign auto_matched_products = matched_collection.products | slice: 0, 4 -%}
+      {%- endif -%}
+    {%- endif -%}
+    
+    {%- comment -%} Metafield varsa onu kullan, yoksa otomatik eşleşenleri kullan {%- endcomment -%}
     {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
       <aside class="fun-team-box">
-        <h4>Fun Team Building Events</h4>
+        <h4>{{ fun_box_title }}</h4>
         <ul class="recommended-products-list">
           {%- for product_handle in recommended_products.value -%}
             {%- assign product = all_products[product_handle] -%}
@@ -380,6 +422,26 @@
             {%- endif -%}
           {%- endfor -%}
         </ul>
+      </aside>
+    {%- elsif auto_matched_products and auto_matched_products.size > 0 -%}
+      <aside class="fun-team-box">
+        <h4>{{ fun_box_title }}</h4>
+        <ul class="recommended-products-list">
+          {%- for product in auto_matched_products -%}
+            <li class="recommended-product-item">
+              <a href="{{ product.url }}" class="recommended-product-link">
+                <img src="{{ product.featured_image | img_url: '100x100' }}" alt="{{ product.title }}" class="recommended-product-image" />
+                <div class="recommended-product-info">
+                  <span class="recommended-product-title">{{ product.title }}</span>
+                  <span class="recommended-product-price">{{ product.price | money }}</span>
+                </div>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div style="margin-top: 12px;">
+          <a href="{{ matched_collection.url }}" style="font-size: 12px; color: #007acc; text-decoration: none;">View All →</a>
+        </div>
       </aside>
     {%- endif -%}
     <div class="dynamic-cards-section">
