@@ -524,14 +524,16 @@
         width: max-content;
       }
       .product-carousel-item {
-        flex: 0 0 180px;
+        flex: 0 0 170px;
         background: #fff;
         border: 1px solid #e8e8e8;
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-radius: 8px;
+        overflow: visible;
+        transition: box-shadow 0.22s cubic-bezier(.4,1.6,.6,1);
         text-decoration: none;
         color: inherit;
+        margin-top: 8px;
+        margin-bottom: 6px;
       }
       .product-carousel-item:hover {
         transform: translateY(-4px);
