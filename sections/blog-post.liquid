@@ -207,6 +207,12 @@
     border: 1px solid #eee;
     background: #fafafa;
   }
+  .recommended-product-image--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+  }
   .recommended-product-info {
     display: flex;
     flex-direction: column;
@@ -412,7 +418,25 @@
             {%- if product != nil -%}
               <li class="recommended-product-item">
                 <a href="{{ product.url }}" class="recommended-product-link">
-                  <img src="{{ product.featured_image | img_url: '100x100' }}" alt="{{ product.title }}" class="recommended-product-image" />
+                  {%- comment -%} Ürün görseli için fallback sistemi {%- endcomment -%}
+                  {%- assign product_image = product.featured_image -%}
+                  {%- if product_image == blank and product.images.size > 0 -%}
+                    {%- assign product_image = product.images[0] -%}
+                  {%- endif -%}
+                  {%- if product_image != blank -%}
+                    <img src="{{ product_image | img_url: '100x100' }}" 
+                         alt="{{ product.title | escape }}" 
+                         class="recommended-product-image" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik00MCAzMEg2MFY3MEg0MFYzMFoiIGZpbGw9IiNEMEQwRDAiLz4KPHBhdGggZD0iTTQ1IDQwSDU1VjUwSDQ1VjQwWiIgZmlsbD0iI0EwQTBBMCIvPgo8L3N2Zz4K'; this.onerror=null;" />
+                  {%- else -%}
+                    <div class="recommended-product-image recommended-product-image--placeholder">
+                      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="#F5F5F5"/>
+                        <path d="M40 30H60V70H40V30Z" fill="#D0D0D0"/>
+                        <path d="M45 40H55V50H45V40Z" fill="#A0A0A0"/>
+                      </svg>
+                    </div>
+                  {%- endif -%}
                   <div class="recommended-product-info">
                     <span class="recommended-product-title">{{ product.title }}</span>
                     <span class="recommended-product-price">{{ product.price | money }}</span>
@@ -430,7 +454,25 @@
           {%- for product in auto_matched_products -%}
             <li class="recommended-product-item">
               <a href="{{ product.url }}" class="recommended-product-link">
-                <img src="{{ product.featured_image | img_url: '100x100' }}" alt="{{ product.title }}" class="recommended-product-image" />
+                {%- comment -%} Ürün görseli için fallback sistemi {%- endcomment -%}
+                {%- assign product_image = product.featured_image -%}
+                {%- if product_image == blank and product.images.size > 0 -%}
+                  {%- assign product_image = product.images[0] -%}
+                {%- endif -%}
+                {%- if product_image != blank -%}
+                  <img src="{{ product_image | img_url: '100x100' }}" 
+                       alt="{{ product.title | escape }}" 
+                       class="recommended-product-image" 
+                       onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik00MCAzMEg2MFY3MEg0MFYzMFoiIGZpbGw9IiNEMEQwRDAiLz4KPHBhdGggZD0iTTQ1IDQwSDU1VjUwSDQ1VjQwWiIgZmlsbD0iI0EwQTBBMCIvPgo8L3N2Zz4K'; this.onerror=null;" />
+                {%- else -%}
+                  <div class="recommended-product-image recommended-product-image--placeholder">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="100" height="100" fill="#F5F5F5"/>
+                      <path d="M40 30H60V70H40V30Z" fill="#D0D0D0"/>
+                      <path d="M45 40H55V50H45V40Z" fill="#A0A0A0"/>
+                    </svg>
+                  </div>
+                {%- endif -%}
                 <div class="recommended-product-info">
                   <span class="recommended-product-title">{{ product.title }}</span>
                   <span class="recommended-product-price">{{ product.price | money }}</span>
