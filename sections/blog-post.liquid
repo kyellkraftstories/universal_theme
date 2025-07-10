@@ -299,13 +299,7 @@
     {%- assign article_slug = article.handle -%}
     {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
       <aside class="fun-team-box">
-        <h4>
-          {%- if article_slug == "what-do-the-patterns-on-turkish-lamps-mean" -%}
-            Mosaic Workshop Essentials
-          {%- else -%}
-            Fun Team Building Events
-          {%- endif -%}
-        </h4>
+        <h4>Fun Team Building Events</h4>
         <ul class="recommended-products-list">
           {%- for product_handle in recommended_products.value -%}
             {%- assign product = all_products[product_handle] -%}
