@@ -188,6 +188,59 @@
       padding: 12px; /* Reduce padding */
     }
   }
+  .recommended-products-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .recommended-product-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .recommended-product-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-right: 14px;
+    border: 1px solid #eee;
+    background: #fafafa;
+  }
+  .recommended-product-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+  }
+  .recommended-product-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #222;
+    transition: color 0.2s;
+  }
+  .recommended-product-link:hover .recommended-product-title {
+    color: #1565c0;
+    text-decoration: underline;
+  }
+  .recommended-product-price {
+    font-size: 15px;
+    color: #444;
+  }
+  .fun-team-box {
+    background: #f7faff;
+    border-radius: 18px;
+    padding: 20px 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(21,101,192,0.06);
+  }
+  .fun-team-box h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    color: #1565c0;
+    letter-spacing: 0.5px;
+  }
 </style>
 
 
@@ -243,16 +296,23 @@
   <!-- Right Column -->
   <div class="article__aside-content">
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
-    {%- if recommended_products and recommended_products != blank -%}
+    {%- assign article_slug = article.handle -%}
+    {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
       <aside class="fun-team-box">
-        <h4>Fun Team Building Events</h4>
+        <h4>
+          {%- if article_slug == "what-do-the-patterns-on-turkish-lamps-mean" -%}
+            Mosaic Workshop Essentials
+          {%- else -%}
+            Fun Team Building Events
+          {%- endif -%}
+        </h4>
         <ul class="recommended-products-list">
           {%- for product_handle in recommended_products.value -%}
             {%- assign product = all_products[product_handle] -%}
             {%- if product != nil -%}
               <li class="recommended-product-item">
                 <a href="{{ product.url }}" class="recommended-product-link">
-                  <img src="{{ product.featured_image | img_url: '200x200' }}" alt="{{ product.title }}" class="recommended-product-image" />
+                  <img src="{{ product.featured_image | img_url: '100x100' }}" alt="{{ product.title }}" class="recommended-product-image" />
                   <div class="recommended-product-info">
                     <span class="recommended-product-title">{{ product.title }}</span>
                     <span class="recommended-product-price">{{ product.price | money }}</span>
