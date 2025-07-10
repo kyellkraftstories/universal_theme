@@ -605,33 +605,21 @@
     
     {%- comment -%} Eğer metafield yoksa, otomatik eşleştirme yap {%- endcomment -%}
     {%- if recommended_products == blank or recommended_products.value.size == 0 -%}
-      
-      {%- comment -%} Blog içeriğini analiz et {%- endcomment -%}
-      {%- assign article_content_lower = article.title | append: ' ' | append: article.content | append: ' ' | append: article.tags | join: ' ' | downcase -%}
-      
-      {%- comment -%} Anahtar kelime eşleştirmeleri {%- endcomment -%}
-      {%- if article_content_lower contains 'mosaic' or article_content_lower contains 'tile' or article_content_lower contains 'lamp' or article_content_lower contains 'turkish' -%}
-        {%- assign matched_collection_handle = 'turkish-mosaic-lamp-kits' -%}
-        {%- assign fun_box_title = "Turkish Mosaic Workshops" -%}
-      {%- elsif article_content_lower contains 'terrarium' or article_content_lower contains 'plant' or article_content_lower contains 'garden' or article_content_lower contains 'green' -%}
-        {%- assign matched_collection_handle = 'closed-terrarium-kits' -%}
-        {%- assign fun_box_title = "Terrarium Making Events" -%}
-      {%- elsif article_content_lower contains 'candle' or article_content_lower contains 'wax' or article_content_lower contains 'light' -%}
-        {%- assign matched_collection_handle = 'best-selling-kits' -%}
-        {%- assign fun_box_title = "Candle Making Workshops" -%}
-      {%- elsif article_content_lower contains 'craft' or article_content_lower contains 'diy' or article_content_lower contains 'handmade' or article_content_lower contains 'art' -%}
-        {%- assign matched_collection_handle = 'craft-kit-for-adults' -%}
-        {%- assign fun_box_title = "Creative Craft Events" -%}
-      {%- elsif article_content_lower contains 'team' or article_content_lower contains 'workshop' or article_content_lower contains 'event' or article_content_lower contains 'building' -%}
-        {%- assign matched_collection_handle = 'best-selling-kits' -%}
-        {%- assign fun_box_title = "Team Building Workshops" -%}
-      {%- else -%}
-        {%- comment -%} Varsayılan koleksiyon {%- endcomment -%}
-        {%- assign matched_collection_handle = 'best-selling-kits' -%}
-        {%- assign fun_box_title = "Popular Craft Kits" -%}
-      {%- endif -%}
-      
-      {%- comment -%} Seçilen koleksiyondan ürünleri al {%- endcomment -%}
+      {%- assign blog_handle = blog.handle -%}
+      {%- case blog_handle -%}
+        {%- when 'terrarium-tips-and-tricks' -%}
+          {%- assign matched_collection_handle = 'closed-terrarium-kits' -%}
+          {%- assign fun_box_title = "Terrarium Making Events" -%}
+        {%- when 'mosaic-arts-and-crafts' -%}
+          {%- assign matched_collection_handle = 'turkish-mosaic-lamp-kits' -%}
+          {%- assign fun_box_title = "Turkish Mosaic Workshops" -%}
+        {%- when 'crafts' -%}
+          {%- assign matched_collection_handle = 'craft-kits-for-adults' -%}
+          {%- assign fun_box_title = "Creative Craft Events" -%}
+        {%- else -%}
+          {%- assign matched_collection_handle = 'best-selling-kits' -%}
+          {%- assign fun_box_title = "Popular Craft Kits" -%}
+      {%- endcase -%}
       {%- assign matched_collection = collections[matched_collection_handle] -%}
       {%- if matched_collection and matched_collection.products.size > 0 -%}
         {%- assign auto_matched_product_handles = matched_collection.products | map: 'handle' | slice: 0, 8 -%}
