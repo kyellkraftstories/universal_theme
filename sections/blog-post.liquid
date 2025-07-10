@@ -345,6 +345,15 @@
     color: #005a99;
     text-decoration: none;
   }
+  .sticky-view-all {
+    position: sticky;
+    right: 0;
+    min-width: 178px;
+    max-width: 178px;
+    z-index: 2;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    margin-left: 12px;
+  }
 </style>
 
 
@@ -660,8 +669,8 @@
       <aside class="fun-team-box">
         <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
-          <div class="product-carousel-container auto-scroll-carousel">
-            <div class="product-carousel-grid">
+          <div class="product-carousel-container auto-scroll-carousel" style="display:flex;align-items:stretch;">
+            <div class="product-carousel-grid" style="flex:1;">
               {%- for handle in auto_matched_product_handles limit: 4 -%}
                 {%- assign product = all_products[handle] -%}
                 {%- if product != nil -%}
@@ -677,9 +686,9 @@
                            onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDE4MCAxNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzAiIHI9IjIwIiBmaWxsPSIjRDBEMEQwIi8+Cjwvc3ZnPg=='; this.onerror=null;" />
                     {%- else -%}
                       <div class="product-carousel-image recommended-product-image--placeholder">
-                        <svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <rect width="180" height="140" fill="#F5F5F5"/>
-                          <circle cx="90" cy="70" r="20" fill="#D0D0D0"/>
+                        <svg width="178" height="138" viewBox="0 0 178 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="178" height="138" fill="#F5F5F5"/>
+                          <circle cx="89" cy="69" r="19" fill="#D0D0D0"/>
                         </svg>
                       </div>
                     {%- endif -%}
@@ -704,14 +713,14 @@
                   </a>
                 {%- endif -%}
               {%- endfor -%}
-              <a href="{{ matched_collection.url }}" class="product-carousel-item view-all-card">
-                <div class="product-carousel-info" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:180px;">
-                  <span style="font-size:22px;display:block;margin-bottom:12px;">🛒</span>
-                  <span style="font-size:15px;font-weight:600;margin-bottom:8px;">View All Products</span>
-                  <span style="font-size:13px;color:#007acc;">See the full collection</span>
-                </div>
-              </a>
             </div>
+            <a href="{{ matched_collection.url }}" class="product-carousel-item view-all-card sticky-view-all">
+              <div class="product-carousel-info" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:178px;">
+                <span style="font-size:22px;display:block;margin-bottom:12px;">🛒</span>
+                <span style="font-size:15px;font-weight:600;margin-bottom:8px;">View All Products</span>
+                <span style="font-size:13px;color:#007acc;">See the full collection</span>
+              </div>
+            </a>
           </div>
         </div>
       </aside>
