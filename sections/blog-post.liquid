@@ -577,6 +577,7 @@
     {%- comment -%} Metafield varsa onu kullan, yoksa otomatik eşleşenleri kullan {%- endcomment -%}
     {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
       <aside class="fun-team-box">
+        <div style="font-size:12px;color:#888;margin-bottom:4px;">Handle: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
         <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
           <div class="product-carousel-container">
@@ -629,6 +630,7 @@
       </aside>
     {%- elsif auto_matched_products and auto_matched_products.size > 0 -%}
       <aside class="fun-team-box">
+        <div style="font-size:12px;color:#888;margin-bottom:4px;">Handle: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
         <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
           <div class="product-carousel-container">
