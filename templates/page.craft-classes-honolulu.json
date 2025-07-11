@@ -9,43 +9,6 @@
  */
 {
   "sections": {
-    "17266507722e0193f0": {
-      "type": "apps",
-      "blocks": {
-        "schema_breadcrumbs_by_bogdan_page_block_NUmw7T": {
-          "type": "shopify://apps/schema-breadcrumbs/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
-          "disabled": true,
-          "settings": {
-            "home": "Home",
-            "home_link": "/",
-            "menu": "breadcrumbs-menu",
-            "separator": "›",
-            "custom_class": "breadcrumbs-custom",
-            "bb_show_hide": true,
-            "bb_capitalize": false,
-            "bb_font_size": 13,
-            "bb_padding": 0,
-            "bb_top_padding": 0,
-            "bb_margin": 0,
-            "bb_align": "left",
-            "bb_color": "#000000",
-            "bb_hover_color": "",
-            "bb_home_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "schema_breadcrumbs_by_bogdan_page_block_NUmw7T"
-      ],
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
-        "custom_liquid": "",
-        "add_side_paddings": true,
-        "section_spacing_top": 0,
-        "section_spacing_bottom": 0
-      }
-    },
     "page": {
       "type": "page",
       "disabled": true,
@@ -58,138 +21,698 @@
         "section_spacing_bottom": 20
       }
     },
-    "sub_nav_UM4B3F": {
+    "sub_nav_3HLcDH": {
       "type": "Sub-nav",
-      "name": "Sub Nav Toggle",
-      "settings": {}
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "honolulu"
+      }
     },
-    "images_with_text_TYD8gp": {
+    "images_with_text_rFBqtK": {
       "type": "images-with-text",
       "blocks": {
-        "image_e6C6MW": {
+        "image_pTcF6R": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/team-building-event7.jpg"
+            "image": "shopify://shop_images/hawaii.jpg"
           }
         },
-        "image_REkhDC": {
+        "image_Qw7Gkd": {
           "type": "image",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/team-building-event1.jpg"
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"
           }
         },
-        "image_wCVQdc": {
+        "image_F64ttP": {
           "type": "image",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/team-building-event6.jpg"
+            "image": "shopify://shop_images/self-sustaining-terrarium-kit.jpg"
           }
         },
-        "image_7DV8nH": {
+        "image_gTt7zH": {
           "type": "image",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/team-building-event4.jpg"
+            "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
           }
         }
       },
       "block_order": [
-        "image_e6C6MW",
-        "image_REkhDC",
-        "image_wCVQdc",
-        "image_7DV8nH"
+        "image_pTcF6R",
+        "image_Qw7Gkd",
+        "image_F64ttP",
+        "image_gTt7zH"
       ],
       "settings": {
         "color_scheme": "default",
         "container_size": "small",
-        "content_layout": "left",
-        "image_layout": "collage",
-        "img_ratio": "1.2",
+        "content_layout": "right",
+        "image_layout": "grid",
+        "img_ratio": "fit",
         "rotate_images": false,
         "icon": "none",
         "subheading": "",
-        "heading": "Craft Classes in Honolulu",
+        "heading": "Craft Classes Honolulu",
         "heading_size": "h1",
-        "body": "<p>Discover unique craft classes and team-building events in beautiful Honolulu, crafted by local Hawaiian artists and artisans to enhance your company culture with aloha spirit.</p>",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Location: 15 N Pauahi StHonolulu, HI 96817</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
-        "first_button_text": "",
-        "first_button_link": "",
-        "first_button_style": "solid",
+        "first_button_text": "Contact Us",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "solid",
         "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 80
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
       }
     },
-    "multicolumn_4iF3Dk": {
-      "type": "multicolumn",
+    "event_collection_giNmrJ": {
+      "type": "event-collection",
+      "name": "Event Collection",
+      "settings": {
+        "collection": "honolulu",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "category_events_AqfMyF": {
+      "type": "category-events",
+      "disabled": true,
+      "name": "Category Events",
+      "settings": {
+        "collection": "virtual",
+        "selected_category": "Social & Fun",
+        "subheading": "Social & Fun",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
+    },
+    "class_offerings_xBXfxK": {
+      "type": "class-offerings",
       "blocks": {
-        "column_with_icon_KNLmKb": {
-          "type": "column_with_icon",
+        "workshop_LrKzXd": {
+          "type": "workshop",
+          "disabled": true,
           "settings": {
-            "icon": "calendar",
-            "icon_size": 64,
-            "title": "Request a Time",
-            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
-            "link_text": "",
-            "link_url": ""
+            "title": "Make Christmas Candy Apples",
+            "category": "Holiday",
+            "short_description": "🎅 Sweeten the holidays with a festive candy apple-making workshop led by a joyful Italian pastry chef!",
+            "image": "shopify://shop_images/apples-09.jpg",
+            "price": "$49/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-christmas-candy-apple-making-workshop-for-teams-and-groups"
           }
         },
-        "column_with_icon_nW6xYE": {
-          "type": "column_with_icon",
+        "workshop_9QNTgj": {
+          "type": "workshop",
           "settings": {
-            "icon": "store",
-            "icon_size": 64,
-            "title": "Come to Our Venue",
-            "text": "<p>We have beautiful venues throughout Honolulu and the greater Oahu area. Alternatively we can come to your office or hotel.</p>",
-            "link_text": "",
-            "link_url": ""
+            "title": "Wardian Case Terrarium Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Add history and elegance to your virtual team-building with our Wardian case terrarium workshop.",
+            "image": "shopify://shop_images/Wardian_Terrarium_Kit5.png",
+            "price": "$99/person",
+            "review_count": 78,
+            "average_rating": 4.9,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 90,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-terrarium-workshop-team-building-event"
           }
         },
-        "column_with_icon_piENTp": {
-          "type": "column_with_icon",
+        "workshop_jW4yhc": {
+          "type": "workshop",
+          "disabled": true,
           "settings": {
-            "icon": "love-outline",
-            "icon_size": 64,
-            "title": "Let's Enjoy",
-            "text": "<p>We will prepare everything for a successful workshop for your team. We have options of catering. Please ask!</p>",
-            "link_text": "",
-            "link_url": ""
+            "title": "Geode Crystal Cookie Class",
+            "category": "Baking & Cooking",
+            "short_description": "Create dazzling geode cookies that look like art! A fun, virtual baking experience for all skill levels.",
+            "image": "shopify://shop_images/DSCF5067.jpg",
+            "price": "$69/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 90,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 8,
+            "is_new": true,
+            "link": "shopify://pages/make-crystal-geode-cookies-virtual-team-baking-class"
+          }
+        },
+        "workshop_qCPUmq": {
+          "type": "workshop",
+          "settings": {
+            "title": "Soy Candle Making",
+            "category": "Candle Making",
+            "short_description": "Learn how to make a candle and craft your own soy wax candle in Turkish mosaic candle holder in this virtual workshop!",
+            "image": "shopify://shop_images/Hero.png",
+            "price": "$79/person",
+            "review_count": 30,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-candle-making-class-for-teams"
+          }
+        },
+        "workshop_KHXDVB": {
+          "type": "workshop",
+          "settings": {
+            "title": "Turkish Mosaic Lamp Workshop",
+            "category": "Art & Crafts",
+            "short_description": "Led by a native Turkish host. You will learn so much about Turkish culture alongside Turkish Mosaic lamp making.",
+            "image": "shopify://shop_images/virtual_turkish_mosaic_lamp_making_class.jpg",
+            "price": "$99/person",
+            "review_count": 184,
+            "average_rating": 4.9,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 120,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-turkish-mosaic-lamp-workshops-for-team-building-events"
+          }
+        },
+        "survey_card_dq7jDW": {
+          "type": "survey_card",
+          "disabled": true,
+          "settings": {
+            "card_title": "🚀 Team Culture in 30 Seconds",
+            "card_description": "Think you know your team? Let’s find out",
+            "calendly_link": "https://calendly.com/nurullah-cemil/team-event-consulting",
+            "calendly_message": "Want a quick 15-minute consultation about team event planning? Book a time with me here:"
+          }
+        },
+        "workshop_Q3FRD9": {
+          "type": "workshop",
+          "settings": {
+            "title": "Bake Authentic Italian Almond Cookies",
+            "category": "Baking & Cooking",
+            "short_description": "Learn to make creamy tiramisu with a Belgian cookie surprise. Perfect for virtual team bonding!",
+            "image": "shopify://shop_images/Amaretti-workshop.jpg",
+            "price": "$79/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-almond-cookies-class-italian-baking-for-teams"
+          }
+        },
+        "workshop_BFz7LM": {
+          "type": "workshop",
+          "settings": {
+            "title": "Moss Wall Art Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Bring the outdoors in by creating a unique moss wall art piece in this online class! The kit comes with 2 frames. It would be a great team event with family.",
+            "image": "shopify://shop_images/Virtual_Moss_wall_art_workshop.jpg",
+            "price": "$89/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-moss-wall-art-workshop-for-teams"
+          }
+        },
+        "workshop_nWdrQc": {
+          "type": "workshop",
+          "settings": {
+            "title": "DIY Candle Holder Workshop",
+            "category": "Arts & Crafts",
+            "short_description": "Create Turkish mosaic candle holders at home with a comprehensive kit and expert guidance.",
+            "image": "shopify://shop_images/candle_holder_6.jpg",
+            "price": "$79/person",
+            "review_count": 12,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-turkish-mosaic-candle-holder-making-workshop-for-teams"
+          }
+        },
+        "workshop_jh7Rnf": {
+          "type": "workshop",
+          "settings": {
+            "title": "Mini Terrarium Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Learn how to make a tiny green oasis in this online terrarium making workshop!",
+            "image": "shopify://shop_images/mini_terrarium_workshop_hero_image.jpg",
+            "price": "$49/person",
+            "review_count": 227,
+            "average_rating": 4.8,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 45,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-mini-terrarium-workshop-for-teams"
+          }
+        },
+        "workshop_fDAkPt": {
+          "type": "workshop",
+          "settings": {
+            "title": "Bioactive Terrarium Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Create a sealed bioactive terrarium in sphere geometric container with live plants and live moss in this virtual class.",
+            "image": "shopify://shop_images/Bioactive-Terrarium-Hero.jpg",
+            "price": "$129/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-bioactive-terrarium-workshop-for-teams"
+          }
+        },
+        "workshop_Hz6emR": {
+          "type": "workshop",
+          "settings": {
+            "title": "Self Sustaining Terrarium Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Create a mini-ecosystem from home with terrariums, dynamic displays of lasting eco-systems.",
+            "image": "shopify://shop_images/terrarium_in_hand.jpg",
+            "price": "$79/person",
+            "review_count": 241,
+            "average_rating": 4.9,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-self-sustaining-terrarium-workshop"
+          }
+        },
+        "workshop_iaPCUK": {
+          "type": "workshop",
+          "settings": {
+            "title": "Turkish Coffee Tasting",
+            "category": "Cultural Experience",
+            "short_description": "Create your own mosaic lamp in this interactive workshop.",
+            "image": "shopify://shop_images/Turkish-coffee-tasting-workshop.jpg",
+            "price": "$89/person",
+            "review_count": 85,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-turkish-coffee-tasting-experience-for-teams"
+          }
+        },
+        "workshop_yM4Wwe": {
+          "type": "workshop",
+          "settings": {
+            "title": "Create Tiramisu with a Belgian Twist",
+            "category": "Baking & Cooking",
+            "short_description": "Learn to make creamy tiramisu with a Belgian cookie surprise. Perfect for virtual team bonding!",
+            "image": "shopify://shop_images/DSCF5166.jpg",
+            "price": "$79/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/create-tiramisu-with-a-belgian-twist-online-baking-workshop"
+          }
+        },
+        "workshop_jgWtXn": {
+          "type": "workshop",
+          "settings": {
+            "title": "Hand Lettering Workshop",
+            "category": "Arts & Crafts",
+            "short_description": "Our 1-hour Hand Lettering Workshop introduces teams to the basics of creating beautiful, personalized lettering, ideal for a creative team-building experience.",
+            "image": "shopify://shop_images/handlettering3.jpg",
+            "price": "$59/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-hand-lettering-workshop-for-teams"
+          }
+        },
+        "workshop_nN78XW": {
+          "type": "workshop",
+          "settings": {
+            "title": "Islamic Geometry Painting",
+            "category": "Arts & Crafts",
+            "short_description": "The Islamic Geometry Painting Workshop guides teams through the basics of painting intricate geometric patterns, blending art and mindfulness for a unique team-building experience.",
+            "image": "shopify://shop_images/islamic-geometry-workshop.jpg",
+            "price": "$79/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 54,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-islamic-geometry-painting-workshop-for-teams"
           }
         }
       },
       "block_order": [
-        "column_with_icon_KNLmKb",
-        "column_with_icon_nW6xYE",
-        "column_with_icon_piENTp"
+        "workshop_LrKzXd",
+        "workshop_9QNTgj",
+        "workshop_jW4yhc",
+        "workshop_qCPUmq",
+        "workshop_KHXDVB",
+        "survey_card_dq7jDW",
+        "workshop_Q3FRD9",
+        "workshop_BFz7LM",
+        "workshop_nWdrQc",
+        "workshop_jh7Rnf",
+        "workshop_fDAkPt",
+        "workshop_Hz6emR",
+        "workshop_iaPCUK",
+        "workshop_yM4Wwe",
+        "workshop_jgWtXn",
+        "workshop_nN78XW"
+      ],
+      "disabled": true,
+      "settings": {
+        "hide_all_tags": true,
+        "enable_hover_tags": false,
+        "show_left_column": false,
+        "left_column_heading": "For Everyone But Not Anyone",
+        "left_column_text": "We establish personal relationships with our boutiques, to make sure each is vetted for a stress-free shopping experience.",
+        "left_column_link": "/",
+        "left_column_image": "shopify://shop_images/terrarium_in_hand.jpg",
+        "left_column_text_color": "#ffffff",
+        "columns": 3,
+        "grid_gap": 35,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "top_padding": 30,
+        "bottom_padding": 30,
+        "show_see_all_button": false,
+        "see_all_link": "/",
+        "show_class_offerings": false
+      }
+    },
+    "category_events_LMKQxi": {
+      "type": "category-events",
+      "disabled": true,
+      "name": "Category Events",
+      "settings": {
+        "collection": "virtual",
+        "selected_category": "Social & Fun",
+        "subheading": "",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
+    },
+    "logo_list_NhnAMV": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_3wdTP3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 27,
+            "link": ""
+          }
+        },
+        "logo_fz9G9M": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_4xRQiF": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-logo.png",
+            "image_width": 67,
+            "link": ""
+          }
+        },
+        "logo_EDB6Jw": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 72,
+            "link": ""
+          }
+        },
+        "logo_9RQarz": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.svg",
+            "image_width": 68,
+            "link": ""
+          }
+        },
+        "logo_D6XYJG": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 70,
+            "link": ""
+          }
+        },
+        "logo_Rt67cc": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/crunchbase.webp",
+            "image_width": 44,
+            "link": ""
+          }
+        },
+        "logo_9GARNk": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/wayfair-logo.png",
+            "image_width": 91,
+            "link": ""
+          }
+        },
+        "logo_G6PYQ9": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/cisco-logo.png",
+            "image_width": 59,
+            "link": ""
+          }
+        },
+        "logo_rfDcQk": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/booking-logo.png",
+            "image_width": 86,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_3wdTP3",
+        "logo_fz9G9M",
+        "logo_4xRQiF",
+        "logo_EDB6Jw",
+        "logo_9RQarz",
+        "logo_D6XYJG",
+        "logo_Rt67cc",
+        "logo_9GARNk",
+        "logo_G6PYQ9",
+        "logo_rfDcQk"
       ],
       "settings": {
         "color_scheme": "default",
-        "container_size": "medium",
-        "desktop_layout": "grid",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
         "mobile_layout": "carousel",
-        "title": "How it Works",
+        "title": "Some of our Happy Customers",
         "heading_size": "h5",
-        "text": "",
-        "body_size": "body3",
-        "content_alignment": "center",
-        "column_heading_size": "h6",
-        "column_body_size": "body4",
-        "column_alignment": "center",
-        "desktop_columns": 3,
-        "desktop_space_between_cards": 24,
-        "desktop_content_spacing": 24,
-        "mobile_space_between_cards": 16,
-        "mobile_content_spacing": 0,
-        "show_column_background": true,
-        "show_navigation_on_hover": true,
-        "btn_text": "",
-        "btn_url": "",
-        "btn_style": "outline",
-        "autoplay_mode": "disabled",
+        "alignment": "center",
+        "desktop_columns": 8,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
         "autoplay_interval": 3,
         "add_side_paddings": true,
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "info_cards_TfXtfg": {
+      "type": "info-cards",
+      "blocks": {
+        "card_4JngEL": {
+          "type": "card",
+          "settings": {
+            "card_title": "Virtual Team Building Activities",
+            "card_description": "Bring your team together with unique, engaging virtual team-building activities from Kraftstories! Our interactive workshops are designed to foster connection, boost morale, and create memorable shared experiences—all from the comfort of home.",
+            "card_link": "#",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "card_ahADYV": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/IMG_7128.heic",
+            "card_title": "",
+            "card_description": "",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "card_6GaeEP": {
+          "type": "card",
+          "settings": {
+            "card_title": "Corporate Celebration Workshops",
+            "card_description": "Make your corporate milestones unforgettable! Kraftstories offers tailored virtual workshops to celebrate project launches, anniversaries, and team achievements, perfect for building camaraderie and sparking joy across remote teams.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "card_D9Mxc7": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/team_building_event.jpg",
+            "card_title": "",
+            "card_description": "",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "card_dcxpcA": {
+          "type": "card",
+          "settings": {
+            "card_title": "Client Appreciation Events",
+            "card_description": "Impress clients with a one-of-a-kind appreciation event! Kraftstories’ creative workshops provide a fun, meaningful way to strengthen client relationships, creating lasting impressions that go beyond a simple thank-you.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "card_VkEHHf": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/IMG_8811.heic",
+            "card_title": "",
+            "card_description": "",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "card_4JngEL",
+        "card_ahADYV",
+        "card_6GaeEP",
+        "card_D9Mxc7",
+        "card_dcxpcA",
+        "card_VkEHHf"
+      ],
+      "settings": {
+        "cards_per_row": 3,
+        "gap_between_cards": 20,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "top_padding": 20,
+        "bottom_padding": 50
       }
     },
     "collage_fEhhgi": {
@@ -258,292 +781,301 @@
         "section_spacing_bottom": 48
       }
     },
-    "images_with_text_rFBqtK": {
-      "type": "images-with-text",
-      "blocks": {
-        "image_gTt7zH": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg"
-          }
-        },
-        "image_Qw7Gkd": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8_09c2e87c-5a8e-41d5-a6dc-a3ed208d4b30.jpg"
-          }
-        },
-        "image_pTcF6R": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco8.jpg"
-          }
-        },
-        "image_F64ttP": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Sip-and-terrarium-workshop-san-francisco1.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "image_gTt7zH",
-        "image_Qw7Gkd",
-        "image_pTcF6R",
-        "image_F64ttP"
-      ],
+    "reviews_section_FrjECk": {
+      "type": "reviews-section",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_layout": "left",
-        "image_layout": "collage",
-        "img_ratio": "1.2",
-        "rotate_images": false,
-        "icon": "user",
-        "subheading": "In-Person",
-        "heading": "Sip & Terrarium Workshop",
-        "heading_size": "h2",
-        "body": "<p>Join us for a delightful Wardian Case Terrarium Workshop, complete with wine and cheese platters for your team to savor before the session begins. Take a refreshing break from work, and enjoy a fun and educational experience with us.</p><p>$149/per person</p>",
-        "body_size": "body3",
-        "content_alignment": "left",
-        "desktop_content_width": 360,
-        "first_button_text": "Book Private Event",
-        "first_button_link": "#",
-        "first_button_style": "outline",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 80
-      }
-    },
-    "image_slider_RbAdCa": {
-      "type": "image-slider",
-      "blocks": {
-        "slide_dM9DMM": {
-          "type": "slide",
-          "settings": {
-            "video": "shopify://files/videos/Sip-and-Plant-workshop-New-York-1.mp4",
-            "subheading": "NYC Terrarium Workshop",
-            "heading": "Sip & Terrarium in NYC",
-            "heading_size": "h3",
-            "body": "<p>We have been very hard to provide the best experience for teams in NYC. Join us and create your own self-sustaining ecosystem while enjoying drinks and delicious snacks—all included in the price.<br/><br/>$149 per person</p>",
-            "body_size": "body3",
-            "button_text": "Go to listing",
-            "button_link": "shopify://pages/sip-terrarium-workshop-in-nyc",
-            "button_style": "solid"
-          }
-        },
-        "slide_rCyqki": {
-          "type": "slide",
-          "settings": {
-            "video": "shopify://files/videos/Sip-and-terrarium-workshop-San-Francisco.mp4",
-            "subheading": "Honolulu Workshop",
-            "heading": "Sip & Terrarium in Honolulu",
-            "heading_size": "h3",
-            "body": "<p>Check out our special workshop in a beautiful venue in Honolulu. Here is a sneak peak of our event.<br/><br/>$149 per person</p>",
-            "body_size": "body3",
-            "button_text": "Go to listing",
-            "button_link": "shopify://pages/sip-terrarium-workshop-in-san-francisco",
-            "button_style": "solid"
-          }
-        },
-        "slide_a7iKdK": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "subheading": "IMAGE WITH TEXT",
-            "heading": "Image slide",
-            "heading_size": "h2",
-            "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
-            "body_size": "body3",
-            "button_text": "See more",
-            "button_link": "",
-            "button_style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "slide_dM9DMM",
-        "slide_rCyqki",
-        "slide_a7iKdK"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "default",
+        "section_title": "Customer Reviews",
+        "sheet_id": "1eKZDnouIu1__4FV1bnL02-pDV7rCnYFkJ30mZBt2MhM",
+        "api_key": "AIzaSyBSC_eVnk-ByD74Kkfe_KNqYWOdPMfX--I",
+        "workshop_title": "Turkish Mosaic Lamp Workshop",
+        "reviews_per_page": 10,
         "container_size": "medium",
-        "slider_type": "vertical-text",
-        "content_alignment": "left",
-        "content_max_width": 528,
-        "image_position": "left",
-        "desktop_img_ratio": 1.4,
-        "mobile_img_ratio": 1.2,
-        "rotate_images": false,
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "top_padding": 20,
+        "bottom_padding": 20
       }
     },
-    "logo_list_gyhrRM": {
-      "type": "logo-list",
+    "multicolumn_4iF3Dk": {
+      "type": "multicolumn",
       "blocks": {
-        "logo_FBEmXQ": {
-          "type": "logo",
+        "column_with_icon_KNLmKb": {
+          "type": "column_with_icon",
           "settings": {
-            "image": "shopify://shop_images/Apple-logo.png",
-            "image_width": 40,
-            "link": ""
+            "icon": "calendar",
+            "icon_size": 64,
+            "title": "Request a Time",
+            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
+            "link_text": "",
+            "link_url": ""
           }
         },
-        "logo_9GxNx7": {
-          "type": "logo",
+        "column_with_icon_nW6xYE": {
+          "type": "column_with_icon",
           "settings": {
-            "image": "shopify://shop_images/meta-logo.png",
-            "image_width": 50,
-            "link": ""
+            "icon": "fast-delivery",
+            "icon_size": 64,
+            "title": "Receive Kits",
+            "text": "<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>",
+            "link_text": "",
+            "link_url": ""
           }
         },
-        "logo_kdGVa3": {
-          "type": "logo",
+        "column_with_icon_piENTp": {
+          "type": "column_with_icon",
           "settings": {
-            "image": "shopify://shop_images/figma-logo.png",
-            "image_width": 35,
-            "link": ""
-          }
-        },
-        "logo_NAdwTM": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/spotify-logo.png",
-            "image_width": 92,
-            "link": ""
-          }
-        },
-        "logo_UPRKFC": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/paypal-logo.png",
-            "image_width": 75,
-            "link": ""
-          }
-        },
-        "logo_wCzUik": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/stripe.png",
-            "image_width": 80,
-            "link": ""
-          }
-        },
-        "logo_aYmKwW": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/shopify-logo.webp",
-            "image_width": 40,
-            "link": ""
-          }
-        },
-        "logo_PcKyUg": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/google-logo.png",
-            "image_width": 90,
-            "link": ""
-          }
-        },
-        "logo_zXXhXy": {
-          "type": "logo",
-          "disabled": true,
-          "settings": {
-            "image_width": 100,
-            "link": ""
+            "icon": "mobile",
+            "icon_size": 64,
+            "title": "Meet Virtually",
+            "text": "<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>",
+            "link_text": "",
+            "link_url": ""
           }
         }
       },
       "block_order": [
-        "logo_FBEmXQ",
-        "logo_9GxNx7",
-        "logo_kdGVa3",
-        "logo_NAdwTM",
-        "logo_UPRKFC",
-        "logo_wCzUik",
-        "logo_aYmKwW",
-        "logo_PcKyUg",
-        "logo_zXXhXy"
+        "column_with_icon_KNLmKb",
+        "column_with_icon_nW6xYE",
+        "column_with_icon_piENTp"
       ],
       "settings": {
         "color_scheme": "default",
-        "container_size": "small",
-        "desktop_layout": "carousel",
+        "container_size": "large",
+        "desktop_layout": "grid",
         "mobile_layout": "carousel",
-        "title": "Some of Our Happy Partners",
+        "title": "How it Works",
         "heading_size": "h5",
-        "alignment": "center",
-        "desktop_columns": 6,
-        "desktop_space_between_cards": 32,
-        "mobile_space_between_cards": 12,
-        "show_navigation_arrows": "always",
-        "autoplay_mode": "one_at_time",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
         "autoplay_interval": 3,
         "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
       }
     },
-    "images_with_text_JaK7wE": {
-      "type": "images-with-text",
+    "multicolumn_j846MV": {
+      "type": "multicolumn",
       "blocks": {
-        "image_QhkcgD": {
-          "type": "image",
+        "column_gqqaP9": {
+          "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC7.jpg"
+            "image": "shopify://shop_images/candle_holder_making.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "DIY Candle Holder Workshop",
+            "text": "<p>Create Turkish mosaic candle holders at home with a comprehensive kit and expert guidance.</p><p><strong>Virtual Workshop  • $79</strong></p>",
+            "link_text": "Book",
+            "link_url": "#"
           }
         },
-        "image_nPLfP7": {
-          "type": "image",
+        "column_WAPeFg": {
+          "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Turkish-Mosaic-Lamp-Workshop-in-NYC5.jpg"
+            "image": "shopify://shop_images/Colorful_Turkish_Mosaic_lamp-786956.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Virtual Turkish Mosaic Lamp Making Workshop",
+            "text": "<p>Led by a native Turkish host. You will learn so much about Turkish culture alongside Turkish Mosaic lamp making.</p><p><strong>Virtual Workshop  • $99</strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-turkish-mosaic-lamp-workshops-for-team-building-events"
           }
         },
-        "image_MxiJtz": {
-          "type": "image",
+        "column_fjWHWD": {
+          "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Turkish-mosaic-lamp.jpg"
+            "image": "shopify://shop_images/candle_making_kit_for_adults.png",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Virtual Candle Making Class",
+            "text": "<p>Learn how to make a candle and craft your own soy wax candle in Turkish mosaic candle holder in this virtual workshop!</p><p><strong>Virtual Workshop  • $79</strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-candle-making-class-for-teams"
           }
         },
-        "image_9MMUXC": {
-          "type": "image",
+        "column_RdrejR": {
+          "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Turkish-mosaic-lamp-workshop.jpg"
+            "image": "shopify://shop_images/Turkish_coffee_workshop.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Turkish Coffee Workshop",
+            "text": "<p>Let Our Virtual Tasting Transport You to Istanbul's Historic Coffeehouses!</p><p><strong>Virtual Workshop  • $89</strong></p>",
+            "link_text": "Book",
+            "link_url": "#"
+          }
+        },
+        "column_7BCLJT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7-759622.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Virtual Terrarium Workshop",
+            "text": "<p>Create a mini-ecosystem from home with terrariums, dynamic displays of lasting eco-systems. </p><p><strong>Virtual Workshop  • $79</strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-self-sustaining-terrarium-workshop"
+          }
+        },
+        "column_Q3VgHe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Main-photo.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Virtual Terrarium Making Workshop in Wardian Case",
+            "text": "<p>Add history and elegance to your virtual team-building with our Wardian case terrarium workshop.</p><p><strong>Virtual Workshop  • $99 </strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-terrarium-workshop-team-building-event"
+          }
+        },
+        "column_i4xWGB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Wardian-case-terrarium-kit-photos16.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Bioactive Terrarium Workshop",
+            "text": "<p>Create a sealed bioactive terrarium in sphere geometric container with live plants and live moss in this virtual class.</p><p><strong>Virtual Workshop  • $129</strong></p>",
+            "link_text": "Book",
+            "link_url": "#"
+          }
+        },
+        "column_zzPEHF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Finished_diy_mini_terrarium.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Mini Terrarium Workshop",
+            "text": "<p>Learn how to make a tiny green oasis in this online terrarium making workshop!</p><p><strong>Virtual Workshop  • $49</strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-mini-terrarium-workshop-for-teams"
+          }
+        },
+        "column_xbr4Rx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Mosswallart-02.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Moss Wall Art Workshop",
+            "text": "<p>Bring the outdoors in by creating a unique moss wall art piece in this online class! The kit comes with 2 frames. It would be a great team event with family.</p><p><strong>Virtual Workshop  • $89</strong></p>",
+            "link_text": "Learn More",
+            "link_url": "shopify://pages/virtual-moss-wall-art-workshop-for-teams"
           }
         }
       },
       "block_order": [
-        "image_QhkcgD",
-        "image_nPLfP7",
-        "image_MxiJtz",
-        "image_9MMUXC"
+        "column_gqqaP9",
+        "column_WAPeFg",
+        "column_fjWHWD",
+        "column_RdrejR",
+        "column_7BCLJT",
+        "column_Q3VgHe",
+        "column_i4xWGB",
+        "column_zzPEHF",
+        "column_xbr4Rx"
       ],
       "disabled": true,
       "settings": {
-        "color_scheme": "white",
+        "color_scheme": "default",
         "container_size": "large",
-        "content_layout": "right",
-        "image_layout": "collage",
-        "img_ratio": "1.1",
-        "rotate_images": false,
-        "icon": "user",
-        "subheading": "In-Person Workshop",
-        "heading": "Turkish Mosaic Lamp Workshop in Honolulu",
-        "heading_size": "h3",
-        "body": "<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "",
+        "heading_size": "h5",
+        "text": "",
         "body_size": "body3",
         "content_alignment": "left",
-        "desktop_content_width": 360,
-        "first_button_text": "NYC",
-        "first_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-nyc",
-        "first_button_style": "solid",
+        "column_heading_size": "h6",
+        "column_body_size": "body3",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "blog_posts_xmxAnx": {
+      "type": "blog-posts",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Team Engagement Blog",
+        "heading_size": "h5",
+        "heading_alignment": "center",
+        "blog": "team-engagement",
+        "img_ratio": 0.7,
+        "show_author": false,
+        "show_date": false,
+        "show_comment_count": false,
+        "show_subheading": true,
+        "show_read_more": true,
+        "color_post_background": true,
+        "posts_to_show": 9,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_tags": "all",
+        "selected_tags": "",
+        "tags_position": "under_image",
+        "collapse_extra_tags": false,
         "add_side_paddings": true,
         "section_spacing_top": 48,
-        "section_spacing_bottom": 80
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_form_WfkVYh": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Book Workshop",
+        "heading_size": "h5",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
       }
     },
     "images_with_text_wUTEpC": {
@@ -552,26 +1084,23 @@
         "image_HCUT7G": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/multi-color-mosaic-lamp.jpg"
+            "image": "shopify://shop_images/Wardian_Case_terrarium_kit.jpg"
           }
         },
         "image_6GKNLq": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg",
-            "video": "shopify://files/videos/Turkish Mosaic Lamp video.MP4"
+            "image": "shopify://shop_images/self-sustaining-wardian-case-terrarium-kit.jpg"
           }
         },
         "image_aLeCTx": {
           "type": "image",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
           }
         },
         "image_cPgcGP": {
           "type": "image",
-          "disabled": true,
           "settings": {}
         }
       },
@@ -581,79 +1110,50 @@
         "image_aLeCTx",
         "image_cPgcGP"
       ],
+      "disabled": true,
       "settings": {
-        "color_scheme": "default",
-        "container_size": "small",
+        "color_scheme": "white",
+        "container_size": "large",
         "content_layout": "left",
         "image_layout": "collage",
-        "img_ratio": "1.3",
+        "img_ratio": "1.1",
         "rotate_images": false,
         "icon": "love-solid",
-        "subheading": "In Person",
-        "heading": "Turkish Mosaic Lamp Making Workshop",
+        "subheading": "Virtual",
+        "heading": "Terrarium Workshop in Wardian Case",
         "heading_size": "h2",
-        "body": "<p>Discover ancient techniques for creating Turkish mosaics in this in-person workshop.</p><p><strong>$129 per person</strong></p><p><strong>$149 per person<br/></strong>(with Wine, snacks, cheese plate, fruit service)</p>",
+        "body": "<p>Join this virtual class to create a low-maintenance Wardian case moss terrarium.</p><p>$99 per person</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
-        "first_button_text": "Book Private Event",
-        "first_button_link": "#",
+        "first_button_text": "Book",
+        "first_button_link": "",
         "first_button_style": "solid",
+        "call_button_text": "Call us",
+        "call_button_phone": "",
+        "call_button_style": "solid",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
       }
-    },
-    "image_slider_MQbRnb": {
-      "type": "image-slider",
-      "blocks": {
-        "slide_VMfgiQ": {
-          "type": "slide",
-          "settings": {
-            "video": "shopify://files/videos/Turkish Mosaic Lamp video.MP4",
-            "subheading": "In Person",
-            "heading": "Turkish Mosaic Lamp Making Workshop in NYC",
-            "heading_size": "h2",
-            "body": "<p>We offer Turkish Mosaic Lamp workshops in NYC at our venue for groups of up to 30 people. For larger groups, we can arrange alternative venues or travel to your location. Please check our listing for more information.</p>",
-            "body_size": "body3",
-            "button_text": "Go to listing",
-            "button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-nyc",
-            "button_style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "slide_VMfgiQ"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "slider_type": "vertical-image",
-        "content_alignment": "left",
-        "content_max_width": 528,
-        "image_position": "right",
-        "desktop_img_ratio": 1.3,
-        "mobile_img_ratio": 1,
-        "rotate_images": false,
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
-      }
     }
   },
   "order": [
-    "17266507722e0193f0",
     "page",
-    "sub_nav_UM4B3F",
-    "images_with_text_TYD8gp",
-    "multicolumn_4iF3Dk",
-    "collage_fEhhgi",
+    "sub_nav_3HLcDH",
     "images_with_text_rFBqtK",
-    "image_slider_RbAdCa",
-    "logo_list_gyhrRM",
-    "images_with_text_JaK7wE",
-    "images_with_text_wUTEpC",
-    "image_slider_MQbRnb"
+    "event_collection_giNmrJ",
+    "category_events_AqfMyF",
+    "class_offerings_xBXfxK",
+    "category_events_LMKQxi",
+    "logo_list_NhnAMV",
+    "info_cards_TfXtfg",
+    "collage_fEhhgi",
+    "reviews_section_FrjECk",
+    "multicolumn_4iF3Dk",
+    "multicolumn_j846MV",
+    "blog_posts_xmxAnx",
+    "contact_form_WfkVYh",
+    "images_with_text_wUTEpC"
   ]
 }
