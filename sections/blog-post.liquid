@@ -66,7 +66,7 @@
     position: relative;
   }
   
-  .single-product-display h4 {
+  .sidebar-title {
     margin: 0 0 16px 0;
     font-size: 18px;
     font-weight: 600;
@@ -156,20 +156,11 @@
     display: block;
     width: 100%;
     margin-top: 16px;
-    padding: 12px;
-    background: #007acc;
-    color: white;
     text-align: center;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
     text-decoration: none;
-    transition: background 0.2s ease;
   }
   
   .view-collection-btn:hover {
-    background: #005a99;
-    color: white;
     text-decoration: none;
   }
   
@@ -367,16 +358,8 @@
 
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
     {%- assign recommended_collection = article.metafields.custom.recommended_collection -%}
-    
-    {%- comment -%} Temporary debug to see what's happening {%- endcomment -%}
-    <div style="background: #ffe6e6; border: 1px solid #ff9999; padding: 8px; margin-bottom: 10px; font-size: 11px;">
-      <strong>🔍 Metafield Debug:</strong><br>
-      recommended_collection exists: {{ recommended_collection | default: 'NO' }}<br>
-      recommended_collection.value.handle: {{ recommended_collection.value.handle | default: 'NO HANDLE' }}<br>
-      recommended_collection.value.title: {{ recommended_collection.value.title | default: 'NO TITLE' }}<br>
-      recommended_collection.value.products.size: {{ recommended_collection.value.products.size | default: 'NO PRODUCTS' }}<br>
-      Direct access test: {{ collections[recommended_collection.value.handle].title | default: 'NO DIRECT ACCESS' }}<br>
-    </div>
+    {%- assign custom_title = article.metafields.custom.sidebar_title -%}
+    {%- assign custom_view_all_text = article.metafields.custom.view_all_text -%}
     
     {%- comment -%} Step 1: Setup auto-matching as fallback first {%- endcomment -%}
     {%- assign blog_handle = blog.handle -%}
@@ -409,57 +392,57 @@
     {%- if recommended_collection and recommended_collection.value -%}
       {%- assign final_products = recommended_collection.value.products | map: 'handle' -%}
       {%- assign final_collection_url = recommended_collection.value.url -%}
-      {%- assign final_title = recommended_collection.value.title -%}
-      {%- assign source_info = 'Collection Metafield (' | append: recommended_collection.value.handle | append: ')' -%}
+      {%- assign final_title = custom_title | default: recommended_collection.value.title -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
     
     {%- comment -%} Check individual products metafield second {%- endcomment -%}
     {%- elsif recommended_products and recommended_products.value and recommended_products.value.size > 0 -%}
       {%- assign final_products = recommended_products.value -%}
-      {%- assign source_info = 'Individual Products Metafield' -%}
-      {%- assign final_title = 'Recommended Products' -%}
+      {%- assign final_title = custom_title | default: 'Recommended Products' -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
     
     {%- comment -%} Use auto-match as fallback {%- endcomment -%}
     {%- elsif fallback_collection and fallback_collection.products.size > 0 -%}
       {%- assign final_products = fallback_collection.products | map: 'handle' -%}
       {%- assign final_collection_url = fallback_collection.url -%}
-      {%- assign final_title = fallback_title -%}
-      {%- assign source_info = 'Auto-matched Collection (' | append: fallback_collection_handle | append: ')' -%}
+      {%- assign final_title = custom_title | default: fallback_title -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
     {%- endif -%}
     
     {%- comment -%} Always try to show something, even if conditions fail {%- endcomment -%}
     {%- if final_products == blank or final_products.size == 0 -%}
       {%- comment -%} Last resort: try multiple collections until we find products {%- endcomment -%}
       {%- assign backup_collections = 'best-selling-kits,closed-terrarium-kits,turkish-mosaic-lamp-kits,craft-kits-for-adults' | split: ',' -%}
-      {%- for backup_handle in backup_collections -%}
-        {%- assign backup_collection = collections[backup_handle] -%}
-        {%- if backup_collection and backup_collection.products.size > 0 -%}
-          {%- assign final_products = backup_collection.products | map: 'handle' -%}
-          {%- assign final_collection_url = backup_collection.url -%}
-          {%- assign final_title = backup_collection.title -%}
-          {%- assign source_info = 'Emergency Fallback (' | append: backup_handle | append: ')' -%}
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
-      
-      {%- comment -%} If still no products, grab the first collection with products {%- endcomment -%}
-      {%- if final_products == blank or final_products.size == 0 -%}
-        {%- for collection in collections -%}
-          {%- if collection.products.size > 0 -%}
-            {%- assign final_products = collection.products | map: 'handle' -%}
-            {%- assign final_collection_url = collection.url -%}
-            {%- assign final_title = collection.title -%}
-            {%- assign source_info = 'Any Available Collection (' | append: collection.handle | append: ')' -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
+             {%- for backup_handle in backup_collections -%}
+         {%- assign backup_collection = collections[backup_handle] -%}
+         {%- if backup_collection and backup_collection.products.size > 0 -%}
+           {%- assign final_products = backup_collection.products | map: 'handle' -%}
+           {%- assign final_collection_url = backup_collection.url -%}
+           {%- assign final_title = custom_title | default: backup_collection.title -%}
+           {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+           {%- break -%}
+         {%- endif -%}
+       {%- endfor -%}
+       
+       {%- comment -%} If still no products, grab the first collection with products {%- endcomment -%}
+       {%- if final_products == blank or final_products.size == 0 -%}
+         {%- for collection in collections -%}
+           {%- if collection.products.size > 0 -%}
+             {%- assign final_products = collection.products | map: 'handle' -%}
+             {%- assign final_collection_url = collection.url -%}
+             {%- assign final_title = custom_title | default: collection.title -%}
+             {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+             {%- break -%}
+           {%- endif -%}
+         {%- endfor -%}
+       {%- endif -%}
     {%- endif -%}
     
     {%- comment -%} Now display the product {%- endcomment -%}
     <div class="single-product-display" id="productDisplay" data-products='{{ final_products | slice: 0, 8 | json | escape }}'>
-      <div style="font-size: 11px; color: #666; margin-bottom: 10px;">
-        Source: {{ source_info }} | {{ final_products.size }} products
-      </div>
+      {%- if final_title != blank -%}
+        <h4 class="sidebar-title">{{ final_title }}</h4>
+      {%- endif -%}
       
       {%- if final_products.size > 1 -%}
         <div class="product-nav product-nav--prev" onclick="changeProduct(-1)">‹</div>
@@ -499,8 +482,8 @@
       </div>
       
              {%- if final_collection_url != blank -%}
-         <a href="{{ final_collection_url }}" class="view-collection-btn">
-           View All
+         <a href="{{ final_collection_url }}" class="btn btn--secondary view-collection-btn">
+           {{ final_view_all_text }}
          </a>
        {%- endif -%}
     </div>
