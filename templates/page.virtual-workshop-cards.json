@@ -91,6 +91,69 @@
         "section_spacing_bottom": 30
       }
     },
+    "images_with_text_TdNhYG": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_QWT8wH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/team-events.png"
+          }
+        },
+        "image_9TNwEU": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"
+          }
+        },
+        "image_UABFkH": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/self-sustaining-terrarium-kit.jpg"
+          }
+        },
+        "image_QXtFJf": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_QWT8wH",
+        "image_9TNwEU",
+        "image_UABFkH",
+        "image_QXtFJf"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "right",
+        "image_layout": "grid",
+        "img_ratio": "fit",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Virtual Craft Classes for Everyone",
+        "heading_size": "h1",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops. Our unique experiences, led by local artists, foster connection and culture, making it easy to unite remote teams or loved ones. </p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Contact Us",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
     "event_collection_giNmrJ": {
       "type": "event-collection",
       "name": "Event Collection",
@@ -1141,6 +1204,7 @@
     "page",
     "sub_nav_3HLcDH",
     "images_with_text_rFBqtK",
+    "images_with_text_TdNhYG",
     "event_collection_giNmrJ",
     "category_events_AqfMyF",
     "class_offerings_xBXfxK",
