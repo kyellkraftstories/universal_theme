@@ -1,10 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "17266507722e0193f0": {
       "type": "apps",
       "blocks": {
         "schema_breadcrumbs_by_bogdan_page_block_NUmw7T": {
-          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "type": "shopify://apps/schema-breadcrumbs/blocks/page-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
           "disabled": true,
           "settings": {
             "home": "Home",
@@ -52,15 +61,7 @@
     "sub_nav_UM4B3F": {
       "type": "Sub-nav",
       "name": "Sub Nav Toggle",
-      "settings": {
-        "primary_menu": "events",
-        "default_selected": "button_two",
-        "secondary_menu": "event-types",
-        "show_sub_nav": true,
-        "icon_1": "shopify://shop_images/camera.svg",
-        "icon_2": "shopify://shop_images/honolulu.png",
-        "icon_3": "shopify://shop_images/NYC.png"
-      }
+      "settings": {}
     },
     "images_with_text_TYD8gp": {
       "type": "images-with-text",
@@ -114,9 +115,6 @@
         "first_button_text": "",
         "first_button_link": "",
         "first_button_style": "solid",
-        "second_button_text": "Contact Us",
-        "second_button_link": "",
-        "second_button_style": "link",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
@@ -312,9 +310,6 @@
         "first_button_text": "Book Private Event",
         "first_button_link": "#",
         "first_button_style": "outline",
-        "second_button_text": "Learn More",
-        "second_button_link": "shopify://pages/sip-terrarium-workshop-in-san-francisco",
-        "second_button_style": "solid",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
@@ -341,8 +336,8 @@
           "type": "slide",
           "settings": {
             "video": "shopify://files/videos/Sip-and-terrarium-workshop-San-Francisco.mp4",
-                    "subheading": "Honolulu Workshop",
-        "heading": "Sip & Terrarium in Honolulu",
+            "subheading": "Honolulu Workshop",
+            "heading": "Sip & Terrarium in Honolulu",
             "heading_size": "h3",
             "body": "<p>Check out our special workshop in a beautiful venue in Honolulu. Here is a sneak peak of our event.<br/><br/>$149 per person</p>",
             "body_size": "body3",
@@ -546,9 +541,6 @@
         "first_button_text": "NYC",
         "first_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-nyc",
         "first_button_style": "solid",
-        "second_button_text": "Honolulu",
-        "second_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco",
-        "second_button_style": "solid",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
@@ -607,9 +599,6 @@
         "first_button_text": "Book Private Event",
         "first_button_link": "#",
         "first_button_style": "solid",
-        "second_button_text": "Learn More",
-        "second_button_link": "shopify://pages/turkish-mosaic-lamp-workshop-in-san-francisco",
-        "second_button_style": "outline",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
