@@ -371,90 +371,90 @@
   <!-- Right Column -->
   <div class="article__aside-content">
 
+    {%- comment -%} Always show debugging info {%- endcomment -%}
+    <div style="background: #fffbcc; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; font-size: 12px;">
+      <strong>🔍 Debug Info:</strong><br>
+      Article: {{ article.title | truncate: 30 }}<br>
+      Blog: {{ blog.handle }} ({{ blog.title }})<br>
+      Collection Metafield: {{ article.metafields.custom.recommended_collection.title | default: 'Not set' }}<br>
+      Products Metafield: {{ article.metafields.custom.recommended_products.value.size | default: 0 }} products<br>
+    </div>
+
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
     {%- assign recommended_collection = article.metafields.custom.recommended_collection -%}
-    {%- assign article_slug = article.handle -%}
     
-    {%- comment -%} Enhanced product recommendation system with collection metafield support {%- endcomment -%}
-    {%- assign auto_matched_product_handles = blank -%}
-    {%- assign matched_collection_handle = blank -%}
-    {%- assign fun_box_title = "Fun Team Building Events" -%}
-    {%- assign using_metafield_collection = false -%}
+    {%- comment -%} Step 1: Setup auto-matching as fallback first {%- endcomment -%}
+    {%- assign blog_handle = blog.handle -%}
+    {%- case blog_handle -%}
+      {%- when 'terrarium-tips-and-tricks' -%}
+        {%- assign fallback_collection_handle = 'closed-terrarium-kits' -%}
+        {%- assign fallback_title = "Terrarium Making Events" -%}
+      {%- when 'mosaic-arts-and-crafts' -%}
+        {%- assign fallback_collection_handle = 'turkish-mosaic-lamp-kits' -%}
+        {%- assign fallback_title = "Turkish Mosaic Workshops" -%}
+      {%- when 'crafts' -%}
+        {%- assign fallback_collection_handle = 'craft-kits-for-adults' -%}
+        {%- assign fallback_title = "Creative Craft Events" -%}
+      {%- else -%}
+        {%- assign fallback_collection_handle = 'best-selling-kits' -%}
+        {%- assign fallback_title = "Popular Craft Kits" -%}
+    {%- endcase -%}
+    {%- assign fallback_collection = collections[fallback_collection_handle] -%}
     
-    {%- comment -%} Priority 1: Check for collection metafield {%- endcomment -%}
-    {%- if recommended_collection and recommended_collection != blank -%}
-      {%- assign matched_collection = recommended_collection -%}
-      {%- assign matched_collection_handle = recommended_collection.handle -%}
-      {%- assign fun_box_title = recommended_collection.title -%}
-      {%- assign using_metafield_collection = true -%}
-      {%- if matched_collection.products.size > 0 -%}
-        {%- assign auto_matched_product_handles = matched_collection.products | map: 'handle' | slice: 0, 8 -%}
-      {%- endif -%}
-    {%- comment -%} Priority 2: Check for individual products metafield {%- endcomment -%}
-    {%- elsif recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
-      {%- comment -%} Individual products metafield will be handled separately below {%- endcomment -%}
-    {%- comment -%} Priority 3: Auto-matching based on blog handle {%- endcomment -%}
-    {%- else -%}
-      {%- assign blog_handle = blog.handle -%}
-      {%- case blog_handle -%}
-        {%- when 'terrarium-tips-and-tricks' -%}
-          {%- assign matched_collection_handle = 'closed-terrarium-kits' -%}
-          {%- assign fun_box_title = "Terrarium Making Events" -%}
-        {%- when 'mosaic-arts-and-crafts' -%}
-          {%- assign matched_collection_handle = 'turkish-mosaic-lamp-kits' -%}
-          {%- assign fun_box_title = "Turkish Mosaic Workshops" -%}
-        {%- when 'crafts' -%}
-          {%- assign matched_collection_handle = 'craft-kits-for-adults' -%}
-          {%- assign fun_box_title = "Creative Craft Events" -%}
-        {%- else -%}
-          {%- assign matched_collection_handle = 'best-selling-kits' -%}
-          {%- assign fun_box_title = "Popular Craft Kits" -%}
-      {%- endcase -%}
-      {%- assign matched_collection = collections[matched_collection_handle] -%}
-      {%- if matched_collection and matched_collection.products.size > 0 -%}
-        {%- assign auto_matched_product_handles = matched_collection.products | map: 'handle' | slice: 0, 8 -%}
+    {%- comment -%} Step 2: Determine which source to use {%- endcomment -%}
+    {%- assign final_products = blank -%}
+    {%- assign final_collection_url = '' -%}
+    {%- assign final_title = fallback_title -%}
+    {%- assign source_info = 'Fallback (auto-match)' -%}
+    
+    {%- comment -%} Check individual products metafield first {%- endcomment -%}
+    {%- if recommended_products and recommended_products.value and recommended_products.value.size > 0 -%}
+      {%- assign final_products = recommended_products.value -%}
+      {%- assign source_info = 'Individual Products Metafield' -%}
+      {%- assign final_title = 'Recommended Products' -%}
+    
+    {%- comment -%} Check collection metafield second {%- endcomment -%}
+    {%- elsif recommended_collection and recommended_collection.products -%}
+      {%- assign final_products = recommended_collection.products | map: 'handle' -%}
+      {%- assign final_collection_url = recommended_collection.url -%}
+      {%- assign final_title = recommended_collection.title -%}
+      {%- assign source_info = 'Collection Metafield' -%}
+    
+    {%- comment -%} Use auto-match as fallback {%- endcomment -%}
+    {%- elsif fallback_collection and fallback_collection.products.size > 0 -%}
+      {%- assign final_products = fallback_collection.products | map: 'handle' -%}
+      {%- assign final_collection_url = fallback_collection.url -%}
+      {%- assign final_title = fallback_title -%}
+      {%- assign source_info = 'Auto-matched Collection' -%}
+    {%- endif -%}
+    
+    {%- comment -%} Always try to show something, even if conditions fail {%- endcomment -%}
+    {%- if final_products == blank or final_products.size == 0 -%}
+      {%- comment -%} Last resort: grab any collection {%- endcomment -%}
+      {%- assign emergency_collection = collections['best-selling-kits'] -%}
+      {%- if emergency_collection and emergency_collection.products.size > 0 -%}
+        {%- assign final_products = emergency_collection.products | map: 'handle' -%}
+        {%- assign final_collection_url = emergency_collection.url -%}
+        {%- assign final_title = 'Featured Products' -%}
+        {%- assign source_info = 'Emergency Fallback' -%}
       {%- endif -%}
     {%- endif -%}
     
-    {%- comment -%} Create single product list from all sources {%- endcomment -%}
-    {%- assign all_product_handles = '' -%}
-    {%- assign collection_url = '' -%}
-    {%- assign source_type = '' -%}
-    
-    {%- comment -%} Priority 1: Individual products metafield {%- endcomment -%}
-    {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
-      {%- assign all_product_handles = recommended_products.value -%}
-      {%- assign source_type = 'Individual Products Metafield' -%}
-    {%- comment -%} Priority 2: Collection metafield {%- endcomment -%}
-    {%- elsif recommended_collection and recommended_collection != blank and recommended_collection.products.size > 0 -%}
-      {%- assign all_product_handles = recommended_collection.products | map: 'handle' -%}
-      {%- assign collection_url = recommended_collection.url -%}
-      {%- assign fun_box_title = recommended_collection.title -%}
-      {%- assign source_type = 'Collection Metafield' -%}
-    {%- comment -%} Priority 3: Auto-matched collection {%- endcomment -%}
-    {%- elsif auto_matched_product_handles and auto_matched_product_handles.size > 0 -%}
-      {%- assign all_product_handles = auto_matched_product_handles -%}
-      {%- assign collection_url = matched_collection.url -%}
-      {%- assign source_type = 'Auto-matched' -%}
-    {%- endif -%}
-    
-    {%- comment -%} Display single product with navigation if we have products {%- endcomment -%}
-    {%- if all_product_handles and all_product_handles.size > 0 -%}
-      <div class="single-product-display" id="productDisplay" data-products='{{ all_product_handles | json | escape }}'>
-        <div class="debug-info">{{ source_type }} | {{ all_product_handles.size }} products</div>
-        <h4>{{ fun_box_title }}</h4>
-        
-        {%- comment -%} Show navigation arrows if more than 1 product {%- endcomment -%}
-        {%- if all_product_handles.size > 1 -%}
-          <div class="product-nav product-nav--prev" onclick="changeProduct(-1)">‹</div>
-          <div class="product-nav product-nav--next" onclick="changeProduct(1)">›</div>
-        {%- endif -%}
-        
-        <div id="currentProduct">
-          {%- comment -%} Show first product by default {%- endcomment -%}
-          {%- assign first_product_handle = all_product_handles.first -%}
+    {%- comment -%} Now display the product {%- endcomment -%}
+    <div class="single-product-display" id="productDisplay" data-products='{{ final_products | slice: 0, 8 | json | escape }}'>
+      <div class="debug-info">{{ source_info }} | {{ final_products.size }} products available</div>
+      <h4>{{ final_title }}</h4>
+      
+      {%- if final_products.size > 1 -%}
+        <div class="product-nav product-nav--prev" onclick="changeProduct(-1)">‹</div>
+        <div class="product-nav product-nav--next" onclick="changeProduct(1)">›</div>
+      {%- endif -%}
+      
+      <div id="currentProduct">
+        {%- if final_products.size > 0 -%}
+          {%- assign first_product_handle = final_products.first -%}
           {%- assign first_product = all_products[first_product_handle] -%}
-          {%- if first_product != nil -%}
+          {%- if first_product -%}
             <a href="{{ first_product.url }}" class="product-card">
               {%- assign product_image = first_product.featured_image -%}
               {%- if product_image == blank and first_product.images.size > 0 -%}
@@ -478,23 +478,34 @@
                 {{ first_product.price | money }}
               </div>
             </a>
+          {%- else -%}
+            <div class="debug-info" style="color: red;">
+              Product not found: {{ first_product_handle }}
+            </div>
           {%- endif -%}
-        </div>
-        
-        {%- if collection_url != blank -%}
-          <a href="{{ collection_url }}" class="view-collection-btn">
-            View All {{ fun_box_title }}
-          </a>
+        {%- else -%}
+          <div class="debug-info" style="color: red;">
+            No products found in any source
+          </div>
         {%- endif -%}
       </div>
       
-      <script>
-        let currentProductIndex = 0;
-        let products = [];
-        
-        // Initialize products array
-        try {
-          const productHandles = JSON.parse(document.getElementById('productDisplay').dataset.products);
+      {%- if final_collection_url != blank -%}
+        <a href="{{ final_collection_url }}" class="view-collection-btn">
+          View All {{ final_title }}
+        </a>
+      {%- endif -%}
+    </div>
+      
+    <script>
+      let currentProductIndex = 0;
+      let products = [];
+      
+      // Initialize products array
+      try {
+        const productDisplay = document.getElementById('productDisplay');
+        if (productDisplay) {
+          const productHandles = JSON.parse(productDisplay.dataset.products);
           
           // Fetch product data for all handles
           productHandles.forEach(handle => {
@@ -508,47 +519,47 @@
               })
               .catch(console.error);
           });
-        } catch (e) {
-          console.error('Failed to initialize products:', e);
+        }
+      } catch (e) {
+        console.error('Failed to initialize products:', e);
+      }
+      
+      function changeProduct(direction) {
+        if (products.length === 0) return;
+        
+        currentProductIndex += direction;
+        
+        if (currentProductIndex >= products.length) {
+          currentProductIndex = 0;
+        } else if (currentProductIndex < 0) {
+          currentProductIndex = products.length - 1;
         }
         
-        function changeProduct(direction) {
-          if (products.length === 0) return;
-          
-          currentProductIndex += direction;
-          
-          if (currentProductIndex >= products.length) {
-            currentProductIndex = 0;
-          } else if (currentProductIndex < 0) {
-            currentProductIndex = products.length - 1;
-          }
-          
-          updateProductDisplay(products[currentProductIndex]);
-        }
+        updateProductDisplay(products[currentProductIndex]);
+      }
+      
+      function updateProductDisplay(product) {
+        const productCard = document.querySelector('#currentProduct .product-card');
+        const productImage = document.getElementById('productImage');
+        const productTitle = document.getElementById('productTitle');
+        const productPrice = document.getElementById('productPrice');
         
-        function updateProductDisplay(product) {
-          const productCard = document.querySelector('#currentProduct .product-card');
-          const productImage = document.getElementById('productImage');
-          const productTitle = document.getElementById('productTitle');
-          const productPrice = document.getElementById('productPrice');
-          
-          if (productCard) productCard.href = product.url;
-          if (productImage && product.featured_image) {
-            productImage.src = product.featured_image;
-            productImage.alt = product.title;
-          }
-          if (productTitle) productTitle.textContent = product.title;
-          if (productPrice) {
-            let priceHTML = '';
-            if (product.compare_at_price && product.compare_at_price > product.price) {
-              priceHTML += `<span class="compare-price">$${(product.compare_at_price/100).toFixed(2)}</span>`;
-            }
-            priceHTML += `$${(product.price/100).toFixed(2)}`;
-            productPrice.innerHTML = priceHTML;
-          }
+        if (productCard) productCard.href = product.url;
+        if (productImage && product.featured_image) {
+          productImage.src = product.featured_image;
+          productImage.alt = product.title;
         }
-      </script>
-    {%- endif -%}
+        if (productTitle) productTitle.textContent = product.title;
+        if (productPrice) {
+          let priceHTML = '';
+          if (product.compare_at_price && product.compare_at_price > product.price) {
+            priceHTML += `<span class="compare-price">$${(product.compare_at_price/100).toFixed(2)}</span>`;
+          }
+          priceHTML += `$${(product.price/100).toFixed(2)}`;
+          productPrice.innerHTML = priceHTML;
+        }
+      }
+    </script>
     <div class="dynamic-cards-section">
       {%- for block in section.blocks -%}
         {%- if block.type == 'card' -%}
