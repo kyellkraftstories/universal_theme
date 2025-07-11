@@ -372,9 +372,10 @@
     <div style="background: #ffe6e6; border: 1px solid #ff9999; padding: 8px; margin-bottom: 10px; font-size: 11px;">
       <strong>🔍 Metafield Debug:</strong><br>
       recommended_collection exists: {{ recommended_collection | default: 'NO' }}<br>
-      recommended_collection.handle: {{ recommended_collection.handle | default: 'NO HANDLE' }}<br>
-      recommended_collection.title: {{ recommended_collection.title | default: 'NO TITLE' }}<br>
-      recommended_collection.products.size: {{ recommended_collection.products.size | default: 'NO PRODUCTS' }}<br>
+      recommended_collection.value.handle: {{ recommended_collection.value.handle | default: 'NO HANDLE' }}<br>
+      recommended_collection.value.title: {{ recommended_collection.value.title | default: 'NO TITLE' }}<br>
+      recommended_collection.value.products.size: {{ recommended_collection.value.products.size | default: 'NO PRODUCTS' }}<br>
+      Direct access test: {{ collections[recommended_collection.value.handle].title | default: 'NO DIRECT ACCESS' }}<br>
     </div>
     
     {%- comment -%} Step 1: Setup auto-matching as fallback first {%- endcomment -%}
@@ -405,11 +406,11 @@
     {%- assign source_info = 'Fallback (auto-match)' -%}
     
     {%- comment -%} Check collection metafield FIRST (highest priority) {%- endcomment -%}
-    {%- if recommended_collection -%}
-      {%- assign final_products = recommended_collection.products | map: 'handle' -%}
-      {%- assign final_collection_url = recommended_collection.url -%}
-      {%- assign final_title = recommended_collection.title -%}
-      {%- assign source_info = 'Collection Metafield (' | append: recommended_collection.handle | append: ')' -%}
+    {%- if recommended_collection and recommended_collection.value -%}
+      {%- assign final_products = recommended_collection.value.products | map: 'handle' -%}
+      {%- assign final_collection_url = recommended_collection.value.url -%}
+      {%- assign final_title = recommended_collection.value.title -%}
+      {%- assign source_info = 'Collection Metafield (' | append: recommended_collection.value.handle | append: ')' -%}
     
     {%- comment -%} Check individual products metafield second {%- endcomment -%}
     {%- elsif recommended_products and recommended_products.value and recommended_products.value.size > 0 -%}
