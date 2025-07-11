@@ -378,6 +378,16 @@
       Blog: {{ blog.handle }} ({{ blog.title }})<br>
       Collection Metafield: {{ article.metafields.custom.recommended_collection.title | default: 'Not set' }}<br>
       Products Metafield: {{ article.metafields.custom.recommended_products.value.size | default: 0 }} products<br>
+      Available Collections: 
+      {%- assign collection_count = 0 -%}
+      {%- for collection in collections -%}
+        {%- if collection.products.size > 0 -%}
+          {%- assign collection_count = collection_count | plus: 1 -%}
+          {%- if collection_count <= 5 -%}{{ collection.handle }}({{ collection.products.size }}), {% endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <br>
+      Total collections with products: {{ collection_count }}
     </div>
 
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
@@ -395,6 +405,9 @@
       {%- when 'crafts' -%}
         {%- assign fallback_collection_handle = 'craft-kits-for-adults' -%}
         {%- assign fallback_title = "Creative Craft Events" -%}
+      {%- when 'team-engagement' -%}
+        {%- assign fallback_collection_handle = 'craft-kits-for-adults' -%}
+        {%- assign fallback_title = "Team Building Craft Kits" -%}
       {%- else -%}
         {%- assign fallback_collection_handle = 'best-selling-kits' -%}
         {%- assign fallback_title = "Popular Craft Kits" -%}
@@ -430,13 +443,30 @@
     
     {%- comment -%} Always try to show something, even if conditions fail {%- endcomment -%}
     {%- if final_products == blank or final_products.size == 0 -%}
-      {%- comment -%} Last resort: grab any collection {%- endcomment -%}
-      {%- assign emergency_collection = collections['best-selling-kits'] -%}
-      {%- if emergency_collection and emergency_collection.products.size > 0 -%}
-        {%- assign final_products = emergency_collection.products | map: 'handle' -%}
-        {%- assign final_collection_url = emergency_collection.url -%}
-        {%- assign final_title = 'Featured Products' -%}
-        {%- assign source_info = 'Emergency Fallback' -%}
+      {%- comment -%} Last resort: try multiple collections until we find products {%- endcomment -%}
+      {%- assign backup_collections = 'best-selling-kits,closed-terrarium-kits,turkish-mosaic-lamp-kits,craft-kits-for-adults' | split: ',' -%}
+      {%- for backup_handle in backup_collections -%}
+        {%- assign backup_collection = collections[backup_handle] -%}
+        {%- if backup_collection and backup_collection.products.size > 0 -%}
+          {%- assign final_products = backup_collection.products | map: 'handle' -%}
+          {%- assign final_collection_url = backup_collection.url -%}
+          {%- assign final_title = backup_collection.title -%}
+          {%- assign source_info = 'Emergency Fallback (' | append: backup_handle | append: ')' -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- comment -%} If still no products, grab the first collection with products {%- endcomment -%}
+      {%- if final_products == blank or final_products.size == 0 -%}
+        {%- for collection in collections -%}
+          {%- if collection.products.size > 0 -%}
+            {%- assign final_products = collection.products | map: 'handle' -%}
+            {%- assign final_collection_url = collection.url -%}
+            {%- assign final_title = collection.title -%}
+            {%- assign source_info = 'Any Available Collection (' | append: collection.handle | append: ')' -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
       {%- endif -%}
     {%- endif -%}
     
