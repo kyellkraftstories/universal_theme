@@ -1,0 +1,250 @@
+{%- liquid
+  assign options = section.settings
+
+  assign color_scheme = options.color_scheme
+  assign container_size = options.container_size
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+
+  assign subheading = options.subheading
+  assign heading = options.heading
+  assign body = options.body
+  assign content_alignment = options.content_alignment
+  assign content_layout = options.content_layout
+  assign desktop_content_width = options.desktop_content_width
+  assign heading_size = options.heading_size
+  assign body_size = options.body_size
+  assign custom_icon_image = options.custom_icon_image
+  assign icon = options.icon
+
+  assign first_button_text = options.first_button_text
+  assign first_button_link = options.first_button_link
+  assign first_button_style = options.first_button_style
+
+  assign call_button_text = options.call_button_text
+  assign call_button_phone = options.call_button_phone
+  assign call_button_style = options.call_button_style
+
+  assign rotate_images = options.rotate_images
+  assign img_ratio = options.img_ratio
+  assign image_layout = options.image_layout
+  assign image_count = section.blocks.size
+
+  if section.blocks.size > 4
+    assign image_count = 4
+  endif
+
+  assign with_only_links = true
+  assign is_first_link = true
+  assign is_call_link = true
+
+  if first_button_text != blank and first_button_style != 'link'
+    assign with_only_links = false
+    assign is_first_link = false
+  endif
+
+  if call_button_text != blank and call_button_style != 'link'
+    assign with_only_links = false
+    assign is_call_link = false
+  endif
+
+  if body != blank
+    assign with_only_links = false
+  endif
+
+  assign show_content = false
+
+  if subheading != blank or heading != blank or body != blank or first_button_text != blank or call_button_phone != blank or custom_icon_image != blank or icon != 'none'
+    assign show_content = true
+  endif
+-%}
+
+{% capture css %}
+    {% style %}
+      .section-{{section.id}} {
+        {% if img_ratio == 'fit' %}
+        --gsc-img-ratio: auto;
+        {% else %}
+        --gsc-img-ratio: {{ img_ratio | times: 100 }}%;
+        {% endif %}
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+      }
+  
+      @media {% render 'media-queries', screen: 'md' %} {
+          .section-{{ section.id }} {
+            --gsc-content-width: {{ desktop_content_width }}px;
+          }
+      }
+
+      {% if img_ratio == 'fit' %}
+      .section-{{ section.id }} .images-with-text__image-list-item-media-wrapper {
+        position: relative;
+        padding-bottom: 0 !important;
+      }
+      
+      .section-{{ section.id }} .images-with-text__image-list-item-media {
+        position: relative !important;
+        height: auto !important;
+        width: 100%;
+        top: auto;
+        left: auto;
+        object-fit: contain;
+      }
+      {% endif %}
+      
+      @media screen and (max-width: 768px) {
+        .images-with-text__container {
+          display: flex;
+          flex-direction: column;
+        }
+        
+        .images-with-text__content-wrapper {
+          order: 1;
+        }
+        
+        .images-with-text__image-list-wrapper {
+          order: 2;
+        }
+      }
+      
+      .section-{{ section.id }} .btn__phone-icon,
+      .section-{{ section.id }} .link__phone-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-right: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+      }
+    {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+{% capture content %}
+  <div class='images-with-text__content images-with-text__content--with-{{ content_alignment }}-alignment'>
+    {%- if custom_icon_image != blank -%}
+    <img
+      {% render 'image-attributes', image: custom_icon_image, size: 'small', class: 'images-with-text__icon' %}
+    >
+  {%- elsif icon != 'none' -%}
+    {% render 'icon-pack', icon: icon, class: 'images-with-text__icon' %}
+  {%- endif -%}
+    {%- if subheading != blank -%}
+      <div class='caption body-color'>{{ subheading }}</div>
+    {%- endif -%}
+    {%- if heading != blank -%}
+      <{{ heading_size }} class='{{ heading_size }}'>{{ heading }}</{{ heading_size }}>
+    {%- endif -%}
+    {%- if body != blank -%}
+    <div class='images-with-text__text rte {{ body_size }} {% if heading != blank %} body-color {% endif %} body-font-weight-from-global-settings'>
+        {{ body }}
+      </div>
+    {%- endif -%}
+    {%- if first_button_text != blank or call_button_phone != blank -%}
+      <div class='images-with-text__buttons {% if is_first_link %} images-with-text__buttons--with-first-button-link {% endif %} {% if is_call_link %} images-with-text__buttons--with-call-button-link {% endif %} {% if with_only_links %} images-with-text__buttons--with-only-links {% endif %}'>
+        {%- if first_button_text != blank -%}
+          {%- if first_button_style == 'link' -%}
+            <a
+              class='link'
+              href='{% if first_button_link != blank %}{{ first_button_link }}{% else %}#{% endif %}'
+              aria-label='{% if first_button_text != blank %}{{ first_button_text | strip_html | escape }}{% elsif first_button_link.title != blank %}{{ first_button_link.title | strip_html | escape }}{% else %}#{% endif %}'
+            >
+              <span class="link-parent-for-hover">
+                <span class='link__text'>{{ first_button_text }}</span>
+              </span>
+              {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+            </a>
+          {%- else -%}
+            <a
+              class='btn btn--{{ first_button_style }} images-with-text__button'
+              href='{% if first_button_link != blank %}{{ first_button_link }}{% else %}#{% endif %}'
+              aria-label='{% if first_button_text != blank %}{{ first_button_text | strip_html | escape }}{% elsif first_button_link.title != blank %}{{ first_button_link.title | strip_html | escape }}{% else %}#{% endif %}'
+            >
+              {{- first_button_text -}}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if call_button_phone != blank -%}
+          {% if call_button_style == 'link' -%}
+            <a
+              class='link'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
+            >
+              <span class="link-parent-for-hover">
+                <span class='link__text'>{{ call_button_text }} {{ call_button_phone }}</span>
+              </span>
+              {%- render 'icon', icon_name: 'phone', class: 'link__phone-icon' -%}
+            </a>
+          {%- else -%}
+            <a
+              class='btn btn--{{ call_button_style }} images-with-text__button'
+              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              aria-label='{{ call_button_text }} {{ call_button_phone }}'
+            >
+              {%- render 'icon', icon_name: 'phone', class: 'btn__phone-icon' -%}
+              {{- call_button_text }} {{ call_button_phone -}}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{% endcapture %}
+
+{% capture images %}
+  {% for block in section.blocks %}
+    {%- liquid
+      assign image = block.settings.image
+      assign video = block.settings.video
+    -%}
+
+    {%- if video != blank -%}
+      <div class='images-with-text__image-list-item'>
+        <div class='images-with-text__image-list-item-media-wrapper shape shape--nature'>
+          {% render 'video-with-alt', video: video, class: 'images-with-text__image-list-item-media', autoplay: true, loop: true, muted: true, controls: false, loading: 'lazy' %}
+        </div>
+      </div>
+    {%- elsif image != blank -%}
+      <div class='images-with-text__image-list-item'>
+        <div class='images-with-text__image-list-item-media-wrapper shape shape--nature'>
+            <img
+            {% render 'image-attributes', image: image, class: 'images-with-text__image-list-item-media' %}
+          >
+        </div>
+      </div>
+    {% else %}
+      <div class='images-with-text__image-list-item'>
+        <div class='images-with-text__image-list-item-media-wrapper shape shape--nature'>
+          {{ 'image' | placeholder_svg_tag: 'placeholder-image images-with-text__image-list-item-media' }}
+        </div>
+      </div>
+    {%- endif -%}
+  {% endfor %}
+{% endcapture %}
+
+<div class='images-with-text section-spacing color-{{ color_scheme }} section-{{ section.id }}'>
+  <div class='images-with-text__container images-with-text__container--with-{{ content_layout }}-content container container--{{ container_size }} {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    {% if show_content == true %}
+      <div class='images-with-text__content-wrapper'>{{ content }}</div>
+    {% endif %}
+    <div class='images-with-text__image-list-wrapper {% if rotate_images %} images-with-text__image-list-wrapper--with-{{image_layout}}-rotate{% endif %}'>
+      <div class='images-with-text__image-list-body'>
+        <div class='{% if image_layout == 'collage' %} shape shape--nature shape--overflow-visible{% endif %}'>
+          <div
+            class='images-with-text__image-list images-with-text__image-list--{{ image_layout }} images-with-text__image-list--{{ image_layout }}-with-{{ image_count }}-items {% if rotate_images %} images-with-text__image-list--{{ image_layout }}-with-{{ image_count }}-items-and-rotate{% endif %}'
+          >
+            {{ images }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{ 
