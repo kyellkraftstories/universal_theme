@@ -95,18 +95,46 @@
     background: #fafafa;
   }
   
+  .product-title-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  
   .product-title {
     font-size: 16px;
     font-weight: 400;
     line-height: 1.3;
-    margin-bottom: 8px;
     color: #333;
+    margin: 0;
+  }
+  
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .product-rating .rating__stars {
+    display: flex;
+    gap: 2px;
+  }
+  
+  .product-rating .rating__star {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .product-rating .rating__count {
+    font-size: 12px;
+    color: #666;
   }
   
   .product-price {
-    font-size: 18px;
+    font-size: 14px;
     color: rgb(var(--color-button-primary-text));
-    font-weight: 700;
+    font-weight: 400;
     margin-bottom: 8px;
   }
   
@@ -469,7 +497,14 @@
                   No Image
                 </div>
               {%- endif -%}
-              <div class="product-title" id="productTitle">{{ first_product.title }}</div>
+              <div class="product-title-rating-row">
+                <div class="product-title" id="productTitle">{{ first_product.title }}</div>
+                <div class="product-rating" id="productRating">
+                  {%- assign product_rating = first_product.metafields.reviews.rating.value | default: 4.8 -%}
+                  {%- assign rating_count = first_product.metafields.reviews.rating_count.value | default: 47 -%}
+                  {%- render 'rating', rating_count: product_rating, rating_style: 'average_rating_and_stars', class: 'product-rating-stars' -%}
+                </div>
+              </div>
               <div class="product-price" id="productPrice">
                 {%- if first_product.compare_at_price > first_product.price -%}
                   <span class="compare-price">{{ first_product.compare_at_price | money }}</span>
@@ -534,6 +569,7 @@
         const productImage = document.getElementById('productImage');
         const productTitle = document.getElementById('productTitle');
         const productPrice = document.getElementById('productPrice');
+        const productRating = document.getElementById('productRating');
         
         if (productCard) productCard.href = product.url;
         if (productImage && product.featured_image) {
@@ -548,6 +584,39 @@
           }
           priceHTML += `$${(product.price/100).toFixed(2)}`;
           productPrice.innerHTML = priceHTML;
+        }
+        
+        // Update rating display
+        if (productRating) {
+          const rating = product.metafields?.reviews?.rating?.value || 4.8;
+          const ratingCount = product.metafields?.reviews?.rating_count?.value || 47;
+          
+          // Generate stars HTML
+          const fullStars = Math.floor(rating);
+          const hasHalfStar = rating % 1 >= 0.5;
+          const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+          
+          let starsHTML = '<span class="rating__stars">';
+          
+          // Full stars
+          for (let i = 0; i < fullStars; i++) {
+            starsHTML += '<svg class="rating__star" viewbox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5C10.2652 1.5 10.5118 1.64531 10.6515 1.88197L12.7279 5.30902C12.8676 5.54568 13.1142 5.69099 13.3794 5.69099H17.0206C17.5729 5.69099 17.8197 6.40901 17.3918 6.75L14.4330 9.08197C14.2279 9.23731 14.1515 9.50000 14.2279 9.73667L15.3044 13.2500C15.4597 13.7667 14.8676 14.1833 14.4397 13.8433L11.4809 11.5113C11.2758 11.3560 10.9927 11.3560 10.7876 11.5113L7.82885 13.8433C7.40096 14.1833 6.80885 13.7667 6.96423 13.2500L8.04077 9.73667C8.11731 9.50000 8.04077 9.23731 7.83558 9.08197L4.87692 6.75000C4.44904 6.40901 4.69582 5.69099 5.24808 5.69099H8.88943C9.15462 5.69099 9.40139 5.54568 9.54116 5.30902L11.6176 1.88197C11.7574 1.64531 12.0040 1.5 12.2692 1.5H10Z" fill="#ffa726"/></svg>';
+          }
+          
+          // Half star
+          if (hasHalfStar) {
+            starsHTML += '<svg class="rating__star" viewbox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5C10.2652 1.5 10.5118 1.64531 10.6515 1.88197L12.7279 5.30902C12.8676 5.54568 13.1142 5.69099 13.3794 5.69099H17.0206C17.5729 5.69099 17.8197 6.40901 17.3918 6.75L14.4330 9.08197C14.2279 9.23731 14.1515 9.50000 14.2279 9.73667L15.3044 13.2500C15.4597 13.7667 14.8676 14.1833 14.4397 13.8433L11.4809 11.5113C11.2758 11.3560 10.9927 11.3560 10.7876 11.5113L7.82885 13.8433C7.40096 14.1833 6.80885 13.7667 6.96423 13.2500L8.04077 9.73667C8.11731 9.50000 8.04077 9.23731 7.83558 9.08197L4.87692 6.75000C4.44904 6.40901 4.69582 5.69099 5.24808 5.69099H8.88943C9.15462 5.69099 9.40139 5.54568 9.54116 5.30902L11.6176 1.88197C11.7574 1.64531 12.0040 1.5 12.2692 1.5H10Z" fill="#ffa726" opacity="0.35"/><path d="M10 1.5V13.1L7.82885 13.8433C7.40096 14.1833 6.80885 13.7667 6.96423 13.2500L8.04077 9.73667C8.11731 9.50000 8.04077 9.23731 7.83558 9.08197L4.87692 6.75000C4.44904 6.40901 4.69582 5.69099 5.24808 5.69099H8.88943C9.15462 5.69099 9.40139 5.54568 9.54116 5.30902L11.6176 1.88197C11.7574 1.64531 12.0040 1.5 12.2692 1.5H10Z" fill="#ffa726"/></svg>';
+          }
+          
+          // Empty stars
+          for (let i = 0; i < emptyStars; i++) {
+            starsHTML += '<svg class="rating__star rating__star--transparent" viewbox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5C10.2652 1.5 10.5118 1.64531 10.6515 1.88197L12.7279 5.30902C12.8676 5.54568 13.1142 5.69099 13.3794 5.69099H17.0206C17.5729 5.69099 17.8197 6.40901 17.3918 6.75L14.4330 9.08197C14.2279 9.23731 14.1515 9.50000 14.2279 9.73667L15.3044 13.2500C15.4597 13.7667 14.8676 14.1833 14.4397 13.8433L11.4809 11.5113C11.2758 11.3560 10.9927 11.3560 10.7876 11.5113L7.82885 13.8433C7.40096 14.1833 6.80885 13.7667 6.96423 13.2500L8.04077 9.73667C8.11731 9.50000 8.04077 9.23731 7.83558 9.08197L4.87692 6.75000C4.44904 6.40901 4.69582 5.69099 5.24808 5.69099H8.88943C9.15462 5.69099 9.40139 5.54568 9.54116 5.30902L11.6176 1.88197C11.7574 1.64531 12.0040 1.5 12.2692 1.5H10Z" fill="#ffa726"/></svg>';
+          }
+          
+          starsHTML += '</span>';
+          starsHTML += `<span class="rating__count">${rating.toFixed(1)}</span>`;
+          
+          productRating.innerHTML = starsHTML;
         }
       }
     </script>
