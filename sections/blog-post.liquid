@@ -59,7 +59,6 @@
 
   /* Simple Product Display */
   .single-product-display {
-    background: #f9f9f9;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 20px;
@@ -174,14 +173,7 @@
     text-decoration: none;
   }
   
-  .debug-info {
-    font-size: 11px;
-    color: #888;
-    margin-bottom: 8px;
-    padding: 4px 8px;
-    background: #f0f0f0;
-    border-radius: 4px;
-  }
+
 
   /* Cards Container in Sidebar */
   .dynamic-cards-section {
@@ -371,24 +363,7 @@
   <!-- Right Column -->
   <div class="article__aside-content">
 
-    {%- comment -%} Always show debugging info {%- endcomment -%}
-    <div style="background: #fffbcc; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; font-size: 12px;">
-      <strong>🔍 Debug Info:</strong><br>
-      Article: {{ article.title | truncate: 30 }}<br>
-      Blog: {{ blog.handle }} ({{ blog.title }})<br>
-      Collection Metafield: {{ article.metafields.custom.recommended_collection.title | default: 'Not set' }}<br>
-      Products Metafield: {{ article.metafields.custom.recommended_products.value.size | default: 0 }} products<br>
-      Available Collections: 
-      {%- assign collection_count = 0 -%}
-      {%- for collection in collections -%}
-        {%- if collection.products.size > 0 -%}
-          {%- assign collection_count = collection_count | plus: 1 -%}
-          {%- if collection_count <= 5 -%}{{ collection.handle }}({{ collection.products.size }}), {% endif -%}
-        {%- endif -%}
-      {%- endfor -%}
-      <br>
-      Total collections with products: {{ collection_count }}
-    </div>
+
 
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
     {%- assign recommended_collection = article.metafields.custom.recommended_collection -%}
@@ -472,8 +447,6 @@
     
     {%- comment -%} Now display the product {%- endcomment -%}
     <div class="single-product-display" id="productDisplay" data-products='{{ final_products | slice: 0, 8 | json | escape }}'>
-      <div class="debug-info">{{ source_info }} | {{ final_products.size }} products available</div>
-      <h4>{{ final_title }}</h4>
       
       {%- if final_products.size > 1 -%}
         <div class="product-nav product-nav--prev" onclick="changeProduct(-1)">‹</div>
@@ -508,23 +481,15 @@
                 {{ first_product.price | money }}
               </div>
             </a>
-          {%- else -%}
-            <div class="debug-info" style="color: red;">
-              Product not found: {{ first_product_handle }}
-            </div>
-          {%- endif -%}
-        {%- else -%}
-          <div class="debug-info" style="color: red;">
-            No products found in any source
-          </div>
-        {%- endif -%}
+                     {%- endif -%}
+         {%- endif -%}
       </div>
       
-      {%- if final_collection_url != blank -%}
-        <a href="{{ final_collection_url }}" class="view-collection-btn">
-          View All {{ final_title }}
-        </a>
-      {%- endif -%}
+             {%- if final_collection_url != blank -%}
+         <a href="{{ final_collection_url }}" class="view-collection-btn">
+           View All
+         </a>
+       {%- endif -%}
     </div>
       
     <script>
