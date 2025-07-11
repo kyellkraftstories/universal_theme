@@ -497,7 +497,32 @@
               <div class="product-title-rating-column">
                 <div class="product-title" id="productTitle">{{ first_product.title }}</div>
                 <div class="product-rating" id="productRating">
-                  <span class="rating-text">Popular Workshop</span>
+                  {%- comment -%} Check for Loox reviews {%- endcomment -%}
+                  {%- assign rating_count = 0 -%}
+                  {%- assign rating_value = 0 -%}
+                  {%- assign has_loox_data = false -%}
+                  
+                  {%- if first_product.metafields.loox -%}
+                    {%- for field in first_product.metafields.loox -%}
+                      {%- if field[0] contains 'num_reviews' or field[0] contains 'reviews_count' -%}
+                        {%- assign rating_count = field[1] -%}
+                        {%- if rating_count > 0 -%}
+                          {%- assign has_loox_data = true -%}
+                        {%- endif -%}
+                      {%- elsif field[0] contains 'avg_rating' or field[0] contains 'rating' -%}
+                        {%- assign rating_value = field[1] -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                  
+                  {%- if has_loox_data -%}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                    </svg>
+                    <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
+                  {%- else -%}
+                    <span class="rating-text">New</span>
+                  {%- endif -%}
                 </div>
               </div>
               <div class="product-price" id="productPrice">
@@ -581,9 +606,39 @@
           productPrice.innerHTML = priceHTML;
         }
         
-        // Update rating display with generic text
+        // Update rating display based on Loox data
         if (productRating) {
-          productRating.innerHTML = '<span class="rating-text">Popular Workshop</span>';
+          let ratingCount = 0;
+          let ratingValue = 0;
+          let hasLooxData = false;
+          
+          // Check for Loox data
+          if (product.metafields && product.metafields.loox) {
+            for (const [key, value] of Object.entries(product.metafields.loox)) {
+              if (key.includes('num_reviews') || key.includes('reviews_count')) {
+                ratingCount = value;
+                if (ratingCount > 0) {
+                  hasLooxData = true;
+                }
+              } else if (key.includes('avg_rating') || key.includes('rating')) {
+                ratingValue = value;
+              }
+            }
+          }
+          
+          if (hasLooxData) {
+            // Show actual rating with star
+            const ratingHTML = `
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+              </svg>
+              <span class="rating-text">${parseFloat(ratingValue).toFixed(1)} (${ratingCount})</span>
+            `;
+            productRating.innerHTML = ratingHTML;
+          } else {
+            // Show "New" for products without reviews
+            productRating.innerHTML = '<span class="rating-text">New</span>';
+          }
         }
       }
     </script>
