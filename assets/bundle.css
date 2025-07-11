@@ -28227,7 +28227,7 @@ product-media-carousel[ready] {
     grid-template-rows: 1fr;
     grid-template-columns: 1fr 3fr 1fr;
     backdrop-filter: blur(10px);
-
+    background: rgba(var(--gsc-background-color), 0);
     
   }
 
