@@ -601,15 +601,29 @@
       }
     </style>
     {%- assign recommended_products = article.metafields.custom.recommended_products -%}
+    {%- assign recommended_collection = article.metafields.custom.recommended_collection -%}
     {%- assign article_slug = article.handle -%}
     
-    {%- comment -%} Otomatik ürün eşleştirme sistemi {%- endcomment -%}
+    {%- comment -%} Enhanced product recommendation system with collection metafield support {%- endcomment -%}
     {%- assign auto_matched_product_handles = blank -%}
     {%- assign matched_collection_handle = blank -%}
     {%- assign fun_box_title = "Fun Team Building Events" -%}
+    {%- assign using_metafield_collection = false -%}
     
-    {%- comment -%} Eğer metafield yoksa, otomatik eşleştirme yap {%- endcomment -%}
-    {%- if recommended_products == blank or recommended_products.value.size == 0 -%}
+    {%- comment -%} Priority 1: Check for collection metafield {%- endcomment -%}
+    {%- if recommended_collection and recommended_collection != blank -%}
+      {%- assign matched_collection = recommended_collection -%}
+      {%- assign matched_collection_handle = recommended_collection.handle -%}
+      {%- assign fun_box_title = recommended_collection.title -%}
+      {%- assign using_metafield_collection = true -%}
+      {%- if matched_collection.products.size > 0 -%}
+        {%- assign auto_matched_product_handles = matched_collection.products | map: 'handle' | slice: 0, 8 -%}
+      {%- endif -%}
+    {%- comment -%} Priority 2: Check for individual products metafield {%- endcomment -%}
+    {%- elsif recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
+      {%- comment -%} Individual products metafield will be handled separately below {%- endcomment -%}
+    {%- comment -%} Priority 3: Auto-matching based on blog handle {%- endcomment -%}
+    {%- else -%}
       {%- assign blog_handle = blog.handle -%}
       {%- case blog_handle -%}
         {%- when 'terrarium-tips-and-tricks' -%}
@@ -631,8 +645,8 @@
       {%- endif -%}
     {%- endif -%}
     
-    {%- comment -%} Metafield varsa onu kullan, yoksa otomatik eşleşenleri kullan {%- endcomment -%}
-    {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 -%}
+    {%- comment -%} Render products based on priority {%- endcomment -%}
+    {%- if recommended_products and recommended_products != blank and recommended_products.value.size > 0 and using_metafield_collection == false -%}
       <aside class="fun-team-box">
         <div style="font-size:12px;color:#888;margin-bottom:4px;">Handle: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
         <h4>{{ fun_box_title }}</h4>
@@ -687,6 +701,11 @@
       </aside>
     {%- elsif auto_matched_product_handles and auto_matched_product_handles.size > 0 -%}
       <aside class="fun-team-box">
+        {%- if using_metafield_collection -%}
+          <div style="font-size:12px;color:#888;margin-bottom:4px;">Using Collection Metafield: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
+        {%- else -%}
+          <div style="font-size:12px;color:#888;margin-bottom:4px;">Auto-matched: {{ matched_collection_handle }} | Products: {{ matched_collection.products.size }}</div>
+        {%- endif -%}
         <h4>{{ fun_box_title }}</h4>
         <div class="product-carousel">
           <div class="product-carousel-container auto-scroll-carousel">
@@ -738,7 +757,7 @@
             </div>
           </div>
           <a href="{{ matched_collection.url }}" class="view-all-button" style="margin-top:18px;">
-            View All Products →
+            View All {{ matched_collection.title }} →
           </a>
         </div>
       </aside>
