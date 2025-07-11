@@ -497,13 +497,16 @@
               <div class="product-title-rating-column">
                 <div class="product-title" id="productTitle">{{ first_product.title }}</div>
                 <div class="product-rating" id="productRating">
-                  {%- comment -%} Check for Loox reviews {%- endcomment -%}
+                  {%- comment -%} Debug: Check what metafields are available {%- endcomment -%}
                   {%- assign rating_count = 0 -%}
                   {%- assign rating_value = 0 -%}
                   {%- assign has_loox_data = false -%}
+                  {%- assign debug_info = '' -%}
                   
+                  {%- comment -%} First try Loox metafields {%- endcomment -%}
                   {%- if first_product.metafields.loox -%}
                     {%- for field in first_product.metafields.loox -%}
+                      {%- assign debug_info = debug_info | append: field[0] | append: ':' | append: field[1] | append: ' | ' -%}
                       {%- if field[0] contains 'num_reviews' or field[0] contains 'reviews_count' -%}
                         {%- assign rating_count = field[1] -%}
                         {%- if rating_count > 0 -%}
@@ -515,6 +518,17 @@
                     {%- endfor -%}
                   {%- endif -%}
                   
+                  {%- comment -%} Try alternative metafield approaches {%- endcomment -%}
+                  {%- unless has_loox_data -%}
+                    {%- if first_product.metafields.loox.num_reviews -%}
+                      {%- assign rating_count = first_product.metafields.loox.num_reviews -%}
+                      {%- assign rating_value = first_product.metafields.loox.avg_rating -%}
+                      {%- if rating_count > 0 -%}
+                        {%- assign has_loox_data = true -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endunless -%}
+                  
                   {%- if has_loox_data -%}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
                       <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
@@ -522,6 +536,8 @@
                     <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
                   {%- else -%}
                     <span class="rating-text">New</span>
+                    {%- comment -%} Debug info - remove in production {%- endcomment -%}
+                    <small style="display:none;">{{ debug_info }}</small>
                   {%- endif -%}
                 </div>
               </div>
@@ -606,39 +622,86 @@
           productPrice.innerHTML = priceHTML;
         }
         
-        // Update rating display based on Loox data
+        // Update rating display based on Loox data with enhanced debugging
         if (productRating) {
           let ratingCount = 0;
           let ratingValue = 0;
           let hasLooxData = false;
+          let debugInfo = '';
           
-          // Check for Loox data
-          if (product.metafields && product.metafields.loox) {
-            for (const [key, value] of Object.entries(product.metafields.loox)) {
-              if (key.includes('num_reviews') || key.includes('reviews_count')) {
-                ratingCount = value;
-                if (ratingCount > 0) {
-                  hasLooxData = true;
+          // Try to fetch fresh product data via Shopify API
+          fetch(`/products/${product.handle}.js`)
+            .then(response => response.json())
+            .then(freshProduct => {
+              // Check for Loox data in fresh product
+              if (freshProduct.metafields && freshProduct.metafields.loox) {
+                for (const [key, value] of Object.entries(freshProduct.metafields.loox)) {
+                  debugInfo += `${key}:${value} | `;
+                  if (key.includes('num_reviews') || key.includes('reviews_count')) {
+                    ratingCount = value;
+                    if (ratingCount > 0) {
+                      hasLooxData = true;
+                    }
+                  } else if (key.includes('avg_rating') || key.includes('rating')) {
+                    ratingValue = value;
+                  }
                 }
-              } else if (key.includes('avg_rating') || key.includes('rating')) {
-                ratingValue = value;
               }
-            }
-          }
-          
-          if (hasLooxData) {
-            // Show actual rating with star
-            const ratingHTML = `
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
-                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
-              </svg>
-              <span class="rating-text">${parseFloat(ratingValue).toFixed(1)} (${ratingCount})</span>
-            `;
-            productRating.innerHTML = ratingHTML;
-          } else {
-            // Show "New" for products without reviews
-            productRating.innerHTML = '<span class="rating-text">New</span>';
-          }
+              
+              // Try alternative approaches if no data found
+              if (!hasLooxData && freshProduct.metafields) {
+                // Try direct access
+                if (freshProduct.metafields.loox?.num_reviews) {
+                  ratingCount = freshProduct.metafields.loox.num_reviews;
+                  ratingValue = freshProduct.metafields.loox.avg_rating;
+                  if (ratingCount > 0) {
+                    hasLooxData = true;
+                  }
+                }
+              }
+              
+              if (hasLooxData) {
+                // Show actual rating with star
+                const ratingHTML = `
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                  </svg>
+                  <span class="rating-text">${parseFloat(ratingValue).toFixed(1)} (${ratingCount})</span>
+                `;
+                productRating.innerHTML = ratingHTML;
+              } else {
+                // Show "New" for products without reviews
+                productRating.innerHTML = `<span class="rating-text">New</span><small style="display:none;">${debugInfo}</small>`;
+              }
+            })
+            .catch(error => {
+              console.log('Could not fetch fresh product data:', error);
+              // Fallback to original approach
+              if (product.metafields && product.metafields.loox) {
+                for (const [key, value] of Object.entries(product.metafields.loox)) {
+                  if (key.includes('num_reviews') || key.includes('reviews_count')) {
+                    ratingCount = value;
+                    if (ratingCount > 0) {
+                      hasLooxData = true;
+                    }
+                  } else if (key.includes('avg_rating') || key.includes('rating')) {
+                    ratingValue = value;
+                  }
+                }
+              }
+              
+              if (hasLooxData) {
+                const ratingHTML = `
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                  </svg>
+                  <span class="rating-text">${parseFloat(ratingValue).toFixed(1)} (${ratingCount})</span>
+                `;
+                productRating.innerHTML = ratingHTML;
+              } else {
+                productRating.innerHTML = '<span class="rating-text">New</span>';
+              }
+            });
         }
       }
     </script>
