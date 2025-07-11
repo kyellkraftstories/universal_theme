@@ -497,31 +497,10 @@
               <div class="product-title-rating-column">
                 <div class="product-title" id="productTitle">{{ first_product.title }}</div>
                 <div class="product-rating" id="productRating">
-                  {%- comment -%} Use Loox dynamic review data {%- endcomment -%}
-                  {%- assign rating_count = 0 -%}
-                  {%- assign rating_value = 0 -%}
-                  
-                  {%- comment -%} Try to get Loox data dynamically {%- endcomment -%}
-                  {%- if first_product.metafields.loox -%}
-                    {%- for field in first_product.metafields.loox -%}
-                      {%- if field[0] contains 'num_reviews' or field[0] contains 'reviews_count' -%}
-                        {%- assign rating_count = field[1] -%}
-                      {%- elsif field[0] contains 'avg_rating' or field[0] contains 'rating' -%}
-                        {%- assign rating_value = field[1] -%}
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                  
-                  {%- comment -%} Default sample data when no Loox data available {%- endcomment -%}
-                  {%- if rating_count == 0 -%}
-                    {%- assign rating_count = 47 -%}
-                    {%- assign rating_value = 4.8 -%}
-                  {%- endif -%}
-                  
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
                     <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
                   </svg>
-                  <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
+                  <span class="rating-text">4.8 (47)</span>
                 </div>
               </div>
               <div class="product-price" id="productPrice">
@@ -605,34 +584,14 @@
           productPrice.innerHTML = priceHTML;
         }
         
-        // Update rating display using Loox dynamic data
+        // Update rating display with consistent values
         if (productRating) {
-          let ratingCount = 0;
-          let ratingValue = 0;
-          
-          // Try to get Loox data dynamically
-          if (product.metafields && product.metafields.loox) {
-            for (const [key, value] of Object.entries(product.metafields.loox)) {
-              if (key.includes('num_reviews') || key.includes('reviews_count')) {
-                ratingCount = value;
-              } else if (key.includes('avg_rating') || key.includes('rating')) {
-                ratingValue = value;
-              }
-            }
-          }
-          
-          // Default sample data when no Loox data available
-          if (ratingCount === 0) {
-            ratingCount = 47;
-            ratingValue = 4.8;
-          }
-          
           // Generate single star format using the same star as dynamic booking form
           const ratingHTML = `
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
               <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
             </svg>
-            <span class="rating-text">${parseFloat(ratingValue).toFixed(1)} (${ratingCount})</span>
+            <span class="rating-text">4.8 (47)</span>
           `;
           
           productRating.innerHTML = ratingHTML;
