@@ -25,7 +25,7 @@
       "type": "Sub-nav",
       "settings": {
         "navigation_group": "classes-top-menu",
-        "active_item_id": "virtual"
+        "active_item_id": "honolulu"
       }
     },
     "images_with_text_rFBqtK": {
@@ -34,7 +34,7 @@
         "image_pTcF6R": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/team-events.png"
+            "image": "shopify://shop_images/hawaii.jpg"
           }
         },
         "image_Qw7Gkd": {
@@ -74,9 +74,9 @@
         "rotate_images": false,
         "icon": "none",
         "subheading": "",
-        "heading": "Virtual Craft Classes for Everyone",
+        "heading": "Craft Classes Honolulu",
         "heading_size": "h1",
-        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops. Our unique experiences, led by local artists, foster connection and culture, making it easy to unite remote teams or loved ones. </p>",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Location: 15 N Pauahi StHonolulu, HI 96817</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
@@ -95,7 +95,7 @@
       "type": "event-collection",
       "name": "Event Collection",
       "settings": {
-        "collection": "virtual",
+        "collection": "honolulu",
         "columns": 3,
         "grid_gap": 32,
         "color_scheme": "",
@@ -498,6 +498,7 @@
     },
     "category_events_LMKQxi": {
       "type": "category-events",
+      "disabled": true,
       "name": "Category Events",
       "settings": {
         "collection": "virtual",
