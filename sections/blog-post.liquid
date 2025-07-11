@@ -57,6 +57,146 @@
     max-width: 300px; /* Limit sidebar width */
   }
 
+  /* Simple Product Display */
+  .single-product-display {
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  
+  .sidebar-title {
+    margin: 0 0 16px 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .product-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #fafafa;
+  }
+  
+  .product-title-rating-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  
+  .product-title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #333;
+    margin: 0;
+  }
+  
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .product-rating .rating__star {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  
+  .product-rating .rating__count {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .product-rating .rating__count span {
+    white-space: nowrap;
+  }
+  
+  .product-price {
+    font-size: 14px;
+    color: rgb(var(--color-button-primary-text));
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  
+  .product-price .compare-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 8px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  
+  /* Navigation Arrows */
+  .product-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .product-nav:hover {
+    opacity: 1;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .product-nav--prev {
+    left: -16px;
+  }
+  
+  .product-nav--next {
+    right: -16px;
+  }
+  
+  .view-collection-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+    text-decoration: none;
+  }
+  
+  .view-collection-btn:hover {
+    text-decoration: none;
+  }
+  
+
+
   /* Cards Container in Sidebar */
   .dynamic-cards-section {
     display: grid;
@@ -188,6 +328,8 @@
       padding: 12px; /* Reduce padding */
     }
   }
+
+
 </style>
 
 
@@ -242,6 +384,230 @@
 
   <!-- Right Column -->
   <div class="article__aside-content">
+
+
+
+    {%- assign recommended_products = article.metafields.custom.recommended_products -%}
+    {%- assign recommended_collection = article.metafields.custom.recommended_collection -%}
+    {%- assign custom_title = article.metafields.custom.sidebar_title -%}
+    {%- assign custom_view_all_text = article.metafields.custom.view_all_text -%}
+    
+    {%- comment -%} Step 1: Setup auto-matching as fallback first {%- endcomment -%}
+    {%- assign blog_handle = blog.handle -%}
+    {%- case blog_handle -%}
+      {%- when 'terrarium-tips-and-tricks' -%}
+        {%- assign fallback_collection_handle = 'closed-terrarium-kits' -%}
+        {%- assign fallback_title = "Terrarium Making Events" -%}
+      {%- when 'mosaic-arts-and-crafts' -%}
+        {%- assign fallback_collection_handle = 'turkish-mosaic-lamp-kits' -%}
+        {%- assign fallback_title = "Turkish Mosaic Workshops" -%}
+      {%- when 'crafts' -%}
+        {%- assign fallback_collection_handle = 'craft-kits-for-adults' -%}
+        {%- assign fallback_title = "Creative Craft Events" -%}
+      {%- when 'team-engagement' -%}
+        {%- assign fallback_collection_handle = 'craft-kits-for-adults' -%}
+        {%- assign fallback_title = "Team Building Craft Kits" -%}
+      {%- else -%}
+        {%- assign fallback_collection_handle = 'best-selling-kits' -%}
+        {%- assign fallback_title = "Popular Craft Kits" -%}
+    {%- endcase -%}
+    {%- assign fallback_collection = collections[fallback_collection_handle] -%}
+    
+    {%- comment -%} Step 2: Determine which source to use {%- endcomment -%}
+    {%- assign final_products = blank -%}
+    {%- assign final_collection_url = '' -%}
+    {%- assign final_title = fallback_title -%}
+    {%- assign source_info = 'Fallback (auto-match)' -%}
+    
+    {%- comment -%} Check collection metafield FIRST (highest priority) {%- endcomment -%}
+    {%- if recommended_collection and recommended_collection.value -%}
+      {%- assign final_products = recommended_collection.value.products | map: 'handle' -%}
+      {%- assign final_collection_url = recommended_collection.value.url -%}
+      {%- assign final_title = custom_title | default: recommended_collection.value.title -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+    
+    {%- comment -%} Check individual products metafield second {%- endcomment -%}
+    {%- elsif recommended_products and recommended_products.value and recommended_products.value.size > 0 -%}
+      {%- assign final_products = recommended_products.value -%}
+      {%- assign final_title = custom_title | default: 'Recommended Products' -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+    
+    {%- comment -%} Use auto-match as fallback {%- endcomment -%}
+    {%- elsif fallback_collection and fallback_collection.products.size > 0 -%}
+      {%- assign final_products = fallback_collection.products | map: 'handle' -%}
+      {%- assign final_collection_url = fallback_collection.url -%}
+      {%- assign final_title = custom_title | default: fallback_title -%}
+      {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+    {%- endif -%}
+    
+    {%- comment -%} Always try to show something, even if conditions fail {%- endcomment -%}
+    {%- if final_products == blank or final_products.size == 0 -%}
+      {%- comment -%} Last resort: try multiple collections until we find products {%- endcomment -%}
+      {%- assign backup_collections = 'best-selling-kits,closed-terrarium-kits,turkish-mosaic-lamp-kits,craft-kits-for-adults' | split: ',' -%}
+             {%- for backup_handle in backup_collections -%}
+         {%- assign backup_collection = collections[backup_handle] -%}
+         {%- if backup_collection and backup_collection.products.size > 0 -%}
+           {%- assign final_products = backup_collection.products | map: 'handle' -%}
+           {%- assign final_collection_url = backup_collection.url -%}
+           {%- assign final_title = custom_title | default: backup_collection.title -%}
+           {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+           {%- break -%}
+         {%- endif -%}
+       {%- endfor -%}
+       
+       {%- comment -%} If still no products, grab the first collection with products {%- endcomment -%}
+       {%- if final_products == blank or final_products.size == 0 -%}
+         {%- for collection in collections -%}
+           {%- if collection.products.size > 0 -%}
+             {%- assign final_products = collection.products | map: 'handle' -%}
+             {%- assign final_collection_url = collection.url -%}
+             {%- assign final_title = custom_title | default: collection.title -%}
+             {%- assign final_view_all_text = custom_view_all_text | default: 'View All' -%}
+             {%- break -%}
+           {%- endif -%}
+         {%- endfor -%}
+       {%- endif -%}
+    {%- endif -%}
+    
+    {%- comment -%} Now display the product {%- endcomment -%}
+    <div class="single-product-display" id="productDisplay" data-products='{{ final_products | slice: 0, 8 | json | escape }}'>
+      {%- if final_title != blank -%}
+        <h4 class="sidebar-title">{{ final_title }}</h4>
+      {%- endif -%}
+      
+      {%- if final_products.size > 1 -%}
+        <div class="product-nav product-nav--prev" onclick="changeProduct(-1)">‹</div>
+        <div class="product-nav product-nav--next" onclick="changeProduct(1)">›</div>
+      {%- endif -%}
+      
+      <div id="currentProduct">
+        {%- if final_products.size > 0 -%}
+          {%- assign first_product_handle = final_products.first -%}
+          {%- assign first_product = all_products[first_product_handle] -%}
+          {%- if first_product -%}
+            <a href="{{ first_product.url }}" class="product-card">
+              {%- assign product_image = first_product.featured_image -%}
+              {%- if product_image == blank and first_product.images.size > 0 -%}
+                {%- assign product_image = first_product.images[0] -%}
+              {%- endif -%}
+              {%- if product_image != blank -%}
+                <img src="{{ product_image | img_url: '400x' }}" 
+                     alt="{{ first_product.title | escape }}" 
+                     class="product-image" 
+                     id="productImage" />
+              {%- else -%}
+                <div class="product-image" style="background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
+                  No Image
+                </div>
+              {%- endif -%}
+              <div class="product-title-rating-column">
+                <div class="product-title" id="productTitle">{{ first_product.title }}</div>
+                <div class="product-rating" id="productRating">
+                  {%- assign product_rating = first_product.metafields.reviews.rating.value | default: 4.8 -%}
+                  {%- assign rating_reviews_count = first_product.metafields.reviews.rating_count.value | default: 47 -%}
+                  {%- render 'rating', rating_count: product_rating, rating_reviews_count: rating_reviews_count, rating_style: 'review_count_only', class: 'product-rating-single' -%}
+                </div>
+              </div>
+              <div class="product-price" id="productPrice">
+                {%- if first_product.compare_at_price > first_product.price -%}
+                  <span class="compare-price">{{ first_product.compare_at_price | money }}</span>
+                {%- endif -%}
+                {{ first_product.price | money }}
+              </div>
+            </a>
+                     {%- endif -%}
+         {%- endif -%}
+      </div>
+      
+             {%- if final_collection_url != blank -%}
+         <a href="{{ final_collection_url }}" class="btn btn--outline view-collection-btn">
+           {{ final_view_all_text }}
+         </a>
+       {%- endif -%}
+    </div>
+      
+    <script>
+      let currentProductIndex = 0;
+      let products = [];
+      
+      // Initialize products array
+      try {
+        const productDisplay = document.getElementById('productDisplay');
+        if (productDisplay) {
+          const productHandles = JSON.parse(productDisplay.dataset.products);
+          
+          // Fetch product data for all handles
+          productHandles.forEach(handle => {
+            fetch(`/products/${handle}.js`)
+              .then(response => response.json())
+              .then(product => {
+                products.push(product);
+                if (products.length === 1) {
+                  updateProductDisplay(product);
+                }
+              })
+              .catch(console.error);
+          });
+        }
+      } catch (e) {
+        console.error('Failed to initialize products:', e);
+      }
+      
+      function changeProduct(direction) {
+        if (products.length === 0) return;
+        
+        currentProductIndex += direction;
+        
+        if (currentProductIndex >= products.length) {
+          currentProductIndex = 0;
+        } else if (currentProductIndex < 0) {
+          currentProductIndex = products.length - 1;
+        }
+        
+        updateProductDisplay(products[currentProductIndex]);
+      }
+      
+      function updateProductDisplay(product) {
+        const productCard = document.querySelector('#currentProduct .product-card');
+        const productImage = document.getElementById('productImage');
+        const productTitle = document.getElementById('productTitle');
+        const productPrice = document.getElementById('productPrice');
+        const productRating = document.getElementById('productRating');
+        
+        if (productCard) productCard.href = product.url;
+        if (productImage && product.featured_image) {
+          productImage.src = product.featured_image;
+          productImage.alt = product.title;
+        }
+        if (productTitle) productTitle.textContent = product.title;
+        if (productPrice) {
+          let priceHTML = '';
+          if (product.compare_at_price && product.compare_at_price > product.price) {
+            priceHTML += `<span class="compare-price">$${(product.compare_at_price/100).toFixed(2)}</span>`;
+          }
+          priceHTML += `$${(product.price/100).toFixed(2)}`;
+          productPrice.innerHTML = priceHTML;
+        }
+        
+        // Update rating display
+        if (productRating) {
+          const rating = product.metafields?.reviews?.rating?.value || 4.8;
+          const ratingCount = product.metafields?.reviews?.rating_count?.value || 47;
+          
+          // Generate single star format: star rate (count)
+          const ratingHTML = `
+            <span class="rating__count">
+              <span>${rating.toFixed(1)} (${ratingCount})</span>
+              <svg class="rating__star" viewbox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 1.5C10.2652 1.5 10.5118 1.64531 10.6515 1.88197L12.7279 5.30902C12.8676 5.54568 13.1142 5.69099 13.3794 5.69099H17.0206C17.5729 5.69099 17.8197 6.40901 17.3918 6.75L14.4330 9.08197C14.2279 9.23731 14.1515 9.50000 14.2279 9.73667L15.3044 13.2500C15.4597 13.7667 14.8676 14.1833 14.4397 13.8433L11.4809 11.5113C11.2758 11.3560 10.9927 11.3560 10.7876 11.5113L7.82885 13.8433C7.40096 14.1833 6.80885 13.7667 6.96423 13.2500L8.04077 9.73667C8.11731 9.50000 8.04077 9.23731 7.83558 9.08197L4.87692 6.75000C4.44904 6.40901 4.69582 5.69099 5.24808 5.69099H8.88943C9.15462 5.69099 9.40139 5.54568 9.54116 5.30902L11.6176 1.88197C11.7574 1.64531 12.0040 1.5 12.2692 1.5H10Z" fill="#ffa726"/>
+              </svg>
+            </span>
+          `;
+          
+          productRating.innerHTML = ratingHTML;
+        }
+      }
+    </script>
     <div class="dynamic-cards-section">
       {%- for block in section.blocks -%}
         {%- if block.type == 'card' -%}
