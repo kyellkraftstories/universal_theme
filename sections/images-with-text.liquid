@@ -435,19 +435,19 @@
       <ul class="custom-craft-features">
         <li class="custom-craft-feature" id="feature-shipping">
           <img class="custom-craft-feature-icon" src="{{ 'Group 1.png' | asset_url }}" alt="Shipping Icon" width="24" height="24" />
-          <a href="#" tabindex="0" data-preview="shipping">Kits shipped to 50+ countries with customs-ready packaging</a>
+          <a href="#" tabindex="0" data-preview="shipping-preview.jpg">Kits shipped to 50+ countries with customs-ready packaging</a>
         </li>
         <li class="custom-craft-feature" id="feature-scheduling">
           <img class="custom-craft-feature-icon" src="{{ 'Group 2.png' | asset_url }}" alt="Scheduling Icon" width="24" height="24" />
-          <a href="#" tabindex="0" data-preview="scheduling">Coordinated scheduling across 10+ time zones</a>
+          <a href="#" tabindex="0" data-preview="scheduling-preview.jpg">Coordinated scheduling across 10+ time zones</a>
         </li>
         <li class="custom-craft-feature" id="feature-tracking">
           <img class="custom-craft-feature-icon" src="{{ 'Group 3.png' | asset_url }}" alt="Tracking Icon" width="24" height="24" />
-          <a href="#" tabindex="0" data-preview="tracking">Bulk or individual shipping with tracking</a>
+          <a href="#" tabindex="0" data-preview="tracking-preview.jpg">Bulk or individual shipping with tracking</a>
         </li>
         <li class="custom-craft-feature" id="feature-english">
           <img class="custom-craft-feature-icon" src="{{ 'Group 4.png' | asset_url }}" alt="English Icon" width="24" height="24" />
-          <a href="#" tabindex="0" data-preview="english">Hosted in clear English</a>
+          <a href="#" tabindex="0" data-preview="english-preview.jpg">Hosted in clear English</a>
         </li>
       </ul>
       <div class="custom-craft-buttons">
@@ -464,38 +464,62 @@
   </div>
   <script>
     (function() {
-      var previewMap = {
-        'shipping': 'https://placehold.co/180x100?text=Shipping',
-        'scheduling': 'https://placehold.co/180x100?text=Scheduling',
-        'tracking': 'https://placehold.co/180x100?text=Tracking',
-        'english': 'https://placehold.co/180x100?text=English'
-      };
-      var preview = document.getElementById('custom-craft-feature-preview');
-      var previewImg = document.getElementById('custom-craft-feature-preview-img');
+      // Only run on desktop
+      function isMobile() {
+        return window.innerWidth < 700;
+      }
+      var preview;
+      var previewImg;
+      function createPreview() {
+        preview = document.createElement('div');
+        preview.className = 'custom-craft-feature-preview';
+        preview.style.position = 'absolute';
+        preview.style.zIndex = '9999';
+        preview.style.width = '180px';
+        preview.style.height = '100px';
+        preview.style.pointerEvents = 'none';
+        preview.style.opacity = '0';
+        preview.style.transition = 'opacity 0.18s cubic-bezier(0.4,0,0.2,1)';
+        preview.style.borderRadius = '12px';
+        preview.style.boxShadow = '0 4px 16px rgba(0,0,0,0.13)';
+        preview.style.background = '#fff';
+        preview.style.border = '1px solid #e0e0e0';
+        preview.style.overflow = 'hidden';
+        previewImg = document.createElement('img');
+        previewImg.style.width = '100%';
+        previewImg.style.height = '100%';
+        previewImg.style.objectFit = 'cover';
+        previewImg.alt = 'Preview';
+        preview.appendChild(previewImg);
+        document.body.appendChild(preview);
+      }
+      createPreview();
       var links = document.querySelectorAll('.custom-craft-feature a[data-preview]');
       var hideTimeout;
       links.forEach(function(link) {
         link.addEventListener('mouseenter', function(e) {
-          var key = link.getAttribute('data-preview');
-          previewImg.src = previewMap[key] || '';
-          preview.classList.add('visible');
+          if (isMobile()) return;
+          var src = link.getAttribute('data-preview');
+          previewImg.src = src ? (window.Shopify && Shopify.asset_url ? Shopify.asset_url.replace(/\/assets.*/, '/assets/' + src) : src) : '';
+          preview.style.opacity = '1';
         });
         link.addEventListener('mousemove', function(e) {
-          // Position just above and slightly to the left of the cursor
-          var x = e.clientX - 10;
-          var y = e.clientY - 30;
+          if (isMobile()) return;
+          // Position above and to the left, never overlapping cursor
+          var x = e.clientX - 190;
+          var y = e.clientY - 110;
           preview.style.left = x + 'px';
           preview.style.top = y + 'px';
         });
         link.addEventListener('mouseleave', function() {
-          preview.classList.remove('visible');
+          preview.style.opacity = '0';
           hideTimeout = setTimeout(function() {
             previewImg.src = '';
           }, 180);
         });
       });
-      window.addEventListener('scroll', function() { preview.classList.remove('visible'); });
-      window.addEventListener('resize', function() { preview.classList.remove('visible'); });
+      window.addEventListener('scroll', function() { preview.style.opacity = '0'; });
+      window.addEventListener('resize', function() { preview.style.opacity = '0'; });
     })();
   </script>
 {% else %}
