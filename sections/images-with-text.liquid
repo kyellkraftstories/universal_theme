@@ -296,15 +296,17 @@
       color: #1a7f4f;
     }
     .custom-craft-moments-section .custom-craft-feature-icon {
-      font-size: 1.5rem;
-      width: 2.2rem;
-      height: 2.2rem;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #eafaf2;
-      border-radius: 50%;
-      color: #1a7f4f;
+      border-radius: 8px;
+      object-fit: contain;
+      margin-right: 4px;
       transition: background 0.2s;
     }
     .custom-craft-moments-section .custom-craft-feature:hover .custom-craft-feature-icon {
@@ -351,6 +353,9 @@
       outline: none;
       min-width: 180px;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .custom-craft-moments-section .custom-craft-btn--solid {
       background: #1a7f4f;
@@ -370,6 +375,13 @@
       background: #eafaf2;
       color: #166c41;
       border-color: #166c41;
+    }
+    .custom-craft-moments-section .custom-craft-btn--outline .custom-craft-btn-icon {
+      width: 22px;
+      height: 22px;
+      margin-right: 10px;
+      display: inline-block;
+      vertical-align: middle;
     }
     @media (max-width: 900px) {
       .custom-craft-moments-section {
@@ -399,34 +411,38 @@
       <h1 class="custom-craft-heading">Craft unforgettable moments, anywhere in the world.</h1>
       <div class="custom-craft-paragraph">Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</div>
       <ul class="custom-craft-features">
-        <li class="custom-craft-feature">
-          <span class="custom-craft-feature-icon">🌍</span>
+        <!-- Feature 1: Shipping Countries -->
+        <li class="custom-craft-feature" id="feature-shipping">
+          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-shipping.png' | asset_url }}" alt="Shipping Icon" />
           <a href="#" tabindex="0">Kits shipped to 50+ countries with customs-ready packaging
-            <span class="custom-craft-feature-tooltip"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for shipping</span>
+            <span class="custom-craft-feature-tooltip" id="tooltip-shipping"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for shipping</span>
           </a>
         </li>
-        <li class="custom-craft-feature">
-          <span class="custom-craft-feature-icon">🕒</span>
+        <!-- Feature 2: Scheduling -->
+        <li class="custom-craft-feature" id="feature-scheduling">
+          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-scheduling.png' | asset_url }}" alt="Scheduling Icon" />
           <a href="#" tabindex="0">Coordinated scheduling across 10+ time zones
-            <span class="custom-craft-feature-tooltip"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for scheduling</span>
+            <span class="custom-craft-feature-tooltip" id="tooltip-scheduling"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for scheduling</span>
           </a>
         </li>
-        <li class="custom-craft-feature">
-          <span class="custom-craft-feature-icon">📦</span>
+        <!-- Feature 3: Tracking -->
+        <li class="custom-craft-feature" id="feature-tracking">
+          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-tracking.png' | asset_url }}" alt="Tracking Icon" />
           <a href="#" tabindex="0">Bulk or individual shipping with tracking
-            <span class="custom-craft-feature-tooltip"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for tracking</span>
+            <span class="custom-craft-feature-tooltip" id="tooltip-tracking"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for tracking</span>
           </a>
         </li>
-        <li class="custom-craft-feature">
-          <span class="custom-craft-feature-icon">💬</span>
+        <!-- Feature 4: English Hosting -->
+        <li class="custom-craft-feature" id="feature-english">
+          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-english.png' | asset_url }}" alt="English Icon" />
           <a href="#" tabindex="0">Hosted in clear English
-            <span class="custom-craft-feature-tooltip"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for English hosting</span>
+            <span class="custom-craft-feature-tooltip" id="tooltip-english"><img src="https://placehold.co/180x100" alt="Preview" />Preview image for English hosting</span>
           </a>
         </li>
       </ul>
       <div class="custom-craft-buttons">
         <a href="#estimate" class="custom-craft-btn custom-craft-btn--solid">Get Free Estimate</a>
-        <a href="tel:6502003809" class="custom-craft-btn custom-craft-btn--outline">Call us (650) 200–3809</a>
+        <a href="tel:6502003809" class="custom-craft-btn custom-craft-btn--outline"><span class="custom-craft-btn-icon">📞</span>Call us (650) 200–3809</a>
       </div>
     </div>
   </div>
