@@ -31,8 +31,15 @@
     "images_with_text_rFBqtK": {
       "type": "images-with-text",
       "blocks": {
+        "image_Mdzxz4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/text-image.png"
+          }
+        },
         "image_pTcF6R": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/team-events.png"
           }
@@ -60,6 +67,7 @@
         }
       },
       "block_order": [
+        "image_Mdzxz4",
         "image_pTcF6R",
         "image_Qw7Gkd",
         "image_F64ttP",
