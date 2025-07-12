@@ -455,22 +455,22 @@
       <ul class="custom-craft-features">
         <!-- Feature 1: Shipping Countries -->
         <li class="custom-craft-feature" id="feature-shipping">
-          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-shipping.png' | asset_url }}" alt="Shipping Icon" />
+          <img class="custom-craft-feature-icon" src="{{ 'Group 1.png' | asset_url }}" alt="Shipping Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="shipping">Kits shipped to 50+ countries with customs-ready packaging</a>
         </li>
         <!-- Feature 2: Scheduling -->
         <li class="custom-craft-feature" id="feature-scheduling">
-          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-scheduling.png' | asset_url }}" alt="Scheduling Icon" />
+          <img class="custom-craft-feature-icon" src="{{ 'Group 2.png' | asset_url }}" alt="Scheduling Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="scheduling">Coordinated scheduling across 10+ time zones</a>
         </li>
         <!-- Feature 3: Tracking -->
         <li class="custom-craft-feature" id="feature-tracking">
-          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-tracking.png' | asset_url }}" alt="Tracking Icon" />
+          <img class="custom-craft-feature-icon" src="{{ 'Group 3.png' | asset_url }}" alt="Tracking Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="tracking">Bulk or individual shipping with tracking</a>
         </li>
         <!-- Feature 4: English Hosting -->
         <li class="custom-craft-feature" id="feature-english">
-          <img class="custom-craft-feature-icon" src="{{ 'feature-icon-english.png' | asset_url }}" alt="English Icon" />
+          <img class="custom-craft-feature-icon" src="{{ 'Group 4.png' | asset_url }}" alt="English Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="english">Hosted in clear English</a>
         </li>
       </ul>
@@ -503,9 +503,9 @@
           preview.classList.add('visible');
         });
         link.addEventListener('mousemove', function(e) {
-          // Position above and to the left of the cursor
-          var x = e.clientX - 200;
-          var y = e.clientY - 120;
+          // Position just above and slightly to the left of the cursor
+          var x = e.clientX - 10;
+          var y = e.clientY - 30;
           preview.style.left = x + 'px';
           preview.style.top = y + 'px';
         });
