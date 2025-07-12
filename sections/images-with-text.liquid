@@ -419,6 +419,20 @@
         padding: 14px 18px;
       }
     }
+    .feature-icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+      margin-right: 10px;
+      display: inline-block;
+    }
+    .button-icon {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      margin-right: 8px;
+      display: inline-block;
+    }
   </style>
   <div class="custom-craft-moments-section">
     <div class="custom-craft-image">
@@ -434,26 +448,26 @@
       <div class="custom-craft-paragraph">Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</div>
       <ul class="custom-craft-features">
         <li class="custom-craft-feature" id="feature-shipping">
-          <img class="custom-craft-feature-icon" src="{{ 'Group 1.png' | asset_url }}" alt="Shipping Icon" width="24" height="24" />
+          <img class="feature-icon" src="{{ 'group-1.png' | asset_url }}" alt="Shipping Icon" />
           <a href="#" tabindex="0" data-preview="shipping-preview.jpg">Kits shipped to 50+ countries with customs-ready packaging</a>
         </li>
         <li class="custom-craft-feature" id="feature-scheduling">
-          <img class="custom-craft-feature-icon" src="{{ 'Group 2.png' | asset_url }}" alt="Scheduling Icon" width="24" height="24" />
+          <img class="feature-icon" src="{{ 'group-2.png' | asset_url }}" alt="Scheduling Icon" />
           <a href="#" tabindex="0" data-preview="scheduling-preview.jpg">Coordinated scheduling across 10+ time zones</a>
         </li>
         <li class="custom-craft-feature" id="feature-tracking">
-          <img class="custom-craft-feature-icon" src="{{ 'Group 3.png' | asset_url }}" alt="Tracking Icon" width="24" height="24" />
+          <img class="feature-icon" src="{{ 'group-3.png' | asset_url }}" alt="Tracking Icon" />
           <a href="#" tabindex="0" data-preview="tracking-preview.jpg">Bulk or individual shipping with tracking</a>
         </li>
         <li class="custom-craft-feature" id="feature-english">
-          <img class="custom-craft-feature-icon" src="{{ 'Group 4.png' | asset_url }}" alt="English Icon" width="24" height="24" />
+          <img class="feature-icon" src="{{ 'group-4.png' | asset_url }}" alt="English Icon" />
           <a href="#" tabindex="0" data-preview="english-preview.jpg">Hosted in clear English</a>
         </li>
       </ul>
       <div class="custom-craft-buttons">
         <a href="#estimate" class="custom-craft-btn custom-craft-btn--solid">Get Free Estimate</a>
         <a href="tel:6502003809" class="custom-craft-btn custom-craft-btn--outline">
-          <img class="custom-craft-btn-icon" src="{{ 'phone.svg' | asset_url }}" alt="Phone" />
+          <img src="{{ 'group-5.png' | asset_url }}" class="button-icon" alt="Phone Icon" />
           Call us (650) 200–3809
         </a>
       </div>
