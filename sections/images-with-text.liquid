@@ -232,8 +232,9 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 48px;
-      padding: 48px 0;
+      gap: 56px;
+      padding: 56px 0 48px 0;
+      font-family: Inter, Helvetica, Arial, sans-serif;
     }
     .custom-craft-moments-section .custom-craft-image {
       flex: 1;
@@ -264,36 +265,36 @@
       max-width: 540px;
     }
     .custom-craft-moments-section .custom-craft-heading {
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       font-weight: 800;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
       line-height: 1.1;
       color: #222;
+      letter-spacing: -0.01em;
     }
     .custom-craft-moments-section .custom-craft-paragraph {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       color: #444;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
       line-height: 1.5;
+      font-weight: 400;
     }
     .custom-craft-moments-section .custom-craft-features {
       list-style: none;
       padding: 0;
-      margin: 0 0 36px 0;
+      margin: 0 0 40px 0;
       width: 100%;
     }
     .custom-craft-moments-section .custom-craft-feature {
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 1.1rem;
+      font-size: 1.13rem;
       margin-bottom: 18px;
       position: relative;
       cursor: pointer;
       transition: color 0.2s;
-    }
-    .custom-craft-moments-section .custom-craft-feature:hover {
-      color: #1a7f4f;
+      line-height: 1.4;
     }
     .custom-craft-moments-section .custom-craft-feature-icon {
       width: 24px;
@@ -303,78 +304,66 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #eafaf2;
-      border-radius: 8px;
       object-fit: contain;
       margin-right: 4px;
       transition: background 0.2s;
     }
-    .custom-craft-moments-section .custom-craft-feature:hover .custom-craft-feature-icon {
-      background: #d1f5e2;
+    .custom-craft-moments-section .custom-craft-feature a {
+      text-decoration: none !important;
+      border-bottom: 1.5px solid #222;
+      font-weight: 400;
+      color: #222;
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+      font-size: 1.13rem;
+      line-height: 1.4;
     }
-    .custom-craft-moments-section .custom-craft-feature-tooltip {
-      display: none;
-      position: absolute;
-      left: 110%;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      padding: 12px;
-      z-index: 10;
-      min-width: 180px;
-      max-width: 240px;
-    }
-    .custom-craft-moments-section .custom-craft-feature:hover .custom-craft-feature-tooltip {
-      display: block;
-    }
-    .custom-craft-moments-section .custom-craft-feature-tooltip img {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 6px;
+    .custom-craft-moments-section .custom-craft-feature a:hover {
+      border-bottom-color: #2E7D66;
+      color: #2E7D66;
     }
     .custom-craft-moments-section .custom-craft-buttons {
       display: flex;
       flex-direction: row;
-      gap: 20px;
+      gap: 22px;
       margin-top: 18px;
       width: 100%;
     }
     .custom-craft-moments-section .custom-craft-btn {
-      padding: 16px 32px;
-      font-size: 1.1rem;
+      padding: 18px 38px;
+      font-size: 1.13rem;
       font-weight: 700;
       border-radius: 32px;
       border: none;
       cursor: pointer;
       transition: background 0.2s, color 0.2s, border 0.2s;
       outline: none;
-      min-width: 180px;
+      min-width: 200px;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: inherit;
     }
     .custom-craft-moments-section .custom-craft-btn--solid {
-      background: #1a7f4f;
+      background: #2E7D66;
       color: #fff;
-      border: 2px solid #1a7f4f;
+      border: 2px solid #2E7D66;
     }
     .custom-craft-moments-section .custom-craft-btn--solid:hover {
-      background: #166c41;
-      border-color: #166c41;
+      background: #256a54;
+      border-color: #256a54;
     }
     .custom-craft-moments-section .custom-craft-btn--outline {
       background: #fff;
-      color: #1a7f4f;
-      border: 2px solid #1a7f4f;
+      color: #2E7D66;
+      border: 2px solid #2E7D66;
     }
     .custom-craft-moments-section .custom-craft-btn--outline:hover {
       background: #eafaf2;
-      color: #166c41;
-      border-color: #166c41;
+      color: #256a54;
+      border-color: #256a54;
     }
     .custom-craft-moments-section .custom-craft-btn--outline .custom-craft-btn-icon {
       width: 22px;
@@ -382,6 +371,7 @@
       margin-right: 10px;
       display: inline-block;
       vertical-align: middle;
+      filter: invert(38%) sepia(24%) saturate(1017%) hue-rotate(110deg) brightness(92%) contrast(92%);
     }
     /* Preview image styles */
     .custom-craft-feature-preview {
@@ -420,24 +410,14 @@
         max-width: 100%;
         min-width: 0;
       }
-    }
-    .custom-craft-moments-section .custom-craft-btn,
-    .custom-craft-moments-section .custom-craft-btn *,
-    .custom-craft-moments-section .custom-craft-btn a {
-      text-decoration: none !important;
-    }
-    .custom-craft-moments-section .custom-craft-feature a {
-      text-decoration: none !important;
-      border-bottom: 1.5px solid #222;
-      font-weight: 400;
-      color: #222;
-      padding-bottom: 2px;
-      transition: border-color 0.2s;
-      display: inline-block;
-    }
-    .custom-craft-moments-section .custom-craft-feature a:hover {
-      border-bottom-color: #1a7f4f;
-      color: #1a7f4f;
+      .custom-craft-moments-section .custom-craft-heading {
+        font-size: 2rem;
+      }
+      .custom-craft-moments-section .custom-craft-btn {
+        min-width: 140px;
+        font-size: 1rem;
+        padding: 14px 18px;
+      }
     }
   </style>
   <div class="custom-craft-moments-section">
@@ -453,22 +433,18 @@
       <h1 class="custom-craft-heading">Craft unforgettable moments, anywhere in the world.</h1>
       <div class="custom-craft-paragraph">Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</div>
       <ul class="custom-craft-features">
-        <!-- Feature 1: Shipping Countries -->
         <li class="custom-craft-feature" id="feature-shipping">
           <img class="custom-craft-feature-icon" src="{{ 'Group 1.png' | asset_url }}" alt="Shipping Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="shipping">Kits shipped to 50+ countries with customs-ready packaging</a>
         </li>
-        <!-- Feature 2: Scheduling -->
         <li class="custom-craft-feature" id="feature-scheduling">
           <img class="custom-craft-feature-icon" src="{{ 'Group 2.png' | asset_url }}" alt="Scheduling Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="scheduling">Coordinated scheduling across 10+ time zones</a>
         </li>
-        <!-- Feature 3: Tracking -->
         <li class="custom-craft-feature" id="feature-tracking">
           <img class="custom-craft-feature-icon" src="{{ 'Group 3.png' | asset_url }}" alt="Tracking Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="tracking">Bulk or individual shipping with tracking</a>
         </li>
-        <!-- Feature 4: English Hosting -->
         <li class="custom-craft-feature" id="feature-english">
           <img class="custom-craft-feature-icon" src="{{ 'Group 4.png' | asset_url }}" alt="English Icon" width="24" height="24" />
           <a href="#" tabindex="0" data-preview="english">Hosted in clear English</a>
@@ -476,9 +452,11 @@
       </ul>
       <div class="custom-craft-buttons">
         <a href="#estimate" class="custom-craft-btn custom-craft-btn--solid">Get Free Estimate</a>
-        <a href="tel:6502003809" class="custom-craft-btn custom-craft-btn--outline"><span class="custom-craft-btn-icon">📞</span>Call us (650) 200–3809</a>
+        <a href="tel:6502003809" class="custom-craft-btn custom-craft-btn--outline">
+          <img class="custom-craft-btn-icon" src="{{ 'phone.svg' | asset_url }}" alt="Phone" />
+          Call us (650) 200–3809
+        </a>
       </div>
-      <!-- Preview image container -->
       <div id="custom-craft-feature-preview" class="custom-craft-feature-preview">
         <img id="custom-craft-feature-preview-img" src="" alt="Preview" style="width:100%;height:100%;object-fit:cover;" />
       </div>
@@ -516,7 +494,6 @@
           }, 180);
         });
       });
-      // Hide preview if scrolling or resizing
       window.addEventListener('scroll', function() { preview.classList.remove('visible'); });
       window.addEventListener('resize', function() { preview.classList.remove('visible'); });
     })();
