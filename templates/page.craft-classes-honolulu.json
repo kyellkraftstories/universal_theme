@@ -68,7 +68,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "small",
-        "content_layout": "right",
+        "content_layout": "left",
         "image_layout": "grid",
         "img_ratio": "fit",
         "rotate_images": false,
