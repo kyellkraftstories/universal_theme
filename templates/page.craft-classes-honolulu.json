@@ -85,7 +85,7 @@
         "first_button_style": "outline",
         "call_button_text": "Call us",
         "call_button_phone": "(650) 200-3809",
-        "call_button_style": "solid",
+        "call_button_style": "link",
         "add_side_paddings": true,
         "section_spacing_top": 30,
         "section_spacing_bottom": 30
