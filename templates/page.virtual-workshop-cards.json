@@ -73,6 +73,7 @@
         "image_F64ttP",
         "image_gTt7zH"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "default",
         "container_size": "small",
