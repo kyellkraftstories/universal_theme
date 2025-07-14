@@ -1,0 +1,666 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign container_size = options.container_size
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  
+  assign section_heading = options.section_heading
+  assign section_subheading = options.section_subheading
+  assign section_description = options.section_description
+  assign content_alignment = options.content_alignment
+  assign heading_size = options.heading_size
+  assign body_size = options.body_size
+  
+  assign layout_style = options.layout_style
+  assign image_position = options.image_position
+  assign desktop_columns = options.desktop_columns
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{ section.id }} {
+      --gsc-section-spacing-top: {{ section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+      --gsc-columns: 1;
+    }
+    
+    {% if layout_style == 'grid' %}
+      @media {% render 'media-queries', screen: 'md' %} {
+        .section-{{ section.id }} {
+          --gsc-columns: {{ desktop_columns }};
+        }
+      }
+    {% endif %}
+    
+    .dynamic-craft-section__block {
+      margin-bottom: 3rem;
+    }
+    
+    {% if layout_style == 'side-by-side' %}
+      @media {% render 'media-queries', screen: 'md' %} {
+        .dynamic-craft-section__block {
+          display: flex;
+          align-items: center;
+          gap: 3rem;
+          margin-bottom: 4rem;
+        }
+        
+        {% if image_position == 'right' %}
+          .dynamic-craft-section__block {
+            flex-direction: row-reverse;
+          }
+        {% endif %}
+        
+        .dynamic-craft-section__image-wrapper,
+        .dynamic-craft-section__content-wrapper {
+          flex: 1;
+        }
+      }
+    {% endif %}
+    
+    .dynamic-craft-section__bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+    
+    .dynamic-craft-section__bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .dynamic-craft-section__bullet-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    
+    .dynamic-craft-section__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    @media screen and (max-width: 768px) {
+      .dynamic-craft-section__buttons {
+        flex-direction: column;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='dynamic-craft-section section-spacing color-{{ color_scheme }} section-{{ section.id }}'>
+  <div class='dynamic-craft-section__container container container--{{ container_size }} {% if add_side_paddings %}container--with-aside-paddings{% endif %}'>
+    
+    {%- if section_heading != blank or section_subheading != blank or section_description != blank -%}
+      <div class='dynamic-craft-section__header container__header text-{{ content_alignment }}'>
+        {%- if section_subheading != blank -%}
+          <div class='caption body-color'>{{ section_subheading }}</div>
+        {%- endif -%}
+        {%- if section_heading != blank -%}
+          <{{ heading_size }} class='{{ heading_size }}'>{{ section_heading }}</{{ heading_size }}>
+        {%- endif -%}
+        {%- if section_description != blank -%}
+          <div class='rte {{ body_size }} {% if section_heading != blank %}body-color{% endif %} body-font-weight-from-global-settings'>
+            {{ section_description }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    {%- if section.blocks.size > 0 -%}
+      <div class='dynamic-craft-section__blocks'>
+        {% if layout_style == 'grid' %}
+          <div class='card-grid'>
+            {%- for block in section.blocks -%}
+              {%- render 'dynamic-craft-block', block: block, layout: 'grid' -%}
+            {%- endfor -%}
+          </div>
+        {% else %}
+          {%- for block in section.blocks -%}
+            {%- render 'dynamic-craft-block', block: block, layout: 'side-by-side' -%}
+          {%- endfor -%}
+        {% endif %}
+      </div>
+    {%- endif -%}
+    
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Dynamic Craft Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "full-width",
+          "label": "Full width"
+        }
+      ],
+      "default": "medium",
+      "label": "Container size"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": false,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "section_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "default": "Craft Unforgettable Moments",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "section_description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Content alignment"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ],
+      "default": "h2",
+      "label": "Heading size"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "options": [
+        {
+          "value": "body-sm",
+          "label": "Small"
+        },
+        {
+          "value": "body",
+          "label": "Medium"
+        },
+        {
+          "value": "body-lg",
+          "label": "Large"
+        }
+      ],
+      "default": "body",
+      "label": "Body text size"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "options": [
+        {
+          "value": "side-by-side",
+          "label": "Side by Side"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "side-by-side",
+      "label": "Layout style"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Image position",
+      "info": "Only applies to side-by-side layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "label": "Desktop columns",
+      "info": "Only applies to grid layout"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "px",
+      "label": "Section spacing top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "px",
+      "label": "Section spacing bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "craft_block",
+      "name": "Craft Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Craft Block Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "default": "<p>Add your description text here. Explain the benefits and features of your craft offering.</p>",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Bullet Points"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_bullet_list",
+          "default": false,
+          "label": "Show bullet point list"
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Bullet point 1"
+        },
+        {
+          "type": "select",
+          "id": "bullet_1_icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "No icon"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shipping-free",
+              "label": "Free shipping"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            }
+          ],
+          "default": "check",
+          "label": "Bullet 1 icon"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Bullet point 2"
+        },
+        {
+          "type": "select",
+          "id": "bullet_2_icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "No icon"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shipping-free",
+              "label": "Free shipping"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            }
+          ],
+          "default": "check",
+          "label": "Bullet 2 icon"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Bullet point 3"
+        },
+        {
+          "type": "select",
+          "id": "bullet_3_icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "No icon"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shipping-free",
+              "label": "Free shipping"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            }
+          ],
+          "default": "check",
+          "label": "Bullet 3 icon"
+        },
+        {
+          "type": "text",
+          "id": "bullet_4",
+          "label": "Bullet point 4"
+        },
+        {
+          "type": "select",
+          "id": "bullet_4_icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "No icon"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shipping-free",
+              "label": "Free shipping"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            }
+          ],
+          "default": "check",
+          "label": "Bullet 4 icon"
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "primary_button_text",
+          "label": "Primary button text"
+        },
+        {
+          "type": "url",
+          "id": "primary_button_url",
+          "label": "Primary button URL"
+        },
+        {
+          "type": "select",
+          "id": "primary_button_style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            }
+          ],
+          "default": "primary",
+          "label": "Primary button style"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button_text",
+          "label": "Secondary button text"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_url",
+          "label": "Secondary button URL"
+        },
+        {
+          "type": "select",
+          "id": "secondary_button_style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            }
+          ],
+          "default": "outline",
+          "label": "Secondary button style"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Craft Section",
+      "blocks": [
+        {
+          "type": "craft_block"
+        },
+        {
+          "type": "craft_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} 
