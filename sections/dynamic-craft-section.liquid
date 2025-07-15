@@ -4,6 +4,10 @@
   assign section_spacing_top = section.settings.section_spacing_top
   assign section_spacing_bottom = section.settings.section_spacing_bottom
   assign image_position = section.settings.image_position
+  assign content_alignment = section.settings.content_alignment | default: 'left'
+  assign enable_animations = section.settings.enable_animations | default: true
+  assign border_radius = section.settings.border_radius | default: 'medium'
+  assign shadow_style = section.settings.shadow_style | default: 'none'
 -%}
 
 {% capture css %}
@@ -21,6 +25,11 @@
       {% if image_position == 'right' %}
         flex-direction: row-reverse;
       {% endif %}
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;
+        {% when 'right' %}text-align: right;
+        {% else %}text-align: left;
+      {% endcase %}
     }
     
     .dynamic-craft-section__image-wrapper {
@@ -31,8 +40,24 @@
     .dynamic-craft-section__image {
       width: 100%;
       height: auto;
-      border-radius: 2.4rem;
+      {% case border_radius %}
+        {% when 'none' %}border-radius: 0;
+        {% when 'small' %}border-radius: 0.8rem;
+        {% when 'large' %}border-radius: 3.2rem;
+        {% else %}border-radius: 2.4rem;
+      {% endcase %}
       object-fit: cover;
+      {% if enable_animations %}transition: transform 0.3s ease;{% endif %}
+      {% case shadow_style %}
+        {% when 'subtle' %}box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        {% when 'medium' %}box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        {% when 'strong' %}box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+        {% else %}box-shadow: none;
+      {% endcase %}
+    }
+    
+    .dynamic-craft-section__image:hover {
+      {% if enable_animations %}transform: scale(1.02);{% endif %}
     }
     
     .dynamic-craft-section__image-placeholder {
@@ -73,20 +98,52 @@
       font-style: var(--gsc-headings-font-style);
       text-transform: var(--gsc-headings-text-transform);
       letter-spacing: var(--gsc-headings-letter-spacing);
-      font-size: calc(var(--gsc-fz-4) * var(--gsc-headings-font-scale));
       line-height: 1.1;
       margin-bottom: 1.5rem;
       color: rgba(var(--gsc-text-color), 1);
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;
+        {% when 'right' %}text-align: right;
+        {% else %}text-align: left;
+      {% endcase %}
+    }
+    
+    .dynamic-craft-section__heading--small {
+      font-size: calc(var(--gsc-fz-3) * var(--gsc-headings-font-scale));
+    }
+    
+    .dynamic-craft-section__heading--medium {
+      font-size: calc(var(--gsc-fz-4) * var(--gsc-headings-font-scale));
+    }
+    
+    .dynamic-craft-section__heading--large {
+      font-size: calc(var(--gsc-fz-5) * var(--gsc-headings-font-scale));
     }
     
     .dynamic-craft-section__description {
       font-family: var(--gsc-body-font-family);
       font-weight: var(--gsc-body-font-weight);
       font-style: var(--gsc-body-font-style);
-      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
       line-height: 1.5;
       margin-bottom: 2rem;
       color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;
+        {% when 'right' %}text-align: right;
+        {% else %}text-align: left;
+      {% endcase %}
+    }
+    
+    .dynamic-craft-section__description--small {
+      font-size: calc(var(--gsc-fz-2) * var(--gsc-body-font-scale));
+    }
+    
+    .dynamic-craft-section__description--medium {
+      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
+    }
+    
+    .dynamic-craft-section__description--large {
+      font-size: calc(var(--gsc-fz-3) * var(--gsc-body-font-scale));
     }
     
     .dynamic-craft-section__bullet-list {
@@ -119,11 +176,21 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}align-items: center;
+        {% when 'right' %}align-items: flex-end;
+        {% else %}align-items: flex-start;
+      {% endcase %}
     }
     
     .dynamic-craft-section__buttons-row {
       display: flex;
       gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}justify-content: center;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: flex-start;
+      {% endcase %}
     }
     
     .dynamic-craft-section__buttons-row .btn {
@@ -134,6 +201,13 @@
       width: 1.8rem;
       height: 1.8rem;
       margin-right: 0.8rem;
+    }
+    
+    .btn__icon {
+      width: 1.6rem;
+      height: 1.6rem;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
     }
     
     /* Green button styling for Get Directions */
@@ -245,11 +319,11 @@
         <div class='dynamic-craft-section__content-wrapper'>
           
           {%- if block.settings.heading != blank -%}
-            <h2 class='dynamic-craft-section__heading'>{{ block.settings.heading }}</h2>
+            <h2 class='dynamic-craft-section__heading dynamic-craft-section__heading--{{ block.settings.heading_size | default: "medium" }}'>{{ block.settings.heading }}</h2>
           {%- endif -%}
           
           {%- if block.settings.description != blank -%}
-            <div class='dynamic-craft-section__description rte'>
+            <div class='dynamic-craft-section__description dynamic-craft-section__description--{{ block.settings.description_size | default: "medium" }} rte'>
               {{ block.settings.description }}
             </div>
           {%- endif -%}
@@ -291,6 +365,9 @@
                     href='{{ block.settings.primary_button_url | default: "#" }}'
                     class='btn btn--{{ block.settings.primary_button_style | default: "outline" }}'
                   >
+                    {%- if block.settings.primary_button_icon != blank -%}
+                      {% render 'icon-pack', icon: block.settings.primary_button_icon, class: 'btn__icon' %}
+                    {%- endif -%}
                     {{ block.settings.primary_button_text }}
                   </a>
                 {%- endif -%}
@@ -316,6 +393,9 @@
                 href='{{ block.settings.tertiary_button_url | default: "#" }}'
                 class='btn btn--solid dynamic-craft-section__green-btn'
               >
+                {%- if block.settings.tertiary_button_icon != blank -%}
+                  {% render 'icon-pack', icon: block.settings.tertiary_button_icon, class: 'btn__icon' %}
+                {%- endif -%}
                 {{ block.settings.tertiary_button_text }}
               </a>
             {%- endif -%}
@@ -439,6 +519,89 @@
       "default": 80,
       "unit": "px",
       "label": "Bottom spacing"
+    },
+    {
+      "type": "header",
+      "content": "Content Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left aligned"
+        },
+        {
+          "value": "center",
+          "label": "Center aligned"
+        },
+        {
+          "value": "right",
+          "label": "Right aligned"
+        }
+      ],
+      "default": "left",
+      "label": "Content alignment"
+    },
+    {
+      "type": "header",
+      "content": "Styling Options"
+    },
+    {
+      "type": "select",
+      "id": "border_radius",
+      "options": [
+        {
+          "value": "none",
+          "label": "No border radius"
+        },
+        {
+          "value": "small",
+          "label": "Small (8px)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (24px)"
+        },
+        {
+          "value": "large",
+          "label": "Large (32px)"
+        }
+      ],
+      "default": "medium",
+      "label": "Image border radius"
+    },
+    {
+      "type": "select",
+      "id": "shadow_style",
+      "options": [
+        {
+          "value": "none",
+          "label": "No shadow"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle shadow"
+        },
+        {
+          "value": "medium",
+          "label": "Medium shadow"
+        },
+        {
+          "value": "strong",
+          "label": "Strong shadow"
+        }
+      ],
+      "default": "none",
+      "label": "Image shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable animations",
+      "default": true,
+      "info": "Hover effects and transitions"
     }
   ],
   "blocks": [
@@ -898,6 +1061,50 @@
           "label": "First button style"
         },
         {
+          "type": "select",
+          "id": "primary_button_icon",
+          "options": [
+            {
+              "value": "",
+              "label": "No icon"
+            },
+            {
+              "value": "checkmark",
+              "label": "Checkmark"
+            },
+            {
+              "value": "world",
+              "label": "Globe/World"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            }
+          ],
+          "default": "",
+          "label": "First button icon (optional)"
+        },
+        {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
@@ -943,6 +1150,94 @@
           "type": "url",
           "id": "tertiary_button_url",
           "label": "Third button link"
+        },
+        {
+          "type": "select",
+          "id": "tertiary_button_icon",
+          "options": [
+            {
+              "value": "",
+              "label": "No icon"
+            },
+            {
+              "value": "checkmark",
+              "label": "Checkmark"
+            },
+            {
+              "value": "world",
+              "label": "Globe/World"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            }
+          ],
+          "default": "",
+          "label": "Third button icon (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Typography Settings"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium",
+          "label": "Heading size"
+        },
+        {
+          "type": "select",
+          "id": "description_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium",
+          "label": "Description size"
         }
       ]
     }
