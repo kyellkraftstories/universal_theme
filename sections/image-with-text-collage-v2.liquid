@@ -15,7 +15,8 @@
 <style>
     .craft-hero-section {
   width: 100%;
-      padding: var(--gsc-section-spacing) 0;
+       padding: var(--gsc-section-spacing) 0;
+       contain: layout style paint;
     }
     
     .craft-hero-container {
@@ -153,20 +154,45 @@
       font-size: var(--gsc-fz-3);
       font-weight: 600;
   text-decoration: none;
-      transition: all 0.2s ease;
+      {% if section.settings.enable_animations %}transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);{% else %}transition: none;{% endif %}
       border: 2px solid transparent;
       cursor: pointer;
       min-width: 140px;
       justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      {% if section.settings.enable_animations %}will-change: transform;{% endif %}
+    }
+    
+    .craft-hero-btn:focus {
+      outline: 2px solid rgba(var(--gsc-accent-color), 0.5);
+      outline-offset: 2px;
+    }
+    
+    .craft-hero-btn:active {
+      transform: translateY(1px);
     }
     
     .craft-hero-btn--outline {
       background: transparent;
       color: rgba(var(--gsc-accent-color), 1);
       border-color: rgba(var(--gsc-accent-color), 1);
+      box-shadow: 0 2px 4px rgba(var(--gsc-accent-color), 0.1);
     }
     
     .craft-hero-btn--outline:hover {
+      {% if section.settings.enable_animations %}
+      background: rgba(var(--gsc-accent-color), 0.05);
+      border-color: rgba(var(--gsc-accent-color), 0.8);
+      box-shadow: 0 4px 8px rgba(var(--gsc-accent-color), 0.15);
+      transform: translateY(-1px);
+      {% else %}
+      background: rgba(var(--gsc-accent-color), 0.1);
+      {% endif %}
+    }
+    
+    .craft-hero-btn--outline:focus {
       background: rgba(var(--gsc-accent-color), 0.1);
     }
     
@@ -174,11 +200,22 @@
       background: rgba(var(--gsc-accent-color), 1);
       color: rgba(var(--gsc-accent-contrast-color), 1);
       border-color: rgba(var(--gsc-accent-color), 1);
+      box-shadow: 0 2px 4px rgba(var(--gsc-accent-color), 0.2);
     }
     
     .craft-hero-btn--solid:hover {
+      {% if section.settings.enable_animations %}
+      background: rgba(var(--gsc-accent-color), 0.9);
+      border-color: rgba(var(--gsc-accent-color), 0.9);
+      box-shadow: 0 6px 12px rgba(var(--gsc-accent-color), 0.3);
+      transform: translateY(-2px);
+      {% else %}
       background: rgba(var(--gsc-accent-color), 0.8);
-      border-color: rgba(var(--gsc-accent-color), 0.8);
+      {% endif %}
+    }
+    
+    .craft-hero-btn--solid:focus {
+      background: rgba(var(--gsc-accent-color), 0.95);
     }
     
     .craft-hero-btn--wide {
@@ -190,6 +227,11 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+      {% if section.settings.enable_animations %}transition: transform 0.2s ease;{% endif %}
+    }
+    
+    .craft-hero-btn:hover .craft-hero-btn-icon {
+      {% if section.settings.enable_animations %}transform: scale(1.1);{% endif %}
     }
     
     @media {% render 'media-queries', screen: 'md' %} {
@@ -211,6 +253,18 @@
       
       .craft-hero-buttons {
         justify-content: center;
+        align-items: center;
+      }
+      
+      .craft-hero-buttons-row {
+        justify-content: center;
+        gap: 0.75rem;
+      }
+      
+      .craft-hero-btn {
+        min-width: 120px;
+        padding: 0.875rem 1.25rem;
+        font-size: var(--gsc-fz-2);
       }
       
       .craft-hero-heading {
@@ -223,22 +277,104 @@
     }
     
     @media {% render 'media-queries', screen: 'sm' %} {
+      .craft-hero-section {
+        padding: calc(var(--gsc-section-spacing) * 0.75) 0;
+      }
+      
+      .craft-hero-inner {
+        gap: 1.5rem;
+      }
+      
       .craft-hero-buttons {
         flex-direction: column;
         align-items: stretch;
+        gap: 0.75rem;
+      }
+      
+      .craft-hero-buttons-row {
+        flex-direction: column;
+        gap: 0.75rem;
       }
       
       .craft-hero-btn {
         justify-content: center;
         width: 100%;
-  }
-}
+        min-width: auto;
+        padding: 1rem 1.25rem;
+        font-size: var(--gsc-fz-2);
+      }
+      
+      .craft-hero-btn--wide {
+        max-width: none;
+      }
+      
+      .craft-hero-heading {
+        font-size: calc(var(--gsc-fz-3) * var(--gsc-headings-font-scale));
+        line-height: 1.2;
+      }
+      
+      .craft-hero-description {
+        font-size: var(--gsc-fz-2);
+        line-height: 1.5;
+      }
+      
+      .craft-hero-features {
+        gap: 0.75rem;
+      }
+      
+      .craft-hero-feature-item {
+        gap: 0.75rem;
+        font-size: var(--gsc-fz-2);
+      }
+    }
+    
+    @media {% render 'media-queries', screen: 'xs' %} {
+      .craft-hero-section {
+        padding: calc(var(--gsc-section-spacing) * 0.5) 0;
+      }
+      
+      .craft-hero-btn {
+        padding: 0.875rem 1rem;
+        font-size: var(--gsc-fz-1);
+      }
+      
+      .craft-hero-btn-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+    
+    {% if section.settings.enable_debug %}
+    .craft-hero-section[data-section-id="{{ section.id }}"] {
+      border: 2px dashed #ff6b6b;
+      position: relative;
+    }
+    
+    .craft-hero-section[data-section-id="{{ section.id }}"]::before {
+      content: "Craft Moments Hero Section (ID: {{ section.id }})";
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #ff6b6b;
+      color: white;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      z-index: 1000;
+    }
+    
+    .craft-hero-section[data-section-id="{{ section.id }}"] .craft-hero-btn {
+      border: 1px solid #4ecdc4;
+    }
+    {% endif %}
 </style>
 {% endcapture %}
 
 {% render 'inline-css-minifier', css: css %}
 
-<div class='craft-hero-section section-spacing color-{{ color_scheme }} section-{{ section.id }}'>
+<div class='craft-hero-section section-spacing color-{{ color_scheme }} section-{{ section.id }}' 
+     data-section-type="craft-moments-hero"
+     data-section-id="{{ section.id }}">
   {% render 'get-section-background-color', 
     section_id: section.id, 
     color_scheme: color_scheme 
@@ -255,7 +391,8 @@
             class: 'craft-hero-image',
             alt: section.settings.image_alt | default: section.settings.heading,
             with_placeholder: true,
-            loading: 'eager'
+            loading: 'eager',
+            preload: true
           %}
         {%- else -%}
           <div class='craft-hero-image-placeholder'>
@@ -311,28 +448,34 @@
           </ul>
         {%- endif -%}
         
-        <div class='craft-hero-buttons'>
+        <div class='craft-hero-buttons' role="group" aria-label="Call to action buttons">
           {%- if section.settings.first_button_text != blank or section.settings.second_button_text != blank -%}
             <div class='craft-hero-buttons-row'>
               {%- if section.settings.first_button_text != blank -%}
                 <a href='{{ section.settings.first_button_link | default: "#" }}' 
-                   class='craft-hero-btn craft-hero-btn--{{ section.settings.first_button_style | default: "outline" }}'>
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.first_button_style | default: "outline" }}'
+                   role="button"
+                   aria-label="{{ section.settings.first_button_text }}"
+                   {% if section.settings.first_button_icon != blank %}aria-describedby="first-btn-icon"{% endif %}>
                   {%- if section.settings.first_button_icon != blank -%}
-                    {% render 'icon-pack', icon: section.settings.first_button_icon, class: 'craft-hero-btn-icon' %}
+                    {% render 'icon-pack', icon: section.settings.first_button_icon, class: 'craft-hero-btn-icon', id: 'first-btn-icon' %}
                   {%- endif -%}
-                  {{ section.settings.first_button_text }}
+                  <span>{{ section.settings.first_button_text }}</span>
                 </a>
               {%- endif -%}
               
               {%- if section.settings.second_button_text != blank -%}
                 <a href='{% if section.settings.second_button_phone != blank %}tel:{{ section.settings.second_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ section.settings.second_button_link | default: "#" }}{% endif %}' 
-                   class='craft-hero-btn craft-hero-btn--{{ section.settings.second_button_style | default: "outline" }}'>
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.second_button_style | default: "outline" }}'
+                   role="button"
+                   aria-label="{{ section.settings.second_button_text }}"
+                   {% if section.settings.second_button_phone != blank or section.settings.second_button_icon != blank %}aria-describedby="second-btn-icon"{% endif %}>
                   {%- if section.settings.second_button_phone != blank -%}
-                    {% render 'icon-pack', icon: 'phone', class: 'craft-hero-btn-icon' %}
+                    {% render 'icon-pack', icon: 'phone', class: 'craft-hero-btn-icon', id: 'second-btn-icon' %}
                   {%- elsif section.settings.second_button_icon != blank -%}
-                    {% render 'icon-pack', icon: section.settings.second_button_icon, class: 'craft-hero-btn-icon' %}
+                    {% render 'icon-pack', icon: section.settings.second_button_icon, class: 'craft-hero-btn-icon', id: 'second-btn-icon' %}
                   {%- endif -%}
-                  {{ section.settings.second_button_text }}
+                  <span>{{ section.settings.second_button_text }}</span>
                 </a>
               {%- endif -%}
             </div>
@@ -340,11 +483,14 @@
           
           {%- if section.settings.third_button_text != blank -%}
             <a href='{{ section.settings.third_button_link | default: "#" }}' 
-               class='craft-hero-btn craft-hero-btn--{{ section.settings.third_button_style | default: "solid" }} craft-hero-btn--wide'>
+               class='craft-hero-btn craft-hero-btn--{{ section.settings.third_button_style | default: "solid" }} craft-hero-btn--wide'
+               role="button"
+               aria-label="{{ section.settings.third_button_text }}"
+               {% if section.settings.third_button_icon != blank %}aria-describedby="third-btn-icon"{% endif %}>
               {%- if section.settings.third_button_icon != blank -%}
-                {% render 'icon-pack', icon: section.settings.third_button_icon, class: 'craft-hero-btn-icon' %}
+                {% render 'icon-pack', icon: section.settings.third_button_icon, class: 'craft-hero-btn-icon', id: 'third-btn-icon' %}
               {%- endif -%}
-              {{ section.settings.third_button_text }}
+              <span>{{ section.settings.third_button_text }}</span>
             </a>
           {%- endif -%}
         </div>
@@ -1153,6 +1299,44 @@
       ],
       "default": "",
       "label": "Third button icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Performance & Testing"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable button animations",
+      "default": true,
+      "info": "Smooth hover and focus animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_debug",
+      "label": "Enable debug mode",
+      "default": false,
+      "info": "Show section boundaries and debug info"
+    },
+    {
+      "type": "select",
+      "id": "performance_mode",
+      "options": [
+        {
+          "value": "optimized",
+          "label": "Optimized (recommended)"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "high_quality",
+          "label": "High Quality"
+        }
+      ],
+      "default": "optimized",
+      "label": "Performance mode"
     }
   ],
   "presets": [
