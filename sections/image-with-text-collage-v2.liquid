@@ -15,7 +15,7 @@
 <style>
     .craft-hero-section {
   width: 100%;
-       padding: var(--gsc-section-spacing) 0;
+       padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px 0;
        contain: layout style paint;
     }
     
@@ -278,7 +278,7 @@
     
     @media {% render 'media-queries', screen: 'sm' %} {
       .craft-hero-section {
-        padding: calc(var(--gsc-section-spacing) * 0.75) 0;
+        padding: {{ section.settings.section_spacing_top | times: 0.75 | round }}px {% if section.settings.add_side_paddings %}1rem{% else %}0{% endif %} {{ section.settings.section_spacing_bottom | times: 0.75 | round }}px {% if section.settings.add_side_paddings %}1rem{% else %}0{% endif %};
       }
       
       .craft-hero-inner {
@@ -330,7 +330,7 @@
     
     @media {% render 'media-queries', screen: 'xs' %} {
       .craft-hero-section {
-        padding: calc(var(--gsc-section-spacing) * 0.5) 0;
+        padding: {{ section.settings.section_spacing_top | times: 0.5 | round }}px {% if section.settings.add_side_paddings %}0.75rem{% else %}0{% endif %} {{ section.settings.section_spacing_bottom | times: 0.5 | round }}px {% if section.settings.add_side_paddings %}0.75rem{% else %}0{% endif %};
       }
       
       .craft-hero-btn {
@@ -1302,6 +1302,37 @@
     },
     {
       "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top spacing",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": true,
+      "info": "Add horizontal padding on mobile devices"
+    },
+    {
+      "type": "header",
       "content": "Performance & Testing"
     },
     {
@@ -1363,7 +1394,13 @@
         "second_button_style": "outline",
         "third_button_text": "Get Directions",
         "third_button_link": "#",
-        "third_button_style": "solid"
+        "third_button_style": "solid",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80,
+        "add_side_paddings": true,
+        "enable_animations": true,
+        "enable_debug": false,
+        "performance_mode": "optimized"
       }
     }
   ]
