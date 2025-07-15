@@ -21,7 +21,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4rem;
+      gap: 5rem;
       max-width: 1200px;
       margin: 0 auto;
       {% if image_position == 'right' %}
@@ -31,14 +31,14 @@
     
     .dynamic-craft-section__image-wrapper {
       flex: 1;
-      max-width: 500px;
+      max-width: 520px;
       position: relative;
     }
     
     .dynamic-craft-section__image {
       width: 100%;
       height: auto;
-      border-radius: var(--gsc-button-radii, 20px);
+      border-radius: 24px;
       object-fit: cover;
     }
     
@@ -46,7 +46,7 @@
       width: 100%;
       height: 400px;
       background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      border-radius: var(--gsc-button-radii, 20px);
+      border-radius: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -65,51 +65,55 @@
       color: rgba(var(--gsc-text-color), 0.7);
       font-size: 1rem;
       text-align: center;
-      font-family: var(--gsc-body-font-family);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
     
     .dynamic-craft-section__content-wrapper {
       flex: 1;
-      max-width: 600px;
+      max-width: 560px;
+      padding-left: 2rem;
     }
     
     .dynamic-craft-section__heading {
-      font-family: var(--gsc-headings-font-family);
-      font-weight: var(--gsc-headings-font-weight);
-      font-style: var(--gsc-headings-font-style);
-      text-transform: var(--gsc-headings-text-transform);
-      letter-spacing: var(--gsc-headings-letter-spacing);
-      font-size: 2.5rem;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
-      color: rgba(var(--gsc-text-color), 1);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 2.125rem; /* 34px */
+      line-height: 1; /* 100% */
+      letter-spacing: 0;
+      margin-bottom: 1.5rem; /* 24px */
+      color: #000000;
     }
     
     .dynamic-craft-section__description {
-      font-family: var(--gsc-body-font-family);
-      font-weight: var(--gsc-body-font-weight);
-      font-style: var(--gsc-body-font-style);
-      font-size: 1.125rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-      color: rgba(var(--gsc-text-color), 0.8);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1rem; /* 16px */
+      line-height: 1.5; /* 150% */
+      letter-spacing: 0;
+      margin-bottom: 2rem; /* 32px */
+      color: #000000;
     }
     
     .dynamic-craft-section__bullet-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 2.5rem 0;
+      margin: 0 0 3rem 0; /* 48px bottom margin */
     }
     
     .dynamic-craft-section__bullet-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      font-family: var(--gsc-body-font-family);
-      font-size: 1rem;
-      line-height: 1.5;
-      color: rgba(var(--gsc-text-color), 0.9);
+      gap: 0.75rem; /* 12px */
+      margin-bottom: 1rem; /* 16px */
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1rem; /* 16px */
+      line-height: 1.5; /* 150% */
+      letter-spacing: 0;
+      color: #000000;
     }
     
     .dynamic-craft-section__bullet-icon {
@@ -117,19 +121,19 @@
       height: 20px;
       flex-shrink: 0;
       margin-top: 2px;
-      color: rgba(var(--gsc-text-color), 0.7);
+      color: #46897B;
     }
     
     .dynamic-craft-section__buttons {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1rem; /* 16px */
       width: 100%;
     }
     
     .dynamic-craft-section__buttons-row {
       display: flex;
-      gap: 1rem;
+      gap: 1rem; /* 16px */
       width: 100%;
     }
     
@@ -137,24 +141,23 @@
       flex: 1;
     }
     
-    {% comment %} Use theme's button system {% endcomment %}
+    {% comment %} Exact button styling matching Figma {% endcomment %}
     .dynamic-craft-section__button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 1.2rem 2rem;
-      min-height: 4.8rem;
-      font-family: var(--gsc-button-font-family);
-      font-style: var(--gsc-button-font-style);
-      font-weight: var(--gsc-button-font-weight);
-      font-size: var(--gsc-button-font-size);
-      line-height: var(--gsc-button-line-height);
-      letter-spacing: var(--gsc-button-letter-spacing);
-      text-transform: var(--gsc-button-text-transform);
-      border-radius: 25px;
+      gap: 0.5rem; /* 8px */
+      padding: 1rem 2rem; /* 16px 32px */
+      min-height: 3.5rem; /* 56px */
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      font-style: normal;
+      font-size: 1rem; /* 16px */
+      line-height: 1.5; /* 150% */
+      letter-spacing: 0;
+      border-radius: 28px; /* Perfect pill shape */
       text-decoration: none;
-      transition: all 0.25s ease-in-out;
+      transition: all 0.2s ease-in-out;
       border: 1px solid transparent;
       cursor: pointer;
       overflow: hidden;
@@ -171,7 +174,8 @@
     .dynamic-craft-section__button--primary:hover,
     .dynamic-craft-section__button--primary:focus {
       background: #46897B;
-      color: #fff;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
     
     .dynamic-craft-section__button--outline {
@@ -183,12 +187,13 @@
     .dynamic-craft-section__button--outline:hover,
     .dynamic-craft-section__button--outline:focus {
       background: #46897B;
-      color: #fff;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
     
     .dynamic-craft-section__button--secondary {
       background: #46897B;
-      color: #fff;
+      color: #ffffff;
       border-color: #46897B;
       width: 100%;
     }
@@ -197,6 +202,7 @@
     .dynamic-craft-section__button--secondary:focus {
       background: #3d7268;
       border-color: #3d7268;
+      transform: translateY(-1px);
     }
     
     .dynamic-craft-section__phone-icon {
@@ -204,16 +210,31 @@
       height: 18px;
     }
     
-    {% comment %} Responsive design matching theme patterns {% endcomment %}
-    @media screen and (max-width: 749px) {
+    {% comment %} Responsive design matching Figma specifications {% endcomment %}
+    @media screen and (max-width: 768px) {
       .dynamic-craft-section__block {
         flex-direction: column;
-        gap: 2rem;
-        text-align: center;
+        gap: 2.5rem; /* 40px */
+        text-align: left;
+      }
+      
+      .dynamic-craft-section__content-wrapper {
+        padding-left: 0;
+        max-width: 100%;
       }
       
       .dynamic-craft-section__heading {
-        font-size: 2rem;
+        font-size: 1.75rem; /* 28px on mobile */
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+      
+      .dynamic-craft-section__description {
+        margin-bottom: 1.5rem;
+      }
+      
+      .dynamic-craft-section__bullet-list {
+        margin-bottom: 2rem;
       }
       
       .dynamic-craft-section__buttons-row {
@@ -230,9 +251,23 @@
       }
     }
     
-    @media screen and (min-width: 750px) {
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+      .dynamic-craft-section__block {
+        gap: 3rem;
+      }
+      
       .dynamic-craft-section__heading {
-        font-size: 3rem;
+        font-size: 1.875rem; /* 30px on tablet */
+      }
+      
+      .dynamic-craft-section__content-wrapper {
+        padding-left: 1rem;
+      }
+    }
+    
+    @media screen and (min-width: 1025px) {
+      .dynamic-craft-section__heading {
+        font-size: 2.125rem; /* 34px on desktop */
       }
     }
   {% endstyle %}
@@ -257,8 +292,8 @@
               media: block.settings.image,
               desktop_media: block.settings.image,
               mobile_media: block.settings.image,
-              sizes: '(min-width: 750px) 600px, 100vw',
-              widths: '300, 400, 500, 600, 700, 800',
+              sizes: '(min-width: 750px) 520px, 100vw',
+              widths: '300, 400, 500, 600, 700, 800, 1000',
               class: 'dynamic-craft-section__image',
               alt: block.settings.image_alt | default: block.settings.heading,
               loading: 'lazy'
@@ -269,7 +304,7 @@
                 <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
               </svg>
               <div class='dynamic-craft-section__placeholder-text'>
-                Select an image<br>
+                Select craft workshop image<br>
                 <small style="opacity: 0.7;">Choose from Media Library</small>
               </div>
             </div>
@@ -483,12 +518,14 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image.label"
+          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image.label",
+          "info": "Recommended: Workshop or craft scene with people creating together"
         },
         {
           "type": "text",
           "id": "image_alt",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image_alt.label"
+          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image_alt.label",
+          "default": "People crafting together in workshop"
         },
         {
           "type": "text",
@@ -708,7 +745,8 @@
             "primary_button_text": "Get Free Estimate",
             "secondary_button_text": "Call us (650) 200-3809",
             "secondary_button_phone": "+1-650-200-3809",
-            "tertiary_button_text": "Get Directions"
+            "tertiary_button_text": "Get Directions",
+            "image_alt": "People crafting together in workshop"
           }
         }
       ]
