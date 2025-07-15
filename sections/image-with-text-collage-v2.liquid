@@ -12,9 +12,9 @@
 -%}
 
 {% capture css %}
-  <style>
+<style>
     .craft-hero-section {
-      width: 100%;
+  width: 100%;
       padding: var(--gsc-section-spacing) 0;
     }
     
@@ -25,26 +25,26 @@
     }
     
     .craft-hero-inner {
-      display: flex;
+  display: flex;
       gap: 3rem;
-      align-items: center;
+  align-items: center;
       {% if content_layout == 'image-right' %}flex-direction: row-reverse;{% endif %}
-    }
+}
     
     .craft-hero-image-wrapper {
-      flex: 1 1 50%;
+  flex: 1 1 50%;
       max-width: 50%;
-    }
+}
     
     .craft-hero-image {
-      width: 100%;
+  width: 100%;
       height: auto;
       border-radius: 1.5rem;
-      object-fit: cover;
-    }
+  object-fit: cover;
+}
     
     .craft-hero-content {
-      flex: 1 1 50%;
+  flex: 1 1 50%;
       max-width: 50%;
       {% case content_alignment %}
         {% when 'center' %}text-align: center;{% when 'right' %}text-align: right;{% else %}text-align: left;{% endcase %}
@@ -84,8 +84,8 @@
     }
     
     .craft-hero-features {
-      list-style: none;
-      padding: 0;
+  list-style: none;
+  padding: 0;
       margin: 0 0 2.5rem 0;
     }
     
@@ -100,9 +100,9 @@
       flex-shrink: 0;
       width: 24px;
       height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
       color: rgba(var(--gsc-accent-color), 1);
       margin-top: 0.125rem;
     }
@@ -122,9 +122,20 @@
     }
     
     .craft-hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
+  display: flex;
+      flex-direction: column;
       gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}align-items: center;
+        {% when 'right' %}align-items: flex-end;
+        {% else %}align-items: flex-start;
+      {% endcase %}
+    }
+    
+    .craft-hero-buttons-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
       {% case content_alignment %}
         {% when 'center' %}justify-content: center;
         {% when 'right' %}justify-content: flex-end;
@@ -133,39 +144,46 @@
     }
     
     .craft-hero-btn {
-      display: inline-flex;
-      align-items: center;
+  display: inline-flex;
+  align-items: center;
       gap: 0.5rem;
       padding: 1rem 1.5rem;
       border-radius: var(--gsc-btn-border-radius, 0.5rem);
       font-family: var(--gsc-body-font-family);
       font-size: var(--gsc-fz-3);
       font-weight: 600;
-      text-decoration: none;
+  text-decoration: none;
       transition: all 0.2s ease;
       border: 2px solid transparent;
       cursor: pointer;
+      min-width: 140px;
+      justify-content: center;
     }
     
-    .craft-hero-btn--primary {
-      background: rgba(var(--gsc-accent-color), 1);
-      color: rgba(var(--gsc-accent-contrast-color), 1);
-      border-color: rgba(var(--gsc-accent-color), 1);
-    }
-    
-    .craft-hero-btn--primary:hover {
-      background: rgba(var(--gsc-accent-color), 0.8);
-      border-color: rgba(var(--gsc-accent-color), 0.8);
-    }
-    
-    .craft-hero-btn--secondary {
+    .craft-hero-btn--outline {
       background: transparent;
       color: rgba(var(--gsc-accent-color), 1);
       border-color: rgba(var(--gsc-accent-color), 1);
     }
     
-    .craft-hero-btn--secondary:hover {
+    .craft-hero-btn--outline:hover {
       background: rgba(var(--gsc-accent-color), 0.1);
+    }
+    
+    .craft-hero-btn--solid {
+      background: rgba(var(--gsc-accent-color), 1);
+      color: rgba(var(--gsc-accent-contrast-color), 1);
+      border-color: rgba(var(--gsc-accent-color), 1);
+    }
+    
+    .craft-hero-btn--solid:hover {
+      background: rgba(var(--gsc-accent-color), 0.8);
+      border-color: rgba(var(--gsc-accent-color), 0.8);
+    }
+    
+    .craft-hero-btn--wide {
+      width: 100%;
+      max-width: 300px;
     }
     
     .craft-hero-btn-icon {
@@ -176,15 +194,15 @@
     
     @media {% render 'media-queries', screen: 'md' %} {
       .craft-hero-inner {
-        flex-direction: column;
+    flex-direction: column;
         gap: 2rem;
         text-align: center;
-      }
+  }
       
       .craft-hero-image-wrapper,
       .craft-hero-content {
-        flex: 1 1 100%;
-        max-width: 100%;
+    flex: 1 1 100%;
+    max-width: 100%;
       }
       
       .craft-hero-content {
@@ -213,9 +231,9 @@
       .craft-hero-btn {
         justify-content: center;
         width: 100%;
-      }
-    }
-  </style>
+  }
+}
+</style>
 {% endcapture %}
 
 {% render 'inline-css-minifier', css: css %}
@@ -294,25 +312,39 @@
         {%- endif -%}
         
         <div class='craft-hero-buttons'>
-          {%- if section.settings.primary_button_text != blank -%}
-            <a href='{{ section.settings.primary_button_url | default: "#" }}' 
-               class='craft-hero-btn craft-hero-btn--{{ section.settings.primary_button_style | default: "primary" }}'>
-              {%- if section.settings.primary_button_icon != blank -%}
-                {% render 'icon-pack', icon: section.settings.primary_button_icon, class: 'craft-hero-btn-icon' %}
+          {%- if section.settings.first_button_text != blank or section.settings.second_button_text != blank -%}
+            <div class='craft-hero-buttons-row'>
+              {%- if section.settings.first_button_text != blank -%}
+                <a href='{{ section.settings.first_button_link | default: "#" }}' 
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.first_button_style | default: "outline" }}'>
+                  {%- if section.settings.first_button_icon != blank -%}
+                    {% render 'icon-pack', icon: section.settings.first_button_icon, class: 'craft-hero-btn-icon' %}
+                  {%- endif -%}
+                  {{ section.settings.first_button_text }}
+                </a>
               {%- endif -%}
-              {{ section.settings.primary_button_text }}
-            </a>
+              
+              {%- if section.settings.second_button_text != blank -%}
+                <a href='{% if section.settings.second_button_phone != blank %}tel:{{ section.settings.second_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ section.settings.second_button_link | default: "#" }}{% endif %}' 
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.second_button_style | default: "outline" }}'>
+                  {%- if section.settings.second_button_phone != blank -%}
+                    {% render 'icon-pack', icon: 'phone', class: 'craft-hero-btn-icon' %}
+                  {%- elsif section.settings.second_button_icon != blank -%}
+                    {% render 'icon-pack', icon: section.settings.second_button_icon, class: 'craft-hero-btn-icon' %}
+                  {%- endif -%}
+                  {{ section.settings.second_button_text }}
+                </a>
+              {%- endif -%}
+            </div>
           {%- endif -%}
           
-          {%- if section.settings.secondary_button_text != blank -%}
-            <a href='{% if section.settings.secondary_button_phone != blank %}tel:{{ section.settings.secondary_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ section.settings.secondary_button_url | default: "#" }}{% endif %}' 
-               class='craft-hero-btn craft-hero-btn--{{ section.settings.secondary_button_style | default: "secondary" }}'>
-              {%- if section.settings.secondary_button_phone != blank -%}
-                {% render 'icon-pack', icon: 'phone', class: 'craft-hero-btn-icon' %}
-              {%- elsif section.settings.secondary_button_icon != blank -%}
-                {% render 'icon-pack', icon: section.settings.secondary_button_icon, class: 'craft-hero-btn-icon' %}
+          {%- if section.settings.third_button_text != blank -%}
+            <a href='{{ section.settings.third_button_link | default: "#" }}' 
+               class='craft-hero-btn craft-hero-btn--{{ section.settings.third_button_style | default: "solid" }} craft-hero-btn--wide'>
+              {%- if section.settings.third_button_icon != blank -%}
+                {% render 'icon-pack', icon: section.settings.third_button_icon, class: 'craft-hero-btn-icon' %}
               {%- endif -%}
-              {{ section.settings.secondary_button_text }}
+              {{ section.settings.third_button_text }}
             </a>
           {%- endif -%}
         </div>
@@ -904,34 +936,34 @@
     },
     {
       "type": "text",
-      "id": "primary_button_text",
-      "label": "Primary button text",
+      "id": "first_button_text",
+      "label": "First button text",
       "default": "Get Free Estimate"
     },
     {
       "type": "url",
-      "id": "primary_button_url",
-      "label": "Primary button link"
+      "id": "first_button_link",
+      "label": "First button link"
     },
     {
       "type": "select",
-      "id": "primary_button_style",
+      "id": "first_button_style",
       "options": [
         {
-          "value": "primary",
-          "label": "Solid (filled)"
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
         },
         {
-          "value": "secondary",
-          "label": "Outline"
+          "value": "solid",
+          "label": "Solid (colored background)"
         }
       ],
-      "default": "primary",
-      "label": "Primary button style"
+      "default": "outline",
+      "label": "First button style"
     },
     {
       "type": "select",
-      "id": "primary_button_icon",
+      "id": "first_button_icon",
       "options": [
         {
           "value": "",
@@ -971,45 +1003,45 @@
         }
       ],
       "default": "",
-      "label": "Primary button icon (optional)"
+      "label": "First button icon (optional)"
     },
     {
       "type": "text",
-      "id": "secondary_button_text",
-      "label": "Secondary button text",
+      "id": "second_button_text",
+      "label": "Second button text",
       "default": "Call us (650) 200-3809"
     },
     {
       "type": "url",
-      "id": "secondary_button_url",
-      "label": "Secondary button link"
+      "id": "second_button_link",
+      "label": "Second button link"
     },
     {
       "type": "text",
-      "id": "secondary_button_phone",
-      "label": "Phone number for secondary button",
+      "id": "second_button_phone",
+      "label": "Phone number for second button",
       "info": "If provided, overwrites button link with tel: functionality",
       "placeholder": "+1-650-200-3809"
     },
     {
       "type": "select",
-      "id": "secondary_button_style",
+      "id": "second_button_style",
       "options": [
         {
-          "value": "primary",
-          "label": "Solid (filled)"
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
         },
         {
-          "value": "secondary",
-          "label": "Outline"
+          "value": "solid",
+          "label": "Solid (colored background)"
         }
       ],
-      "default": "secondary",
-      "label": "Secondary button style"
+      "default": "outline",
+      "label": "Second button style"
     },
     {
       "type": "select",
-      "id": "secondary_button_icon",
+      "id": "second_button_icon",
       "options": [
         {
           "value": "",
@@ -1049,8 +1081,78 @@
         }
       ],
       "default": "",
-      "label": "Secondary button icon (optional)",
-      "info": "Ignored if phone number is provided (phone icon will be used)"
+      "label": "Second button icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "third_button_text",
+      "label": "Third button text",
+      "default": "Get Directions"
+    },
+    {
+      "type": "url",
+      "id": "third_button_link",
+      "label": "Third button link"
+    },
+    {
+      "type": "select",
+      "id": "third_button_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid (colored background)"
+        },
+        {
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
+        }
+      ],
+      "default": "solid",
+      "label": "Third button style"
+    },
+    {
+      "type": "select",
+      "id": "third_button_icon",
+      "options": [
+        {
+          "value": "",
+          "label": "No icon"
+        },
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        }
+      ],
+      "default": "",
+      "label": "Third button icon (optional)"
     }
   ],
   "presets": [
@@ -1068,9 +1170,16 @@
         "feature_3_icon": "fast-delivery",
         "feature_4_text": "Hosted in clear English",
         "feature_4_icon": "chat",
-        "primary_button_text": "Get Free Estimate",
-        "secondary_button_text": "Call us (650) 200-3809",
-        "secondary_button_phone": "+1-650-200-3809"
+        "first_button_text": "Get Free Estimate",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "second_button_text": "Call us (650) 200-3809",
+        "second_button_link": "#",
+        "second_button_phone": "+1-650-200-3809",
+        "second_button_style": "outline",
+        "third_button_text": "Get Directions",
+        "third_button_link": "#",
+        "third_button_style": "solid"
       }
     }
   ]
