@@ -248,7 +248,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.images_with_text.name",
+  "name": "Dynamic Craft Section",
   "tag": "section",
   "settings": [
     {
@@ -293,8 +293,7 @@
         }
       ],
       "default": "default",
-      "label": "t:sections.general_section_settings.color_scheme_label",
-      "info": "t:sections.general_section_settings.color_scheme_tip"
+      "label": "Color scheme"
     },
     {
       "type": "select",
@@ -318,7 +317,7 @@
         }
       ],
       "default": "large",
-      "label": "t:sections.general_section_settings.container_size.label"
+      "label": "Container size"
     },
     {
       "type": "select",
@@ -948,13 +947,13 @@
       "type": "text",
       "id": "subheading",
       "default": "IMAGES WITH TEXT",
-      "label": "t:sections.images_with_text.subheading.label"
+      "label": "Subheading"
     },
     {
       "type": "text",
       "id": "heading",
       "default": "Promo with featured images",
-      "label": "t:sections.images_with_text.heading.label"
+      "label": "Heading"
     },
     {
       "type": "select",
@@ -1016,7 +1015,7 @@
       "type": "richtext",
       "id": "body",
       "default": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
-      "label": "t:sections.images_with_text.body.label"
+      "label": "Body text"
     },
     {
       "type": "select",
@@ -1080,12 +1079,12 @@
       "type": "text",
       "id": "first_button_text",
       "default": "Button label",
-      "label": "t:sections.images_with_text.first_button_text.label"
+      "label": "First button text"
     },
     {
       "type": "url",
       "id": "first_button_link",
-      "label": "t:sections.images_with_text.first_button_link.label"
+      "label": "First button link"
     },
     {
       "type": "select",
@@ -1105,7 +1104,7 @@
         }
       ],
       "default": "solid",
-      "label": "t:sections.images_with_text.first_button_style.label"
+      "label": "First button style"
     },
     {
       "type": "text",
@@ -1172,25 +1171,26 @@
   ],
   "blocks": [
     {
-      "name": "t:sections.images_with_text.image_block.name",
+      "name": "Image",
       "type": "image",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "t:sections.images_with_text.image.label"
+          "label": "Image"
         },
         {
           "type": "video",
           "id": "video",
-          "label": "t:sections.general_section_settings.label_for_desktop_video_setting"
+          "label": "Desktop video"
         }
       ]
     }
   ],
+  "max_blocks": 10,
   "presets": [
     {
-      "name": "t:sections.images_with_text.name",
+      "name": "Dynamic Craft Section",
       "blocks": [
         {
           "type": "image"
