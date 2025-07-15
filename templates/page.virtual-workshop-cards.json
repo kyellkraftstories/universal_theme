@@ -31,53 +31,32 @@
     "dynamic_craft_section_RwCbVD": {
       "type": "dynamic-craft-section",
       "blocks": {
-        "craft_block_bpxqLf": {
-          "type": "craft_block",
-          "settings": {
-            "image": "shopify://shop_images/text-image.png",
-            "image_alt": "People crafting together in workshop",
-            "heading": "Craft unforgettable moments, anywhere in the world.",
-            "heading_size": "h1",
-            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
-            "button_1_text": "Get Free Estimate",
-            "button_1_link": "",
-            "button_2_text": "Call us (650) 200-3809",
-            "button_2_link": "",
-            "button_3_text": "Get Directions",
-            "button_3_link": ""
-          }
-        },
         "feature_Hh7HfW": {
           "type": "feature",
           "settings": {
-            "icon": "plane",
             "text": "Kits shipped to 50+ countries with customs-ready packaging"
           }
         },
         "feature_RynN33": {
           "type": "feature",
           "settings": {
-            "icon": "clock",
             "text": "Coordinated scheduling across 10+ time zones"
           }
         },
         "feature_MpDeGj": {
           "type": "feature",
           "settings": {
-            "icon": "shipping-box",
             "text": "Bulk or individual shipping with tracking"
           }
         },
         "feature_ymQLiB": {
           "type": "feature",
           "settings": {
-            "icon": "message",
             "text": "Hosted in clear English"
           }
         }
       },
       "block_order": [
-        "craft_block_bpxqLf",
         "feature_Hh7HfW",
         "feature_RynN33",
         "feature_MpDeGj",
@@ -85,16 +64,15 @@
       ],
       "name": "Dynamic Craft Section",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "image_position": "left",
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80,
-        "content_alignment": "left",
-        "border_radius": "medium",
-        "shadow_style": "none",
-        "enable_animations": true,
-        "add_side_paddings": false
+        "image": "shopify://shop_images/text-image.png",
+        "heading": "Craft Your Perfect Moment",
+        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
+        "button_1_label": "Shop Now",
+        "button_1_link": "",
+        "button_2_label": "Learn More",
+        "button_2_link": "",
+        "button_3_label": "Get Started Today",
+        "button_3_link": ""
       }
     },
     "images_with_text_rFBqtK": {
@@ -234,34 +212,17 @@
     },
     "dynamic_craft_section_d4peYD": {
       "type": "dynamic-craft-section",
-      "blocks": {
-        "craft_block_y6ftPA": {
-          "type": "craft_block",
-          "settings": {
-            "image": "shopify://shop_images/text-image.png",
-            "image_alt": "People crafting together in workshop",
-            "heading": "Craft unforgettable moments, anywhere in the world.",
-            "heading_size": "h1",
-            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "craft_block_y6ftPA"
-      ],
       "disabled": true,
       "name": "Dynamic Craft Section",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "image_position": "left",
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80,
-        "content_alignment": "left",
-        "border_radius": "medium",
-        "shadow_style": "none",
-        "enable_animations": true,
-        "add_side_paddings": false
+        "heading": "Craft Your Perfect Moment",
+        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
+        "button_1_label": "Shop Now",
+        "button_1_link": "",
+        "button_2_label": "Learn More",
+        "button_2_link": "",
+        "button_3_label": "Get Started Today",
+        "button_3_link": ""
       }
     },
     "craft_moments_hero_h4HzfJ": {
