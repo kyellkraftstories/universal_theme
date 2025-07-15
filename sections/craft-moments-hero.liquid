@@ -16,6 +16,11 @@
   assign body_size = options.body_size
   assign main_image = options.main_image
 
+  assign tooltip_image = options.tooltip_image
+  assign tooltip_description = options.tooltip_description
+  assign tooltip_button_text = options.tooltip_button_text
+  assign tooltip_button_link = options.tooltip_button_link
+
   assign first_button_text = options.first_button_text
   assign first_button_link = options.first_button_link
   assign first_button_style = options.first_button_style
@@ -69,6 +74,7 @@
     .craft-moments-hero__image-wrapper {
       flex: 1 1 50%;
       max-width: 50%;
+      position: relative;
     }
 
     .craft-moments-hero__content {
@@ -143,6 +149,69 @@
       min-width: 160px;
     }
 
+    /* Tooltip Styles */
+    .craft-moments-hero__tooltip {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      width: 320px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .craft-moments-hero__image-wrapper:hover .craft-moments-hero__tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .craft-moments-hero__tooltip-image {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .craft-moments-hero__tooltip-description {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-body);
+      margin-bottom: 16px;
+    }
+
+    .craft-moments-hero__tooltip-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 20px;
+      background: var(--color-button-primary);
+      color: var(--color-button-primary-text);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      gap: 8px;
+    }
+
+    .craft-moments-hero__tooltip-button:hover {
+      background: var(--color-button-primary-hover);
+      color: var(--color-button-primary-text);
+    }
+
+    .craft-moments-hero__tooltip-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .craft-moments-hero__text {
       margin: 1.5rem 0 2rem 0;
     }
@@ -170,6 +239,13 @@
 
       .craft-moments-hero__buttons .btn {
         min-width: 140px;
+      }
+
+      .craft-moments-hero__tooltip {
+        width: 280px;
+        top: 10px;
+        right: 10px;
+        padding: 16px;
       }
     }
 
@@ -312,10 +388,54 @@
         <img
           {% render 'image-attributes', image: main_image, size: 'large', class: 'craft-moments-hero__image' %}
         >
+        {%- if tooltip_image != blank or tooltip_description != blank -%}
+          <div class='craft-moments-hero__tooltip'>
+            {%- if tooltip_image != blank -%}
+              <img
+                {% render 'image-attributes', image: tooltip_image, size: 'medium', class: 'craft-moments-hero__tooltip-image' %}
+              >
+            {%- endif -%}
+            {%- if tooltip_description != blank -%}
+              <div class='craft-moments-hero__tooltip-description'>
+                {{ tooltip_description }}
+              </div>
+            {%- endif -%}
+            {%- if tooltip_button_text != blank and tooltip_button_link != blank -%}
+              <a href="{{ tooltip_button_link }}" class='craft-moments-hero__tooltip-button'>
+                {{ tooltip_button_text }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       </div>
     {%- else -%}
       <div class='craft-moments-hero__image-wrapper'>
         {{ 'image' | placeholder_svg_tag: 'placeholder-image craft-moments-hero__image' }}
+        {%- if tooltip_image != blank or tooltip_description != blank -%}
+          <div class='craft-moments-hero__tooltip'>
+            {%- if tooltip_image != blank -%}
+              <img
+                {% render 'image-attributes', image: tooltip_image, size: 'medium', class: 'craft-moments-hero__tooltip-image' %}
+              >
+            {%- endif -%}
+            {%- if tooltip_description != blank -%}
+              <div class='craft-moments-hero__tooltip-description'>
+                {{ tooltip_description }}
+              </div>
+            {%- endif -%}
+            {%- if tooltip_button_text != blank and tooltip_button_link != blank -%}
+              <a href="{{ tooltip_button_link }}" class='craft-moments-hero__tooltip-button'>
+                {{ tooltip_button_text }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
   </div>
@@ -409,6 +529,34 @@
       "type": "image_picker",
       "id": "main_image",
       "label": "Main Image"
+    },
+    {
+      "type": "header",
+      "content": "Tooltip Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "tooltip_image",
+      "label": "Tooltip Image",
+      "info": "Image that appears in the hover tooltip"
+    },
+    {
+      "type": "textarea",
+      "id": "tooltip_description",
+      "label": "Tooltip Description",
+      "info": "Text that appears in the hover tooltip"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_button_text",
+      "label": "Tooltip Button Text",
+      "info": "Button text for the tooltip (leave empty to hide button)"
+    },
+    {
+      "type": "url",
+      "id": "tooltip_button_link",
+      "label": "Tooltip Button Link",
+      "info": "URL for the tooltip button"
     },
     {
       "type": "text",
