@@ -169,6 +169,7 @@
         "craft_block_LaMjWK": {
           "type": "craft_block",
           "settings": {
+            "image": "shopify://shop_images/text-image.png",
             "image_alt": "",
             "heading": "Craft unforgettable moments, anywhere in the world.",
             "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
@@ -196,11 +197,11 @@
       ],
       "name": "Dynamic Craft Section",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
+        "color_scheme": "primary",
+        "container_size": "small",
         "image_position": "left",
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80
+        "section_spacing_top": 100,
+        "section_spacing_bottom": 100
       }
     },
     "event_collection_giNmrJ": {
