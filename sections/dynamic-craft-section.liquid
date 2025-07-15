@@ -400,7 +400,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.dynamic_craft.name",
+  "name": "Dynamic Craft Section",
   "tag": "section",
   "class": "dynamic-craft-section",
   "settings": [
@@ -455,23 +455,23 @@
       "options": [
         {
           "value": "small",
-          "label": "t:sections.general_section_settings.container_size_option_small_label"
+          "label": "Small"
         },
         {
           "value": "medium",
-          "label": "t:sections.general_section_settings.container_size_option_medium_label"
+          "label": "Medium"
         },
         {
           "value": "large",
-          "label": "t:sections.general_section_settings.container_size_option_large_label"
+          "label": "Large"
         },
         {
-          "value": "full-width",
-          "label": "t:sections.general_section_settings.container_size_option_full_width_label"
+          "value": "page",
+          "label": "Page"
         }
       ],
       "default": "large",
-      "label": "t:sections.general_section_settings.container_size_label"
+      "label": "Width"
     },
     {
       "type": "select",
@@ -479,15 +479,15 @@
       "options": [
         {
           "value": "left",
-          "label": "t:sections.dynamic_craft.settings.image_position.options.left.label"
+          "label": "Left"
         },
         {
           "value": "right",
-          "label": "t:sections.dynamic_craft.settings.image_position.options.right.label"
+          "label": "Right"
         }
       ],
       "default": "left",
-      "label": "t:sections.dynamic_craft.settings.image_position.label"
+      "label": "Image position"
     },
     {
       "type": "range",
@@ -497,7 +497,7 @@
       "step": 4,
       "default": 80,
       "unit": "px",
-      "label": "t:sections.general_section_settings.section_spacing_top_label"
+      "label": "Top padding"
     },
     {
       "type": "range",
@@ -507,49 +507,49 @@
       "step": 4,
       "default": 80,
       "unit": "px",
-      "label": "t:sections.general_section_settings.section_spacing_bottom_label"
+      "label": "Bottom padding"
     }
   ],
   "blocks": [
     {
       "type": "craft_block",
-      "name": "t:sections.dynamic_craft.blocks.craft_block.name",
+      "name": "Craft Block",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image.label",
+          "label": "Workshop Image",
           "info": "Recommended: Workshop or craft scene with people creating together"
         },
         {
           "type": "text",
           "id": "image_alt",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.image_alt.label",
+          "label": "Image alt text",
           "default": "People crafting together in workshop"
         },
         {
           "type": "text",
           "id": "heading",
           "default": "Craft unforgettable moments, anywhere in the world.",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.heading.label"
+          "label": "Heading"
         },
         {
           "type": "richtext",
           "id": "description",
           "default": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.description.label"
+          "label": "Description"
         },
         {
           "type": "checkbox",
           "id": "show_bullet_list",
           "default": true,
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.show_bullet_list.label"
+          "label": "Show bullet point list"
         },
         {
           "type": "text",
           "id": "bullet_1",
           "default": "Kits shipped to 50+ countries with customs-ready packaging",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_1.label"
+          "label": "Bullet point 1"
         },
         {
           "type": "select",
@@ -557,33 +557,33 @@
           "options": [
             {
               "value": "globe",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.globe.label"
+              "label": "Globe"
             },
             {
               "value": "time",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.time.label"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.shipping.label"
+              "label": "Shipping"
             },
             {
               "value": "chat",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.chat.label"
+              "label": "Chat"
             },
             {
               "value": "checkmark",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.checkmark.label"
+              "label": "Checkmark"
             }
           ],
           "default": "globe",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_1_icon.label"
+          "label": "Bullet 1 icon"
         },
         {
           "type": "text",
           "id": "bullet_2",
           "default": "Coordinated scheduling across 10+ time zones",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_2.label"
+          "label": "Bullet point 2"
         },
         {
           "type": "select",
@@ -591,33 +591,33 @@
           "options": [
             {
               "value": "globe",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.globe.label"
+              "label": "Globe"
             },
             {
               "value": "time",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.time.label"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.shipping.label"
+              "label": "Shipping"
             },
             {
               "value": "chat",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.chat.label"
+              "label": "Chat"
             },
             {
               "value": "checkmark",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.checkmark.label"
+              "label": "Checkmark"
             }
           ],
           "default": "time",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_2_icon.label"
+          "label": "Bullet 2 icon"
         },
         {
           "type": "text",
           "id": "bullet_3",
           "default": "Bulk or individual shipping with tracking",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_3.label"
+          "label": "Bullet point 3"
         },
         {
           "type": "select",
@@ -625,33 +625,33 @@
           "options": [
             {
               "value": "globe",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.globe.label"
+              "label": "Globe"
             },
             {
               "value": "time",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.time.label"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.shipping.label"
+              "label": "Shipping"
             },
             {
               "value": "chat",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.chat.label"
+              "label": "Chat"
             },
             {
               "value": "checkmark",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.checkmark.label"
+              "label": "Checkmark"
             }
           ],
           "default": "shipping-free",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_3_icon.label"
+          "label": "Bullet 3 icon"
         },
         {
           "type": "text",
           "id": "bullet_4",
           "default": "Hosted in clear English",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_4.label"
+          "label": "Bullet point 4"
         },
         {
           "type": "select",
@@ -659,74 +659,74 @@
           "options": [
             {
               "value": "globe",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.globe.label"
+              "label": "Globe"
             },
             {
               "value": "time",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.time.label"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.shipping.label"
+              "label": "Shipping"
             },
             {
               "value": "chat",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.chat.label"
+              "label": "Chat"
             },
             {
               "value": "checkmark",
-              "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_icon.options.checkmark.label"
+              "label": "Checkmark"
             }
           ],
           "default": "chat",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.bullet_4_icon.label"
+          "label": "Bullet 4 icon"
         },
         {
           "type": "text",
           "id": "primary_button_text",
           "default": "Get Free Estimate",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.primary_button_text.label"
+          "label": "Primary button text"
         },
         {
           "type": "url",
           "id": "primary_button_url",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.primary_button_url.label"
+          "label": "Primary button URL"
         },
         {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.secondary_button_text.label"
+          "label": "Secondary button text"
         },
         {
           "type": "url",
           "id": "secondary_button_url",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.secondary_button_url.label"
+          "label": "Secondary button URL"
         },
         {
           "type": "text",
           "id": "secondary_button_phone",
           "default": "+1-650-200-3809",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.secondary_button_phone.label",
-          "info": "t:sections.dynamic_craft.blocks.craft_block.settings.secondary_button_phone.info"
+          "label": "Phone number",
+          "info": "Enter phone number for call functionality"
         },
         {
           "type": "text",
           "id": "tertiary_button_text",
           "default": "Get Directions",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.tertiary_button_text.label"
+          "label": "Third button text"
         },
         {
           "type": "url",
           "id": "tertiary_button_url",
-          "label": "t:sections.dynamic_craft.blocks.craft_block.settings.tertiary_button_url.label"
+          "label": "Third button URL"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "t:sections.dynamic_craft.presets.name",
+      "name": "Dynamic Craft Section",
       "blocks": [
         {
           "type": "craft_block",
