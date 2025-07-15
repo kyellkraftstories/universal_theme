@@ -26,7 +26,7 @@
       </div>
 
       {% comment %} Content Column - Right Side {% endcomment %}
-      <div class="w-full md:w-1/2">
+      <div class="w-full md:w-1/2 text-center">
         
         {% comment %} Heading {% endcomment %}
         {% if section.settings.heading %}
@@ -47,7 +47,7 @@
           <div class="mb-8">
             {% for block in section.blocks %}
               {% if block.type == 'feature' %}
-                <div class="flex items-center gap-2 mb-3" {{ block.shopify_attributes }}>
+                <div class="flex items-center gap-2 mb-3 justify-center" {{ block.shopify_attributes }}>
                   {% if block.settings.icon %}
                     <img 
                       src="{{ block.settings.icon | img_url: '32x32' }}"
@@ -73,7 +73,7 @@
         <div class="space-y-4">
           {% comment %} Side-by-side buttons {% endcomment %}
           {% if section.settings.button1_label or section.settings.button2_label %}
-            <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
               {% if section.settings.button1_label and section.settings.button1_link %}
                 <a 
                   href="{{ section.settings.button1_link }}"
@@ -135,13 +135,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Craft unforgettable moments, anywhere in the world."
+      "default": "Craft Your Perfect Moment"
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios."
+      "default": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions."
     },
     {
       "type": "header",
