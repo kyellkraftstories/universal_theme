@@ -3,34 +3,34 @@
   Two-column responsive layout with image, content, features, and buttons
 {% endcomment %}
 
-<div class="py-12 px-6 md:px-12">
+<div class="bg-white py-12 px-6 md:px-12">
   <div class="max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div class="flex flex-col md:flex-row gap-8 items-center justify-between">
       
       {% comment %} Image Column {% endcomment %}
-      <div class="order-1 lg:order-1">
-        {% if section.settings.image %}
+      <div class="w-full md:w-1/2">
+        {% if section.settings.main_image %}
           <img 
-            src="{{ section.settings.image | image_url: width: 800 }}"
-            alt="{{ section.settings.image.alt | default: section.settings.heading }}"
-            class="w-full h-auto rounded-lg"
+            src="{{ section.settings.main_image | img_url: 'master' }}"
+            alt="{{ section.settings.main_image.alt | default: section.settings.heading }}"
+            class="rounded-2xl w-full"
             loading="lazy"
-            width="{{ section.settings.image.width }}"
-            height="{{ section.settings.image.height }}"
+            width="{{ section.settings.main_image.width }}"
+            height="{{ section.settings.main_image.height }}"
           >
         {% else %}
-          <div class="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
+          <div class="w-full h-64 bg-gray-200 rounded-2xl flex items-center justify-center">
             <span class="text-gray-400">Upload an image</span>
           </div>
         {% endif %}
       </div>
 
       {% comment %} Content Column {% endcomment %}
-      <div class="order-2 lg:order-2 text-center lg:text-left">
+      <div class="w-full md:w-1/2">
         
         {% comment %} Heading {% endcomment %}
         {% if section.settings.heading %}
-          <h2 class="font-bold text-2xl md:text-3xl leading-tight mb-4">
+          <h2 class="font-bold text-2xl md:text-3xl leading-tight text-gray-900 mb-4">
             {{ section.settings.heading }}
           </h2>
         {% endif %}
@@ -44,22 +44,24 @@
 
         {% comment %} Feature List {% endcomment %}
         {% if section.blocks.size > 0 %}
-          <div class="space-y-3 mb-8">
+          <div class="mb-6">
             {% for block in section.blocks %}
               {% if block.type == 'feature' %}
-                <div class="flex items-center gap-2" {{ block.shopify_attributes }}>
+                <div class="flex items-center gap-2 mb-3" {{ block.shopify_attributes }}>
                   {% if block.settings.icon %}
                     <img 
-                      src="{{ block.settings.icon | image_url: width: 20 }}"
+                      src="{{ block.settings.icon | img_url: '32x32' }}"
                       alt=""
-                      class="w-5 h-5 flex-shrink-0"
+                      class="w-5 h-5"
                       loading="lazy"
                       width="20"
                       height="20"
                     >
                   {% endif %}
                   {% if block.settings.text %}
-                    <span class="text-sm">{{ block.settings.text }}</span>
+                    <span class="text-sm text-gray-700 underline">
+                      {{ block.settings.text }}
+                    </span>
                   {% endif %}
                 </div>
               {% endif %}
@@ -70,35 +72,35 @@
         {% comment %} Buttons {% endcomment %}
         <div class="space-y-4">
           {% comment %} Side-by-side buttons {% endcomment %}
-          {% if section.settings.button_1_label or section.settings.button_2_label %}
-            <div class="flex flex-col sm:flex-row gap-3">
-              {% if section.settings.button_1_label and section.settings.button_1_link %}
+          {% if section.settings.button1_label or section.settings.button2_label %}
+            <div class="flex flex-col md:flex-row gap-4 mb-4">
+              {% if section.settings.button1_label and section.settings.button1_link %}
                 <a 
-                  href="{{ section.settings.button_1_link }}"
-                  class="border rounded-full py-3 px-5 font-semibold text-center flex-1"
+                  href="{{ section.settings.button1_link }}"
+                  class="border border-gray-400 rounded-full py-3 px-5 text-sm font-semibold flex items-center justify-center gap-2 flex-1"
                 >
-                  {{ section.settings.button_1_label }}
+                  {{ section.settings.button1_label }}
                 </a>
               {% endif %}
               
-              {% if section.settings.button_2_label and section.settings.button_2_link %}
+              {% if section.settings.button2_label and section.settings.button2_link %}
                 <a 
-                  href="{{ section.settings.button_2_link }}"
-                  class="border rounded-full py-3 px-5 font-semibold text-center flex-1"
+                  href="{{ section.settings.button2_link }}"
+                  class="border border-gray-400 rounded-full py-3 px-5 text-sm font-semibold flex items-center justify-center gap-2 flex-1"
                 >
-                  {{ section.settings.button_2_label }}
+                  {{ section.settings.button2_label }}
                 </a>
               {% endif %}
             </div>
           {% endif %}
 
           {% comment %} Full-width button {% endcomment %}
-          {% if section.settings.button_3_label and section.settings.button_3_link %}
+          {% if section.settings.button3_label and section.settings.button3_link %}
             <a 
-              href="{{ section.settings.button_3_link }}"
-              class="w-full bg-primary text-white rounded-full py-4 font-semibold text-center block"
+              href="{{ section.settings.button3_link }}"
+              class="bg-green-700 text-white rounded-full py-4 font-semibold text-center w-full block"
             >
-              {{ section.settings.button_3_label }}
+              {{ section.settings.button3_label }}
             </a>
           {% endif %}
         </div>
@@ -116,8 +118,8 @@
   "settings": [
     {
       "type": "image_picker",
-      "id": "image",
-      "label": "Image"
+      "id": "main_image",
+      "label": "Main Image"
     },
     {
       "type": "text",
@@ -137,13 +139,13 @@
     },
     {
       "type": "text",
-      "id": "button_1_label",
+      "id": "button1_label",
       "label": "Button 1 Label",
       "default": "Shop Now"
     },
     {
       "type": "url",
-      "id": "button_1_link",
+      "id": "button1_link",
       "label": "Button 1 Link"
     },
     {
@@ -152,13 +154,13 @@
     },
     {
       "type": "text",
-      "id": "button_2_label",
+      "id": "button2_label",
       "label": "Button 2 Label",
       "default": "Learn More"
     },
     {
       "type": "url",
-      "id": "button_2_link",
+      "id": "button2_link",
       "label": "Button 2 Link"
     },
     {
@@ -167,13 +169,13 @@
     },
     {
       "type": "text",
-      "id": "button_3_label",
+      "id": "button3_label",
       "label": "Button 3 Label",
       "default": "Get Started Today"
     },
     {
       "type": "url",
-      "id": "button_3_link",
+      "id": "button3_link",
       "label": "Button 3 Link"
     }
   ],
@@ -200,6 +202,9 @@
     {
       "name": "Dynamic Craft Section",
       "blocks": [
+        {
+          "type": "feature"
+        },
         {
           "type": "feature"
         },
