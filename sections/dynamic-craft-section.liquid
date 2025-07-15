@@ -20,7 +20,10 @@
     .dynamic-craft-section__block {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
       {% if image_position == 'right' %}
         flex-direction: row-reverse;
       {% endif %}
@@ -29,6 +32,7 @@
     .dynamic-craft-section__image-wrapper {
       flex: 1;
       max-width: 500px;
+      position: relative;
     }
     
     .dynamic-craft-section__image {
@@ -36,6 +40,32 @@
       height: auto;
       border-radius: var(--gsc-button-radii, 20px);
       object-fit: cover;
+    }
+    
+    .dynamic-craft-section__image-placeholder {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: var(--gsc-button-radii, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      border: 2px dashed rgba(var(--gsc-text-color), 0.3);
+    }
+    
+    .dynamic-craft-section__placeholder-icon {
+      width: 48px;
+      height: 48px;
+      color: rgba(var(--gsc-text-color), 0.5);
+    }
+    
+    .dynamic-craft-section__placeholder-text {
+      color: rgba(var(--gsc-text-color), 0.7);
+      font-size: 1rem;
+      text-align: center;
+      font-family: var(--gsc-body-font-family);
     }
     
     .dynamic-craft-section__content-wrapper {
@@ -94,6 +124,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
+      justify-content: center;
     }
     
     {% comment %} Use theme's button system {% endcomment %}
@@ -143,15 +174,15 @@
     }
     
     .dynamic-craft-section__button--secondary {
-      background: #6BBF71;
+      background: #46897B;
       color: #fff;
-      border-color: #6BBF71;
+      border-color: #46897B;
     }
     
     .dynamic-craft-section__button--secondary:hover,
     .dynamic-craft-section__button--secondary:focus {
-      background: #5BA660;
-      border-color: #5BA660;
+      background: #3d7268;
+      border-color: #3d7268;
     }
     
     .dynamic-craft-section__phone-icon {
@@ -190,6 +221,10 @@
       .dynamic-craft-section__heading {
         font-size: 3rem;
       }
+      
+      .dynamic-craft-section__buttons {
+        justify-content: flex-start;
+      }
     }
   {% endstyle %}
 {% endcapture %}
@@ -207,8 +242,8 @@
     {%- for block in section.blocks -%}
       <div class='dynamic-craft-section__block' {{ block.shopify_attributes }}>
         
-        {%- if block.settings.image != blank -%}
-          <div class='dynamic-craft-section__image-wrapper'>
+        <div class='dynamic-craft-section__image-wrapper'>
+          {%- if block.settings.image != blank -%}
             {% render 'media-with-art-direction',
               media: block.settings.image,
               desktop_media: block.settings.image,
@@ -219,8 +254,18 @@
               alt: block.settings.image_alt | default: block.settings.heading,
               loading: 'lazy'
             %}
-          </div>
-        {%- endif -%}
+          {%- else -%}
+            <div class='dynamic-craft-section__image-placeholder'>
+              <svg class="dynamic-craft-section__placeholder-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+              <div class='dynamic-craft-section__placeholder-text'>
+                Select an image<br>
+                <small style="opacity: 0.7;">Choose from Media Library</small>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
         
         <div class='dynamic-craft-section__content-wrapper'>
           
