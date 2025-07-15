@@ -198,80 +198,26 @@
     }
     
     .dynamic-craft-section__phone-icon {
-      width: 1.8rem;
-      height: 1.8rem;
-      margin-right: 0.8rem;
-    }
-    
-    .btn__icon {
       width: 1.6rem;
       height: 1.6rem;
       margin-right: 0.5rem;
-      flex-shrink: 0;
     }
     
-    /* Green button styling for Get Directions */
-    .dynamic-craft-section__green-btn {
-      background: rgba(70, 137, 123, 1) !important;
-      color: rgba(255, 255, 255, 1) !important;
-      border-color: rgba(70, 137, 123, 1) !important;
-    }
-    
-    .dynamic-craft-section__green-btn:hover,
-    .dynamic-craft-section__green-btn:focus {
-      background: rgba(61, 114, 104, 1) !important;
-      border-color: rgba(61, 114, 104, 1) !important;
-      transform: translateY(-1px);
-    }
-    
-    @media {% render 'media-queries', screen: 'md' %} {
+    @media (max-width: 768px) {
       .dynamic-craft-section__block {
-        gap: 5rem;
+        flex-direction: column !important;
+        gap: 2rem;
+        text-align: center;
       }
       
+      .dynamic-craft-section__image-wrapper,
       .dynamic-craft-section__content-wrapper {
-        padding-left: 2rem;
-      }
-      
-      .dynamic-craft-section__heading {
-        font-size: calc(var(--gsc-fz-1) * var(--gsc-headings-font-scale));
-        margin-bottom: 2rem;
-      }
-      
-      .dynamic-craft-section__description {
-        margin-bottom: 2.4rem;
-      }
-    }
-    
-    @media (max-width: 767px) {
-      .dynamic-craft-section__block {
-        flex-direction: column;
-        gap: 2.5rem;
-        text-align: left;
-      }
-      
-      .dynamic-craft-section__content-wrapper {
-        padding-left: 0;
         max-width: 100%;
-      }
-      
-      .dynamic-craft-section__heading {
-        font-size: calc(var(--gsc-fz-5) * var(--gsc-headings-font-scale));
-        line-height: 1.2;
-        margin-bottom: 1.2rem;
-      }
-      
-      .dynamic-craft-section__description {
-        margin-bottom: 1.6rem;
-      }
-      
-      .dynamic-craft-section__bullet-list {
-        margin-bottom: 2.4rem;
       }
       
       .dynamic-craft-section__buttons-row {
         flex-direction: column;
-        gap: 1rem;
+        width: 100%;
       }
       
       .dynamic-craft-section__buttons-row .btn {
@@ -283,127 +229,122 @@
 
 {% render 'inline-css-minifier', css: css %}
 
-<div class='dynamic-craft-section section-spacing color-{{ color_scheme }} section-{{ section.id }}'>
-  {% render 'get-section-background-color', 
-    section_id: section.id, 
-    color_scheme: color_scheme 
-  %}
-  
-  <div class='container container--{{ container_size }}'>
+<div class="dynamic-craft-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="dynamic-craft-section__container container container--{{ container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}">
     
     {%- for block in section.blocks -%}
-      <div class='dynamic-craft-section__block' {{ block.shopify_attributes }}>
-        
-        <div class='dynamic-craft-section__image-wrapper'>
-          {%- if block.settings.image != blank -%}
-            {% render 'media-with-art-direction',
-              desktop_img: block.settings.image,
-              mobile_img: block.settings.image,
-              class: 'dynamic-craft-section__image',
-              with_placeholder: true,
-              loading: 'lazy'
-            %}
-          {%- else -%}
-            <div class='dynamic-craft-section__image-placeholder'>
-              <svg class="dynamic-craft-section__placeholder-icon" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
-              </svg>
-              <div class='dynamic-craft-section__placeholder-text'>
-                Select craft workshop image<br>
-                <small style="opacity: 0.7;">Choose from Media Library</small>
-              </div>
-            </div>
-          {%- endif -%}
-        </div>
-        
-        <div class='dynamic-craft-section__content-wrapper'>
-          
-          {%- if block.settings.heading != blank -%}
-            <h2 class='dynamic-craft-section__heading dynamic-craft-section__heading--{{ block.settings.heading_size | default: "medium" }}'>{{ block.settings.heading }}</h2>
-          {%- endif -%}
-          
-          {%- if block.settings.description != blank -%}
-            <div class='dynamic-craft-section__description dynamic-craft-section__description--{{ block.settings.description_size | default: "medium" }} rte'>
-              {{ block.settings.description }}
-            </div>
-          {%- endif -%}
-          
-          {%- if block.settings.show_bullet_list -%}
-            <ul class='dynamic-craft-section__bullet-list'>
-              {%- if block.settings.bullet_1 != blank -%}
-                <li class='dynamic-craft-section__bullet-item'>
-                  {% render 'icon-pack', icon: block.settings.bullet_1_icon, class: 'dynamic-craft-section__bullet-icon' %}
-                  <span>{{ block.settings.bullet_1 }}</span>
-                </li>
-              {%- endif -%}
-              {%- if block.settings.bullet_2 != blank -%}
-                <li class='dynamic-craft-section__bullet-item'>
-                  {% render 'icon-pack', icon: block.settings.bullet_2_icon, class: 'dynamic-craft-section__bullet-icon' %}
-                  <span>{{ block.settings.bullet_2 }}</span>
-                </li>
-              {%- endif -%}
-              {%- if block.settings.bullet_3 != blank -%}
-                <li class='dynamic-craft-section__bullet-item'>
-                  {% render 'icon-pack', icon: block.settings.bullet_3_icon, class: 'dynamic-craft-section__bullet-icon' %}
-                  <span>{{ block.settings.bullet_3 }}</span>
-                </li>
-              {%- endif -%}
-              {%- if block.settings.bullet_4 != blank -%}
-                <li class='dynamic-craft-section__bullet-item'>
-                  {% render 'icon-pack', icon: block.settings.bullet_4_icon, class: 'dynamic-craft-section__bullet-icon' %}
-                  <span>{{ block.settings.bullet_4 }}</span>
-                </li>
-              {%- endif -%}
-            </ul>
-          {%- endif -%}
-          
-          <div class='dynamic-craft-section__buttons'>
-            {%- if block.settings.primary_button_text != blank or block.settings.secondary_button_text != blank -%}
-              <div class='dynamic-craft-section__buttons-row'>
-                {%- if block.settings.primary_button_text != blank -%}
-                  <a
-                    href='{{ block.settings.primary_button_url | default: "#" }}'
-                    class='btn btn--{{ block.settings.primary_button_style | default: "outline" }}'
-                  >
-                    {%- if block.settings.primary_button_icon != blank -%}
-                      {% render 'icon-pack', icon: block.settings.primary_button_icon, class: 'btn__icon' %}
-                    {%- endif -%}
-                    {{ block.settings.primary_button_text }}
-                  </a>
-                {%- endif -%}
-                
-                {%- if block.settings.secondary_button_text != blank -%}
-                  <a
-                    href='{% if block.settings.secondary_button_phone != blank %}tel:{{ block.settings.secondary_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ block.settings.secondary_button_url | default: "#" }}{% endif %}'
-                    class='btn btn--{{ block.settings.secondary_button_style | default: "outline" }}'
-                  >
-                    {%- if block.settings.secondary_button_phone != blank -%}
-                      <svg class="dynamic-craft-section__phone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21.97 18.33C21.97 18.69 21.89 19.06 21.72 19.42C21.55 19.78 21.33 20.12 21.04 20.44C20.55 20.98 20.01 21.37 19.4 21.62C18.8 21.87 18.15 22 17.45 22C16.43 22 15.34 21.76 14.19 21.27C13.04 20.78 11.89 20.12 10.75 19.29C9.6 18.45 8.51 17.52 7.47 16.49C6.44 15.45 5.51 14.36 4.68 13.22C3.86 12.08 3.2 10.94 2.72 9.81C2.24 8.67 2 7.58 2 6.54C2 5.86 2.12 5.21 2.36 4.61C2.6 4 2.98 3.44 3.51 2.94C4.15 2.31 4.85 2 5.59 2C5.87 2 6.15 2.06 6.4 2.18C6.66 2.3 6.89 2.48 7.07 2.74L9.39 6.01C9.57 6.26 9.7 6.49 9.79 6.71C9.88 6.92 9.93 7.13 9.93 7.32C9.93 7.56 9.86 7.8 9.72 8.03C9.59 8.26 9.4 8.5 9.16 8.74L8.4 9.53C8.29 9.64 8.24 9.77 8.24 9.93C8.24 10.01 8.25 10.08 8.27 10.16C8.3 10.24 8.33 10.3 8.35 10.36C8.53 10.69 8.84 11.12 9.28 11.64C9.73 12.16 10.21 12.69 10.73 13.22C11.27 13.75 11.79 14.24 12.32 14.69C12.84 15.13 13.27 15.43 13.61 15.61C13.66 15.63 13.72 15.66 13.79 15.69C13.87 15.72 13.95 15.73 14.04 15.73C14.21 15.73 14.34 15.67 14.45 15.56L15.21 14.81C15.46 14.56 15.7 14.37 15.93 14.25C16.16 14.11 16.39 14.04 16.64 14.04C16.83 14.04 17.03 14.08 17.25 14.17C17.47 14.26 17.7 14.39 17.95 14.56L21.26 16.91C21.52 17.09 21.7 17.3 21.81 17.55C21.91 17.8 21.97 18.05 21.97 18.33Z" fill="currentColor"/>
-                      </svg>
-                    {%- endif -%}
-                    {{ block.settings.secondary_button_text }}
-                  </a>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
+      {%- case block.type -%}
+        {%- when 'craft_block' -%}
+          <div class="dynamic-craft-section__block" {{ block.shopify_attributes }}>
             
-            {%- if block.settings.tertiary_button_text != blank -%}
-              <a
-                href='{{ block.settings.tertiary_button_url | default: "#" }}'
-                class='btn btn--solid dynamic-craft-section__green-btn'
-              >
-                {%- if block.settings.tertiary_button_icon != blank -%}
-                  {% render 'icon-pack', icon: block.settings.tertiary_button_icon, class: 'btn__icon' %}
-                {%- endif -%}
-                {{ block.settings.tertiary_button_text }}
-              </a>
-            {%- endif -%}
+            <!-- Image Section -->
+            <div class="dynamic-craft-section__image-wrapper">
+              {%- if block.settings.image != blank -%}
+                <img
+                  srcset="{{ block.settings.image | img_url: '480x' }} 480w,
+                          {{ block.settings.image | img_url: '600x' }} 600w,
+                          {{ block.settings.image | img_url: '1024x' }} 1024w,
+                          {{ block.settings.image | img_url: '1500x' }} 1500w,
+                          {{ block.settings.image | img_url: '2048x' }} 2048w"
+                   sizes="(max-width: 768px) 100vw, 50vw"
+                   src="{{ block.settings.image | img_url: '1024x' }}"
+                   alt="{{ block.settings.image_alt | escape }}"
+                   class="dynamic-craft-section__image"
+                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+              {%- else -%}
+                <div class="dynamic-craft-section__image-placeholder">
+                  {% render 'icon-pack', icon: 'image', class: 'dynamic-craft-section__placeholder-icon' %}
+                  <p class="dynamic-craft-section__placeholder-text">Add an image to showcase your craft</p>
+                </div>
+              {%- endif -%}
+            </div>
+            
+            <!-- Content Section -->
+            <div class="dynamic-craft-section__content-wrapper">
+              
+              <!-- Heading -->
+              {%- if block.settings.heading != blank -%}
+                <h{{ block.settings.heading_size | default: 'h1' }} class="dynamic-craft-section__heading dynamic-craft-section__heading--{{ block.settings.heading_size | default: 'medium' }}">
+                  {{ block.settings.heading }}
+                </h{{ block.settings.heading_size | default: 'h1' }}>
+              {%- endif -%}
+              
+              <!-- Description -->
+              {%- if block.settings.description != blank -%}
+                <div class="dynamic-craft-section__description dynamic-craft-section__description--{{ block.settings.description_size | default: 'medium' }}">
+                  {{ block.settings.description }}
+                </div>
+              {%- endif -%}
+              
+              <!-- Bullet Points -->
+              {%- if block.settings.show_bullet_list and block.settings.bullet_1 != blank or block.settings.bullet_2 != blank or block.settings.bullet_3 != blank or block.settings.bullet_4 != blank -%}
+                <ul class="dynamic-craft-section__bullet-list">
+                  {%- if block.settings.bullet_1 != blank -%}
+                    <li class="dynamic-craft-section__bullet-item">
+                      {% render 'icon-pack', icon: block.settings.bullet_1_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                      <span>{{ block.settings.bullet_1 }}</span>
+                    </li>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.bullet_2 != blank -%}
+                    <li class="dynamic-craft-section__bullet-item">
+                      {% render 'icon-pack', icon: block.settings.bullet_2_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                      <span>{{ block.settings.bullet_2 }}</span>
+                    </li>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.bullet_3 != blank -%}
+                    <li class="dynamic-craft-section__bullet-item">
+                      {% render 'icon-pack', icon: block.settings.bullet_3_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                      <span>{{ block.settings.bullet_3 }}</span>
+                    </li>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.bullet_4 != blank -%}
+                    <li class="dynamic-craft-section__bullet-item">
+                      {% render 'icon-pack', icon: block.settings.bullet_4_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                      <span>{{ block.settings.bullet_4 }}</span>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+              
+              <!-- Buttons -->
+              {%- if block.settings.primary_button_text != blank or block.settings.secondary_button_text != blank or block.settings.tertiary_button_text != blank -%}
+                <div class="dynamic-craft-section__buttons">
+                  
+                  <!-- Top Row Buttons -->
+                  {%- if block.settings.primary_button_text != blank or block.settings.secondary_button_text != blank -%}
+                    <div class="dynamic-craft-section__buttons-row">
+                      {%- if block.settings.primary_button_text != blank -%}
+                        <a href="{{ block.settings.primary_button_url | default: '#' }}" class="btn btn--outline">
+                          {{ block.settings.primary_button_text }}
+                        </a>
+                      {%- endif -%}
+                      
+                      {%- if block.settings.secondary_button_text != blank -%}
+                        <a href="{{ block.settings.secondary_button_url | default: '#' }}" class="btn btn--outline">
+                          {% render 'icon-pack', icon: 'phone', class: 'dynamic-craft-section__phone-icon' %}
+                          {{ block.settings.secondary_button_text }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  
+                  <!-- Bottom Full Width Button -->
+                  {%- if block.settings.tertiary_button_text != blank -%}
+                    <a href="{{ block.settings.tertiary_button_url | default: '#' }}" class="btn btn--solid" style="width: 100%;">
+                      {{ block.settings.tertiary_button_text }}
+                    </a>
+                  {%- endif -%}
+                  
+                </div>
+              {%- endif -%}
+              
+            </div>
+            
           </div>
-          
-        </div>
-        
-      </div>
+      {%- endcase -%}
     {%- endfor -%}
     
   </div>
@@ -421,44 +362,43 @@
       "options": [
         {
           "value": "default",
-          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+          "label": "Default"
         },
         {
           "value": "primary",
-          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+          "label": "Primary"
         },
         {
           "value": "secondary",
-          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+          "label": "Secondary"
         },
         {
           "value": "custom-1",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+          "label": "Custom 1"
         },
         {
           "value": "custom-2",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+          "label": "Custom 2"
         },
         {
           "value": "custom-3",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+          "label": "Custom 3"
         },
         {
           "value": "white",
-          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+          "label": "White"
         },
         {
           "value": "black",
-          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
+          "label": "Black"
         },
         {
           "value": "custom-5",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
+          "label": "Custom 5"
         }
       ],
       "default": "default",
-      "label": "t:sections.general_section_settings.color_scheme_label",
-      "info": "t:sections.general_section_settings.color_scheme_tip"
+      "label": "Color scheme"
     },
     {
       "type": "select",
@@ -599,15 +539,20 @@
     {
       "type": "checkbox",
       "id": "enable_animations",
-      "label": "Enable animations",
       "default": true,
-      "info": "Hover effects and transitions"
+      "label": "Enable animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": false,
+      "label": "Add side paddings"
     }
   ],
   "blocks": [
     {
       "type": "craft_block",
-      "name": "Content Block",
+      "name": "Craft Content Block",
       "settings": [
         {
           "type": "header",
@@ -616,35 +561,73 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Workshop image",
-          "info": "Recommended: Workshop or craft scene with people creating together"
+          "label": "Main image"
         },
         {
           "type": "text",
           "id": "image_alt",
           "label": "Image alt text",
-          "default": "People crafting together in workshop",
-          "info": "Describe the image for accessibility"
+          "default": "Craft workshop image"
         },
         {
           "type": "header",
           "content": "Content Settings"
         },
         {
-          "type": "text",
+          "type": "textarea",
           "id": "heading",
-          "default": "Craft unforgettable moments, anywhere in the world.",
-          "label": "Heading"
+          "label": "Heading",
+          "default": "Craft unforgettable moments, anywhere in the world."
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1 (Large)"
+            },
+            {
+              "value": "h2",
+              "label": "H2 (Medium)"
+            },
+            {
+              "value": "h3",
+              "label": "H3 (Small)"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
         },
         {
           "type": "richtext",
           "id": "description",
-          "default": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
-          "label": "Description"
+          "label": "Description",
+          "default": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>"
+        },
+        {
+          "type": "select",
+          "id": "description_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium",
+          "label": "Description size"
         },
         {
           "type": "header",
-          "content": "Bullet Points"
+          "content": "Feature List"
         },
         {
           "type": "checkbox",
@@ -671,6 +654,10 @@
               "label": "Globe/World"
             },
             {
+              "value": "plane",
+              "label": "Airplane/Plane"
+            },
+            {
               "value": "clock",
               "label": "Time/Clock"
             },
@@ -689,6 +676,10 @@
             {
               "value": "chat",
               "label": "Chat/Support"
+            },
+            {
+              "value": "message",
+              "label": "Message/Speech Bubble"
             },
             {
               "value": "love-solid",
@@ -743,7 +734,7 @@
               "label": "Eco-Friendly"
             }
           ],
-          "default": "world",
+          "default": "plane",
           "label": "Icon for bullet 1"
         },
         {
@@ -765,6 +756,10 @@
               "label": "Globe/World"
             },
             {
+              "value": "plane",
+              "label": "Airplane/Plane"
+            },
+            {
               "value": "clock",
               "label": "Time/Clock"
             },
@@ -783,6 +778,10 @@
             {
               "value": "chat",
               "label": "Chat/Support"
+            },
+            {
+              "value": "message",
+              "label": "Message/Speech Bubble"
             },
             {
               "value": "love-solid",
@@ -859,6 +858,10 @@
               "label": "Globe/World"
             },
             {
+              "value": "plane",
+              "label": "Airplane/Plane"
+            },
+            {
               "value": "clock",
               "label": "Time/Clock"
             },
@@ -877,6 +880,10 @@
             {
               "value": "chat",
               "label": "Chat/Support"
+            },
+            {
+              "value": "message",
+              "label": "Message/Speech Bubble"
             },
             {
               "value": "love-solid",
@@ -931,7 +938,7 @@
               "label": "Eco-Friendly"
             }
           ],
-          "default": "fast-delivery",
+          "default": "shipping-box",
           "label": "Icon for bullet 3"
         },
         {
@@ -953,6 +960,10 @@
               "label": "Globe/World"
             },
             {
+              "value": "plane",
+              "label": "Airplane/Plane"
+            },
+            {
               "value": "clock",
               "label": "Time/Clock"
             },
@@ -971,6 +982,10 @@
             {
               "value": "chat",
               "label": "Chat/Support"
+            },
+            {
+              "value": "message",
+              "label": "Message/Speech Bubble"
             },
             {
               "value": "love-solid",
@@ -1025,7 +1040,7 @@
               "label": "Eco-Friendly"
             }
           ],
-          "default": "chat",
+          "default": "message",
           "label": "Icon for bullet 4"
         },
         {
@@ -1045,66 +1060,6 @@
           "label": "First button link"
         },
         {
-          "type": "select",
-          "id": "primary_button_style",
-          "options": [
-            {
-              "value": "solid",
-              "label": "Solid"
-            },
-            {
-              "value": "outline",
-              "label": "Outline"
-            }
-          ],
-          "default": "outline",
-          "label": "First button style"
-        },
-        {
-          "type": "select",
-          "id": "primary_button_icon",
-          "options": [
-            {
-              "value": "",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
-              "value": "world",
-              "label": "Globe/World"
-            },
-            {
-              "value": "fast-delivery",
-              "label": "Fast Delivery"
-            },
-            {
-              "value": "phone",
-              "label": "Phone"
-            },
-            {
-              "value": "email",
-              "label": "Email"
-            },
-            {
-              "value": "calendar",
-              "label": "Calendar"
-            },
-            {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "star-solid",
-              "label": "Star"
-            }
-          ],
-          "default": "",
-          "label": "First button icon (optional)"
-        },
-        {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
@@ -1117,127 +1072,16 @@
           "label": "Second button link"
         },
         {
-          "type": "select",
-          "id": "secondary_button_style",
-          "options": [
-            {
-              "value": "solid",
-              "label": "Solid"
-            },
-            {
-              "value": "outline",
-              "label": "Outline"
-            }
-          ],
-          "default": "outline",
-          "label": "Second button style"
-        },
-        {
-          "type": "text",
-          "id": "secondary_button_phone",
-          "default": "+1-650-200-3809",
-          "label": "Phone number",
-          "info": "Phone number for call functionality (overwrites button link)"
-        },
-        {
           "type": "text",
           "id": "tertiary_button_text",
           "default": "Get Directions",
           "label": "Third button text",
-          "info": "Bottom full-width green button"
+          "info": "Bottom full-width button"
         },
         {
           "type": "url",
           "id": "tertiary_button_url",
           "label": "Third button link"
-        },
-        {
-          "type": "select",
-          "id": "tertiary_button_icon",
-          "options": [
-            {
-              "value": "",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
-              "value": "world",
-              "label": "Globe/World"
-            },
-            {
-              "value": "fast-delivery",
-              "label": "Fast Delivery"
-            },
-            {
-              "value": "phone",
-              "label": "Phone"
-            },
-            {
-              "value": "email",
-              "label": "Email"
-            },
-            {
-              "value": "calendar",
-              "label": "Calendar"
-            },
-            {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "star-solid",
-              "label": "Star"
-            }
-          ],
-          "default": "",
-          "label": "Third button icon (optional)"
-        },
-        {
-          "type": "header",
-          "content": "Typography Settings"
-        },
-        {
-          "type": "select",
-          "id": "heading_size",
-          "options": [
-            {
-              "value": "small",
-              "label": "Small"
-            },
-            {
-              "value": "medium",
-              "label": "Medium"
-            },
-            {
-              "value": "large",
-              "label": "Large"
-            }
-          ],
-          "default": "medium",
-          "label": "Heading size"
-        },
-        {
-          "type": "select",
-          "id": "description_size",
-          "options": [
-            {
-              "value": "small",
-              "label": "Small"
-            },
-            {
-              "value": "medium",
-              "label": "Medium"
-            },
-            {
-              "value": "large",
-              "label": "Large"
-            }
-          ],
-          "default": "medium",
-          "label": "Description size"
         }
       ]
     }
@@ -1253,16 +1097,15 @@
             "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
             "show_bullet_list": true,
             "bullet_1": "Kits shipped to 50+ countries with customs-ready packaging",
-            "bullet_1_icon": "world",
+            "bullet_1_icon": "plane",
             "bullet_2": "Coordinated scheduling across 10+ time zones",
             "bullet_2_icon": "clock",
             "bullet_3": "Bulk or individual shipping with tracking",
-            "bullet_3_icon": "fast-delivery",
+            "bullet_3_icon": "shipping-box",
             "bullet_4": "Hosted in clear English",
-            "bullet_4_icon": "chat",
+            "bullet_4_icon": "message",
             "primary_button_text": "Get Free Estimate",
             "secondary_button_text": "Call us (650) 200-3809",
-            "secondary_button_phone": "+1-650-200-3809",
             "tertiary_button_text": "Get Directions",
             "image_alt": "People crafting together in workshop"
           }
