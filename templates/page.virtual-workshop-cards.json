@@ -28,6 +28,75 @@
         "active_item_id": "virtual"
       }
     },
+    "dynamic_craft_section_RwCbVD": {
+      "type": "dynamic-craft-section",
+      "blocks": {
+        "craft_block_bpxqLf": {
+          "type": "craft_block",
+          "settings": {
+            "image": "shopify://shop_images/text-image.png",
+            "image_alt": "People crafting together in workshop",
+            "heading": "Craft unforgettable moments, anywhere in the world.",
+            "heading_size": "h1",
+            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
+            "button_1_text": "Get Free Estimate",
+            "button_1_link": "",
+            "button_2_text": "Call us (650) 200-3809",
+            "button_2_link": "",
+            "button_3_text": "Get Directions",
+            "button_3_link": ""
+          }
+        },
+        "feature_Hh7HfW": {
+          "type": "feature",
+          "settings": {
+            "icon": "plane",
+            "text": "Kits shipped to 50+ countries with customs-ready packaging"
+          }
+        },
+        "feature_RynN33": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "text": "Coordinated scheduling across 10+ time zones"
+          }
+        },
+        "feature_MpDeGj": {
+          "type": "feature",
+          "settings": {
+            "icon": "shipping-box",
+            "text": "Bulk or individual shipping with tracking"
+          }
+        },
+        "feature_ymQLiB": {
+          "type": "feature",
+          "settings": {
+            "icon": "message",
+            "text": "Hosted in clear English"
+          }
+        }
+      },
+      "block_order": [
+        "craft_block_bpxqLf",
+        "feature_Hh7HfW",
+        "feature_RynN33",
+        "feature_MpDeGj",
+        "feature_ymQLiB"
+      ],
+      "name": "Dynamic Craft Section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "image_position": "left",
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80,
+        "content_alignment": "left",
+        "border_radius": "medium",
+        "shadow_style": "none",
+        "enable_animations": true,
+        "add_side_paddings": false
+      }
+    },
     "images_with_text_rFBqtK": {
       "type": "images-with-text",
       "blocks": {
@@ -172,25 +241,8 @@
             "image": "shopify://shop_images/text-image.png",
             "image_alt": "People crafting together in workshop",
             "heading": "Craft unforgettable moments, anywhere in the world.",
-            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
-            "show_bullet_list": true,
-            "bullet_1": "Kits shipped to 50+ countries with customs-ready packaging",
-            "bullet_1_icon": "world",
-            "bullet_2": "Coordinated scheduling across 10+ time zones",
-            "bullet_2_icon": "clock",
-            "bullet_3": "Bulk or individual shipping with tracking",
-            "bullet_3_icon": "fast-delivery",
-            "bullet_4": "Hosted in clear English",
-            "bullet_4_icon": "chat",
-            "primary_button_text": "Get Free Estimate",
-            "primary_button_url": "",
-            "primary_button_style": "outline",
-            "secondary_button_text": "Call us (650) 200-3809",
-            "secondary_button_url": "",
-            "secondary_button_style": "outline",
-            "secondary_button_phone": "+1-650-200-3809",
-            "tertiary_button_text": "Get Directions",
-            "tertiary_button_url": ""
+            "heading_size": "h1",
+            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>"
           }
         }
       },
@@ -204,76 +256,18 @@
         "container_size": "large",
         "image_position": "left",
         "section_spacing_top": 80,
-        "section_spacing_bottom": 80
+        "section_spacing_bottom": 80,
+        "content_alignment": "left",
+        "border_radius": "medium",
+        "shadow_style": "none",
+        "enable_animations": true,
+        "add_side_paddings": false
       }
     },
     "craft_moments_hero_h4HzfJ": {
       "type": "craft-moments-hero",
-      "blocks": {
-        "feature_VLKNiY": {
-          "type": "feature",
-          "settings": {
-            "feature_icon": "🌍",
-            "feature_text": "Kits shipped to 50+ countries with customs-ready packaging",
-            "feature_link": ""
-          }
-        },
-        "feature_Yrw8xw": {
-          "type": "feature",
-          "settings": {
-            "feature_icon": "🕒",
-            "feature_text": "Coordinated scheduling across 10+ time zones",
-            "feature_link": ""
-          }
-        },
-        "feature_9f8eYn": {
-          "type": "feature",
-          "settings": {
-            "feature_icon": "📦",
-            "feature_text": "Bulk or individual shipping with tracking",
-            "feature_link": ""
-          }
-        },
-        "feature_aLEmG8": {
-          "type": "feature",
-          "settings": {
-            "feature_icon": "💬",
-            "feature_text": "Hosted in clear English",
-            "feature_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "feature_VLKNiY",
-        "feature_Yrw8xw",
-        "feature_9f8eYn",
-        "feature_aLEmG8"
-      ],
       "name": "Craft Moments Hero",
-      "settings": {
-        "color_scheme": "",
-        "container_size": "large",
-        "content_layout": "right",
-        "content_alignment": "left",
-        "add_side_paddings": false,
-        "main_image": "shopify://shop_images/text-image.png",
-        "subheading": "",
-        "heading": "Craft unforgettable moments, anywhere in the world.",
-        "heading_size": "h1",
-        "body": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
-        "body_size": "subtitle",
-        "first_button_text": "Get Free Estimate",
-        "first_button_link": "",
-        "first_button_style": "primary",
-        "second_button_text": "Call us (650) 200-3809",
-        "second_button_link": "",
-        "second_button_style": "secondary",
-        "third_button_text": "Get Directions",
-        "third_button_link": "",
-        "third_button_style": "tertiary",
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 80
-      }
+      "settings": {}
     },
     "event_collection_giNmrJ": {
       "type": "event-collection",
@@ -1324,6 +1318,7 @@
   "order": [
     "page",
     "sub_nav_3HLcDH",
+    "dynamic_craft_section_RwCbVD",
     "images_with_text_rFBqtK",
     "images_with_text_TdNhYG",
     "dynamic_craft_section_d4peYD",
