@@ -333,6 +333,74 @@
         "slide_duration": 4
       }
     },
+    "craft_moments_hero_nyeJwC": {
+      "type": "craft-moments-hero",
+      "blocks": {
+        "feature_gjC4JM": {
+          "type": "feature",
+          "settings": {
+            "feature_icon": "🌍",
+            "feature_text": "Test Kits shipped to 50+ countries with customs-ready packaging",
+            "feature_link": "shopify://collections"
+          }
+        },
+        "feature_dbT3Be": {
+          "type": "feature",
+          "settings": {
+            "feature_icon": "🕒",
+            "feature_text": "Coordinated scheduling across 10+ time zones",
+            "feature_link": ""
+          }
+        },
+        "feature_APnhTN": {
+          "type": "feature",
+          "settings": {
+            "feature_icon": "📦",
+            "feature_text": "Bulk or individual shipping with tracking",
+            "feature_link": ""
+          }
+        },
+        "feature_3BrRGQ": {
+          "type": "feature",
+          "settings": {
+            "feature_icon": "💬",
+            "feature_text": "Hosted in clear English",
+            "feature_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_gjC4JM",
+        "feature_dbT3Be",
+        "feature_APnhTN",
+        "feature_3BrRGQ"
+      ],
+      "name": "Craft Moments Hero",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "content_layout": "left",
+        "content_alignment": "left",
+        "add_side_paddings": false,
+        "main_image": "shopify://shop_images/text-image.png",
+        "subheading": "",
+        "heading": "Craft unforgettable moments, anywhere in the world.",
+        "heading_size": "h1",
+        "body": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
+        "body_size": "subtitle",
+        "first_button_text": "Get Free Estimate",
+        "first_button_link": "",
+        "first_button_style": "primary",
+        "second_button_text": "Call us (650) 200-3809",
+        "second_button_link": "",
+        "second_button_style": "secondary",
+        "third_button_text": "Get Directions",
+        "third_button_link": "",
+        "third_button_style": "tertiary",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
     "video_showcase_3nJxa7": {
       "type": "video-showcase",
       "blocks": {
@@ -501,9 +569,9 @@
         "first_button_text": "Learn More",
         "first_button_link": "shopify://pages/virtual-team-building-events",
         "first_button_style": "solid",
-        "second_button_text": "",
-        "second_button_link": "",
-        "second_button_style": "solid",
+        "call_button_text": "Call us",
+        "call_button_phone": "",
+        "call_button_style": "solid",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -1470,6 +1538,7 @@
     "rich_text_qBqzYm",
     "header_design_bgtwWU",
     "header_design_v2_KfQGPR",
+    "craft_moments_hero_nyeJwC",
     "video_showcase_3nJxa7",
     "gift_finder_LCcfDw",
     "560e895f-009c-43b9-acef-236cd697c102",
