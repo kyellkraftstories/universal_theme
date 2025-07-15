@@ -163,6 +163,46 @@
         "section_spacing_bottom": 30
       }
     },
+    "dynamic_craft_section_WfcDTr": {
+      "type": "dynamic-craft-section",
+      "blocks": {
+        "craft_block_LaMjWK": {
+          "type": "craft_block",
+          "settings": {
+            "image_alt": "",
+            "heading": "Craft unforgettable moments, anywhere in the world.",
+            "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
+            "show_bullet_list": true,
+            "bullet_1": "Kits shipped to 50+ countries with customs-ready packaging",
+            "bullet_1_icon": "globe",
+            "bullet_2": "Coordinated scheduling across 10+ time zones",
+            "bullet_2_icon": "time",
+            "bullet_3": "Bulk or individual shipping with tracking",
+            "bullet_3_icon": "shipping-free",
+            "bullet_4": "Hosted in clear English",
+            "bullet_4_icon": "chat",
+            "primary_button_text": "Get Free Estimate",
+            "primary_button_url": "",
+            "secondary_button_text": "Call us (650) 200-3809",
+            "secondary_button_url": "",
+            "secondary_button_phone": "+1-650-200-3809",
+            "tertiary_button_text": "Get Directions",
+            "tertiary_button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "craft_block_LaMjWK"
+      ],
+      "name": "Dynamic Craft Section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "image_position": "left",
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
     "event_collection_giNmrJ": {
       "type": "event-collection",
       "name": "Event Collection",
@@ -1214,6 +1254,7 @@
     "sub_nav_3HLcDH",
     "images_with_text_rFBqtK",
     "images_with_text_TdNhYG",
+    "dynamic_craft_section_WfcDTr",
     "event_collection_giNmrJ",
     "category_events_AqfMyF",
     "class_offerings_xBXfxK",
