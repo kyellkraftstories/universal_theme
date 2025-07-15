@@ -136,6 +136,20 @@
       margin-right: 0.8rem;
     }
     
+    /* Green button styling for Get Directions */
+    .dynamic-craft-section__green-btn {
+      background: rgba(70, 137, 123, 1) !important;
+      color: rgba(255, 255, 255, 1) !important;
+      border-color: rgba(70, 137, 123, 1) !important;
+    }
+    
+    .dynamic-craft-section__green-btn:hover,
+    .dynamic-craft-section__green-btn:focus {
+      background: rgba(61, 114, 104, 1) !important;
+      border-color: rgba(61, 114, 104, 1) !important;
+      transform: translateY(-1px);
+    }
+    
     @media {% render 'media-queries', screen: 'md' %} {
       .dynamic-craft-section__block {
         gap: 5rem;
@@ -275,7 +289,7 @@
                 {%- if block.settings.primary_button_text != blank -%}
                   <a
                     href='{{ block.settings.primary_button_url | default: "#" }}'
-                    class='btn btn--solid'
+                    class='btn btn--outline'
                   >
                     {{ block.settings.primary_button_text }}
                   </a>
@@ -300,7 +314,7 @@
             {%- if block.settings.tertiary_button_text != blank -%}
               <a
                 href='{{ block.settings.tertiary_button_url | default: "#" }}'
-                class='btn btn--solid'
+                class='btn btn--solid dynamic-craft-section__green-btn'
               >
                 {{ block.settings.tertiary_button_text }}
               </a>
@@ -388,7 +402,7 @@
         }
       ],
       "default": "large",
-      "label": "Width"
+      "label": "Container width"
     },
     {
       "type": "select",
@@ -414,7 +428,7 @@
       "step": 4,
       "default": 80,
       "unit": "px",
-      "label": "Top padding"
+      "label": "Top spacing"
     },
     {
       "type": "range",
@@ -424,25 +438,34 @@
       "step": 4,
       "default": 80,
       "unit": "px",
-      "label": "Bottom padding"
+      "label": "Bottom spacing"
     }
   ],
   "blocks": [
     {
       "type": "craft_block",
-      "name": "Craft Block",
+      "name": "Content Block",
       "settings": [
+        {
+          "type": "header",
+          "content": "Image Settings"
+        },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Workshop Image",
+          "label": "Workshop image",
           "info": "Recommended: Workshop or craft scene with people creating together"
         },
         {
           "type": "text",
           "id": "image_alt",
           "label": "Image alt text",
-          "default": "People crafting together in workshop"
+          "default": "People crafting together in workshop",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "header",
+          "content": "Content Settings"
         },
         {
           "type": "text",
@@ -457,10 +480,14 @@
           "label": "Description"
         },
         {
+          "type": "header",
+          "content": "Bullet Points"
+        },
+        {
           "type": "checkbox",
           "id": "show_bullet_list",
           "default": true,
-          "label": "Show bullet point list"
+          "label": "Show bullet points"
         },
         {
           "type": "text",
@@ -494,7 +521,7 @@
             }
           ],
           "default": "globe",
-          "label": "Bullet 1 icon"
+          "label": "Icon for bullet 1"
         },
         {
           "type": "text",
@@ -528,7 +555,7 @@
             }
           ],
           "default": "time",
-          "label": "Bullet 2 icon"
+          "label": "Icon for bullet 2"
         },
         {
           "type": "text",
@@ -562,7 +589,7 @@
             }
           ],
           "default": "shipping-free",
-          "label": "Bullet 3 icon"
+          "label": "Icon for bullet 3"
         },
         {
           "type": "text",
@@ -596,47 +623,54 @@
             }
           ],
           "default": "chat",
-          "label": "Bullet 4 icon"
+          "label": "Icon for bullet 4"
+        },
+        {
+          "type": "header",
+          "content": "Call-to-Action Buttons"
         },
         {
           "type": "text",
           "id": "primary_button_text",
           "default": "Get Free Estimate",
-          "label": "Primary button text"
+          "label": "First button text",
+          "info": "Top row left button"
         },
         {
           "type": "url",
           "id": "primary_button_url",
-          "label": "Primary button URL"
+          "label": "First button link"
         },
         {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
-          "label": "Secondary button text"
+          "label": "Second button text",
+          "info": "Top row right button with phone icon"
         },
         {
           "type": "url",
           "id": "secondary_button_url",
-          "label": "Secondary button URL"
+          "label": "Second button link"
         },
         {
           "type": "text",
           "id": "secondary_button_phone",
           "default": "+1-650-200-3809",
           "label": "Phone number",
-          "info": "Enter phone number for call functionality"
+          "info": "Phone number for call functionality (overwrites button link)"
         },
         {
           "type": "text",
           "id": "tertiary_button_text",
           "default": "Get Directions",
-          "label": "Third button text"
+          "label": "Third button text",
+          "info": "Bottom full-width green button"
         },
         {
           "type": "url",
           "id": "tertiary_button_url",
-          "label": "Third button URL"
+          "label": "Third button link"
         }
       ]
     }
