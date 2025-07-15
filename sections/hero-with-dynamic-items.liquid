@@ -248,7 +248,7 @@
 
 {% schema %}
 {
-  "name": "Hero with Dynamic Items",
+  "name": "t:sections.images_with_text.name",
   "tag": "section",
   "settings": [
     {
@@ -326,16 +326,16 @@
       "options": [
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:sections.images_with_text.content_layout.left_option_label"
         },
         {
           "value": "right",
-          "label": "Right"
+          "label": "t:sections.images_with_text.content_layout.right_option_label"
         }
       ],
       "default": "left",
-      "label": "Content Layout",
-      "info": "Choose where to place the content relative to the images"
+      "label": "t:sections.images_with_text.content_layout.label",
+      "info": "t:sections.images_with_text.content_layout.info"
     },
     {
       "type": "select",
@@ -343,15 +343,15 @@
       "options": [
         {
           "value": "grid",
-          "label": "Grid"
+          "label": "t:sections.images_with_text.image_layout.grid_option_label"
         },
         {
           "value": "collage",
-          "label": "Collage"
+          "label": "t:sections.images_with_text.image_layout.collage_option_label"
         }
       ],
       "default": "collage",
-      "label": "Image Layout"
+      "label": "t:sections.images_with_text.image_layout.label"
     },
     {
       "type": "select",
@@ -399,13 +399,13 @@
         }
       ],
       "default": "1.3",
-      "label": "Image Ratio"
+      "label": "t:sections.images_with_text.img_ratio.label"
     },
     {
       "type": "checkbox",
       "id": "rotate_images",
       "default": false,
-      "label": "Rotate Images"
+      "label": "t:sections.images_with_text.rotate_images.label"
     },
     {
       "type": "header",
@@ -942,19 +942,19 @@
     },
     {
       "type": "header",
-      "content": "Content Settings"
+      "content": "t:sections.images_with_text.content_settings_header.content"
     },
     {
       "type": "text",
       "id": "subheading",
       "default": "IMAGES WITH TEXT",
-      "label": "Subheading"
+      "label": "t:sections.images_with_text.subheading.label"
     },
     {
       "type": "text",
       "id": "heading",
       "default": "Promo with featured images",
-      "label": "Heading"
+      "label": "t:sections.images_with_text.heading.label"
     },
     {
       "type": "select",
@@ -1016,7 +1016,7 @@
       "type": "richtext",
       "id": "body",
       "default": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
-      "label": "Body Text"
+      "label": "t:sections.images_with_text.body.label"
     },
     {
       "type": "select",
@@ -1060,7 +1060,7 @@
       "type": "text_alignment",
       "id": "content_alignment",
       "default": "left",
-      "label": "Content Alignment"
+      "label": "t:sections.images_with_text.content_alignment.label"
     },
     {
       "type": "range",
@@ -1069,23 +1069,23 @@
       "max": 1240,
       "step": 20,
       "default": 360,
-      "unit": "px",
-      "label": "Desktop Content Width"
+      "unit": "t:sections.images_with_text.desktop_content_width.unit",
+      "label": "t:sections.images_with_text.desktop_content_width.label"
     },
     {
       "type": "header",
-      "content": "Button Settings"
+      "content": "t:sections.images_with_text.buttons_settings_header.content"
     },
     {
       "type": "text",
       "id": "first_button_text",
       "default": "Button label",
-      "label": "First Button Text"
+      "label": "t:sections.images_with_text.first_button_text.label"
     },
     {
       "type": "url",
       "id": "first_button_link",
-      "label": "First Button Link"
+      "label": "t:sections.images_with_text.first_button_link.label"
     },
     {
       "type": "select",
@@ -1093,19 +1093,19 @@
       "options": [
         {
           "value": "solid",
-          "label": "Solid"
+          "label": "t:sections.images_with_text.first_button_style.solid_option_label"
         },
         {
           "value": "outline",
-          "label": "Outline"
+          "label": "t:sections.images_with_text.first_button_style.outline_option_label"
         },
         {
           "value": "link",
-          "label": "Link"
+          "label": "t:sections.images_with_text.first_button_style.link_option_label"
         }
       ],
       "default": "solid",
-      "label": "First Button Style"
+      "label": "t:sections.images_with_text.first_button_style.label"
     },
     {
       "type": "text",
@@ -1172,13 +1172,13 @@
   ],
   "blocks": [
     {
-      "name": "Image Block",
+      "name": "t:sections.images_with_text.image_block.name",
       "type": "image",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "t:sections.images_with_text.image.label"
         },
         {
           "type": "video",
@@ -1188,10 +1188,9 @@
       ]
     }
   ],
-  "max_blocks": 8,
   "presets": [
     {
-      "name": "Hero with Dynamic Items",
+      "name": "t:sections.images_with_text.name",
       "blocks": [
         {
           "type": "image"
