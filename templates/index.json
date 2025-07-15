@@ -382,6 +382,7 @@
         "content_layout": "left",
         "content_alignment": "left",
         "add_side_paddings": false,
+        "main_image": "shopify://shop_images/text-image.png",
         "subheading": "",
         "heading": "Craft unforgettable moments, anywhere in the world.",
         "heading_size": "h1",
