@@ -119,85 +119,21 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      width: 100%;
     }
     
     .dynamic-craft-section__buttons-row {
       display: flex;
       gap: 1rem;
-      width: 100%;
     }
     
-    .dynamic-craft-section__buttons-row .dynamic-craft-section__button {
+    .dynamic-craft-section__buttons-row .btn {
       flex: 1;
-    }
-    
-    .dynamic-craft-section__button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      padding: 1.4rem 2.4rem;
-      min-height: 5.2rem;
-      font-family: var(--gsc-button-font-family);
-      font-weight: var(--gsc-button-font-weight);
-      font-style: var(--gsc-button-font-style);
-      font-size: var(--gsc-button-font-size);
-      line-height: var(--gsc-button-line-height);
-      letter-spacing: var(--gsc-button-letter-spacing);
-      text-transform: var(--gsc-button-text-transform);
-      border-radius: 2.8rem;
-      text-decoration: none;
-      transition: all 0.2s ease-in-out;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-    }
-    
-    .dynamic-craft-section__button--primary {
-      background: transparent;
-      color: rgba(var(--gsc-foreground-color), 1);
-      border-color: rgba(var(--gsc-foreground-color), 1);
-    }
-    
-    .dynamic-craft-section__button--primary:hover,
-    .dynamic-craft-section__button--primary:focus {
-      background: rgba(var(--gsc-foreground-color), 1);
-      color: rgba(var(--gsc-background-color), 1);
-      transform: translateY(-0.1rem);
-    }
-    
-    .dynamic-craft-section__button--outline {
-      background: transparent;
-      color: rgba(var(--gsc-foreground-color), 1);
-      border-color: rgba(var(--gsc-foreground-color), 1);
-    }
-    
-    .dynamic-craft-section__button--outline:hover,
-    .dynamic-craft-section__button--outline:focus {
-      background: rgba(var(--gsc-foreground-color), 1);
-      color: rgba(var(--gsc-background-color), 1);
-      transform: translateY(-0.1rem);
-    }
-    
-    .dynamic-craft-section__button--secondary {
-      background: rgba(var(--gsc-foreground-color), 1);
-      color: rgba(var(--gsc-background-color), 1);
-      border-color: rgba(var(--gsc-foreground-color), 1);
-      width: 100%;
-    }
-    
-    .dynamic-craft-section__button--secondary:hover,
-    .dynamic-craft-section__button--secondary:focus {
-      background: rgba(var(--gsc-foreground-color), 0.8);
-      border-color: rgba(var(--gsc-foreground-color), 0.8);
-      transform: translateY(-0.1rem);
     }
     
     .dynamic-craft-section__phone-icon {
       width: 1.8rem;
       height: 1.8rem;
+      margin-right: 0.8rem;
     }
     
     @media {% render 'media-queries', screen: 'md' %} {
@@ -250,7 +186,7 @@
         gap: 1rem;
       }
       
-      .dynamic-craft-section__buttons-row .dynamic-craft-section__button {
+      .dynamic-craft-section__buttons-row .btn {
         width: 100%;
       }
     }
@@ -339,7 +275,7 @@
                 {%- if block.settings.primary_button_text != blank -%}
                   <a
                     href='{{ block.settings.primary_button_url | default: "#" }}'
-                    class='dynamic-craft-section__button dynamic-craft-section__button--primary'
+                    class='btn btn--solid'
                   >
                     {{ block.settings.primary_button_text }}
                   </a>
@@ -348,7 +284,7 @@
                 {%- if block.settings.secondary_button_text != blank -%}
                   <a
                     href='{% if block.settings.secondary_button_phone != blank %}tel:{{ block.settings.secondary_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ block.settings.secondary_button_url | default: "#" }}{% endif %}'
-                    class='dynamic-craft-section__button dynamic-craft-section__button--outline'
+                    class='btn btn--outline'
                   >
                     {%- if block.settings.secondary_button_phone != blank -%}
                       <svg class="dynamic-craft-section__phone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -364,7 +300,7 @@
             {%- if block.settings.tertiary_button_text != blank -%}
               <a
                 href='{{ block.settings.tertiary_button_url | default: "#" }}'
-                class='dynamic-craft-section__button dynamic-craft-section__button--secondary'
+                class='btn btn--solid'
               >
                 {{ block.settings.tertiary_button_text }}
               </a>
