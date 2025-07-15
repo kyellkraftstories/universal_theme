@@ -1,21 +1,10 @@
 {%- liquid
-  assign options = section.settings
-  assign color_scheme = options.color_scheme
-  assign container_size = options.container_size
-  assign add_side_paddings = options.add_side_paddings
-  assign section_spacing_top = options.section_spacing_top
-  assign section_spacing_bottom = options.section_spacing_bottom
-  
-  assign section_heading = options.section_heading
-  assign section_subheading = options.section_subheading
-  assign section_description = options.section_description
-  assign content_alignment = options.content_alignment
-  assign heading_size = options.heading_size
-  assign body_size = options.body_size
-  
-  assign layout_style = options.layout_style
-  assign image_position = options.image_position
-  assign desktop_columns = options.desktop_columns
+  assign color_scheme = section.settings.color_scheme
+  assign container_size = section.settings.container_size
+  assign section_spacing_top = section.settings.section_spacing_top
+  assign section_spacing_bottom = section.settings.section_spacing_bottom
+  assign content_alignment = section.settings.content_alignment
+  assign image_position = section.settings.image_position
 -%}
 
 {% capture css %}
@@ -23,63 +12,75 @@
     .section-{{ section.id }} {
       --gsc-section-spacing-top: {{ section_spacing_top }}px;
       --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
-      --gsc-columns: 1;
     }
     
-    {% if layout_style == 'grid' %}
-      @media {% render 'media-queries', screen: 'md' %} {
-        .section-{{ section.id }} {
-          --gsc-columns: {{ desktop_columns }};
-        }
-      }
-    {% endif %}
+    .dynamic-craft-section__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
     
     .dynamic-craft-section__block {
-      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      {% if image_position == 'right' %}
+        flex-direction: row-reverse;
+      {% endif %}
     }
     
-    {% if layout_style == 'side-by-side' %}
-      @media {% render 'media-queries', screen: 'md' %} {
-        .dynamic-craft-section__block {
-          display: flex;
-          align-items: center;
-          gap: 4rem;
-          margin-bottom: 4rem;
-        }
-        
-        {% if image_position == 'right' %}
-          .dynamic-craft-section__block {
-            flex-direction: row-reverse;
-          }
-        {% endif %}
-        
-        .dynamic-craft-section__image-wrapper,
-        .dynamic-craft-section__content-wrapper {
-          flex: 1;
-        }
-      }
-    {% endif %}
+    .dynamic-craft-section__image-wrapper {
+      flex: 1;
+      max-width: 500px;
+    }
+    
+    .dynamic-craft-section__image {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+    
+    .dynamic-craft-section__content-wrapper {
+      flex: 1;
+      max-width: 600px;
+    }
+    
+    .dynamic-craft-section__heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #000;
+    }
+    
+    .dynamic-craft-section__description {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      color: #666;
+    }
     
     .dynamic-craft-section__bullet-list {
       list-style: none;
       padding: 0;
-      margin: 2rem 0;
+      margin: 0 0 2.5rem 0;
     }
     
     .dynamic-craft-section__bullet-item {
       display: flex;
-      align-items: flex-start;
-      gap: 1rem;
+      align-items: center;
+      gap: 0.75rem;
       margin-bottom: 1rem;
       font-size: 1rem;
       line-height: 1.5;
+      color: #333;
     }
     
     .dynamic-craft-section__bullet-icon {
       width: 24px;
       height: 24px;
       flex-shrink: 0;
-      margin-top: 0.125rem;
       color: #333;
     }
     
@@ -87,27 +88,77 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-top: 2rem;
     }
     
-    .dynamic-craft-section__phone-button {
-      display: flex;
+    .dynamic-craft-section__button {
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .dynamic-craft-section__button--primary {
+      background-color: #333;
+      color: white;
+      border-color: #333;
+    }
+    
+    .dynamic-craft-section__button--primary:hover {
+      background-color: #000;
+      border-color: #000;
+    }
+    
+    .dynamic-craft-section__button--outline {
+      background-color: transparent;
+      color: #333;
+      border-color: #333;
+    }
+    
+    .dynamic-craft-section__button--outline:hover {
+      background-color: #333;
+      color: white;
+    }
+    
+    .dynamic-craft-section__button--secondary {
+      background-color: #6BBF71;
+      color: white;
+      border-color: #6BBF71;
+    }
+    
+    .dynamic-craft-section__button--secondary:hover {
+      background-color: #5BA660;
+      border-color: #5BA660;
     }
     
     .dynamic-craft-section__phone-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
     }
     
     @media screen and (max-width: 768px) {
-      .dynamic-craft-section__buttons {
+      .dynamic-craft-section__block {
         flex-direction: column;
+        gap: 2rem;
+        text-align: center;
       }
       
-      .dynamic-craft-section__block {
-        gap: 2rem;
+      .dynamic-craft-section__heading {
+        font-size: 2rem;
+      }
+      
+      .dynamic-craft-section__buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .dynamic-craft-section__button {
+        justify-content: center;
+        width: 100%;
       }
     }
   {% endstyle %}
@@ -116,54 +167,112 @@
 {% render 'inline-css-minifier', css: css %}
 
 <div class='dynamic-craft-section section-spacing color-{{ color_scheme }} section-{{ section.id }}'>
-  <div class='dynamic-craft-section__container container container--{{ container_size }} {% if add_side_paddings %}container--with-aside-paddings{% endif %}'>
+  <div class='dynamic-craft-section__container container container--{{ container_size }}'>
     
-    {%- if section_heading != blank or section_subheading != blank or section_description != blank -%}
-      <div class='dynamic-craft-section__header container__header text-{{ content_alignment }}'>
-        {%- if section_subheading != blank -%}
-          <div class='caption body-color'>{{ section_subheading }}</div>
-        {%- endif -%}
-        {%- if section_heading != blank -%}
-          <{{ heading_size }} class='{{ heading_size }}'>{{ section_heading }}</{{ heading_size }}>
-        {%- endif -%}
-        {%- if section_description != blank -%}
-          <div class='rte {{ body_size }} {% if section_heading != blank %}body-color{% endif %} body-font-weight-from-global-settings'>
-            {{ section_description }}
+    {%- for block in section.blocks -%}
+      <div class='dynamic-craft-section__block' {{ block.shopify_attributes }}>
+        
+        {%- if block.settings.image != blank -%}
+          <div class='dynamic-craft-section__image-wrapper'>
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.image_alt | default: block.settings.heading }}"
+              class='dynamic-craft-section__image'
+              width="600"
+              height="400"
+              loading="lazy"
+            >
           </div>
         {%- endif -%}
-      </div>
-    {%- endif -%}
-    
-    {%- if section.blocks.size > 0 -%}
-      <div class='dynamic-craft-section__blocks'>
-        {% if layout_style == 'grid' %}
-          <div class='card-grid'>
-            {%- for block in section.blocks -%}
-              {%- render 'dynamic-craft-block', block: block, layout: 'grid' -%}
-            {%- endfor -%}
+        
+        <div class='dynamic-craft-section__content-wrapper'>
+          
+          {%- if block.settings.heading != blank -%}
+            <h2 class='dynamic-craft-section__heading'>{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          
+          {%- if block.settings.description != blank -%}
+            <div class='dynamic-craft-section__description'>
+              {{ block.settings.description }}
+            </div>
+          {%- endif -%}
+          
+          {%- if block.settings.show_bullet_list -%}
+            <ul class='dynamic-craft-section__bullet-list'>
+              {%- if block.settings.bullet_1 != blank -%}
+                <li class='dynamic-craft-section__bullet-item'>
+                  {% render 'icon-pack', icon: block.settings.bullet_1_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                  <span>{{ block.settings.bullet_1 }}</span>
+                </li>
+              {%- endif -%}
+              {%- if block.settings.bullet_2 != blank -%}
+                <li class='dynamic-craft-section__bullet-item'>
+                  {% render 'icon-pack', icon: block.settings.bullet_2_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                  <span>{{ block.settings.bullet_2 }}</span>
+                </li>
+              {%- endif -%}
+              {%- if block.settings.bullet_3 != blank -%}
+                <li class='dynamic-craft-section__bullet-item'>
+                  {% render 'icon-pack', icon: block.settings.bullet_3_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                  <span>{{ block.settings.bullet_3 }}</span>
+                </li>
+              {%- endif -%}
+              {%- if block.settings.bullet_4 != blank -%}
+                <li class='dynamic-craft-section__bullet-item'>
+                  {% render 'icon-pack', icon: block.settings.bullet_4_icon, class: 'dynamic-craft-section__bullet-icon' %}
+                  <span>{{ block.settings.bullet_4 }}</span>
+                </li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+          
+          <div class='dynamic-craft-section__buttons'>
+            {%- if block.settings.primary_button_text != blank -%}
+              <a
+                href='{{ block.settings.primary_button_url | default: "#" }}'
+                class='dynamic-craft-section__button dynamic-craft-section__button--primary'
+              >
+                {{ block.settings.primary_button_text }}
+              </a>
+            {%- endif -%}
+            
+            {%- if block.settings.secondary_button_text != blank -%}
+              <a
+                href='{% if block.settings.secondary_button_phone != blank %}tel:{{ block.settings.secondary_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ block.settings.secondary_button_url | default: "#" }}{% endif %}'
+                class='dynamic-craft-section__button dynamic-craft-section__button--outline'
+              >
+                {%- if block.settings.secondary_button_phone != blank -%}
+                  <svg class="dynamic-craft-section__phone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21.97 18.33C21.97 18.69 21.89 19.06 21.72 19.42C21.55 19.78 21.33 20.12 21.04 20.44C20.55 20.98 20.01 21.37 19.4 21.62C18.8 21.87 18.15 22 17.45 22C16.43 22 15.34 21.76 14.19 21.27C13.04 20.78 11.89 20.12 10.75 19.29C9.6 18.45 8.51 17.52 7.47 16.49C6.44 15.45 5.51 14.36 4.68 13.22C3.86 12.08 3.2 10.94 2.72 9.81C2.24 8.67 2 7.58 2 6.54C2 5.86 2.12 5.21 2.36 4.61C2.6 4 2.98 3.44 3.51 2.94C4.15 2.31 4.85 2 5.59 2C5.87 2 6.15 2.06 6.4 2.18C6.66 2.3 6.89 2.48 7.07 2.74L9.39 6.01C9.57 6.26 9.7 6.49 9.79 6.71C9.88 6.92 9.93 7.13 9.93 7.32C9.93 7.56 9.86 7.8 9.72 8.03C9.59 8.26 9.4 8.5 9.16 8.74L8.4 9.53C8.29 9.64 8.24 9.77 8.24 9.93C8.24 10.01 8.25 10.08 8.27 10.16C8.3 10.24 8.33 10.3 8.35 10.36C8.53 10.69 8.84 11.12 9.28 11.64C9.73 12.16 10.21 12.69 10.73 13.22C11.27 13.75 11.79 14.24 12.32 14.69C12.84 15.13 13.27 15.43 13.61 15.61C13.66 15.63 13.72 15.66 13.79 15.69C13.87 15.72 13.95 15.73 14.04 15.73C14.21 15.73 14.34 15.67 14.45 15.56L15.21 14.81C15.46 14.56 15.7 14.37 15.93 14.25C16.16 14.11 16.39 14.04 16.64 14.04C16.83 14.04 17.03 14.08 17.25 14.17C17.47 14.26 17.7 14.39 17.95 14.56L21.26 16.91C21.52 17.09 21.7 17.3 21.81 17.55C21.91 17.8 21.97 18.05 21.97 18.33Z" fill="currentColor"/>
+                  </svg>
+                {%- endif -%}
+                {{ block.settings.secondary_button_text }}
+              </a>
+            {%- endif -%}
+            
+            {%- if block.settings.tertiary_button_text != blank -%}
+              <a
+                href='{{ block.settings.tertiary_button_url | default: "#" }}'
+                class='dynamic-craft-section__button dynamic-craft-section__button--secondary'
+              >
+                {{ block.settings.tertiary_button_text }}
+              </a>
+            {%- endif -%}
           </div>
-        {% else %}
-          {%- for block in section.blocks -%}
-            {%- render 'dynamic-craft-block', block: block, layout: 'side-by-side' -%}
-          {%- endfor -%}
-        {% endif %}
+          
+        </div>
+        
       </div>
-    {%- endif -%}
+    {%- endfor -%}
     
   </div>
 </div>
-
-{% render 'save-section-data-in-global-scope', section: section %}
 
 {% schema %}
 {
   "name": "Dynamic Craft Section",
   "tag": "section",
   "settings": [
-    {
-      "type": "header",
-      "content": "Section Settings"
-    },
     {
       "type": "select",
       "id": "color_scheme",
@@ -199,123 +308,10 @@
         {
           "value": "large",
           "label": "Large"
-        },
-        {
-          "value": "full-width",
-          "label": "Full width"
         }
       ],
       "default": "large",
       "label": "Container size"
-    },
-    {
-      "type": "checkbox",
-      "id": "add_side_paddings",
-      "default": false,
-      "label": "Add side paddings"
-    },
-    {
-      "type": "header",
-      "content": "Content"
-    },
-    {
-      "type": "text",
-      "id": "section_subheading",
-      "label": "Subheading"
-    },
-    {
-      "type": "text",
-      "id": "section_heading",
-      "label": "Heading"
-    },
-    {
-      "type": "richtext",
-      "id": "section_description",
-      "label": "Description"
-    },
-    {
-      "type": "select",
-      "id": "content_alignment",
-      "options": [
-        {
-          "value": "left",
-          "label": "Left"
-        },
-        {
-          "value": "center",
-          "label": "Center"
-        },
-        {
-          "value": "right",
-          "label": "Right"
-        }
-      ],
-      "default": "left",
-      "label": "Content alignment"
-    },
-    {
-      "type": "select",
-      "id": "heading_size",
-      "options": [
-        {
-          "value": "h1",
-          "label": "H1"
-        },
-        {
-          "value": "h2",
-          "label": "H2"
-        },
-        {
-          "value": "h3",
-          "label": "H3"
-        },
-        {
-          "value": "h4",
-          "label": "H4"
-        }
-      ],
-      "default": "h2",
-      "label": "Heading size"
-    },
-    {
-      "type": "select",
-      "id": "body_size",
-      "options": [
-        {
-          "value": "body-sm",
-          "label": "Small"
-        },
-        {
-          "value": "body",
-          "label": "Medium"
-        },
-        {
-          "value": "body-lg",
-          "label": "Large"
-        }
-      ],
-      "default": "body-lg",
-      "label": "Body text size"
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "select",
-      "id": "layout_style",
-      "options": [
-        {
-          "value": "side-by-side",
-          "label": "Side by Side"
-        },
-        {
-          "value": "grid",
-          "label": "Grid"
-        }
-      ],
-      "default": "side-by-side",
-      "label": "Layout style"
     },
     {
       "type": "select",
@@ -331,22 +327,7 @@
         }
       ],
       "default": "left",
-      "label": "Image position",
-      "info": "Only applies to side-by-side layout"
-    },
-    {
-      "type": "range",
-      "id": "desktop_columns",
-      "min": 1,
-      "max": 4,
-      "step": 1,
-      "default": 2,
-      "label": "Desktop columns",
-      "info": "Only applies to grid layout"
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
+      "label": "Image position"
     },
     {
       "type": "range",
@@ -375,10 +356,6 @@
       "name": "Craft Block",
       "settings": [
         {
-          "type": "header",
-          "content": "Image"
-        },
-        {
           "type": "image_picker",
           "id": "image",
           "label": "Image"
@@ -386,12 +363,7 @@
         {
           "type": "text",
           "id": "image_alt",
-          "label": "Image alt text",
-          "info": "Describe the image for accessibility"
-        },
-        {
-          "type": "header",
-          "content": "Content"
+          "label": "Image alt text"
         },
         {
           "type": "text",
@@ -404,10 +376,6 @@
           "id": "description",
           "default": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
           "label": "Description"
-        },
-        {
-          "type": "header",
-          "content": "Bullet Points"
         },
         {
           "type": "checkbox",
@@ -426,20 +394,12 @@
           "id": "bullet_1_icon",
           "options": [
             {
-              "value": "none",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
               "value": "globe",
               "label": "Globe"
             },
             {
               "value": "time",
-              "label": "Time/Clock"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
@@ -450,12 +410,8 @@
               "label": "Chat"
             },
             {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "store",
-              "label": "Store"
+              "value": "checkmark",
+              "label": "Checkmark"
             }
           ],
           "default": "globe",
@@ -472,20 +428,12 @@
           "id": "bullet_2_icon",
           "options": [
             {
-              "value": "none",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
               "value": "globe",
               "label": "Globe"
             },
             {
               "value": "time",
-              "label": "Time/Clock"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
@@ -496,12 +444,8 @@
               "label": "Chat"
             },
             {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "store",
-              "label": "Store"
+              "value": "checkmark",
+              "label": "Checkmark"
             }
           ],
           "default": "time",
@@ -518,20 +462,12 @@
           "id": "bullet_3_icon",
           "options": [
             {
-              "value": "none",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
               "value": "globe",
               "label": "Globe"
             },
             {
               "value": "time",
-              "label": "Time/Clock"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
@@ -542,12 +478,8 @@
               "label": "Chat"
             },
             {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "store",
-              "label": "Store"
+              "value": "checkmark",
+              "label": "Checkmark"
             }
           ],
           "default": "shipping-free",
@@ -564,20 +496,12 @@
           "id": "bullet_4_icon",
           "options": [
             {
-              "value": "none",
-              "label": "No icon"
-            },
-            {
-              "value": "checkmark",
-              "label": "Checkmark"
-            },
-            {
               "value": "globe",
               "label": "Globe"
             },
             {
               "value": "time",
-              "label": "Time/Clock"
+              "label": "Time"
             },
             {
               "value": "shipping-free",
@@ -588,20 +512,12 @@
               "label": "Chat"
             },
             {
-              "value": "gift",
-              "label": "Gift"
-            },
-            {
-              "value": "store",
-              "label": "Store"
+              "value": "checkmark",
+              "label": "Checkmark"
             }
           ],
           "default": "chat",
           "label": "Bullet 4 icon"
-        },
-        {
-          "type": "header",
-          "content": "Buttons"
         },
         {
           "type": "text",
@@ -615,26 +531,6 @@
           "label": "Primary button URL"
         },
         {
-          "type": "select",
-          "id": "primary_button_style",
-          "options": [
-            {
-              "value": "primary",
-              "label": "Primary"
-            },
-            {
-              "value": "secondary",
-              "label": "Secondary"
-            },
-            {
-              "value": "outline",
-              "label": "Outline"
-            }
-          ],
-          "default": "primary",
-          "label": "Primary button style"
-        },
-        {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
@@ -643,73 +539,25 @@
         {
           "type": "url",
           "id": "secondary_button_url",
-          "default": "tel:+16502003809",
           "label": "Secondary button URL"
         },
         {
-          "type": "select",
-          "id": "secondary_button_style",
-          "options": [
-            {
-              "value": "primary",
-              "label": "Primary"
-            },
-            {
-              "value": "secondary",
-              "label": "Secondary"
-            },
-            {
-              "value": "outline",
-              "label": "Outline"
-            },
-            {
-              "value": "link",
-              "label": "Link"
-            }
-          ],
-          "default": "outline",
-          "label": "Secondary button style"
-        },
-        {
-          "type": "checkbox",
-          "id": "secondary_button_show_phone_icon",
-          "default": true,
-          "label": "Show phone icon on secondary button"
+          "type": "text",
+          "id": "secondary_button_phone",
+          "default": "+1-650-200-3809",
+          "label": "Phone number",
+          "info": "Enter phone number for call functionality"
         },
         {
           "type": "text",
           "id": "tertiary_button_text",
           "default": "Get Directions",
-          "label": "Tertiary button text"
+          "label": "Third button text"
         },
         {
           "type": "url",
           "id": "tertiary_button_url",
-          "label": "Tertiary button URL"
-        },
-        {
-          "type": "select",
-          "id": "tertiary_button_style",
-          "options": [
-            {
-              "value": "primary",
-              "label": "Primary"
-            },
-            {
-              "value": "secondary",
-              "label": "Secondary"
-            },
-            {
-              "value": "outline",
-              "label": "Outline"
-            },
-            {
-              "value": "link",
-              "label": "Link"
-            }
-          ],
-          "default": "secondary",
-          "label": "Tertiary button style"
+          "label": "Third button URL"
         }
       ]
     }
@@ -734,10 +582,8 @@
             "bullet_4_icon": "chat",
             "primary_button_text": "Get Free Estimate",
             "secondary_button_text": "Call us (650) 200-3809",
-            "secondary_button_url": "tel:+16502003809",
-            "secondary_button_show_phone_icon": true,
-            "tertiary_button_text": "Get Directions",
-            "tertiary_button_style": "secondary"
+            "secondary_button_phone": "+1-650-200-3809",
+            "tertiary_button_text": "Get Directions"
           }
         }
       ]
