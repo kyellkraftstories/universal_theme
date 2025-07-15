@@ -289,7 +289,7 @@
                 {%- if block.settings.primary_button_text != blank -%}
                   <a
                     href='{{ block.settings.primary_button_url | default: "#" }}'
-                    class='btn btn--outline'
+                    class='btn btn--{{ block.settings.primary_button_style | default: "outline" }}'
                   >
                     {{ block.settings.primary_button_text }}
                   </a>
@@ -298,7 +298,7 @@
                 {%- if block.settings.secondary_button_text != blank -%}
                   <a
                     href='{% if block.settings.secondary_button_phone != blank %}tel:{{ block.settings.secondary_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ block.settings.secondary_button_url | default: "#" }}{% endif %}'
-                    class='btn btn--outline'
+                    class='btn btn--{{ block.settings.secondary_button_style | default: "outline" }}'
                   >
                     {%- if block.settings.secondary_button_phone != blank -%}
                       <svg class="dynamic-craft-section__phone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -500,27 +500,87 @@
           "id": "bullet_1_icon",
           "options": [
             {
-              "value": "globe",
-              "label": "Globe"
+              "value": "checkmark",
+              "label": "Checkmark"
             },
             {
-              "value": "time",
-              "label": "Time"
+              "value": "world",
+              "label": "Globe/World"
             },
             {
-              "value": "shipping-free",
-              "label": "Shipping"
+              "value": "clock",
+              "label": "Time/Clock"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "delivery-truck",
+              "label": "Shipping Truck"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
             },
             {
               "value": "chat",
-              "label": "Chat"
+              "label": "Chat/Support"
             },
             {
-              "value": "checkmark",
-              "label": "Checkmark"
+              "value": "love-solid",
+              "label": "Heart"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "user",
+              "label": "User/Person"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Security/Shield"
+            },
+            {
+              "value": "medal",
+              "label": "Award/Medal"
+            },
+            {
+              "value": "secure-payment",
+              "label": "Secure Payment"
+            },
+            {
+              "value": "easy-returns",
+              "label": "Easy Returns"
+            },
+            {
+              "value": "customer-support",
+              "label": "Customer Support"
+            },
+            {
+              "value": "eco",
+              "label": "Eco-Friendly"
             }
           ],
-          "default": "globe",
+          "default": "world",
           "label": "Icon for bullet 1"
         },
         {
@@ -534,27 +594,87 @@
           "id": "bullet_2_icon",
           "options": [
             {
-              "value": "globe",
-              "label": "Globe"
+              "value": "checkmark",
+              "label": "Checkmark"
             },
             {
-              "value": "time",
-              "label": "Time"
+              "value": "world",
+              "label": "Globe/World"
             },
             {
-              "value": "shipping-free",
-              "label": "Shipping"
+              "value": "clock",
+              "label": "Time/Clock"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "delivery-truck",
+              "label": "Shipping Truck"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
             },
             {
               "value": "chat",
-              "label": "Chat"
+              "label": "Chat/Support"
             },
             {
-              "value": "checkmark",
-              "label": "Checkmark"
+              "value": "love-solid",
+              "label": "Heart"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "user",
+              "label": "User/Person"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Security/Shield"
+            },
+            {
+              "value": "medal",
+              "label": "Award/Medal"
+            },
+            {
+              "value": "secure-payment",
+              "label": "Secure Payment"
+            },
+            {
+              "value": "easy-returns",
+              "label": "Easy Returns"
+            },
+            {
+              "value": "customer-support",
+              "label": "Customer Support"
+            },
+            {
+              "value": "eco",
+              "label": "Eco-Friendly"
             }
           ],
-          "default": "time",
+          "default": "clock",
           "label": "Icon for bullet 2"
         },
         {
@@ -568,27 +688,87 @@
           "id": "bullet_3_icon",
           "options": [
             {
-              "value": "globe",
-              "label": "Globe"
+              "value": "checkmark",
+              "label": "Checkmark"
             },
             {
-              "value": "time",
-              "label": "Time"
+              "value": "world",
+              "label": "Globe/World"
             },
             {
-              "value": "shipping-free",
-              "label": "Shipping"
+              "value": "clock",
+              "label": "Time/Clock"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "delivery-truck",
+              "label": "Shipping Truck"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
             },
             {
               "value": "chat",
-              "label": "Chat"
+              "label": "Chat/Support"
             },
             {
-              "value": "checkmark",
-              "label": "Checkmark"
+              "value": "love-solid",
+              "label": "Heart"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "user",
+              "label": "User/Person"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Security/Shield"
+            },
+            {
+              "value": "medal",
+              "label": "Award/Medal"
+            },
+            {
+              "value": "secure-payment",
+              "label": "Secure Payment"
+            },
+            {
+              "value": "easy-returns",
+              "label": "Easy Returns"
+            },
+            {
+              "value": "customer-support",
+              "label": "Customer Support"
+            },
+            {
+              "value": "eco",
+              "label": "Eco-Friendly"
             }
           ],
-          "default": "shipping-free",
+          "default": "fast-delivery",
           "label": "Icon for bullet 3"
         },
         {
@@ -602,24 +782,84 @@
           "id": "bullet_4_icon",
           "options": [
             {
-              "value": "globe",
-              "label": "Globe"
+              "value": "checkmark",
+              "label": "Checkmark"
             },
             {
-              "value": "time",
-              "label": "Time"
+              "value": "world",
+              "label": "Globe/World"
             },
             {
-              "value": "shipping-free",
-              "label": "Shipping"
+              "value": "clock",
+              "label": "Time/Clock"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "delivery-truck",
+              "label": "Shipping Truck"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
             },
             {
               "value": "chat",
-              "label": "Chat"
+              "label": "Chat/Support"
             },
             {
-              "value": "checkmark",
-              "label": "Checkmark"
+              "value": "love-solid",
+              "label": "Heart"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "user",
+              "label": "User/Person"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Security/Shield"
+            },
+            {
+              "value": "medal",
+              "label": "Award/Medal"
+            },
+            {
+              "value": "secure-payment",
+              "label": "Secure Payment"
+            },
+            {
+              "value": "easy-returns",
+              "label": "Easy Returns"
+            },
+            {
+              "value": "customer-support",
+              "label": "Customer Support"
+            },
+            {
+              "value": "eco",
+              "label": "Eco-Friendly"
             }
           ],
           "default": "chat",
@@ -642,6 +882,22 @@
           "label": "First button link"
         },
         {
+          "type": "select",
+          "id": "primary_button_style",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            }
+          ],
+          "default": "outline",
+          "label": "First button style"
+        },
+        {
           "type": "text",
           "id": "secondary_button_text",
           "default": "Call us (650) 200-3809",
@@ -652,6 +908,22 @@
           "type": "url",
           "id": "secondary_button_url",
           "label": "Second button link"
+        },
+        {
+          "type": "select",
+          "id": "secondary_button_style",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            }
+          ],
+          "default": "outline",
+          "label": "Second button style"
         },
         {
           "type": "text",
@@ -686,11 +958,11 @@
             "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
             "show_bullet_list": true,
             "bullet_1": "Kits shipped to 50+ countries with customs-ready packaging",
-            "bullet_1_icon": "globe",
+            "bullet_1_icon": "world",
             "bullet_2": "Coordinated scheduling across 10+ time zones",
-            "bullet_2_icon": "time",
+            "bullet_2_icon": "clock",
             "bullet_3": "Bulk or individual shipping with tracking",
-            "bullet_3_icon": "shipping-free",
+            "bullet_3_icon": "fast-delivery",
             "bullet_4": "Hosted in clear English",
             "bullet_4_icon": "chat",
             "primary_button_text": "Get Free Estimate",
