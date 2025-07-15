@@ -34,24 +34,28 @@
         "feature_Hh7HfW": {
           "type": "feature",
           "settings": {
+            "icon": "shopify://shop_images/Group_1.png",
             "text": "Kits shipped to 50+ countries with customs-ready packaging"
           }
         },
         "feature_RynN33": {
           "type": "feature",
           "settings": {
+            "icon": "shopify://shop_images/Group_2.png",
             "text": "Coordinated scheduling across 10+ time zones"
           }
         },
         "feature_MpDeGj": {
           "type": "feature",
           "settings": {
+            "icon": "shopify://shop_images/Group_3.png",
             "text": "Bulk or individual shipping with tracking"
           }
         },
         "feature_ymQLiB": {
           "type": "feature",
           "settings": {
+            "icon": "shopify://shop_images/Group_4.png",
             "text": "Hosted in clear English"
           }
         }
@@ -64,15 +68,15 @@
       ],
       "name": "Dynamic Craft Section",
       "settings": {
-        "image": "shopify://shop_images/text-image.png",
+        "main_image": "shopify://shop_images/text-image.png",
         "heading": "Craft Your Perfect Moment",
         "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
-        "button_1_label": "Shop Now",
-        "button_1_link": "",
-        "button_2_label": "Learn More",
-        "button_2_link": "",
-        "button_3_label": "Get Started Today",
-        "button_3_link": ""
+        "button1_label": "Shop Now",
+        "button1_link": "",
+        "button2_label": "Learn More",
+        "button2_link": "",
+        "button3_label": "Get Started Today",
+        "button3_link": ""
       }
     },
     "images_with_text_rFBqtK": {
@@ -217,12 +221,12 @@
       "settings": {
         "heading": "Craft Your Perfect Moment",
         "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
-        "button_1_label": "Shop Now",
-        "button_1_link": "",
-        "button_2_label": "Learn More",
-        "button_2_link": "",
-        "button_3_label": "Get Started Today",
-        "button_3_link": ""
+        "button1_label": "Shop Now",
+        "button1_link": "",
+        "button2_label": "Learn More",
+        "button2_link": "",
+        "button3_label": "Get Started Today",
+        "button3_link": ""
       }
     },
     "craft_moments_hero_h4HzfJ": {
