@@ -289,13 +289,9 @@
         <div class='dynamic-craft-section__image-wrapper'>
           {%- if block.settings.image != blank -%}
             {% render 'media-with-art-direction',
-              media: block.settings.image,
-              desktop_media: block.settings.image,
-              mobile_media: block.settings.image,
-              sizes: '(min-width: 750px) 520px, 100vw',
-              widths: '300, 400, 500, 600, 700, 800, 1000',
+              desktop_img: block.settings.image,
+              mobile_img: block.settings.image,
               class: 'dynamic-craft-section__image',
-              alt: block.settings.image_alt | default: block.settings.heading,
               loading: 'lazy'
             %}
           {%- else -%}
