@@ -411,29 +411,29 @@
       }
     }
   {% endstyle %}
-  
-  <script>
-    function toggleFeature(header) {
-      const item = header.parentElement;
-      const isActive = item.classList.contains('active');
-      
-      // Close all other items
-      const allItems = document.querySelectorAll('.dynamic-craft-section__feature-item');
-      allItems.forEach(otherItem => {
-        if (otherItem !== item) {
-          otherItem.classList.remove('active');
-        }
-      });
-      
-      // Toggle current item
-      if (isActive) {
-        item.classList.remove('active');
-      } else {
-        item.classList.add('active');
-      }
-    }
-  </script>
 {% endcapture %}
+
+<script>
+  function toggleFeature(header) {
+    const item = header.parentElement;
+    const isActive = item.classList.contains('active');
+    
+    // Close all other items
+    const allItems = document.querySelectorAll('.dynamic-craft-section__feature-item');
+    allItems.forEach(otherItem => {
+      if (otherItem !== item) {
+        otherItem.classList.remove('active');
+      }
+    });
+    
+    // Toggle current item
+    if (isActive) {
+      item.classList.remove('active');
+    } else {
+      item.classList.add('active');
+    }
+  }
+</script>
 
 {% render 'inline-css-minifier', css: css %}
 
