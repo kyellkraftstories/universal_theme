@@ -11,9 +11,11 @@
       <p class="class-hero-desc">{{ section.settings.hero_desc }}</p>
       <ul class="class-hero-features">
         {% for i in (1..4) %}
-          {% assign feature = section.settings["hero_feature_" | append: i ] %}
+          {% assign feature_key = "hero_feature_" | append: i %}
+          {% assign feature = section.settings[feature_key] %}
           {% if feature != blank %}
-            <li><span class="feature-icon">{{ section.settings["hero_feature_icon_" | append: i ] }}</span>{{ feature }}</li>
+            {% assign icon_key = "hero_feature_icon_" | append: i %}
+            <li><span class="feature-icon">{{ section.settings[icon_key] }}</span>{{ feature }}</li>
           {% endif %}
         {% endfor %}
       </ul>

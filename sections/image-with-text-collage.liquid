@@ -16,7 +16,8 @@ image-with-text-collage.liquid: Figma'daki gibi kolajlı, video call ikonlu, mod
       </div>
       <div class="collage-hero-video-icons-v2">
         {% for i in (1..4) %}
-          {% assign icon = section.settings["video_icon_" | append: i ] %}
+          {% assign icon_key = "video_icon_" | append: i %}
+          {% assign icon = section.settings[icon_key] %}
           {% if icon != blank %}
             <span class="collage-hero-video-icon-v2">{{ icon }}</span>
           {% endif %}
