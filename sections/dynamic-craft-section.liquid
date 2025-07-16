@@ -133,13 +133,13 @@
     
     .section-{{ section.id }} .dynamic-craft-section__feature-item {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
       font-family: var(--gsc-body-font-family);
       font-weight: var(--gsc-body-font-weight);
       font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
-      line-height: 1.5;
+      line-height: 1.6;
       color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
       {% case content_alignment %}
         {% when 'center' %}justify-content: center;
@@ -149,10 +149,37 @@
     }
     
     .section-{{ section.id }} .dynamic-craft-section__feature-icon {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.5rem;
+      height: 1.5rem;
       flex-shrink: 0;
-      color: rgba(var(--gsc-foreground-color), 1);
+      color: {{ button_primary_color }};
+      margin-top: 0.125rem;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-header {
+      display: none;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-text {
+      font-family: var(--gsc-body-font-family);
+      font-weight: var(--gsc-body-font-weight);
+      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
+      line-height: 1.6;
+      color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-chevron {
+      display: none;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-details {
+      display: none;
     }
     
     .section-{{ section.id }} .dynamic-craft-section__buttons {
@@ -279,7 +306,102 @@
       .section-{{ section.id }} .dynamic-craft-section__full-button {
         width: 100%;
       }
+      
+      /* Mobile Accordion Styles */
+      .section-{{ section.id }} .dynamic-craft-section__feature-list {
+        margin: 0 0 3rem 0;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-item {
+        border-bottom: 1px solid rgba(var(--gsc-border-color), 0.2);
+        margin-bottom: 0;
+        display: block;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-item:last-child {
+        border-bottom: none;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-header:hover {
+        background: rgba(var(--gsc-background-color), 0.5);
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-text {
+        font-weight: 500;
+        color: rgba(var(--gsc-text-color), 1);
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-chevron {
+        display: block;
+        color: rgba(var(--gsc-text-color), 0.6);
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-item.active .dynamic-craft-section__feature-chevron {
+        transform: rotate(180deg);
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-details {
+        display: block;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        padding: 0 0 0 2rem;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-item.active .dynamic-craft-section__feature-details {
+        max-height: 200px;
+        padding: 0 0 1rem 2rem;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-details p {
+        font-family: var(--gsc-body-font-family);
+        font-weight: var(--gsc-body-font-weight);
+        font-size: calc(var(--gsc-fz-12) * var(--gsc-body-font-scale));
+        line-height: 1.6;
+        color: rgba(var(--gsc-text-color), 0.8);
+        margin: 0;
+      }
     }
+    
+    <script>
+      function toggleFeature(header) {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Close all other items
+        const allItems = document.querySelectorAll('.dynamic-craft-section__feature-item');
+        allItems.forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.classList.remove('active');
+          }
+        });
+        
+        // Toggle current item
+        if (isActive) {
+          item.classList.remove('active');
+        } else {
+          item.classList.add('active');
+        }
+      }
+    </script>
   {% endstyle %}
 {% endcapture %}
 
@@ -332,19 +454,29 @@
               {% for block in section.blocks %}
                 {% if block.type == 'feature' %}
                   <li class="dynamic-craft-section__feature-item" {{ block.shopify_attributes }}>
-                    {% if block.settings.icon %}
-                      <img 
-                        src="{{ block.settings.icon | img_url: '32x32' }}"
-                        alt=""
-                        class="dynamic-craft-section__feature-icon"
-                        loading="lazy"
-                        width="20"
-                        height="20"
-                      >
-                    {% endif %}
-                    {% if block.settings.text %}
-                      <span>{{ block.settings.text }}</span>
-                    {% endif %}
+                    <div class="dynamic-craft-section__feature-header" onclick="toggleFeature(this)">
+                      <div class="dynamic-craft-section__feature-content">
+                        {% if block.settings.icon %}
+                          <img 
+                            src="{{ block.settings.icon | img_url: '32x32' }}"
+                            alt=""
+                            class="dynamic-craft-section__feature-icon"
+                            loading="lazy"
+                            width="24"
+                            height="24"
+                          >
+                        {% endif %}
+                        {% if block.settings.text %}
+                          <span class="dynamic-craft-section__feature-text">{{ block.settings.text }}</span>
+                        {% endif %}
+                      </div>
+                      <svg class="dynamic-craft-section__feature-chevron" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </div>
+                    <div class="dynamic-craft-section__feature-details">
+                      <p>{{ block.settings.description | default: 'Click to learn more about this feature.' }}</p>
+                    </div>
                   </li>
                 {% endif %}
               {% endfor %}
@@ -780,6 +912,12 @@
           "id": "text",
           "label": "Feature Text",
           "default": "Kits shipped to 50+ countries with customs-ready packaging"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature Description",
+          "default": "Our craft kits are carefully packaged and shipped worldwide with all necessary customs documentation included."
         }
       ]
     }
