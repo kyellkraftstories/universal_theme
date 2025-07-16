@@ -1,12 +1,4 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+
 {
   "sections": {
     "page": {
@@ -70,13 +62,7 @@
       "settings": {
         "main_image": "shopify://shop_images/text-image.png",
         "heading": "Craft Your Perfect Moment",
-        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
-        "button1_label": "Shop Now",
-        "button1_link": "",
-        "button2_label": "Learn More",
-        "button2_link": "",
-        "button3_label": "Get Started Today",
-        "button3_link": ""
+        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions."
       }
     },
     "images_with_text_rFBqtK": {
