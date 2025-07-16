@@ -16,10 +16,12 @@
   assign button1_label = options.button1_label
   assign button1_link = options.button1_link
   assign button1_style = options.button1_style | default: 'outline'
+  assign button1_color = options.button1_color | default: '#739E98'
 
   assign button2_label = options.button2_label
   assign button2_link = options.button2_link
   assign button2_style = options.button2_style | default: 'outline'
+  assign button2_color = options.button2_color | default: '#739E98'
 
   assign button3_label = options.button3_label
   assign button3_link = options.button3_link
@@ -189,6 +191,26 @@
     
     .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:hover {
       background: rgba(var(--gsc-foreground-color), 1);
+      color: rgba(var(--gsc-background-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:nth-child(1) {
+      color: {{ button1_color }};
+      border-color: {{ button1_color }};
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:nth-child(1):hover {
+      background: {{ button1_color }};
+      color: rgba(var(--gsc-background-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:nth-child(2) {
+      color: {{ button2_color }};
+      border-color: {{ button2_color }};
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:nth-child(2):hover {
+      background: {{ button2_color }};
       color: rgba(var(--gsc-background-color), 1);
     }
     
@@ -557,6 +579,12 @@
       "label": "Button 1 Style"
     },
     {
+      "type": "color",
+      "id": "button1_color",
+      "label": "Button 1 Text Color",
+      "default": "#739E98"
+    },
+    {
       "type": "header",
       "content": "Button 2"
     },
@@ -586,6 +614,12 @@
       ],
       "default": "outline",
       "label": "Button 2 Style"
+    },
+    {
+      "type": "color",
+      "id": "button2_color",
+      "label": "Button 2 Text Color",
+      "default": "#739E98"
     },
     {
       "type": "image_picker",
