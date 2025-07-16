@@ -20,11 +20,11 @@
         {% endfor %}
       </ul>
       <div class="class-hero-buttons">
-        {% if section.settings.hero_cta_text != blank and section.settings.hero_cta_link != blank %}
-          <a href="{{ section.settings.hero_cta_link }}" class="hero-btn hero-btn-primary">{{ section.settings.hero_cta_text }}</a>
+        {% if section.settings.hero_cta_text != blank %}
+          <a href="{% if section.settings.hero_cta_link != blank %}{{ section.settings.hero_cta_link }}{% else %}#{% endif %}" class="hero-btn hero-btn-primary">{{ section.settings.hero_cta_text }}</a>
         {% endif %}
-        {% if section.settings.hero_secondary_text != blank and section.settings.hero_secondary_link != blank %}
-          <a href="{{ section.settings.hero_secondary_link }}" class="hero-btn hero-btn-secondary"><span class="phone-icon">{{ section.settings.hero_secondary_icon }}</span>{{ section.settings.hero_secondary_text }}</a>
+        {% if section.settings.hero_secondary_text != blank %}
+          <a href="{% if section.settings.hero_secondary_link != blank %}{{ section.settings.hero_secondary_link }}{% else %}#{% endif %}" class="hero-btn hero-btn-secondary"><span class="phone-icon">{{ section.settings.hero_secondary_icon }}</span>{{ section.settings.hero_secondary_text }}</a>
         {% endif %}
       </div>
     </div>
