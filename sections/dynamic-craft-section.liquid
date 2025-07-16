@@ -1,116 +1,333 @@
-{% comment %}
-  Dynamic Craft Section
-  Card-style layout with all content inside a single container
-{% endcomment %}
+{%- liquid
+  assign options = section.settings
 
-<div class="bg-white py-12 px-6 md:px-12">
-  <div class="max-w-4xl mx-auto">
-    <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 md:p-10">
+  assign color_scheme = options.color_scheme | default: 'default'
+  assign container_size = options.container_size | default: 'large'
+  assign add_side_paddings = options.add_side_paddings | default: true
+  assign section_spacing_top = options.section_spacing_top | default: 48
+  assign section_spacing_bottom = options.section_spacing_bottom | default: 80
+
+  assign heading = options.heading
+  assign description = options.description
+  assign content_alignment = options.content_alignment | default: 'left'
+  assign heading_size = options.heading_size | default: 'h2'
+  assign body_size = options.body_size | default: 'body3'
+
+  assign button1_label = options.button1_label
+  assign button1_link = options.button1_link
+  assign button1_style = options.button1_style | default: 'outline'
+
+  assign button2_label = options.button2_label
+  assign button2_link = options.button2_link
+  assign button2_style = options.button2_style | default: 'outline'
+
+  assign button3_label = options.button3_label
+  assign button3_link = options.button3_link
+  assign button3_style = options.button3_style | default: 'solid'
+
+  assign main_image = options.main_image
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{ section.id }} {
+      --gsc-section-spacing-top: {{ section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__card {
+      background: rgba(var(--gsc-background-color), 1);
+      border: 1px solid rgba(var(--gsc-border-color), 0.2);
+      border-radius: 2.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__image {
+      width: 100%;
+      height: auto;
+      border-radius: 2.4rem;
+      object-fit: cover;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__content {
+      padding: 3rem 2rem;
+    }
+    
+    @media (min-width: 768px) {
+      .section-{{ section.id }} .dynamic-craft-section__content {
+        padding: 4rem 3rem;
+      }
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__heading {
+      font-family: var(--gsc-headings-font-family);
+      font-weight: var(--gsc-headings-font-weight);
+      font-style: var(--gsc-headings-font-style);
+      text-transform: var(--gsc-headings-text-transform);
+      letter-spacing: var(--gsc-headings-letter-spacing);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: rgba(var(--gsc-text-color), 1);
+      font-size: calc(var(--gsc-fz-4) * var(--gsc-headings-font-scale));
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;
+        {% when 'right' %}text-align: right;
+        {% else %}text-align: left;
+      {% endcase %}
+    }
+    
+    @media (min-width: 768px) {
+      .section-{{ section.id }} .dynamic-craft-section__heading {
+        font-size: calc(var(--gsc-fz-5) * var(--gsc-headings-font-scale));
+      }
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__description {
+      font-family: var(--gsc-body-font-family);
+      font-weight: var(--gsc-body-font-weight);
+      font-style: var(--gsc-body-font-style);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;
+        {% when 'right' %}text-align: right;
+        {% else %}text-align: left;
+      {% endcase %}
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 3rem 0;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: var(--gsc-body-font-family);
+      font-weight: var(--gsc-body-font-weight);
+      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
+      line-height: 1.5;
+      color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+      {% case content_alignment %}
+        {% when 'center' %}justify-content: center;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: flex-start;
+      {% endcase %}
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__feature-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      color: rgba(var(--gsc-foreground-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}align-items: center;
+        {% when 'right' %}align-items: flex-end;
+        {% else %}align-items: flex-start;
+      {% endcase %}
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row {
+      display: flex;
+      gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}justify-content: center;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: flex-start;
+      {% endcase %}
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
+      flex: 1;
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 2px solid;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline {
+      background: transparent;
+      color: rgba(var(--gsc-foreground-color), 1);
+      border-color: rgba(var(--gsc-foreground-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn--outline:hover {
+      background: rgba(var(--gsc-foreground-color), 1);
+      color: rgba(var(--gsc-background-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__full-button {
+      width: 100%;
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      background: rgba(var(--gsc-foreground-color), 1);
+      color: rgba(var(--gsc-background-color), 1);
+      border: 2px solid rgba(var(--gsc-foreground-color), 1);
+      text-align: center;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__full-button:hover {
+      background: transparent;
+      color: rgba(var(--gsc-foreground-color), 1);
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__phone-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-right: 0.5rem;
+    }
+    
+    @media (max-width: 767px) {
+      .section-{{ section.id }} .dynamic-craft-section__buttons-row {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
+        width: 100%;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__full-button {
+        width: 100%;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class="dynamic-craft-section section-spacing color-{{ color_scheme }} section-{{ section.id }}">
+  <div class="dynamic-craft-section__container container container--{{ container_size }} {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
+    <div class="dynamic-craft-section__card max-w-4xl mx-auto">
       
       {% comment %} Image {% endcomment %}
-      {% if section.settings.main_image %}
-        <div class="mb-8">
+      {% if main_image %}
+        <div class="dynamic-craft-section__image-wrapper">
           <img 
-            src="{{ section.settings.main_image | img_url: 'master' }}"
-            alt="{{ section.settings.main_image.alt | default: section.settings.heading }}"
-            class="rounded-2xl w-full max-w-2xl mx-auto"
+            src="{{ main_image | img_url: 'master' }}"
+            alt="{{ main_image.alt | default: heading }}"
+            class="dynamic-craft-section__image"
             loading="lazy"
-            width="{{ section.settings.main_image.width }}"
-            height="{{ section.settings.main_image.height }}"
+            width="{{ main_image.width }}"
+            height="{{ main_image.height }}"
           >
         </div>
       {% endif %}
 
-      {% comment %} Heading {% endcomment %}
-      {% if section.settings.heading %}
-        <h2 class="font-bold text-2xl md:text-3xl leading-tight text-gray-900 mb-4 text-center">
-          {{ section.settings.heading }}
-        </h2>
-      {% endif %}
+      {% comment %} Content {% endcomment %}
+      <div class="dynamic-craft-section__content">
+        
+        {% comment %} Heading {% endcomment %}
+        {% if heading %}
+          <{{ heading_size }} class="dynamic-craft-section__heading">
+            {{ heading }}
+          </{{ heading_size }}>
+        {% endif %}
 
-      {% comment %} Description {% endcomment %}
-      {% if section.settings.description %}
-        <p class="text-base text-gray-600 leading-relaxed mb-8 text-center max-w-2xl mx-auto">
-          {{ section.settings.description }}
-        </p>
-      {% endif %}
+        {% comment %} Description {% endcomment %}
+        {% if description %}
+          <div class="dynamic-craft-section__description {{ body_size }} body-font-weight-from-global-settings">
+            {{ description }}
+          </div>
+        {% endif %}
 
-      {% comment %} Feature List {% endcomment %}
-      {% if section.blocks.size > 0 %}
-        <div class="mb-8 max-w-2xl mx-auto">
-          {% for block in section.blocks %}
-            {% if block.type == 'feature' %}
-              <div class="flex items-center gap-3 mb-3 justify-center" {{ block.shopify_attributes }}>
-                {% if block.settings.icon %}
-                  <img 
-                    src="{{ block.settings.icon | img_url: '32x32' }}"
-                    alt=""
-                    class="w-5 h-5 flex-shrink-0"
-                    loading="lazy"
-                    width="20"
-                    height="20"
+        {% comment %} Feature List {% endcomment %}
+        {% if section.blocks.size > 0 %}
+          <ul class="dynamic-craft-section__feature-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'feature' %}
+                <li class="dynamic-craft-section__feature-item" {{ block.shopify_attributes }}>
+                  {% if block.settings.icon %}
+                    <img 
+                      src="{{ block.settings.icon | img_url: '32x32' }}"
+                      alt=""
+                      class="dynamic-craft-section__feature-icon"
+                      loading="lazy"
+                      width="20"
+                      height="20"
+                    >
+                  {% endif %}
+                  {% if block.settings.text %}
+                    <span>{{ block.settings.text }}</span>
+                  {% endif %}
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% comment %} Buttons {% endcomment %}
+        {% if button1_label or button2_label or button3_label %}
+          <div class="dynamic-craft-section__buttons">
+            
+            {% comment %} Side-by-side buttons {% endcomment %}
+            {% if button1_label or button2_label %}
+              <div class="dynamic-craft-section__buttons-row">
+                {% if button1_label and button1_link %}
+                  <a 
+                    href="{{ button1_link }}"
+                    class="btn btn--{{ button1_style }}"
                   >
+                    {{ button1_label }}
+                  </a>
                 {% endif %}
-                {% if block.settings.text %}
-                  <span class="text-sm text-gray-700 underline">
-                    {{ block.settings.text }}
-                  </span>
+                
+                {% if button2_label and button2_link %}
+                  <a 
+                    href="{{ button2_link }}"
+                    class="btn btn--{{ button2_style }}"
+                  >
+                    {% if section.settings.button2_icon %}
+                      <img 
+                        src="{{ section.settings.button2_icon | img_url: '16x16' }}"
+                        alt=""
+                        class="dynamic-craft-section__phone-icon"
+                        loading="lazy"
+                        width="16"
+                        height="16"
+                      >
+                    {% endif %}
+                    {{ button2_label }}
+                  </a>
                 {% endif %}
               </div>
             {% endif %}
-          {% endfor %}
-        </div>
-      {% endif %}
 
-      {% comment %} Buttons {% endcomment %}
-      <div class="space-y-4 max-w-2xl mx-auto">
-        {% comment %} Side-by-side buttons {% endcomment %}
-        {% if section.settings.button1_label or section.settings.button2_label %}
-          <div class="flex flex-col md:flex-row gap-4 justify-center">
-            {% if section.settings.button1_label and section.settings.button1_link %}
+            {% comment %} Full-width button {% endcomment %}
+            {% if button3_label and button3_link %}
               <a 
-                href="{{ section.settings.button1_link }}"
-                class="border border-gray-400 rounded-full py-3 px-5 text-sm font-semibold flex items-center justify-center gap-2 flex-1"
+                href="{{ button3_link }}"
+                class="dynamic-craft-section__full-button btn btn--{{ button3_style }}"
               >
-                {{ section.settings.button1_label }}
-              </a>
-            {% endif %}
-            
-            {% if section.settings.button2_label and section.settings.button2_link %}
-              <a 
-                href="{{ section.settings.button2_link }}"
-                class="border border-gray-400 rounded-full py-3 px-5 text-sm font-semibold flex items-center justify-center gap-2 flex-1"
-              >
-                {% if section.settings.button2_icon %}
-                  <img 
-                    src="{{ section.settings.button2_icon | img_url: '16x16' }}"
-                    alt=""
-                    class="w-4 h-4"
-                    loading="lazy"
-                    width="16"
-                    height="16"
-                  >
-                {% endif %}
-                {{ section.settings.button2_label }}
+                {{ button3_label }}
               </a>
             {% endif %}
           </div>
         {% endif %}
 
-        {% comment %} Full-width CTA button {% endcomment %}
-        {% if section.settings.button3_label and section.settings.button3_link %}
-          <a 
-            href="{{ section.settings.button3_link }}"
-            class="bg-green-700 text-white rounded-full py-4 font-semibold text-center w-full block"
-          >
-            {{ section.settings.button3_label }}
-          </a>
-        {% endif %}
       </div>
-
     </div>
   </div>
 </div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
 
 {% schema %}
 {
@@ -118,6 +335,74 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "custom-5",
+          "label": "Custom 5"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large",
+      "label": "Container width"
+    },
     {
       "type": "image_picker",
       "id": "main_image",
@@ -130,10 +415,86 @@
       "default": "Craft Your Perfect Moment"
     },
     {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h2"
+    },
+    {
       "type": "textarea",
       "id": "description",
       "label": "Description",
       "default": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions."
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "Body text size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "Body 1"
+        },
+        {
+          "value": "body2",
+          "label": "Body 2"
+        },
+        {
+          "value": "body3",
+          "label": "Body 3"
+        },
+        {
+          "value": "body4",
+          "label": "Body 4"
+        }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Content alignment"
     },
     {
       "type": "header",
@@ -151,6 +512,22 @@
       "label": "Button 1 Link"
     },
     {
+      "type": "select",
+      "id": "button1_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "outline",
+      "label": "Button 1 Style"
+    },
+    {
       "type": "header",
       "content": "Button 2"
     },
@@ -164,6 +541,22 @@
       "type": "url",
       "id": "button2_link",
       "label": "Button 2 Link"
+    },
+    {
+      "type": "select",
+      "id": "button2_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "outline",
+      "label": "Button 2 Style"
     },
     {
       "type": "image_picker",
@@ -184,6 +577,52 @@
       "type": "url",
       "id": "button3_link",
       "label": "Button 3 Link"
+    },
+    {
+      "type": "select",
+      "id": "button3_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "solid",
+      "label": "Button 3 Style"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Top spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "px",
+      "label": "Bottom spacing"
     }
   ],
   "blocks": [
