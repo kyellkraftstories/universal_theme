@@ -13,47 +13,20 @@
   assign heading_size = options.heading_size | default: 'h2'
   assign body_size = options.body_size | default: 'body3'
 
+  assign button_primary_color = options.button_primary_color | default: '#739E98'
+  assign button_size = options.button_size | default: 'medium'
+
   assign button1_label = options.button1_label
   assign button1_link = options.button1_link
   assign button1_style = options.button1_style | default: 'outline'
-  assign button1_color = options.button1_color | default: '#739E98'
-  assign button1_bg_color = options.button1_bg_color | default: 'transparent'
-  assign button1_border_color = options.button1_border_color | default: '#739E98'
-  assign button1_font_size = options.button1_font_size | default: 16
-  assign button1_width = options.button1_width | default: 200
-  assign button1_height = options.button1_height | default: 48
-  assign button1_margin_top = options.button1_margin_top | default: 0
-  assign button1_margin_bottom = options.button1_margin_bottom | default: 0
-  assign button1_padding_horizontal = options.button1_padding_horizontal | default: 24
-  assign button1_padding_vertical = options.button1_padding_vertical | default: 12
 
   assign button2_label = options.button2_label
   assign button2_link = options.button2_link
   assign button2_style = options.button2_style | default: 'outline'
-  assign button2_color = options.button2_color | default: '#739E98'
-  assign button2_bg_color = options.button2_bg_color | default: 'transparent'
-  assign button2_border_color = options.button2_border_color | default: '#739E98'
-  assign button2_font_size = options.button2_font_size | default: 16
-  assign button2_width = options.button2_width | default: 200
-  assign button2_height = options.button2_height | default: 48
-  assign button2_margin_top = options.button2_margin_top | default: 0
-  assign button2_margin_bottom = options.button2_margin_bottom | default: 0
-  assign button2_padding_horizontal = options.button2_padding_horizontal | default: 24
-  assign button2_padding_vertical = options.button2_padding_vertical | default: 12
 
   assign button3_label = options.button3_label
   assign button3_link = options.button3_link
   assign button3_style = options.button3_style | default: 'solid'
-  assign button3_color = options.button3_color | default: '#739E98'
-  assign button3_bg_color = options.button3_bg_color | default: '#739E98'
-  assign button3_border_color = options.button3_border_color | default: '#739E98'
-  assign button3_font_size = options.button3_font_size | default: 16
-  assign button3_width = options.button3_width | default: 200
-  assign button3_height = options.button3_height | default: 48
-  assign button3_margin_top = options.button3_margin_top | default: 0
-  assign button3_margin_bottom = options.button3_margin_bottom | default: 0
-  assign button3_padding_horizontal = options.button3_padding_horizontal | default: 24
-  assign button3_padding_vertical = options.button3_padding_vertical | default: 12
 
   assign main_image = options.main_image
 -%}
@@ -201,82 +174,74 @@
       {% endcase %}
     }
     
-    /* Button 1 Styles */
-    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(1) {
-      flex: 1;
-      border-radius: 9999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      border: 2px solid {{ button1_border_color }};
-      background: {{ button1_bg_color }};
-      color: {{ button1_color }};
-      font-size: {{ button1_font_size }}px;
-      width: {{ button1_width }}px;
-      height: {{ button1_height }}px;
-      margin-top: {{ button1_margin_top }}px;
-      margin-bottom: {{ button1_margin_bottom }}px;
-      padding: {{ button1_padding_vertical }}px {{ button1_padding_horizontal }}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(1):hover {
-      background: {{ button1_color }};
-      color: rgba(var(--gsc-background-color), 1);
-    }
-    
-    /* Button 2 Styles */
-    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(2) {
-      flex: 1;
-      border-radius: 9999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      border: 2px solid {{ button2_border_color }};
-      background: {{ button2_bg_color }};
-      color: {{ button2_color }};
-      font-size: {{ button2_font_size }}px;
-      width: {{ button2_width }}px;
-      height: {{ button2_height }}px;
-      margin-top: {{ button2_margin_top }}px;
-      margin-bottom: {{ button2_margin_bottom }}px;
-      padding: {{ button2_padding_vertical }}px {{ button2_padding_horizontal }}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(2):hover {
-      background: {{ button2_color }};
-      color: rgba(var(--gsc-background-color), 1);
-    }
-    
-    /* Button 3 Styles */
+    /* Dynamic Button Styles */
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn,
     .section-{{ section.id }} .dynamic-craft-section__full-button {
-      width: {{ button3_width }}px;
-      height: {{ button3_height }}px;
       border-radius: 9999px;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
-      border: 2px solid {{ button3_border_color }};
-      background: {{ button3_bg_color }};
-      color: {{ button3_color }};
-      font-size: {{ button3_font_size }}px;
-      margin-top: {{ button3_margin_top }}px;
-      margin-bottom: {{ button3_margin_bottom }}px;
-      padding: {{ button3_padding_vertical }}px {{ button3_padding_horizontal }}px;
-      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid {{ button_primary_color }};
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      cursor: pointer;
     }
     
-    .section-{{ section.id }} .dynamic-craft-section__full-button:hover {
+    /* Button Size Classes */
+    .section-{{ section.id }} .btn--small {
+      font-size: 14px;
+      padding: 8px 16px;
+      min-height: 36px;
+    }
+    
+    .section-{{ section.id }} .btn--medium {
+      font-size: 16px;
+      padding: 12px 24px;
+      min-height: 48px;
+    }
+    
+    .section-{{ section.id }} .btn--large {
+      font-size: 18px;
+      padding: 16px 32px;
+      min-height: 56px;
+    }
+    
+    /* Button Style Classes */
+    .section-{{ section.id }} .btn--outline {
       background: transparent;
-      color: {{ button3_color }};
+      color: {{ button_primary_color }};
+    }
+    
+    .section-{{ section.id }} .btn--outline:hover {
+      background: {{ button_primary_color }};
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(115, 158, 152, 0.3);
+    }
+    
+    .section-{{ section.id }} .btn--solid {
+      background: {{ button_primary_color }};
+      color: white;
+    }
+    
+    .section-{{ section.id }} .btn--solid:hover {
+      background: transparent;
+      color: {{ button_primary_color }};
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(115, 158, 152, 0.3);
+    }
+    
+    /* Button Layout */
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
+      flex: 1;
+      margin: 0 0.5rem;
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__full-button {
+      width: 100%;
+      margin-top: 1rem;
     }
     
     .section-{{ section.id }} .dynamic-craft-section__phone-icon {
@@ -289,21 +254,16 @@
       .section-{{ section.id }} .dynamic-craft-section__buttons-row {
         flex-direction: column;
         width: 100%;
+        gap: 1rem;
       }
       
-      .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(1) {
+      .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
         width: 100%;
-        max-width: 100%;
-      }
-      
-      .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn:nth-child(2) {
-        width: 100%;
-        max-width: 100%;
+        margin: 0;
       }
       
       .section-{{ section.id }} .dynamic-craft-section__full-button {
         width: 100%;
-        max-width: 100%;
       }
     }
   {% endstyle %}
@@ -387,7 +347,7 @@
                   {% if button1_label %}
                     <a 
                       href="{% if button1_link != blank %}{{ button1_link }}{% else %}#{% endif %}"
-                      class="btn btn--{{ button1_style }}"
+                      class="btn btn--{{ button1_style }} btn--{{ button_size }}"
                     >
                       {{ button1_label }}
                     </a>
@@ -396,7 +356,7 @@
                   {% if button2_label %}
                     <a 
                       href="{% if button2_link != blank %}{{ button2_link }}{% else %}#{% endif %}"
-                      class="btn btn--{{ button2_style }}"
+                      class="btn btn--{{ button2_style }} btn--{{ button_size }}"
                     >
                       {% if section.settings.button2_icon %}
                         <img 
@@ -418,7 +378,7 @@
               {% if button3_label %}
                 <a 
                   href="{% if button3_link != blank %}{{ button3_link }}{% else %}#{% endif %}"
-                  class="dynamic-craft-section__full-button btn btn--{{ button3_style }}"
+                  class="dynamic-craft-section__full-button btn btn--{{ button3_style }} btn--{{ button_size }}"
                 >
                   {{ button3_label }}
                 </a>
@@ -603,6 +563,36 @@
     },
     {
       "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_color",
+      "label": "Primary Button Color",
+      "default": "#739E98"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Button Size"
+    },
+    {
+      "type": "header",
       "content": "Button 1"
     },
     {
@@ -631,94 +621,6 @@
       ],
       "default": "outline",
       "label": "Button 1 Style"
-    },
-    {
-      "type": "color",
-      "id": "button1_color",
-      "label": "Button 1 Text Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "color",
-      "id": "button1_bg_color",
-      "label": "Button 1 Background Color",
-      "default": "transparent"
-    },
-    {
-      "type": "color",
-      "id": "button1_border_color",
-      "label": "Button 1 Border Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "range",
-      "id": "button1_font_size",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "default": 16,
-      "unit": "px",
-      "label": "Button 1 Font Size"
-    },
-    {
-      "type": "range",
-      "id": "button1_width",
-      "min": 100,
-      "max": 400,
-      "step": 10,
-      "default": 200,
-      "unit": "px",
-      "label": "Button 1 Width"
-    },
-    {
-      "type": "range",
-      "id": "button1_height",
-      "min": 30,
-      "max": 80,
-      "step": 2,
-      "default": 48,
-      "unit": "px",
-      "label": "Button 1 Height"
-    },
-    {
-      "type": "range",
-      "id": "button1_margin_top",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 1 Margin Top"
-    },
-    {
-      "type": "range",
-      "id": "button1_margin_bottom",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 1 Margin Bottom"
-    },
-    {
-      "type": "range",
-      "id": "button1_padding_horizontal",
-      "min": 10,
-      "max": 50,
-      "step": 2,
-      "default": 24,
-      "unit": "px",
-      "label": "Button 1 Padding Horizontal"
-    },
-    {
-      "type": "range",
-      "id": "button1_padding_vertical",
-      "min": 8,
-      "max": 30,
-      "step": 2,
-      "default": 12,
-      "unit": "px",
-      "label": "Button 1 Padding Vertical"
     },
     {
       "type": "header",
@@ -750,94 +652,6 @@
       ],
       "default": "outline",
       "label": "Button 2 Style"
-    },
-    {
-      "type": "color",
-      "id": "button2_color",
-      "label": "Button 2 Text Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "color",
-      "id": "button2_bg_color",
-      "label": "Button 2 Background Color",
-      "default": "transparent"
-    },
-    {
-      "type": "color",
-      "id": "button2_border_color",
-      "label": "Button 2 Border Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "range",
-      "id": "button2_font_size",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "default": 16,
-      "unit": "px",
-      "label": "Button 2 Font Size"
-    },
-    {
-      "type": "range",
-      "id": "button2_width",
-      "min": 100,
-      "max": 400,
-      "step": 10,
-      "default": 200,
-      "unit": "px",
-      "label": "Button 2 Width"
-    },
-    {
-      "type": "range",
-      "id": "button2_height",
-      "min": 30,
-      "max": 80,
-      "step": 2,
-      "default": 48,
-      "unit": "px",
-      "label": "Button 2 Height"
-    },
-    {
-      "type": "range",
-      "id": "button2_margin_top",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 2 Margin Top"
-    },
-    {
-      "type": "range",
-      "id": "button2_margin_bottom",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 2 Margin Bottom"
-    },
-    {
-      "type": "range",
-      "id": "button2_padding_horizontal",
-      "min": 10,
-      "max": 50,
-      "step": 2,
-      "default": 24,
-      "unit": "px",
-      "label": "Button 2 Padding Horizontal"
-    },
-    {
-      "type": "range",
-      "id": "button2_padding_vertical",
-      "min": 8,
-      "max": 30,
-      "step": 2,
-      "default": 12,
-      "unit": "px",
-      "label": "Button 2 Padding Vertical"
     },
     {
       "type": "image_picker",
@@ -874,94 +688,6 @@
       ],
       "default": "solid",
       "label": "Button 3 Style"
-    },
-    {
-      "type": "color",
-      "id": "button3_color",
-      "label": "Button 3 Text Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "color",
-      "id": "button3_bg_color",
-      "label": "Button 3 Background Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "color",
-      "id": "button3_border_color",
-      "label": "Button 3 Border Color",
-      "default": "#739E98"
-    },
-    {
-      "type": "range",
-      "id": "button3_font_size",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "default": 16,
-      "unit": "px",
-      "label": "Button 3 Font Size"
-    },
-    {
-      "type": "range",
-      "id": "button3_width",
-      "min": 100,
-      "max": 400,
-      "step": 10,
-      "default": 200,
-      "unit": "px",
-      "label": "Button 3 Width"
-    },
-    {
-      "type": "range",
-      "id": "button3_height",
-      "min": 30,
-      "max": 80,
-      "step": 2,
-      "default": 48,
-      "unit": "px",
-      "label": "Button 3 Height"
-    },
-    {
-      "type": "range",
-      "id": "button3_margin_top",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 3 Margin Top"
-    },
-    {
-      "type": "range",
-      "id": "button3_margin_bottom",
-      "min": 0,
-      "max": 50,
-      "step": 2,
-      "default": 0,
-      "unit": "px",
-      "label": "Button 3 Margin Bottom"
-    },
-    {
-      "type": "range",
-      "id": "button3_padding_horizontal",
-      "min": 10,
-      "max": 50,
-      "step": 2,
-      "default": 24,
-      "unit": "px",
-      "label": "Button 3 Padding Horizontal"
-    },
-    {
-      "type": "range",
-      "id": "button3_padding_vertical",
-      "min": 8,
-      "max": 30,
-      "step": 2,
-      "default": 12,
-      "unit": "px",
-      "label": "Button 3 Padding Vertical"
     },
     {
       "type": "header",
