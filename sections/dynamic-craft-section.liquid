@@ -23,6 +23,8 @@
   assign button2_label = options.button2_label
   assign button2_link = options.button2_link
   assign button2_style = options.button2_style | default: 'outline'
+  assign button2_show_icon = options.button2_show_icon | default: true
+  assign button2_icon_type = options.button2_icon_type | default: 'phone-volume'
 
   assign button3_label = options.button3_label
   assign button3_link = options.button3_link
@@ -254,9 +256,10 @@
     }
     
     .section-{{ section.id }} .dynamic-craft-section__phone-icon {
-      width: 1.25rem;
-      height: 1.25rem;
+      font-size: 1.25rem;
       margin-right: 0.5rem;
+      display: inline-flex;
+      align-items: center;
     }
     
     @media (max-width: 767px) {
@@ -367,15 +370,8 @@
                       href="{% if button2_link != blank %}{{ button2_link }}{% else %}#{% endif %}"
                       class="btn btn--{{ button2_style }} btn--{{ button_size }}"
                     >
-                      {% if section.settings.button2_icon %}
-                        <img 
-                          src="{{ section.settings.button2_icon | img_url: '16x16' }}"
-                          alt=""
-                          class="dynamic-craft-section__phone-icon"
-                          loading="lazy"
-                          width="16"
-                          height="16"
-                        >
+                      {% if button2_show_icon %}
+                        <i class="fa-sharp fa-light fa-{{ button2_icon_type }} dynamic-craft-section__phone-icon"></i>
                       {% endif %}
                       {{ button2_label }}
                     </a>
@@ -663,9 +659,34 @@
       "label": "Button 2 Style"
     },
     {
-      "type": "image_picker",
-      "id": "button2_icon",
-      "label": "Button 2 Icon (Phone)"
+      "type": "checkbox",
+      "id": "button2_show_icon",
+      "label": "Show Phone Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "button2_icon_type",
+      "options": [
+        {
+          "value": "phone-volume",
+          "label": "Phone Volume"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "phone-flip",
+          "label": "Phone Flip"
+        },
+        {
+          "value": "phone-arrow-up-right",
+          "label": "Phone Arrow Up Right"
+        }
+      ],
+      "default": "phone-volume",
+      "label": "Icon Type"
     },
     {
       "type": "header",
