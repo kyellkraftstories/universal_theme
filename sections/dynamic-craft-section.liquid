@@ -371,13 +371,43 @@
         padding: 0 0 1rem 2rem;
       }
       
-      .section-{{ section.id }} .dynamic-craft-section__feature-details p {
+      .section-{{ section.id }} .dynamic-craft-section__feature-content-details {
         font-family: var(--gsc-body-font-family);
         font-weight: var(--gsc-body-font-weight);
         font-size: calc(var(--gsc-fz-12) * var(--gsc-body-font-scale));
         line-height: 1.6;
         color: rgba(var(--gsc-text-color), 0.8);
-        margin: 0;
+        margin: 0 0 1rem 0;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-content-details p {
+        margin: 0 0 0.75rem 0;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-content-details ul {
+        margin: 0.75rem 0;
+        padding-left: 1.5rem;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-content-details li {
+        margin-bottom: 0.5rem;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-link {
+        margin-top: 1rem;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-link-text {
+        color: {{ button_primary_color }};
+        text-decoration: none;
+        font-weight: 500;
+        font-size: calc(var(--gsc-fz-12) * var(--gsc-body-font-scale));
+        transition: all 0.2s ease;
+      }
+      
+      .section-{{ section.id }} .dynamic-craft-section__feature-link-text:hover {
+        text-decoration: underline;
+        opacity: 0.8;
       }
     }
     
@@ -475,7 +505,16 @@
                       </svg>
                     </div>
                     <div class="dynamic-craft-section__feature-details">
-                      <p>{{ block.settings.description | default: 'Click to learn more about this feature.' }}</p>
+                      <div class="dynamic-craft-section__feature-content-details">
+                        {{ block.settings.description | default: 'Click to learn more about this feature.' }}
+                      </div>
+                      {% if block.settings.link_text and block.settings.link_url %}
+                        <div class="dynamic-craft-section__feature-link">
+                          <a href="{{ block.settings.link_url }}" class="dynamic-craft-section__feature-link-text">
+                            {{ block.settings.link_text }}
+                          </a>
+                        </div>
+                      {% endif %}
                     </div>
                   </li>
                 {% endif %}
@@ -918,6 +957,17 @@
           "id": "description",
           "label": "Feature Description",
           "default": "Our craft kits are carefully packaged and shipped worldwide with all necessary customs documentation included."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Check our international shipping rates"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
         }
       ]
     }
@@ -929,25 +979,37 @@
         {
           "type": "feature",
           "settings": {
-            "text": "Kits shipped to 50+ countries with customs-ready packaging"
+            "text": "Kits Delivered, Wherever You Are In The World",
+            "description": "Our craft kits are carefully packaged and shipped worldwide with all necessary customs documentation included. We handle all the logistics so you can focus on creating.",
+            "link_text": "Check our international shipping rates",
+            "link_url": "#"
           }
         },
         {
           "type": "feature",
           "settings": {
-            "text": "Coordinated scheduling across 10+ time zones"
+            "text": "Coordinated scheduling across 10+ time zones",
+            "description": "Perfect for global team events and surprise gifts. We coordinate across multiple time zones and ship DIY kits directly to participants' doors.",
+            "link_text": "Check our international shipping rates",
+            "link_url": "#"
           }
         },
         {
           "type": "feature",
           "settings": {
-            "text": "Bulk or individual shipping with tracking"
+            "text": "Bulk or individual shipping with tracking",
+            "description": "We tailor experiences for groups of any size:<br><br><strong>Virtual workshops</strong> for remote teams (1-300 participants on Zoom)<br><strong>In-person workshops</strong> for birthdays, company offsites (2-50 guests)",
+            "link_text": "",
+            "link_url": ""
           }
         },
         {
           "type": "feature",
           "settings": {
-            "text": "Hosted in clear English"
+            "text": "Hosted in clear English",
+            "description": "In-person at our studios in New York City and Honolulu, or on-site for corporate retreats and private parties (travel fees may apply). All materials, setup, and expert instructor included.",
+            "link_text": "",
+            "link_url": ""
           }
         }
       ]
