@@ -308,18 +308,18 @@
               {% comment %} Side-by-side buttons {% endcomment %}
               {% if button1_label or button2_label %}
                 <div class="dynamic-craft-section__buttons-row">
-                  {% if button1_label and button1_link %}
+                  {% if button1_label %}
                     <a 
-                      href="{{ button1_link }}"
+                      href="{% if button1_link != blank %}{{ button1_link }}{% else %}#{% endif %}"
                       class="btn btn--{{ button1_style }}"
                     >
                       {{ button1_label }}
                     </a>
                   {% endif %}
                   
-                  {% if button2_label and button2_link %}
+                  {% if button2_label %}
                     <a 
-                      href="{{ button2_link }}"
+                      href="{% if button2_link != blank %}{{ button2_link }}{% else %}#{% endif %}"
                       class="btn btn--{{ button2_style }}"
                     >
                       {% if section.settings.button2_icon %}
@@ -339,9 +339,9 @@
               {% endif %}
 
               {% comment %} Full-width button {% endcomment %}
-              {% if button3_label and button3_link %}
+              {% if button3_label %}
                 <a 
-                  href="{{ button3_link }}"
+                  href="{% if button3_link != blank %}{{ button3_link }}{% else %}#{% endif %}"
                   class="dynamic-craft-section__full-button btn btn--{{ button3_style }}"
                 >
                   {{ button3_label }}

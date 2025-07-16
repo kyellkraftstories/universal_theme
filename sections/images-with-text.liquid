@@ -166,11 +166,11 @@
             </a>
           {%- endif -%}
         {%- endif -%}
-        {%- if call_button_phone != blank -%}
+        {%- if call_button_text != blank -%}
           {% if call_button_style == 'link' -%}
             <a
               class='link'
-              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              href='{% if call_button_phone != blank %}tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}{% else %}#{% endif %}'
               aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
               <span class="link-parent-for-hover">
@@ -181,7 +181,7 @@
           {%- else -%}
             <a
               class='btn btn--{{ call_button_style }} images-with-text__button'
-              href='tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}'
+              href='{% if call_button_phone != blank %}tel:{{ call_button_phone | replace: " ", "" | replace: "-", "" | replace: "(", "" | replace: ")", "" }}{% else %}#{% endif %}'
               aria-label='{{ call_button_text }} {{ call_button_phone }}'
             >
               {%- render 'icon', icon_name: 'phone', class: 'btn__phone-icon' -%}
