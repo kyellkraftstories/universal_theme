@@ -43,19 +43,41 @@
       overflow: hidden;
     }
     
+    .section-{{ section.id }} .dynamic-craft-section__layout {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @media (min-width: 768px) {
+      .section-{{ section.id }} .dynamic-craft-section__layout {
+        flex-direction: row;
+      }
+    }
+    
+    .section-{{ section.id }} .dynamic-craft-section__image-column {
+      width: 100%;
+    }
+    
+    @media (min-width: 768px) {
+      .section-{{ section.id }} .dynamic-craft-section__image-column {
+        width: 50%;
+      }
+    }
+    
     .section-{{ section.id }} .dynamic-craft-section__image {
       width: 100%;
-      height: auto;
-      border-radius: 2.4rem;
+      height: 100%;
       object-fit: cover;
     }
     
-    .section-{{ section.id }} .dynamic-craft-section__content {
+    .section-{{ section.id }} .dynamic-craft-section__content-column {
+      width: 100%;
       padding: 3rem 2rem;
     }
     
     @media (min-width: 768px) {
-      .section-{{ section.id }} .dynamic-craft-section__content {
+      .section-{{ section.id }} .dynamic-craft-section__content-column {
+        width: 50%;
         padding: 4rem 3rem;
       }
     }
@@ -215,113 +237,120 @@
 
 <div class="dynamic-craft-section section-spacing color-{{ color_scheme }} section-{{ section.id }}">
   <div class="dynamic-craft-section__container container container--{{ container_size }} {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
-    <div class="dynamic-craft-section__card max-w-4xl mx-auto">
+    <div class="dynamic-craft-section__card max-w-7xl mx-auto">
       
-      {% comment %} Image {% endcomment %}
-      {% if main_image %}
-        <div class="dynamic-craft-section__image-wrapper">
-          <img 
-            src="{{ main_image | img_url: 'master' }}"
-            alt="{{ main_image.alt | default: heading }}"
-            class="dynamic-craft-section__image"
-            loading="lazy"
-            width="{{ main_image.width }}"
-            height="{{ main_image.height }}"
-          >
-        </div>
-      {% endif %}
-
-      {% comment %} Content {% endcomment %}
-      <div class="dynamic-craft-section__content">
+      <div class="dynamic-craft-section__layout">
         
-        {% comment %} Heading {% endcomment %}
-        {% if heading %}
-          <{{ heading_size }} class="dynamic-craft-section__heading">
-            {{ heading }}
-          </{{ heading_size }}>
-        {% endif %}
+        {% comment %} Image Column - Left Side {% endcomment %}
+        <div class="dynamic-craft-section__image-column">
+          {% if main_image %}
+            <img 
+              src="{{ main_image | img_url: 'master' }}"
+              alt="{{ main_image.alt | default: heading }}"
+              class="dynamic-craft-section__image"
+              loading="lazy"
+              width="{{ main_image.width }}"
+              height="{{ main_image.height }}"
+            >
+          {% else %}
+            <div class="dynamic-craft-section__image-placeholder">
+              <span class="text-gray-400">Upload an image</span>
+            </div>
+          {% endif %}
+        </div>
 
-        {% comment %} Description {% endcomment %}
-        {% if description %}
-          <div class="dynamic-craft-section__description {{ body_size }} body-font-weight-from-global-settings">
-            {{ description }}
-          </div>
-        {% endif %}
+        {% comment %} Content Column - Right Side {% endcomment %}
+        <div class="dynamic-craft-section__content-column">
+          
+          {% comment %} Heading {% endcomment %}
+          {% if heading %}
+            <{{ heading_size }} class="dynamic-craft-section__heading">
+              {{ heading }}
+            </{{ heading_size }}>
+          {% endif %}
 
-        {% comment %} Feature List {% endcomment %}
-        {% if section.blocks.size > 0 %}
-          <ul class="dynamic-craft-section__feature-list">
-            {% for block in section.blocks %}
-              {% if block.type == 'feature' %}
-                <li class="dynamic-craft-section__feature-item" {{ block.shopify_attributes }}>
-                  {% if block.settings.icon %}
-                    <img 
-                      src="{{ block.settings.icon | img_url: '32x32' }}"
-                      alt=""
-                      class="dynamic-craft-section__feature-icon"
-                      loading="lazy"
-                      width="20"
-                      height="20"
-                    >
-                  {% endif %}
-                  {% if block.settings.text %}
-                    <span>{{ block.settings.text }}</span>
-                  {% endif %}
-                </li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        {% endif %}
+          {% comment %} Description {% endcomment %}
+          {% if description %}
+            <div class="dynamic-craft-section__description {{ body_size }} body-font-weight-from-global-settings">
+              {{ description }}
+            </div>
+          {% endif %}
 
-        {% comment %} Buttons {% endcomment %}
-        {% if button1_label or button2_label or button3_label %}
-          <div class="dynamic-craft-section__buttons">
-            
-            {% comment %} Side-by-side buttons {% endcomment %}
-            {% if button1_label or button2_label %}
-              <div class="dynamic-craft-section__buttons-row">
-                {% if button1_label and button1_link %}
-                  <a 
-                    href="{{ button1_link }}"
-                    class="btn btn--{{ button1_style }}"
-                  >
-                    {{ button1_label }}
-                  </a>
-                {% endif %}
-                
-                {% if button2_label and button2_link %}
-                  <a 
-                    href="{{ button2_link }}"
-                    class="btn btn--{{ button2_style }}"
-                  >
-                    {% if section.settings.button2_icon %}
+          {% comment %} Feature List {% endcomment %}
+          {% if section.blocks.size > 0 %}
+            <ul class="dynamic-craft-section__feature-list">
+              {% for block in section.blocks %}
+                {% if block.type == 'feature' %}
+                  <li class="dynamic-craft-section__feature-item" {{ block.shopify_attributes }}>
+                    {% if block.settings.icon %}
                       <img 
-                        src="{{ section.settings.button2_icon | img_url: '16x16' }}"
+                        src="{{ block.settings.icon | img_url: '32x32' }}"
                         alt=""
-                        class="dynamic-craft-section__phone-icon"
+                        class="dynamic-craft-section__feature-icon"
                         loading="lazy"
-                        width="16"
-                        height="16"
+                        width="20"
+                        height="20"
                       >
                     {% endif %}
-                    {{ button2_label }}
-                  </a>
+                    {% if block.settings.text %}
+                      <span>{{ block.settings.text }}</span>
+                    {% endif %}
+                  </li>
                 {% endif %}
-              </div>
-            {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
 
-            {% comment %} Full-width button {% endcomment %}
-            {% if button3_label and button3_link %}
-              <a 
-                href="{{ button3_link }}"
-                class="dynamic-craft-section__full-button btn btn--{{ button3_style }}"
-              >
-                {{ button3_label }}
-              </a>
-            {% endif %}
-          </div>
-        {% endif %}
+          {% comment %} Buttons {% endcomment %}
+          {% if button1_label or button2_label or button3_label %}
+            <div class="dynamic-craft-section__buttons">
+              
+              {% comment %} Side-by-side buttons {% endcomment %}
+              {% if button1_label or button2_label %}
+                <div class="dynamic-craft-section__buttons-row">
+                  {% if button1_label and button1_link %}
+                    <a 
+                      href="{{ button1_link }}"
+                      class="btn btn--{{ button1_style }}"
+                    >
+                      {{ button1_label }}
+                    </a>
+                  {% endif %}
+                  
+                  {% if button2_label and button2_link %}
+                    <a 
+                      href="{{ button2_link }}"
+                      class="btn btn--{{ button2_style }}"
+                    >
+                      {% if section.settings.button2_icon %}
+                        <img 
+                          src="{{ section.settings.button2_icon | img_url: '16x16' }}"
+                          alt=""
+                          class="dynamic-craft-section__phone-icon"
+                          loading="lazy"
+                          width="16"
+                          height="16"
+                        >
+                      {% endif %}
+                      {{ button2_label }}
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
 
+              {% comment %} Full-width button {% endcomment %}
+              {% if button3_label and button3_link %}
+                <a 
+                  href="{{ button3_link }}"
+                  class="dynamic-craft-section__full-button btn btn--{{ button3_style }}"
+                >
+                  {{ button3_label }}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+        </div>
       </div>
     </div>
   </div>
