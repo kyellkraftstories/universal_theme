@@ -156,8 +156,22 @@
       margin-top: 0.125rem;
     }
     
-    .section-{{ section.id }} .dynamic-craft-section__feature-header {
-      display: none;
+    /* Desktop Feature List Styles */
+    .section-{{ section.id }} .dynamic-craft-section__feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--gsc-body-font-family);
+      font-weight: var(--gsc-body-font-weight);
+      font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
+      line-height: 1.6;
+      color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+      {% case content_alignment %}
+        {% when 'center' %}justify-content: center;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: flex-start;
+      {% endcase %}
     }
     
     .section-{{ section.id }} .dynamic-craft-section__feature-content {
@@ -172,6 +186,11 @@
       font-size: calc(var(--gsc-fz-11) * var(--gsc-body-font-scale));
       line-height: 1.6;
       color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity));
+    }
+    
+    /* Hide mobile accordion elements on desktop */
+    .section-{{ section.id }} .dynamic-craft-section__feature-header {
+      display: none;
     }
     
     .section-{{ section.id }} .dynamic-craft-section__feature-chevron {
@@ -316,6 +335,11 @@
         border-bottom: 1px solid rgba(var(--gsc-border-color), 0.2);
         margin-bottom: 0;
         display: block;
+      }
+      
+      /* Hide desktop list view on mobile */
+      .section-{{ section.id }} .dynamic-craft-section__feature-item > .dynamic-craft-section__feature-content {
+        display: none;
       }
       
       .section-{{ section.id }} .dynamic-craft-section__feature-item:last-child {
@@ -484,6 +508,24 @@
               {% for block in section.blocks %}
                 {% if block.type == 'feature' %}
                   <li class="dynamic-craft-section__feature-item" {{ block.shopify_attributes }}>
+                    {% comment %} Desktop: Normal list item {% endcomment %}
+                    <div class="dynamic-craft-section__feature-content">
+                      {% if block.settings.icon %}
+                        <img 
+                          src="{{ block.settings.icon | img_url: '32x32' }}"
+                          alt=""
+                          class="dynamic-craft-section__feature-icon"
+                          loading="lazy"
+                          width="24"
+                          height="24"
+                        >
+                      {% endif %}
+                      {% if block.settings.text %}
+                        <span class="dynamic-craft-section__feature-text">{{ block.settings.text }}</span>
+                      {% endif %}
+                    </div>
+                    
+                    {% comment %} Mobile: Accordion header {% endcomment %}
                     <div class="dynamic-craft-section__feature-header" onclick="toggleFeature(this)">
                       <div class="dynamic-craft-section__feature-content">
                         {% if block.settings.icon %}
@@ -504,6 +546,8 @@
                         <path d="M7 10l5 5 5-5z"/>
                       </svg>
                     </div>
+                    
+                    {% comment %} Mobile: Accordion details {% endcomment %}
                     <div class="dynamic-craft-section__feature-details">
                       <div class="dynamic-craft-section__feature-content-details">
                         {{ block.settings.description | default: 'Click to learn more about this feature.' }}
