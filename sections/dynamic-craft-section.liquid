@@ -187,6 +187,9 @@
       justify-content: center;
       text-align: center;
       cursor: pointer;
+      white-space: normal;
+      word-wrap: break-word;
+      line-height: 1.2;
     }
     
     /* Button Size Classes */
@@ -234,9 +237,15 @@
     }
     
     /* Button Layout */
+    .section-{{ section.id }} .dynamic-craft-section__buttons-row {
+      display: flex;
+      gap: 1rem;
+      width: 100%;
+    }
+    
     .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
       flex: 1;
-      margin: 0 0.5rem;
+      min-width: 0;
     }
     
     .section-{{ section.id }} .dynamic-craft-section__full-button {
@@ -259,7 +268,7 @@
       
       .section-{{ section.id }} .dynamic-craft-section__buttons-row .btn {
         width: 100%;
-        margin: 0;
+        flex: none;
       }
       
       .section-{{ section.id }} .dynamic-craft-section__full-button {
