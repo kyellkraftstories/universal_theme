@@ -1,0 +1,378 @@
+{
+  "sections": {
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "hero_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/location-workshops-hero.jpg"
+          }
+        }
+      },
+      "block_order": ["hero_image"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": "0.8",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "{{ collections[collection.handle].title }}",
+        "heading_size": "h1",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on workshops in our local studio.</p><p><strong>📍 Location details will auto-populate based on collection<br/>🚶‍♀️ Walk-ins welcome<br/>📞 Call us for group bookings</strong></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "second_button_text": "Call Us",
+        "second_button_link": "tel:+16502003809",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "workshop_navigation": {
+      "type": "Sub-nav",
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "{{ collection.handle }}"
+      }
+    },
+    "main_events": {
+      "type": "event-collection",
+      "name": "Local Workshop Collection",
+      "settings": {
+        "collection": "{{ collection.handle }}",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "featured_categories": {
+      "type": "category-events",
+      "name": "Featured Categories",
+      "settings": {
+        "collection": "{{ collection.handle }}",
+        "selected_category": "Social & Fun",
+        "subheading": "Popular Workshop Types in This Location",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
+    },
+    "trusted_brands": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_apple": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 27,
+            "link": ""
+          }
+        },
+        "logo_google": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_microsoft": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-logo.png",
+            "image_width": 67,
+            "link": ""
+          }
+        },
+        "logo_spotify": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 72,
+            "link": ""
+          }
+        },
+        "logo_figma": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.svg",
+            "image_width": 68,
+            "link": ""
+          }
+        },
+        "logo_paypal": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 70,
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["logo_apple", "logo_google", "logo_microsoft", "logo_spotify", "logo_figma", "logo_paypal"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Local Companies We've Worked With",
+        "heading_size": "h5",
+        "alignment": "center",
+        "desktop_columns": 6,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "workshop_benefits": {
+      "type": "info-cards",
+      "blocks": {
+        "benefit_local": {
+          "type": "card",
+          "settings": {
+            "card_title": "Local In-Person Experiences",
+            "card_description": "Join us in our beautiful local studio for hands-on workshops led by talented local artists. Perfect for team building, date nights, and creative gatherings.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "benefit_community": {
+          "type": "card",
+          "settings": {
+            "card_title": "Community Connection",
+            "card_description": "Be part of our local maker community. Meet fellow creatives, learn new skills, and enjoy the social atmosphere of our welcoming studio space.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "benefit_walkIn": {
+          "type": "card",
+          "settings": {
+            "card_title": "Flexible Scheduling",
+            "card_description": "Walk-ins welcome for individual workshops, or book ahead for groups. We accommodate both spontaneous creativity and planned events.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": ["benefit_local", "benefit_community", "benefit_walkIn"],
+      "settings": {
+        "cards_per_row": 3,
+        "gap_between_cards": 20,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "top_padding": 20,
+        "bottom_padding": 50
+      }
+    },
+    "how_it_works": {
+      "type": "multicolumn",
+      "blocks": {
+        "step_book": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "calendar",
+            "icon_size": 64,
+            "title": "1. Book or Walk In",
+            "text": "<p>Reserve your spot online for guaranteed seating, or simply walk in during open hours. We welcome both planned visits and spontaneous creativity!</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "step_arrive": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "location",
+            "icon_size": 64,
+            "title": "2. Visit Our Studio",
+            "text": "<p>Come to our welcoming studio space where all materials are provided. Easy parking and convenient location for your team or group.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "step_create": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "hand-heart",
+            "icon_size": 64,
+            "title": "3. Create Together",
+            "text": "<p>Enjoy guided instruction from our talented local artists. Take home your beautiful handmade creation and wonderful memories.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": ["step_book", "step_arrive", "step_create"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "How In-Person Workshops Work",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "customer_reviews": {
+      "type": "reviews-section",
+      "settings": {
+        "section_title": "What Our Local Community Says",
+        "sheet_id": "1eKZDnouIu1__4FV1bnL02-pDV7rCnYFkJ30mZBt2MhM",
+        "api_key": "AIzaSyBSC_eVnk-ByD74Kkfe_KNqYWOdPMfX--I",
+        "workshop_title": "",
+        "reviews_per_page": 10,
+        "container_size": "medium",
+        "top_padding": 20,
+        "bottom_padding": 20
+      }
+    },
+    "location_info": {
+      "type": "images-with-text",
+      "blocks": {
+        "studio_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/studio-interior.jpg"
+          }
+        }
+      },
+      "block_order": ["studio_image"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "0.8",
+        "rotate_images": false,
+        "icon": "location",
+        "subheading": "Visit Our Studio",
+        "heading": "Find Us in the Heart of the Community",
+        "heading_size": "h3",
+        "body": "<p><strong>Address:</strong> [Location will be customized per collection]<br/><strong>Hours:</strong> Tuesday - Sunday, 10am - 8pm<br/><strong>Parking:</strong> Free street parking available<br/><strong>Group Size:</strong> 2-30 people comfortably</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Get Directions",
+        "first_button_link": "#",
+        "first_button_style": "solid",
+        "second_button_text": "Call Studio",
+        "second_button_link": "tel:+16502003809",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "related_blog_posts": {
+      "type": "blog-posts",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Local Workshop Stories",
+        "heading_size": "h5",
+        "heading_alignment": "center",
+        "blog": "crafts-blog",
+        "img_ratio": 0.7,
+        "show_author": false,
+        "show_date": false,
+        "show_comment_count": false,
+        "show_subheading": true,
+        "show_read_more": true,
+        "color_post_background": true,
+        "posts_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_tags": "all",
+        "selected_tags": "",
+        "tags_position": "under_image",
+        "collapse_extra_tags": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_form": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Book a Local Workshop",
+        "heading_size": "h5",
+        "text": "Ready to visit our studio? Fill out the form below and we'll confirm availability and provide all the details for your visit.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "collection_banner",
+    "workshop_navigation",
+    "main_events",
+    "featured_categories",
+    "trusted_brands",
+    "workshop_benefits",
+    "how_it_works",
+    "customer_reviews",
+    "location_info",
+    "related_blog_posts",
+    "contact_form"
+  ]
+} 
