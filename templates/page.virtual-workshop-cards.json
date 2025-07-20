@@ -28,6 +28,84 @@
         "active_item_id": "virtual"
       }
     },
+    "dynamic_craft_section_RwCbVD": {
+      "type": "dynamic-craft-section",
+      "blocks": {
+        "feature_Hh7HfW": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_1.png",
+            "text": "Kits shipped to 50+ countries with customs-ready packaging",
+            "description": "Whether you're based in the U.S., coordinating a global team event, or sending a surprise gift across borders, we’ve got logistics covered.\n\nOur beautifully packaged DIY kits are shipped directly to each participant's door, wherever they are in the world.\n\nCheck our international shipping rates",
+            "link_text": "Check our international shipping rates",
+            "link_url": ""
+          }
+        },
+        "feature_RynN33": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_2.png",
+            "text": "Coordinated scheduling across 10+ time zones",
+            "description": "Whether you're based in the U.S., coordinating a global team event, or sending a surprise gift across borders, we’ve got logistics covered.\n\nOur beautifully packaged DIY kits are shipped directly to each participant's door, wherever they are in the world.\n\nCheck our international shipping rates",
+            "link_text": "Check our international shipping rates",
+            "link_url": ""
+          }
+        },
+        "feature_MpDeGj": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_3.png",
+            "text": "Bulk or individual shipping with tracking",
+            "description": "From small group celebrations to large-scale team-building events, we tailor the experience to fit your group.\n\nVirtual workshops: Perfect for remote teams or friends in different time zones — we can host from 1 to 300 participants on Zoom or your preferred platform.\n\nIn-person workshops: Ideal for birthdays, company offsites, and local community events — we accommodate 2 to 50 guests.",
+            "link_text": "Check our international shipping rates",
+            "link_url": ""
+          }
+        },
+        "feature_ymQLiB": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_4.png",
+            "text": "Hosted in clear English",
+            "description": "Prefer an in-person setting? Join us at our inspiring craft studios or let us bring the creativity to you.\n\nOur studios: Located in vibrant Midtown New York City and sunny Honolulu, our studios are designed for creativity and connection.\n\nOn-site workshops: Hosting a corporate retreat, hotel activation, or private party? We travel to your office, venue, or even outdoor space (travel fees apply).\n\nWe bring all materials, setup, and an expert instructor.",
+            "link_text": "Check our international shipping rates",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_Hh7HfW",
+        "feature_RynN33",
+        "feature_MpDeGj",
+        "feature_ymQLiB"
+      ],
+      "name": "Dynamic Craft Section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "main_image": "shopify://shop_images/text-image.png",
+        "heading": "Craft Your Perfect Moment",
+        "heading_size": "h2",
+        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "button_primary_color": "#739e98",
+        "button_size": "medium",
+        "button1_label": "Get Free Estimate",
+        "button1_link": "",
+        "button1_style": "outline",
+        "button2_label": "Call us (650) 200-3809",
+        "button2_link": "",
+        "button2_style": "outline",
+        "button2_show_icon": true,
+        "button2_icon_type": "phone-volume",
+        "button3_label": "Get Directions",
+        "button3_link": "",
+        "button3_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
     "images_with_text_rFBqtK": {
       "type": "images-with-text",
       "blocks": {
@@ -162,6 +240,41 @@
         "section_spacing_top": 30,
         "section_spacing_bottom": 30
       }
+    },
+    "dynamic_craft_section_d4peYD": {
+      "type": "dynamic-craft-section",
+      "disabled": true,
+      "name": "Dynamic Craft Section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading": "Craft Your Perfect Moment",
+        "heading_size": "h2",
+        "description": "Create beautiful memories with our premium craft kits. Perfect for all skill levels and occasions.",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "button_primary_color": "#739e98",
+        "button_size": "medium",
+        "button1_label": "Shop Now",
+        "button1_link": "",
+        "button1_style": "outline",
+        "button2_label": "Learn More",
+        "button2_link": "",
+        "button2_style": "outline",
+        "button2_show_icon": true,
+        "button2_icon_type": "phone-volume",
+        "button3_label": "Get Started Today",
+        "button3_link": "",
+        "button3_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "craft_moments_hero_h4HzfJ": {
+      "type": "craft-moments-hero",
+      "name": "Craft Moments Hero",
+      "settings": {}
     },
     "event_collection_giNmrJ": {
       "type": "event-collection",
@@ -1212,8 +1325,11 @@
   "order": [
     "page",
     "sub_nav_3HLcDH",
+    "dynamic_craft_section_RwCbVD",
     "images_with_text_rFBqtK",
     "images_with_text_TdNhYG",
+    "dynamic_craft_section_d4peYD",
+    "craft_moments_hero_h4HzfJ",
     "event_collection_giNmrJ",
     "category_events_AqfMyF",
     "class_offerings_xBXfxK",

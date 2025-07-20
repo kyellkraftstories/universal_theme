@@ -16,7 +16,8 @@ image-with-text-collage.liquid: Figma'daki gibi kolajlı, video call ikonlu, mod
       </div>
       <div class="collage-hero-video-icons-v2">
         {% for i in (1..4) %}
-          {% assign icon = section.settings["video_icon_" | append: i ] %}
+          {% assign icon_key = "video_icon_" | append: i %}
+          {% assign icon = section.settings[icon_key] %}
           {% if icon != blank %}
             <span class="collage-hero-video-icon-v2">{{ icon }}</span>
           {% endif %}
@@ -27,11 +28,11 @@ image-with-text-collage.liquid: Figma'daki gibi kolajlı, video call ikonlu, mod
       <h1 class="collage-hero-title-v2">{{ section.settings.hero_title }}</h1>
       <p class="collage-hero-desc-v2">{{ section.settings.hero_desc }}</p>
       <div class="collage-hero-buttons-v2">
-        {% if section.settings.hero_cta_text != blank and section.settings.hero_cta_link != blank %}
-          <a href="{{ section.settings.hero_cta_link }}" class="collage-btn-v2 collage-btn-primary-v2">{{ section.settings.hero_cta_text }}</a>
+        {% if section.settings.hero_cta_text != blank %}
+          <a href="{% if section.settings.hero_cta_link != blank %}{{ section.settings.hero_cta_link }}{% else %}#{% endif %}" class="collage-btn-v2 collage-btn-primary-v2">{{ section.settings.hero_cta_text }}</a>
         {% endif %}
-        {% if section.settings.hero_secondary_text != blank and section.settings.hero_secondary_link != blank %}
-          <a href="{{ section.settings.hero_secondary_link }}" class="collage-btn-v2 collage-btn-secondary-v2">{{ section.settings.hero_secondary_text }}</a>
+        {% if section.settings.hero_secondary_text != blank %}
+          <a href="{% if section.settings.hero_secondary_link != blank %}{{ section.settings.hero_secondary_link }}{% else %}#{% endif %}" class="collage-btn-v2 collage-btn-secondary-v2">{{ section.settings.hero_secondary_text }}</a>
         {% endif %}
       </div>
     </div>
@@ -190,7 +191,7 @@ image-with-text-collage.liquid: Figma'daki gibi kolajlı, video call ikonlu, mod
 
 {% schema %}
 {
-  "name": "Image With Text Collage (Figma Style)",
+  "name": "Image Text Collage",
   "settings": [
     { "type": "image_picker", "id": "main_image", "label": "Main Image" },
     { "type": "image_picker", "id": "top_right_image", "label": "Top Right Small Image" },
@@ -202,9 +203,9 @@ image-with-text-collage.liquid: Figma'daki gibi kolajlı, video call ikonlu, mod
     { "type": "text", "id": "hero_title", "label": "Hero Title", "default": "Virtual Craft Classes for Everyone" },
     { "type": "textarea", "id": "hero_desc", "label": "Hero Description", "default": "KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops. Our unique experiences, led by local artists, foster connection and culture, making it easy to unite remote teams or loved ones." },
     { "type": "text", "id": "hero_cta_text", "label": "Hero CTA Button Text", "default": "Contact Us" },
-    { "type": "url", "id": "hero_cta_link", "label": "Hero CTA Button Link", "default": "/pages/contact" },
+    { "type": "url", "id": "hero_cta_link", "label": "Hero CTA Button Link" },
     { "type": "text", "id": "hero_secondary_text", "label": "Hero Secondary Button Text", "default": "Call us (650) 200-3809" },
-    { "type": "url", "id": "hero_secondary_link", "label": "Hero Secondary Button Link", "default": "tel:6502003809" }
+    { "type": "url", "id": "hero_secondary_link", "label": "Hero Secondary Button Link" }
   ]
 }
 {% endschema %} 

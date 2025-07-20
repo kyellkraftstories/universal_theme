@@ -11,18 +11,20 @@
       <p class="class-hero-desc">{{ section.settings.hero_desc }}</p>
       <ul class="class-hero-features">
         {% for i in (1..4) %}
-          {% assign feature = section.settings["hero_feature_" | append: i ] %}
+          {% assign feature_key = "hero_feature_" | append: i %}
+          {% assign feature = section.settings[feature_key] %}
           {% if feature != blank %}
-            <li><span class="feature-icon">{{ section.settings["hero_feature_icon_" | append: i ] }}</span>{{ feature }}</li>
+            {% assign icon_key = "hero_feature_icon_" | append: i %}
+            <li><span class="feature-icon">{{ section.settings[icon_key] }}</span>{{ feature }}</li>
           {% endif %}
         {% endfor %}
       </ul>
       <div class="class-hero-buttons">
-        {% if section.settings.hero_cta_text != blank and section.settings.hero_cta_link != blank %}
-          <a href="{{ section.settings.hero_cta_link }}" class="hero-btn hero-btn-primary">{{ section.settings.hero_cta_text }}</a>
+        {% if section.settings.hero_cta_text != blank %}
+          <a href="{% if section.settings.hero_cta_link != blank %}{{ section.settings.hero_cta_link }}{% else %}#{% endif %}" class="hero-btn hero-btn-primary">{{ section.settings.hero_cta_text }}</a>
         {% endif %}
-        {% if section.settings.hero_secondary_text != blank and section.settings.hero_secondary_link != blank %}
-          <a href="{{ section.settings.hero_secondary_link }}" class="hero-btn hero-btn-secondary"><span class="phone-icon">{{ section.settings.hero_secondary_icon }}</span>{{ section.settings.hero_secondary_text }}</a>
+        {% if section.settings.hero_secondary_text != blank %}
+          <a href="{% if section.settings.hero_secondary_link != blank %}{{ section.settings.hero_secondary_link }}{% else %}#{% endif %}" class="hero-btn hero-btn-secondary"><span class="phone-icon">{{ section.settings.hero_secondary_icon }}</span>{{ section.settings.hero_secondary_text }}</a>
         {% endif %}
       </div>
     </div>
@@ -756,9 +758,9 @@
     { "type": "text", "id": "hero_feature_4", "label": "Hero Feature 4", "default": "Hosted in clear English" },
     { "type": "text", "id": "hero_feature_icon_4", "label": "Hero Feature 4 Icon (emoji or SVG)", "default": "<svg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='10' cy='10' r='10' fill='#4cae98'/><path d='M10 7v6M7 10h6' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
     { "type": "text", "id": "hero_cta_text", "label": "Hero CTA Button Text", "default": "Get Free Estimate" },
-    { "type": "url", "id": "hero_cta_link", "label": "Hero CTA Button Link", "default": "/pages/contact" },
+    { "type": "url", "id": "hero_cta_link", "label": "Hero CTA Button Link" },
     { "type": "text", "id": "hero_secondary_text", "label": "Hero Secondary Button Text", "default": "Call us (650) 200-3809" },
-    { "type": "url", "id": "hero_secondary_link", "label": "Hero Secondary Button Link", "default": "tel:6502003809" },
+    { "type": "url", "id": "hero_secondary_link", "label": "Hero Secondary Button Link" },
     { "type": "text", "id": "hero_secondary_icon", "label": "Hero Secondary Button Icon (emoji or SVG)", "default": "<svg width='22' height='22' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='22' height='22' rx='11' fill='none'/><path d='M6.5 7.5c0 4.142 3.358 7.5 7.5 7.5M14 15.5l2.5-2.5M14 15.5c-1.657 0-3-1.343-3-3' stroke='#4cae98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
   ],
   "blocks": [
