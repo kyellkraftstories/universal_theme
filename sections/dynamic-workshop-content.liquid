@@ -13,6 +13,7 @@
   assign show_process = section.settings.show_process
   assign show_location_info = section.settings.show_location_info
   assign show_testimonials = section.settings.show_testimonials
+  assign show_images_with_text = section.settings.show_images_with_text
 -%}
 
 <!-- Dynamic Hero Section Override -->
@@ -180,6 +181,56 @@
           {%- endif -%}
         </div>
       </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Images with Text Section -->
+{%- if show_images_with_text and workshop_config -%}
+  <div class="dynamic-workshop-images-text section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.images_text_title -%}
+        <div class="section-header">
+          <h2 class="section-title">{{ workshop_config.images_text_title }}</h2>
+          {%- if workshop_config.images_text_subtitle -%}
+            <p class="section-subtitle">{{ workshop_config.images_text_subtitle }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if workshop_config.images_text_blocks -%}
+        <div class="images-text-container">
+          {%- for block in workshop_config.images_text_blocks.value -%}
+            <div class="image-text-block {% cycle 'image-left', 'image-right' %}">
+              
+              {%- if block.image -%}
+                <div class="block-image">
+                  <img src="{{ block.image | img_url: '600x400' }}" alt="{{ block.title | escape }}" loading="lazy">
+                </div>
+              {%- endif -%}
+              
+              <div class="block-content">
+                {%- if block.title -%}
+                  <h3 class="block-title">{{ block.title }}</h3>
+                {%- endif -%}
+                
+                {%- if block.content -%}
+                  <div class="block-text">{{ block.content }}</div>
+                {%- endif -%}
+                
+                {%- if block.button_text and block.button_url -%}
+                  <div class="block-button">
+                    <a href="{{ block.button_url }}" class="btn btn--secondary">
+                      {{ block.button_text }}
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -368,6 +419,74 @@
   margin-bottom: 8px;
 }
 
+/* Images with Text Section */
+.dynamic-workshop-images-text .images-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.dynamic-workshop-images-text .image-text-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.dynamic-workshop-images-text .image-text-block.image-right {
+  direction: rtl;
+}
+
+.dynamic-workshop-images-text .image-text-block.image-right > * {
+  direction: ltr;
+}
+
+.dynamic-workshop-images-text .block-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.dynamic-workshop-images-text .block-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.dynamic-workshop-images-text .block-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.dynamic-workshop-images-text .block-button {
+  margin-top: 24px;
+}
+
+.dynamic-workshop-images-text .btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.dynamic-workshop-images-text .btn--secondary {
+  background: transparent;
+  color: #004c3f;
+  border: 2px solid #004c3f;
+}
+
+.dynamic-workshop-images-text .btn--secondary:hover {
+  background: #004c3f;
+  color: white;
+}
+
 /* Testimonials Section */
 .dynamic-workshop-testimonials .testimonials-grid {
   display: grid;
@@ -410,13 +529,26 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .dynamic-workshop-hero .hero-content-wrapper,
-  .dynamic-workshop-location .location-content {
+  .dynamic-workshop-location .location-content,
+  .dynamic-workshop-images-text .image-text-block {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   
   .dynamic-workshop-hero .hero-title {
     font-size: 2rem;
+  }
+  
+  .dynamic-workshop-images-text .block-title {
+    font-size: 1.5rem;
+  }
+  
+  .dynamic-workshop-images-text .images-text-container {
+    gap: 40px;
+  }
+  
+  .dynamic-workshop-images-text .image-text-block.image-right {
+    direction: ltr;
   }
   
   .dynamic-workshop-process .process-steps,
@@ -512,6 +644,12 @@
       "type": "checkbox",
       "id": "show_location_info",
       "label": "Show Location Information",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images_with_text",
+      "label": "Show Images with Text",
       "default": false
     },
     {

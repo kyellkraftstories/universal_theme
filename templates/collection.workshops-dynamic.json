@@ -54,6 +54,7 @@
         "show_benefits": true,
         "show_process": true,
         "show_location_info": false,
+        "show_images_with_text": false,
         "show_testimonials": false
       }
     },

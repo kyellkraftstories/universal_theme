@@ -60,6 +60,13 @@ location_phone      | Text    | Phone Number
 location_hours      | Text    | Operating Hours
 ```
 
+#### Images with Text Section Fields
+```
+images_text_title    | Text         | Images with Text Section Title
+images_text_subtitle | Text         | Images with Text Section Subtitle  
+images_text_blocks   | References   | List of Image Text Blocks (reference workshop_image_text)
+```
+
 #### Testimonials Section Fields
 ```
 testimonials_title  | Text         | Testimonials Section Title
@@ -82,6 +89,16 @@ icon               | File    | Benefit Icon Image
 title               | Text    | Step Title
 description         | Text    | Step Description
 icon               | File    | Step Icon Image
+```
+
+#### Workshop Image Text Definition
+**Type**: `workshop_image_text`
+```
+title              | Text      | Block Title
+content            | Rich Text | Block Content
+image              | File      | Block Image
+button_text        | Text      | Button Text (optional)
+button_url         | URL       | Button URL (optional)
 ```
 
 #### Workshop Testimonial Definition
@@ -125,6 +142,11 @@ location_image: ""
 location_address: ""
 location_phone: ""
 location_hours: ""
+
+# Images with Text Section
+images_text_title: "Why Virtual Workshops Work"
+images_text_subtitle: "See how teams around the world create together"
+images_text_blocks: [virtual_image_text_1, virtual_image_text_2]
 
 # Testimonials
 testimonials_title: "What Remote Teams Say"
@@ -187,6 +209,7 @@ Dynamic Workshop Content Section:
 ☑️ Show Benefits Section      (Display benefits from metaobject)
 ☑️ Show Process/How It Works  (Display process steps)
 ☐ Show Location Information   (For physical locations only)
+☐ Show Images with Text       (Flexible image + content blocks)
 ☐ Show Testimonials          (Customer testimonials)
 ```
 
@@ -207,8 +230,28 @@ Dynamic Workshop Content Section:
 ### Step 2: Create Content Entries
 1. Create benefit entries (e.g., `virtual_benefit_1`, `honolulu_benefit_1`)
 2. Create step entries (e.g., `virtual_step_1`, `local_step_1`)
-3. Create testimonial entries
-4. Create main workshop config entries for each collection
+3. Create image text block entries (e.g., `virtual_image_text_1`, `honolulu_image_text_1`)
+4. Create testimonial entries
+5. Create main workshop config entries for each collection
+
+#### Example: Create Images with Text Blocks
+In **Metaobjects → Workshop Image Text**:
+
+**virtual_image_text_1:**
+- Handle: `virtual_image_text_1`
+- Title: `Global Team Connection`
+- Content: `<p>Watch teams from different continents come together through hands-on creativity. Our virtual workshops break down geographical barriers and create real connections.</p>`
+- Image: Upload team collaboration image
+- Button Text: `See Success Stories`
+- Button URL: `/pages/reviews`
+
+**virtual_image_text_2:**
+- Handle: `virtual_image_text_2`  
+- Title: `Professional Kit Delivery`
+- Content: `<p>Every participant receives a complete craft kit with premium materials. We handle customs, shipping, and packaging so you can focus on the creative experience.</p>`
+- Image: Upload kit packaging image
+- Button Text: `Learn About Kits`
+- Button URL: `/collections/craft-kit-for-adults`
 
 ### Step 3: Assign Template
 1. Go to **Online Store → Themes → Customize**
