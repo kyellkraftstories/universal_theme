@@ -1729,6 +1729,8 @@ h3.section-title {
               <div class="detail-label">Kit delivery</div>
               <div class="detail-value">USA & International</div>
             </div>
+          {% endunless %}
+          {% unless event.event_type.value == "In-person" %}
             <div class="detail-box">
               <div class="detail-label">Join remotely</div>
               <div class="detail-value">Any platform</div>
@@ -1737,7 +1739,11 @@ h3.section-title {
         </div>
         
         <!-- All other Rich Text Sections (What to Expect, Kit Content, etc.) -->
-        {%- assign collapsible_fields = "kit_content,how_to_join,what_to_bring,cancellation_policy" | split: ',' -%}
+        {%- if event.event_type.value == "In-person" -%}
+          {%- assign collapsible_fields = "kit_content,what_to_bring,cancellation_policy" | split: ',' -%}
+        {%- else -%}
+          {%- assign collapsible_fields = "kit_content,how_to_join,what_to_bring,cancellation_policy" | split: ',' -%}
+        {%- endif -%}
         
         <div class="dynamic-sections">
           
