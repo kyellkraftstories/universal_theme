@@ -1,0 +1,224 @@
+{
+  "sections": {
+    "sub_nav": {
+      "type": "Sub-nav",
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "honolulu"
+      }
+    },
+    "hero_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "hero_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/hawaii.jpg"
+          }
+        }
+      },
+      "block_order": ["hero_image"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "right",
+        "image_layout": "grid",
+        "img_ratio": "fit",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Craft Classes in Honolulu",
+        "heading_size": "h1",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Location: 15 N Pauahi St, Honolulu, HI 96817<br/><strong>Walk-ins welcome</strong></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "event_collection": {
+      "type": "event-collection",
+      "name": "Event Collection",
+      "settings": {
+        "collection": "honolulu",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "class_offerings": {
+      "type": "class-offerings",
+      "blocks": {
+        "workshop_1": {
+          "type": "workshop",
+          "settings": {
+            "title": "Wardian Case Terrarium Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Add history and elegance to your virtual team-building with our Wardian case terrarium workshop.",
+            "image": "shopify://shop_images/Wardian_Terrarium_Kit5.png",
+            "price": "$99/person",
+            "review_count": 78,
+            "average_rating": 4.9,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 90,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-terrarium-workshop-team-building-event"
+          }
+        },
+        "workshop_2": {
+          "type": "workshop",
+          "settings": {
+            "title": "Soy Candle Making",
+            "category": "Crafts & DIY",
+            "short_description": "Create beautiful, fragrant soy candles in this relaxing virtual workshop perfect for team building.",
+            "image": "shopify://shop_images/soy-candle-making-workshop.jpg",
+            "price": "$69/person",
+            "review_count": 85,
+            "average_rating": 4.8,
+            "min_attendees": 5,
+            "max_attendees": 200,
+            "duration": 90,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": false,
+            "link": "shopify://pages/virtual-soy-candle-making-workshop"
+          }
+        },
+        "workshop_3": {
+          "type": "workshop",
+          "settings": {
+            "title": "Turkish Mosaic Lamp Workshop",
+            "category": "Crafts & DIY",
+            "short_description": "Create stunning Turkish mosaic lamps in this hands-on virtual workshop with authentic materials.",
+            "image": "shopify://shop_images/turkish-mosaic-lamp-workshop.jpg",
+            "price": "$89/person",
+            "review_count": 92,
+            "average_rating": 4.9,
+            "min_attendees": 5,
+            "max_attendees": 150,
+            "duration": 120,
+            "is_editors_choice": true,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 10,
+            "is_new": false,
+            "link": "shopify://pages/virtual-turkish-mosaic-lamp-workshop"
+          }
+        }
+      },
+      "block_order": [
+        "workshop_1",
+        "workshop_2",
+        "workshop_3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "heading": "Popular Workshops",
+        "heading_size": "h2",
+        "subheading": "Discover our most loved virtual craft experiences",
+        "subheading_size": "body2",
+        "content_alignment": "center",
+        "columns": 3,
+        "grid_gap": 32,
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "add_side_paddings": true
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "content": "The Honolulu workshop was absolutely amazing! The instructor was so knowledgeable and made everything so easy to follow. Highly recommend!",
+            "author": "Sarah M.",
+            "location": "Honolulu, HI",
+            "rating": 5
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Perfect team building activity! Our group had such a great time making terrariums together. The virtual format worked seamlessly.",
+            "author": "Mike T.",
+            "location": "Honolulu, HI",
+            "rating": 5
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Beautiful location and wonderful experience. The Turkish mosaic lamp workshop exceeded all expectations. Can't wait to do another!",
+            "author": "Jennifer L.",
+            "location": "Honolulu, HI",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ],
+      "settings": {
+        "color_scheme": "accent-1",
+        "container_size": "medium",
+        "heading": "What Our Honolulu Customers Say",
+        "heading_size": "h2",
+        "subheading": "Real experiences from our local community",
+        "subheading_size": "body2",
+        "content_alignment": "center",
+        "columns": 3,
+        "grid_gap": 32,
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "add_side_paddings": true
+      }
+    },
+    "contact_section": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "heading": "Book Your Honolulu Workshop",
+        "heading_size": "h2",
+        "subheading": "Ready to create something amazing? Contact us to schedule your workshop.",
+        "subheading_size": "body2",
+        "content_alignment": "center",
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "add_side_paddings": true
+      }
+    }
+  },
+  "order": [
+    "sub_nav",
+    "hero_banner",
+    "event_collection",
+    "class_offerings",
+    "testimonials",
+    "contact_section"
+  ]
+} 

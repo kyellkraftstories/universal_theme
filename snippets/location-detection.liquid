@@ -1,6 +1,7 @@
 {% comment %}
   Location Detection Snippet
   Detects visitor location and provides location-based recommendations
+  Supports Hawaii and New York detection
   Usage: {% render 'location-detection' %}
 {% endcomment %}
 
@@ -21,7 +22,25 @@
       zipCodes: [
         // Major Hawaii ZIP codes
         '96701', '96706', '96707', '96708', '96709', '96710', '96712', '96713', '96714', '96715', '96716', '96717', '96718', '96719', '96720', '96721', '96722', '96725', '96726', '96727', '96728', '96729', '96730', '96731', '96732', '96733', '96734', '96737', '96738', '96739', '96740', '96741', '96742', '96743', '96744', '96745', '96746', '96747', '96748', '96749', '96750', '96751', '96752', '96753', '96754', '96755', '96756', '96757', '96759', '96760', '96761', '96762', '96763', '96764', '96765', '96766', '96767', '96768', '96769', '96770', '96771', '96772', '96773', '96774', '96776', '96777', '96778', '96779', '96780', '96781', '96782', '96783', '96784', '96785', '96786', '96788', '96789', '96790', '96791', '96792', '96793', '96795', '96796', '96797', '96801', '96802', '96803', '96804', '96805', '96806', '96807', '96808', '96809', '96810', '96811', '96812', '96813', '96814', '96815', '96816', '96817', '96818', '96819', '96820', '96821', '96822', '96823', '96824', '96825', '96826', '96827', '96828', '96830', '96835', '96836', '96837', '96838', '96839', '96840', '96841', '96843', '96844', '96846', '96847', '96848', '96849', '96850', '96853', '96854', '96857', '96858', '96859', '96860', '96861', '96863', '96898'
-      ]
+      ],
+      collectionUrl: '/collections/honolulu',
+      emoji: '🌺',
+      welcomeMessage: 'Aloha from Hawaii!'
+    },
+    newyork: {
+      name: 'New York',
+      timezone: 'America/New_York',
+      coordinates: {
+        lat: { min: 40.4, max: 41.0 },  // NYC latitude range
+        lng: { min: -74.3, max: -73.7 } // NYC longitude range
+      },
+      zipCodes: [
+        // Major NYC ZIP codes
+        '10001', '10002', '10003', '10004', '10005', '10006', '10007', '10008', '10009', '10010', '10011', '10012', '10013', '10014', '10015', '10016', '10017', '10018', '10019', '10020', '10021', '10022', '10023', '10024', '10025', '10026', '10027', '10028', '10029', '10030', '10031', '10032', '10033', '10034', '10035', '10036', '10037', '10038', '10039', '10040', '10041', '10043', '10044', '10045', '10048', '10055', '10060', '10065', '10069', '10072', '10075', '10080', '10081', '10082', '10087', '10090', '10095', '10098', '10099', '10101', '10102', '10103', '10104', '10105', '10106', '10107', '10108', '10109', '10110', '10111', '10112', '10113', '10114', '10115', '10116', '10117', '10118', '10119', '10120', '10121', '10122', '10123', '10124', '10125', '10126', '10128', '10129', '10130', '10131', '10132', '10133', '10138', '10150', '10151', '10152', '10153', '10154', '10155', '10156', '10157', '10158', '10159', '10160', '10161', '10162', '10163', '10164', '10165', '10166', '10167', '10168', '10169', '10170', '10171', '10172', '10173', '10174', '10175', '10176', '10177', '10178', '10179', '10185', '10199', '10270', '10271', '10278', '10279', '10280', '10281', '10282', '10285', '10286', '10292', '10301', '10302', '10303', '10304', '10305', '10306', '10307', '10308', '10309', '10310', '10311', '10312', '10313', '10314', '10451', '10452', '10453', '10454', '10455', '10456', '10457', '10458', '10459', '10460', '10461', '10462', '10463', '10464', '10465', '10466', '10467', '10468', '10469', '10470', '10471', '10472', '10473', '10474', '10475', '10499', '11004', '11005', '11101', '11102', '11103', '11104', '11105', '11106', '11109', '11201', '11202', '11203', '11204', '11205', '11206', '11207', '11208', '11209', '11210', '11211', '11212', '11213', '11214', '11215', '11216', '11217', '11218', '11219', '11220', '11221', '11222', '11223', '11224', '11225', '11226', '11228', '11229', '11230', '11231', '11232', '11233', '11234', '11235', '11236', '11237', '11238', '11239', '11241', '11242', '11243', '11245', '11247', '11249', '11251', '11252', '11256', '11351', '11354', '11355', '11356', '11357', '11358', '11359', '11360', '11361', '11362', '11363', '11364', '11365', '11366', '11367', '11368', '11369', '11370', '11371', '11372', '11373', '11374', '11375', '11377', '11378', '11379', '11380', '11381', '11385', '11386', '11405', '11411', '11412', '11413', '11414', '11415', '11416', '11417', '11418', '11419', '11420', '11421', '11422', '11423', '11424', '11425', '11426', '11427', '11428', '11429', '11430', '11431', '11432', '11433', '11434', '11435', '11436', '11439', '11451', '11499', '11690', '11691', '11692', '11693', '11694', '11695', '11697'
+      ],
+      collectionUrl: '/collections/nyc',
+      emoji: '🗽',
+      welcomeMessage: 'Welcome from New York!'
     }
   };
 
@@ -30,7 +49,8 @@
     constructor() {
       this.detectedLocation = null;
       this.detectionMethods = [];
-      this.isHawaiiVisitor = false;
+      this.isLocalVisitor = false;
+      this.localLocation = null;
       this.init();
     }
 
@@ -39,7 +59,8 @@
       const storedLocation = sessionStorage.getItem('kraftstories_detected_location');
       if (storedLocation) {
         this.detectedLocation = JSON.parse(storedLocation);
-        this.isHawaiiVisitor = this.detectedLocation?.isHawaii || false;
+        this.isLocalVisitor = this.detectedLocation?.isLocal || false;
+        this.localLocation = this.detectedLocation?.location || null;
         this.applyLocationBasedFeatures();
         return;
       }
@@ -54,8 +75,17 @@
     detectByTimezone() {
       try {
         const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        
+        // Check for Hawaii timezone
         if (timezone === LOCATION_CONFIG.hawaii.timezone) {
           this.setLocation('hawaii', 'timezone');
+          return;
+        }
+        
+        // Check for New York timezone
+        if (timezone === LOCATION_CONFIG.newyork.timezone) {
+          this.setLocation('newyork', 'timezone');
+          return;
         }
       } catch (e) {
         console.log('Timezone detection failed:', e);
@@ -69,13 +99,25 @@
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          const hawaii = LOCATION_CONFIG.hawaii.coordinates;
           
+          // Check Hawaii coordinates
+          const hawaii = LOCATION_CONFIG.hawaii.coordinates;
           if (latitude >= hawaii.coordinates.lat.min && 
               latitude <= hawaii.coordinates.lat.max &&
               longitude >= hawaii.coordinates.lng.min && 
               longitude <= hawaii.coordinates.lng.max) {
             this.setLocation('hawaii', 'geolocation');
+            return;
+          }
+          
+          // Check New York coordinates
+          const newyork = LOCATION_CONFIG.newyork.coordinates;
+          if (latitude >= newyork.coordinates.lat.min && 
+              latitude <= newyork.coordinates.lat.max &&
+              longitude >= newyork.coordinates.lng.min && 
+              longitude <= newyork.coordinates.lng.max) {
+            this.setLocation('newyork', 'geolocation');
+            return;
           }
         },
         (error) => {
@@ -92,8 +134,16 @@
         const response = await fetch('https://ipapi.co/json/');
         const data = await response.json();
         
+        // Check for Hawaii
         if (data.country_code === 'US' && data.region_code === 'HI') {
           this.setLocation('hawaii', 'ip');
+          return;
+        }
+        
+        // Check for New York
+        if (data.country_code === 'US' && data.region_code === 'NY') {
+          this.setLocation('newyork', 'ip');
+          return;
         }
       } catch (e) {
         console.log('IP geolocation failed:', e);
@@ -107,11 +157,12 @@
       this.detectedLocation = {
         location: location,
         method: method,
-        isHawaii: location === 'hawaii',
+        isLocal: true,
         timestamp: Date.now()
       };
 
-      this.isHawaiiVisitor = this.detectedLocation.isHawaii;
+      this.isLocalVisitor = true;
+      this.localLocation = location;
       
       // Store in session storage
       sessionStorage.setItem('kraftstories_detected_location', JSON.stringify(this.detectedLocation));
@@ -125,12 +176,15 @@
 
     // Apply location-based features
     applyLocationBasedFeatures() {
-      if (!this.isHawaiiVisitor) return;
+      if (!this.isLocalVisitor || !this.localLocation) return;
 
-      // 1. Show Honolulu-specific content
-      this.showHonoluluContent();
+      const locationConfig = LOCATION_CONFIG[this.localLocation];
+      if (!locationConfig) return;
+
+      // 1. Show location-specific content
+      this.showLocationContent();
       
-      // 2. Update navigation to highlight Honolulu
+      // 2. Update navigation to highlight local location
       this.updateNavigation();
       
       // 3. Show location-specific recommendations
@@ -140,18 +194,20 @@
       this.trackLocationDetection();
     }
 
-    // Show Honolulu-specific content
-    showHonoluluContent() {
-      // Look for Honolulu-specific elements and show them
-      const honoluluElements = document.querySelectorAll('[data-location="honolulu"], .honolulu-content, .hawaii-content');
-      honoluluElements.forEach(el => {
+    // Show location-specific content
+    showLocationContent() {
+      const locationConfig = LOCATION_CONFIG[this.localLocation];
+      
+      // Look for location-specific elements and show them
+      const locationElements = document.querySelectorAll(`[data-location="${this.localLocation}"], .${this.localLocation}-content`);
+      locationElements.forEach(el => {
         el.style.display = 'block';
         el.classList.add('location-detected');
       });
 
       // Update page title if it's a generic workshop page
-      if (document.title.includes('Workshop') && !document.title.includes('Honolulu')) {
-        document.title = document.title.replace('Workshop', 'Honolulu Workshop');
+      if (document.title.includes('Workshop') && !document.title.includes(locationConfig.name)) {
+        document.title = document.title.replace('Workshop', `${locationConfig.name} Workshop`);
       }
 
       // Show a welcome message
@@ -160,8 +216,9 @@
 
     // Update navigation
     updateNavigation() {
-      const honoluluNavItems = document.querySelectorAll('a[href*="honolulu"], a[href*="hawaii"]');
-      honoluluNavItems.forEach(item => {
+      const locationConfig = LOCATION_CONFIG[this.localLocation];
+      const locationNavItems = document.querySelectorAll(`a[href*="${this.localLocation}"], a[href*="${locationConfig.name.toLowerCase()}"], a[href*="nyc"]`);
+      locationNavItems.forEach(item => {
         item.classList.add('location-active');
         item.style.fontWeight = 'bold';
       });
@@ -169,18 +226,20 @@
 
     // Show location recommendations
     showLocationRecommendations() {
+      const locationConfig = LOCATION_CONFIG[this.localLocation];
+      
       // Create recommendation banner
       const banner = document.createElement('div');
       banner.className = 'location-recommendation-banner';
       banner.innerHTML = `
-        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div style="background: linear-gradient(135deg, ${this.localLocation === 'hawaii' ? '#FF6B35, #F7931E' : '#4A90E2, #357ABD'}); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
           <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-            <span style="font-size: 24px;">🌺</span>
+            <span style="font-size: 24px;">${locationConfig.emoji}</span>
             <div>
-              <strong>Aloha from Hawaii!</strong><br>
-              <small>We detected you're in Hawaii. Check out our Honolulu studio events!</small>
+              <strong>${locationConfig.welcomeMessage}</strong><br>
+              <small>We detected you're in ${locationConfig.name}. Check out our local events!</small>
             </div>
-            <a href="/collections/honolulu" style="background: white; color: #FF6B35; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View Honolulu Events</a>
+            <a href="${locationConfig.collectionUrl}" style="background: white; color: ${this.localLocation === 'hawaii' ? '#FF6B35' : '#4A90E2'}; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View ${locationConfig.name} Events</a>
           </div>
         </div>
       `;
@@ -194,8 +253,8 @@
 
     // Show welcome message
     showWelcomeMessage() {
-      // You can customize this message
-      console.log('🌺 Aloha! Welcome to KraftStories Honolulu!');
+      const locationConfig = LOCATION_CONFIG[this.localLocation];
+      console.log(`${locationConfig.emoji} ${locationConfig.welcomeMessage} Welcome to KraftStories ${locationConfig.name}!`);
     }
 
     // Track location detection
@@ -205,19 +264,25 @@
           event_category: 'engagement',
           event_label: this.detectedLocation?.location || 'unknown',
           detection_method: this.detectedLocation?.method || 'unknown',
-          is_hawaii_visitor: this.isHawaiiVisitor
+          is_local_visitor: this.isLocalVisitor,
+          location_name: LOCATION_CONFIG[this.localLocation]?.name || 'unknown'
         });
       }
     }
 
-    // Public method to check if visitor is from Hawaii
-    isFromHawaii() {
-      return this.isHawaiiVisitor;
+    // Public method to check if visitor is from a supported location
+    isFromSupportedLocation() {
+      return this.isLocalVisitor;
     }
 
     // Public method to get detected location
     getLocation() {
       return this.detectedLocation;
+    }
+
+    // Public method to get location config
+    getLocationConfig() {
+      return this.localLocation ? LOCATION_CONFIG[this.localLocation] : null;
     }
   }
 
@@ -231,12 +296,27 @@
   }
 
   // Expose utility functions
-  window.isHawaiiVisitor = () => {
-    return window.locationDetector?.isFromHawaii() || false;
+  window.isLocalVisitor = () => {
+    return window.locationDetector?.isFromSupportedLocation() || false;
   };
 
   window.getDetectedLocation = () => {
     return window.locationDetector?.getLocation() || null;
+  };
+
+  window.getLocationConfig = () => {
+    return window.locationDetector?.getLocationConfig() || null;
+  };
+
+  // Legacy functions for backward compatibility
+  window.isHawaiiVisitor = () => {
+    const location = window.locationDetector?.getLocation();
+    return location?.location === 'hawaii' || false;
+  };
+
+  window.isNewYorkVisitor = () => {
+    const location = window.locationDetector?.getLocation();
+    return location?.location === 'newyork' || false;
   };
 
 })();
@@ -256,7 +336,7 @@
 }
 
 .location-active::after {
-  content: '🌺';
+  content: attr(data-location-emoji);
   position: absolute;
   top: -5px;
   right: -5px;
