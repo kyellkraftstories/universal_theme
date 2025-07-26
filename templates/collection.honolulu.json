@@ -252,7 +252,7 @@
         "container_size": "medium",
         "heading": "Virtual Team Building Activities",
         "heading_size": "h2",
-        "text": "<p>This is a test.</p>",
+        "text": "This is a test.",
         "body_size": "body3",
         "content_alignment": "center",
         "add_side_paddings": true,
@@ -284,7 +284,7 @@
             "icon": "calendar",
             "icon_size": 64,
             "title": "Request a Time",
-            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
+            "text": "Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.",
             "link_text": "",
             "link_url": ""
           }
@@ -295,7 +295,7 @@
             "icon": "fast-delivery",
             "icon_size": 64,
             "title": "Receive Kits",
-            "text": "<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>",
+            "text": "Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.",
             "link_text": "",
             "link_url": ""
           }
@@ -306,7 +306,7 @@
             "icon": "mobile",
             "icon_size": 64,
             "title": "Meet Virtually",
-            "text": "<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>",
+            "text": "We will send a Zoom or Google Meet link, or you can provide your own.",
             "link_text": "",
             "link_url": ""
           }
@@ -373,7 +373,7 @@
         "container_size": "xsmall",
         "title": "Book Workshop",
         "heading_size": "h5",
-        "text": "<p>Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.</p>",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
         "body_size": "body3",
         "text_align": "left",
         "input_style": "solid",
