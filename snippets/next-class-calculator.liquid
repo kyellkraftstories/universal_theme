@@ -3,13 +3,29 @@
   Automatically calculates and displays the next available class based on metaobject schedule
   Usage: {% render 'next-class-calculator', event: event %}
   
-  Supports multiple schedule formats:
-  1. Simple format: schedule_days + schedule_time
-  2. Multiple schedules: schedule_slots (JSON array)
+  SETUP INSTRUCTIONS:
+  
+  Option 1 (Recommended - User-Friendly):
+  In your event metaobject, add a "List" field called "schedule_entries" with these sub-fields:
+  - days (List): Select multiple days (Monday, Tuesday, Wednesday, etc.)
+  - time (Text): Enter time like "4:00 PM" or "16:00"
+  
+  Option 2 (Legacy - JSON):
+  Add a "JSON" field called "schedule_slots" with array of objects:
+  [{"days": ["Tuesday", "Wednesday"], "time": "4:00 PM"}]
+  
+  Option 3 (Simple - Single Schedule):
+  Add two text fields:
+  - schedule_days: "Tuesday, Wednesday, Thursday, Sunday"
+  - schedule_time: "4:00 PM"
+  
+  Also add: timezone (Text, optional, default: "America/Los_Angeles")
 {% endcomment %}
 
 {% assign has_schedule = false %}
-{% if event.schedule_slots.value != blank %}
+{% if event.schedule_entries != blank %}
+  {% assign has_schedule = true %}
+{% elsif event.schedule_slots.value != blank %}
   {% assign has_schedule = true %}
 {% elsif event.schedule_days.value != blank and event.schedule_time.value != blank %}
   {% assign has_schedule = true %}
@@ -34,18 +50,26 @@
     function calculateNextClass_{{ event.handle | replace: '-', '_' }}() {
       const timezone = '{{ event.timezone.value | default: "America/Los_Angeles" }}';
       
-      // Try to get schedule slots first (new format)
+      // Try to get schedule entries first (user-friendly format)
       let scheduleSlots = [];
-      {% if event.schedule_slots.value != blank %}
+      
+      {% if event.schedule_entries != blank %}
+        // User-friendly format: schedule_entries as structured data
+        {% for entry in event.schedule_entries %}
+          scheduleSlots.push({
+            days: '{{ entry.days.value }}'.split(',').map(day => day.trim().toLowerCase()),
+            time: '{{ entry.time.value }}'
+          });
+        {% endfor %}
+      {% elsif event.schedule_slots.value != blank %}
+        // Legacy JSON format
         try {
           scheduleSlots = JSON.parse('{{ event.schedule_slots.value }}');
         } catch (e) {
           console.error('Error parsing schedule slots:', e);
         }
-      {% endif %}
-      
-      // Fallback to old format if no slots
-      if (scheduleSlots.length === 0) {
+      {% else %}
+        // Fallback to old simple format
         const scheduleDays = '{{ event.schedule_days.value }}'.split(',').map(day => day.trim().toLowerCase());
         const scheduleTime = '{{ event.schedule_time.value }}';
         
@@ -55,7 +79,7 @@
             time: scheduleTime
           }];
         }
-      }
+      {% endif %}
       
       console.log('Schedule Slots for {{ event.handle }}:', scheduleSlots);
       console.log('Timezone for {{ event.handle }}:', timezone);
