@@ -1724,6 +1724,7 @@ h3.section-title {
               <div class="detail-value">{{ event.lead_time.value }}</div>
             </div>
           {% endif %}
+          <!-- Debug: Event type is "{{ event.event_type.value }}" -->
           {% unless event.event_type.value == "In-person" %}
             <div class="detail-box">
               <div class="detail-label">Kit delivery</div>
