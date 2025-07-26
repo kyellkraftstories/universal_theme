@@ -279,27 +279,36 @@
       "type": "multicolumn",
       "blocks": {
         "column_1": {
-          "type": "column",
+          "type": "column_with_icon",
           "settings": {
+            "icon": "calendar",
+            "icon_size": 64,
             "title": "Request a Time",
             "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
-            "icon": "calendar"
+            "link_text": "",
+            "link_url": ""
           }
         },
         "column_2": {
-          "type": "column",
+          "type": "column_with_icon",
           "settings": {
+            "icon": "fast-delivery",
+            "icon_size": 64,
             "title": "Receive Kits",
             "text": "<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>",
-            "icon": "fast-delivery"
+            "link_text": "",
+            "link_url": ""
           }
         },
         "column_3": {
-          "type": "column",
+          "type": "column_with_icon",
           "settings": {
+            "icon": "mobile",
+            "icon_size": 64,
             "title": "Meet Virtually",
             "text": "<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>",
-            "icon": "mobile"
+            "link_text": "",
+            "link_url": ""
           }
         }
       },
