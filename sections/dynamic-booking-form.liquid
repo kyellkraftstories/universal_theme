@@ -1724,8 +1724,8 @@ h3.section-title {
               <div class="detail-value">{{ event.lead_time.value }}</div>
             </div>
           {% endif %}
-          <!-- Debug: Event type is "{{ event.event_type.value }}" -->
-          {% if event.event_type.value == "Virtual" %}
+          <!-- Debug: Is Virtual = "{{ event.is_virtual.value }}" -->
+          {% if event.is_virtual.value == true %}
             <div class="detail-box">
               <div class="detail-label">Kit delivery</div>
               <div class="detail-value">USA & International</div>
@@ -1738,7 +1738,7 @@ h3.section-title {
         </div>
         
         <!-- All other Rich Text Sections (What to Expect, Kit Content, etc.) -->
-        {%- if event.event_type.value == "Virtual" -%}
+        {%- if event.is_virtual.value == true -%}
           {%- assign collapsible_fields = "kit_content,how_to_join,what_to_bring,cancellation_policy" | split: ',' -%}
         {%- else -%}
           {%- assign collapsible_fields = "kit_content,what_to_bring,cancellation_policy" | split: ',' -%}
