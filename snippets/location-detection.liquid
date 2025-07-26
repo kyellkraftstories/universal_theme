@@ -246,11 +246,15 @@
         locationConfig: locationConfig,
         isLocationSpecificPage: isLocationSpecificPage,
         isGenericWorkshopPage: isGenericWorkshopPage,
-        shouldShowBanner: isGenericWorkshopPage
+        shouldShowBanner: isGenericWorkshopPage,
+        honoluluCheck: currentUrl.includes('/collections/honolulu'),
+        nycCheck: currentUrl.includes('/collections/nyc'),
+        honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
+        nycPageCheck: currentUrl.includes('/pages/new-york-workshops')
       });
       
       // Only show banner on generic workshop pages
-      if (isGenericWorkshopPage) {
+      if (isGenericWorkshopPage && !isLocationSpecificPage) {
         // Create recommendation banner
         const banner = document.createElement('div');
         banner.className = 'location-recommendation-banner';

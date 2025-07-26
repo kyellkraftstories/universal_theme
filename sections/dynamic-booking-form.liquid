@@ -46,11 +46,15 @@ document.addEventListener('DOMContentLoaded', function() {
       locationConfig: locationConfig,
       isLocationSpecificPage: isLocationSpecificPage,
       isGenericWorkshopPage: isGenericWorkshopPage,
-      shouldShowBanner: isGenericWorkshopPage
+      shouldShowBanner: isGenericWorkshopPage,
+      honoluluCheck: currentUrl.includes('/collections/honolulu'),
+      nycCheck: currentUrl.includes('/collections/nyc'),
+      honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
+      nycPageCheck: currentUrl.includes('/pages/new-york-workshops')
     });
     
     // If on a generic workshop page, suggest local events
-    if (isGenericWorkshopPage) {
+    if (isGenericWorkshopPage && !isLocationSpecificPage) {
       const recommendationBanner = document.createElement('div');
       recommendationBanner.className = 'local-visitor-recommendation';
       recommendationBanner.innerHTML = `
