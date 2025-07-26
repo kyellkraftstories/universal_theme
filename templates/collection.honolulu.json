@@ -21,15 +21,15 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "small",
-        "content_layout": "right",
+        "content_layout": "left",
         "image_layout": "grid",
-        "img_ratio": "fit",
-        "rotate_images": false,
+        "img_ratio": "0.7",
+        "rotate_images": true,
         "icon": "none",
         "subheading": "",
         "heading": "Craft Classes in Honolulu",
         "heading_size": "h1",
-        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Location: 15 N Pauahi St, Honolulu, HI 96817<br/><strong>Walk-ins welcome</strong></p>",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Walk-ins welcome (Come as you are)</p><p>Get Directions <a href=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\" target=\"_blank\" title=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\">15 N Pauahi St, Honolulu, HI 96817</a></p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
@@ -38,7 +38,7 @@
         "first_button_style": "outline",
         "call_button_text": "Call us",
         "call_button_phone": "(650) 200-3809",
-        "call_button_style": "solid",
+        "call_button_style": "link",
         "add_side_paddings": true,
         "section_spacing_top": 30,
         "section_spacing_bottom": 30
@@ -87,49 +87,93 @@
           "type": "workshop",
           "settings": {
             "title": "Soy Candle Making",
-            "category": "Crafts & DIY",
-            "short_description": "Create beautiful, fragrant soy candles in this relaxing virtual workshop perfect for team building.",
-            "image": "shopify://shop_images/soy-candle-making-workshop.jpg",
-            "price": "$69/person",
-            "review_count": 85,
-            "average_rating": 4.8,
+            "category": "Candle Making",
+            "short_description": "Learn how to make a candle and craft your own soy wax candle in Turkish mosaic candle holder in this virtual workshop!",
+            "image": "shopify://shop_images/Hero.png",
+            "price": "$79/person",
+            "review_count": 30,
+            "average_rating": 5,
             "min_attendees": 5,
-            "max_attendees": 200,
-            "duration": 90,
-            "is_editors_choice": true,
+            "max_attendees": 300,
+            "duration": 60,
+            "is_editors_choice": false,
             "is_virtual": true,
             "is_kit_delivery": true,
             "lead_time": 7,
             "is_new": false,
-            "link": "shopify://pages/virtual-soy-candle-making-workshop"
+            "link": "shopify://pages/virtual-candle-making-class-for-teams"
           }
         },
         "workshop_3": {
           "type": "workshop",
           "settings": {
             "title": "Turkish Mosaic Lamp Workshop",
-            "category": "Crafts & DIY",
-            "short_description": "Create stunning Turkish mosaic lamps in this hands-on virtual workshop with authentic materials.",
-            "image": "shopify://shop_images/turkish-mosaic-lamp-workshop.jpg",
-            "price": "$89/person",
-            "review_count": 92,
+            "category": "Art & Crafts",
+            "short_description": "Led by a native Turkish host. You will learn so much about Turkish culture alongside Turkish Mosaic lamp making.",
+            "image": "shopify://shop_images/virtual_turkish_mosaic_lamp_making_class.jpg",
+            "price": "$99/person",
+            "review_count": 184,
             "average_rating": 4.9,
             "min_attendees": 5,
-            "max_attendees": 150,
+            "max_attendees": 300,
             "duration": 120,
             "is_editors_choice": true,
             "is_virtual": true,
             "is_kit_delivery": true,
-            "lead_time": 10,
+            "lead_time": 7,
             "is_new": false,
-            "link": "shopify://pages/virtual-turkish-mosaic-lamp-workshop"
+            "link": "shopify://pages/virtual-turkish-mosaic-lamp-workshops-for-team-building-events"
+          }
+        },
+        "workshop_4": {
+          "type": "workshop",
+          "settings": {
+            "title": "Bake Authentic Italian Almond Cookies",
+            "category": "Baking & Cooking",
+            "short_description": "Learn to make creamy tiramisu with a Belgian cookie surprise. Perfect for virtual team bonding!",
+            "image": "shopify://shop_images/Amaretti-workshop.jpg",
+            "price": "$79/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 50,
+            "duration": 90,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-almond-cookies-class-italian-baking-for-teams"
+          }
+        },
+        "workshop_5": {
+          "type": "workshop",
+          "settings": {
+            "title": "Moss Wall Art Workshop",
+            "category": "Plants & Gardening",
+            "short_description": "Bring the outdoors in by creating a unique moss wall art piece in this online class! The kit comes with 2 frames. It would be a great team event with family.",
+            "image": "shopify://shop_images/Virtual_Moss_wall_art_workshop.jpg",
+            "price": "$89/person",
+            "review_count": 70,
+            "average_rating": 5,
+            "min_attendees": 5,
+            "max_attendees": 300,
+            "duration": 60,
+            "is_editors_choice": false,
+            "is_virtual": true,
+            "is_kit_delivery": true,
+            "lead_time": 7,
+            "is_new": true,
+            "link": "shopify://pages/virtual-moss-wall-art-workshop-for-teams"
           }
         }
       },
       "block_order": [
         "workshop_1",
         "workshop_2",
-        "workshop_3"
+        "workshop_3",
+        "workshop_4",
+        "workshop_5"
       ],
       "settings": {
         "color_scheme": "default",
@@ -146,70 +190,216 @@
         "add_side_paddings": true
       }
     },
-    "testimonials": {
-      "type": "testimonials",
+    "logo_list": {
+      "type": "logo-list",
       "blocks": {
-        "testimonial_1": {
-          "type": "testimonial",
+        "logo_1": {
+          "type": "logo",
           "settings": {
-            "content": "The Honolulu workshop was absolutely amazing! The instructor was so knowledgeable and made everything so easy to follow. Highly recommend!",
-            "author": "Sarah M.",
-            "location": "Honolulu, HI",
-            "rating": 5
+            "image": "shopify://shop_images/apple-logo-png.png"
           }
         },
-        "testimonial_2": {
-          "type": "testimonial",
+        "logo_2": {
+          "type": "logo",
           "settings": {
-            "content": "Perfect team building activity! Our group had such a great time making terrariums together. The virtual format worked seamlessly.",
-            "author": "Mike T.",
-            "location": "Honolulu, HI",
-            "rating": 5
+            "image": "shopify://shop_images/google-logo-png.png"
           }
         },
-        "testimonial_3": {
-          "type": "testimonial",
+        "logo_3": {
+          "type": "logo",
           "settings": {
-            "content": "Beautiful location and wonderful experience. The Turkish mosaic lamp workshop exceeded all expectations. Can't wait to do another!",
-            "author": "Jennifer L.",
-            "location": "Honolulu, HI",
-            "rating": 5
+            "image": "shopify://shop_images/spotify-logo-png.png"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo-svg.svg"
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo-png.png"
           }
         }
       },
       "block_order": [
-        "testimonial_1",
-        "testimonial_2",
-        "testimonial_3"
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5"
       ],
-      "settings": {
-        "color_scheme": "accent-1",
-        "container_size": "medium",
-        "heading": "What Our Honolulu Customers Say",
-        "heading_size": "h2",
-        "subheading": "Real experiences from our local community",
-        "subheading_size": "body2",
-        "content_alignment": "center",
-        "columns": 3,
-        "grid_gap": 32,
-        "top_padding": 60,
-        "bottom_padding": 60,
-        "add_side_paddings": true
-      }
-    },
-    "contact_section": {
-      "type": "contact-form",
       "settings": {
         "color_scheme": "default",
         "container_size": "medium",
-        "heading": "Book Your Honolulu Workshop",
+        "title": "Some of our Happy Customers",
         "heading_size": "h2",
-        "subheading": "Ready to create something amazing? Contact us to schedule your workshop.",
-        "subheading_size": "body2",
-        "content_alignment": "center",
-        "top_padding": 60,
-        "bottom_padding": 60,
-        "add_side_paddings": true
+        "heading_alignment": "center",
+        "columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "info_cards": {
+      "type": "info-cards",
+      "blocks": {
+        "card_1": {
+          "type": "info_card",
+          "settings": {
+            "title": "Virtual Team Building Activities",
+            "text": "Bring your team together with unique, engaging virtual team-building activities from Kraftstories! Our interactive workshops are designed to foster connection, boost morale, and create memorable shared experiences—all from the comfort of home.",
+            "link_text": "Learn More",
+            "link_url": "/pages/virtual-team-building-activities"
+          }
+        },
+        "card_2": {
+          "type": "info_card",
+          "settings": {
+            "title": "Corporate Celebration Workshops",
+            "text": "Make your corporate milestones unforgettable! Kraftstories offers tailored virtual workshops to celebrate project launches, anniversaries, and team achievements, perfect for building camaraderie and sparking joy across remote teams."
+          }
+        },
+        "card_3": {
+          "type": "info_card",
+          "settings": {
+            "title": "Client Appreciation Events",
+            "text": "Impress clients with a one-of-a-kind appreciation event! Kraftstories' creative workshops provide a fun, meaningful way to strengthen client relationships, creating lasting impressions that go beyond a simple thank-you."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "columns": 3,
+        "grid_gap": 32,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "reviews_section": {
+      "type": "reviews-section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "title": "Customer Reviews",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "show_rating": true,
+        "show_review_count": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "how_it_works": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "Request a Time",
+            "text": "Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.",
+            "icon": "calendar"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "Receive Kits",
+            "text": "Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.",
+            "icon": "fast-delivery"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "Meet Virtually",
+            "text": "We will send a Zoom or Google Meet link, or you can provide your own.",
+            "icon": "mobile"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "title": "How it Works",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "blog_posts": {
+      "type": "blog-posts",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Team Engagement Blog",
+        "heading_size": "h5",
+        "heading_alignment": "center",
+        "blog": "team-engagement",
+        "img_ratio": 0.7,
+        "show_author": false,
+        "show_date": false,
+        "show_comment_count": false,
+        "show_subheading": true,
+        "show_read_more": true,
+        "color_post_background": true,
+        "posts_to_show": 9,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_tags": "all",
+        "selected_tags": "",
+        "tags_position": "under_image",
+        "collapse_extra_tags": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_form": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Book Workshop",
+        "heading_size": "h5",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
       }
     }
   },
@@ -218,7 +408,11 @@
     "hero_banner",
     "event_collection",
     "class_offerings",
-    "testimonials",
-    "contact_section"
+    "logo_list",
+    "info_cards",
+    "reviews_section",
+    "how_it_works",
+    "blog_posts",
+    "contact_form"
   ]
 } 
