@@ -257,10 +257,11 @@
                                     currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                     currentUrl.includes('/pages/new-york-workshops');
       
-      // Check if on generic workshop pages (not location-specific)
-      const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
+      // Check if on generic workshop pages or the main craft classes page (not location-specific)
+      const isGenericWorkshopPage = (currentUrl.includes('/collections/') && 
                                    !isLocationSpecificPage &&
-                                   !currentUrl.includes('/collections/virtual');
+                                   !currentUrl.includes('/collections/virtual')) ||
+                                   currentUrl.includes('/pages/virtual-team-building-events');
       
       // Debug logging
       console.log('Location Detection Snippet Debug:', {
@@ -276,7 +277,8 @@
         nycCheck: currentUrl.includes('/collections/nyc'),
         honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
         nycPageCheck: currentUrl.includes('/pages/new-york-workshops'),
-        virtualCheck: currentUrl.includes('/collections/virtual')
+        virtualCheck: currentUrl.includes('/collections/virtual'),
+        virtualTeamBuildingPage: currentUrl.includes('/pages/virtual-team-building-events')
       });
       
       // Redirect Hawaii visitors to Honolulu collection on generic workshop pages
