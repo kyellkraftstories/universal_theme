@@ -9,16 +9,8 @@
     <nav class="main-nav">
       {%- if navigation_group != blank -%}
         <div class="primary-nav">
-          {%- comment -%} Select Location option at the top {%- endcomment -%}
-          <button class="nav-item select-location-btn" onclick="showLocationSelector()">
-            <span class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#253230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            <span>Select Location</span>
-          </button>
+          {%- comment -%} Select Location text label at the top {%- endcomment -%}
+          <div class="nav-label">Select Location</div>
 
           {%- assign navigation_items = navigation_group.navigation_items.value -%}
           {%- if navigation_items != blank -%}
@@ -67,69 +59,6 @@
   </div>
 </div>
 
-<!-- Location Selector Modal -->
-<div id="location-selector-modal" class="location-selector-modal" style="display: none;">
-  <div class="location-selector-content">
-    <div class="location-selector-header">
-      <h3>Select Your Location</h3>
-      <button class="close-btn" onclick="hideLocationSelector()">×</button>
-    </div>
-    <div class="location-options">
-      <button class="location-option" onclick="selectLocation('virtual')">
-        <span class="location-icon">💻</span>
-        <span class="location-name">Virtual Classes</span>
-        <span class="location-desc">Join from anywhere</span>
-      </button>
-      <button class="location-option" onclick="selectLocation('honolulu')">
-        <span class="location-icon">🌴</span>
-        <span class="location-name">Honolulu</span>
-        <span class="location-desc">In-person classes in Hawaii</span>
-      </button>
-      <button class="location-option" onclick="selectLocation('newyork')">
-        <span class="location-icon">🗽</span>
-        <span class="location-name">New York</span>
-        <span class="location-desc">In-person classes in NYC</span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<script>
-function showLocationSelector() {
-  document.getElementById('location-selector-modal').style.display = 'flex';
-}
-
-function hideLocationSelector() {
-  document.getElementById('location-selector-modal').style.display = 'none';
-}
-
-function selectLocation(location) {
-  // Hide the modal
-  hideLocationSelector();
-  
-  // Redirect based on location
-  switch(location) {
-    case 'virtual':
-      window.location.href = '/pages/virtual-team-building-events';
-      break;
-    case 'honolulu':
-      window.location.href = '/collections/honolulu';
-      break;
-    case 'newyork':
-      window.location.href = '/collections/nyc';
-      break;
-  }
-}
-
-// Close modal when clicking outside
-document.addEventListener('click', function(event) {
-  const modal = document.getElementById('location-selector-modal');
-  if (event.target === modal) {
-    hideLocationSelector();
-  }
-});
-</script>
-
 <style>
 /* Navigation styles */
 .section-{{ section.id }} .nav-wrapper {
@@ -158,8 +87,19 @@ document.addEventListener('click', function(event) {
 
 .section-{{ section.id }} .primary-nav {
   display: flex;
+  flex-direction: column;
   align-items: center;
   padding: 7px 5px;
+}
+
+.section-{{ section.id }} .nav-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding: 4px 12px;
 }
 
 .section-{{ section.id }} .nav-item {
@@ -219,137 +159,6 @@ document.addEventListener('click', function(event) {
   font-style: italic;
 }
 
-/* Select Location button specific styles */
-.section-{{ section.id }} .select-location-btn {
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-  border: 1px solid #dee2e6;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.section-{{ section.id }} .select-location-btn:hover {
-  background: linear-gradient(135deg, #e9ecef, #dee2e6);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-/* Location Selector Modal Styles */
-.location-selector-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  backdrop-filter: blur(5px);
-}
-
-.location-selector-content {
-  background: white;
-  border-radius: 16px;
-  padding: 0;
-  max-width: 400px;
-  width: 90%;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  animation: slideIn 0.3s ease-out;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.location-selector-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 24px 16px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.location-selector-header h3 {
-  margin: 0;
-  font-size: 1.2em;
-  color: #333;
-  font-weight: 600;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 24px;
-  color: #666;
-  cursor: pointer;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background-color 0.2s;
-}
-
-.close-btn:hover {
-  background-color: #f0f0f0;
-}
-
-.location-options {
-  padding: 16px 0;
-}
-
-.location-option {
-  display: flex;
-  align-items: center;
-  padding: 16px 24px;
-  border: none;
-  background: none;
-  width: 100%;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  text-align: left;
-  font-family: inherit;
-}
-
-.location-option:hover {
-  background-color: #f8f9fa;
-}
-
-.location-option:active {
-  background-color: #e9ecef;
-}
-
-.location-icon {
-  font-size: 24px;
-  margin-right: 16px;
-  width: 32px;
-  text-align: center;
-}
-
-.location-name {
-  font-weight: 600;
-  color: #333;
-  font-size: 16px;
-  margin-bottom: 4px;
-  display: block;
-}
-
-.location-desc {
-  color: #666;
-  font-size: 14px;
-  display: block;
-}
-
 @media (max-width: 600px) {
   .section-{{ section.id }} .nav-wrapper {
     padding: 8px 12px 4px;
@@ -380,17 +189,9 @@ document.addEventListener('click', function(event) {
     height: 16px;
   }
 
-  .location-selector-content {
-    width: 95%;
-    margin: 20px;
-  }
-
-  .location-selector-header {
-    padding: 20px 20px 12px;
-  }
-
-  .location-option {
-    padding: 14px 20px;
+  .section-{{ section.id }} .nav-label {
+    font-size: 11px;
+    margin-bottom: 6px;
   }
 }
 </style>
