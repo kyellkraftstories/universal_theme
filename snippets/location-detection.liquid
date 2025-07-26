@@ -227,27 +227,51 @@
     // Show location recommendations
     showLocationRecommendations() {
       const locationConfig = LOCATION_CONFIG[this.localLocation];
+      const currentUrl = window.location.href;
       
-      // Create recommendation banner
-      const banner = document.createElement('div');
-      banner.className = 'location-recommendation-banner';
-      banner.innerHTML = `
-        <div style="background: linear-gradient(135deg, ${this.localLocation === 'hawaii' ? '#FF6B35, #F7931E' : '#4A90E2, #357ABD'}); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-          <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-            <span style="font-size: 24px;">${locationConfig.emoji}</span>
-            <div>
-              <strong>${locationConfig.welcomeMessage}</strong><br>
-              <small>We detected you're in ${locationConfig.name}. Check out our local events!</small>
+      // Don't show banner on location-specific pages
+      const isLocationSpecificPage = currentUrl.includes('/collections/honolulu') || 
+                                    currentUrl.includes('/collections/nyc') ||
+                                    currentUrl.includes('/pages/craft-classes-in-honolulu') ||
+                                    currentUrl.includes('/pages/new-york-workshops');
+      
+      // Only show on generic workshop pages (not location-specific)
+      const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
+                                   !isLocationSpecificPage &&
+                                   !currentUrl.includes('/collections/virtual');
+      
+      // Debug logging
+      console.log('Location Detection Snippet Debug:', {
+        currentUrl: currentUrl,
+        locationConfig: locationConfig,
+        isLocationSpecificPage: isLocationSpecificPage,
+        isGenericWorkshopPage: isGenericWorkshopPage,
+        shouldShowBanner: isGenericWorkshopPage
+      });
+      
+      // Only show banner on generic workshop pages
+      if (isGenericWorkshopPage) {
+        // Create recommendation banner
+        const banner = document.createElement('div');
+        banner.className = 'location-recommendation-banner';
+        banner.innerHTML = `
+          <div style="background: linear-gradient(135deg, ${this.localLocation === 'hawaii' ? '#FF6B35, #F7931E' : '#4A90E2, #357ABD'}); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+              <span style="font-size: 24px;">${locationConfig.emoji}</span>
+              <div>
+                <strong>${locationConfig.welcomeMessage}</strong><br>
+                <small>We detected you're in ${locationConfig.name}. Check out our local events!</small>
+              </div>
+              <a href="${locationConfig.collectionUrl}" style="background: white; color: ${this.localLocation === 'hawaii' ? '#FF6B35' : '#4A90E2'}; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View ${locationConfig.name} Events</a>
             </div>
-            <a href="${locationConfig.collectionUrl}" style="background: white; color: ${this.localLocation === 'hawaii' ? '#FF6B35' : '#4A90E2'}; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View ${locationConfig.name} Events</a>
           </div>
-        </div>
-      `;
+        `;
 
-      // Insert at the top of the page
-      const firstSection = document.querySelector('.section, main > div:first-child');
-      if (firstSection) {
-        firstSection.parentNode.insertBefore(banner, firstSection);
+        // Insert at the top of the page
+        const firstSection = document.querySelector('.section, main > div:first-child');
+        if (firstSection) {
+          firstSection.parentNode.insertBefore(banner, firstSection);
+        }
       }
     }
 

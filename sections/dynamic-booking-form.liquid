@@ -35,10 +35,19 @@ document.addEventListener('DOMContentLoaded', function() {
                                   currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                   currentUrl.includes('/pages/new-york-workshops');
     
-    // Only show on generic workshop pages
+    // Only show on generic workshop pages (not location-specific)
     const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
                                  !isLocationSpecificPage &&
                                  !currentUrl.includes('/collections/virtual');
+    
+    // Debug logging
+    console.log('Location Detection Debug:', {
+      currentUrl: currentUrl,
+      locationConfig: locationConfig,
+      isLocationSpecificPage: isLocationSpecificPage,
+      isGenericWorkshopPage: isGenericWorkshopPage,
+      shouldShowBanner: isGenericWorkshopPage
+    });
     
     // If on a generic workshop page, suggest local events
     if (isGenericWorkshopPage) {
