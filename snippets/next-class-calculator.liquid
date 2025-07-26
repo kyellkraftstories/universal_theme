@@ -1,0 +1,162 @@
+{% comment %}
+  Next Class Calculator Snippet
+  Automatically calculates and displays the next available class based on metaobject schedule
+  Usage: {% render 'next-class-calculator', event: event %}
+{% endcomment %}
+
+{% if event.schedule_days.value != blank and event.schedule_time.value != blank %}
+  <div id="next-class-calculator-{{ event.handle }}" class="next-class-calculator" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; margin: 20px 0;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+      <div style="background: #007bff; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+        📅
+      </div>
+      <h3 style="margin: 0; font-size: 1.2em; color: #333;">Next Available Class</h3>
+    </div>
+    
+    <div id="next-class-result-{{ event.handle }}" style="text-align: center; padding: 20px;">
+      <div style="color: #666;">Calculating next class...</div>
+    </div>
+  </div>
+  
+  <script>
+    // Auto-calculate next class based on metaobject schedule
+    function calculateNextClass_{{ event.handle | replace: '-', '_' }}() {
+      const scheduleDays = '{{ event.schedule_days.value }}'.split(',').map(day => day.trim().toLowerCase());
+      const scheduleTime = '{{ event.schedule_time.value }}';
+      const timezone = '{{ event.timezone.value | default: "America/Los_Angeles" }}';
+      
+      console.log('Schedule Days for {{ event.handle }}:', scheduleDays);
+      console.log('Schedule Time for {{ event.handle }}:', scheduleTime);
+      console.log('Timezone for {{ event.handle }}:', timezone);
+      
+      // Convert day names to numbers (0 = Sunday, 1 = Monday, etc.)
+      const dayMap = {
+        'sunday': 0, 'sun': 0,
+        'monday': 1, 'mon': 1,
+        'tuesday': 2, 'tue': 2, 'tues': 2,
+        'wednesday': 3, 'wed': 3,
+        'thursday': 4, 'thu': 4, 'thurs': 4,
+        'friday': 5, 'fri': 5,
+        'saturday': 6, 'sat': 6
+      };
+      
+      const scheduleDayNumbers = scheduleDays.map(day => dayMap[day]).filter(day => day !== undefined);
+      
+      if (scheduleDayNumbers.length === 0) {
+        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">Invalid schedule configuration</div>';
+        return;
+      }
+      
+      // Parse the time (assuming format like "4:00 PM" or "16:00")
+      let hour, minute;
+      if (scheduleTime.includes('PM') || scheduleTime.includes('AM')) {
+        // 12-hour format
+        const timeMatch = scheduleTime.match(/(\d+):(\d+)\s*(AM|PM)/i);
+        if (timeMatch) {
+          hour = parseInt(timeMatch[1]);
+          minute = parseInt(timeMatch[2]);
+          if (timeMatch[3].toUpperCase() === 'PM' && hour !== 12) hour += 12;
+          if (timeMatch[3].toUpperCase() === 'AM' && hour === 12) hour = 0;
+        }
+      } else {
+        // 24-hour format
+        const timeMatch = scheduleTime.match(/(\d+):(\d+)/);
+        if (timeMatch) {
+          hour = parseInt(timeMatch[1]);
+          minute = parseInt(timeMatch[2]);
+        }
+      }
+      
+      if (hour === undefined || minute === undefined) {
+        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">Invalid time format</div>';
+        return;
+      }
+      
+      // Find the next class
+      const now = new Date();
+      const currentDay = now.getDay();
+      const currentHour = now.getHours();
+      const currentMinute = now.getMinutes();
+      
+      let nextClassDate = new Date();
+      let foundNextClass = false;
+      
+      // Check the next 14 days
+      for (let i = 0; i < 14; i++) {
+        const checkDate = new Date(now);
+        checkDate.setDate(now.getDate() + i);
+        const checkDay = checkDate.getDay();
+        
+        if (scheduleDayNumbers.includes(checkDay)) {
+          // Set the time for this day
+          checkDate.setHours(hour, minute, 0, 0);
+          
+          // If this is today, check if the time has passed
+          if (i === 0 && (currentHour > hour || (currentHour === hour && currentMinute >= minute))) {
+            continue; // Time has passed today, look for next occurrence
+          }
+          
+          nextClassDate = checkDate;
+          foundNextClass = true;
+          break;
+        }
+      }
+      
+      if (foundNextClass) {
+        // Format the date and time
+        const options = { 
+          weekday: 'long', 
+          month: 'long', 
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZone: timezone
+        };
+        
+        const formattedDateTime = nextClassDate.toLocaleDateString('en-US', options);
+        const timeOnly = nextClassDate.toLocaleTimeString('en-US', { 
+          hour: 'numeric', 
+          minute: '2-digit',
+          timeZone: timezone
+        });
+        
+        // Calculate days until next class
+        const daysUntil = Math.ceil((nextClassDate - now) / (1000 * 60 * 60 * 24));
+        
+        let urgencyMessage = '';
+        if (daysUntil === 0) {
+          urgencyMessage = 'Today!';
+        } else if (daysUntil === 1) {
+          urgencyMessage = 'Tomorrow!';
+        } else if (daysUntil <= 3) {
+          urgencyMessage = 'This week!';
+        } else {
+          urgencyMessage = `${daysUntil} days away`;
+        }
+        
+        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = `
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 1.3em; font-weight: bold; color: #007bff; margin-bottom: 4px;">
+              ${formattedDateTime}
+            </div>
+            <div style="color: #666; margin-bottom: 8px;">
+              <span style="font-weight: 500;">Time:</span> ${timeOnly}
+            </div>
+            <div style="background: #fff; border-radius: 8px; padding: 12px; border-left: 4px solid #28a745;">
+              <p style="margin: 0; font-size: 0.9em; color: #28a745; font-weight: 500;">
+                💡 ${urgencyMessage} Book now to secure your spot!
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">No upcoming classes found</div>';
+      }
+    }
+    
+    // Calculate next class when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      calculateNextClass_{{ event.handle | replace: '-', '_' }}();
+    });
+  </script>
+{% endif %} 
