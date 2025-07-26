@@ -783,7 +783,7 @@
     },
     "reviews_section_FrjECk": {
       "type": "reviews-section",
-      "settings": {
+          "settings": {
         "section_title": "Customer Reviews",
         "sheet_id": "1eKZDnouIu1__4FV1bnL02-pDV7rCnYFkJ30mZBt2MhM",
         "api_key": "AIzaSyBSC_eVnk-ByD74Kkfe_KNqYWOdPMfX--I",
@@ -910,7 +910,7 @@
         },
         "column_RdrejR": {
           "type": "column",
-          "settings": {
+      "settings": {
             "image": "shopify://shop_images/Turkish_coffee_workshop.jpg",
             "desktop_image_width": 100,
             "mobile_image_width": 100,
@@ -998,8 +998,8 @@
         "column_zzPEHF",
         "column_xbr4Rx"
       ],
-      "disabled": true,
-      "settings": {
+          "disabled": true,
+          "settings": {
         "color_scheme": "default",
         "container_size": "large",
         "desktop_layout": "grid",
@@ -1062,7 +1062,7 @@
     },
     "contact_form_WfkVYh": {
       "type": "contact-form",
-      "settings": {
+          "settings": {
         "color_scheme": "default",
         "container_size": "xsmall",
         "title": "Book Workshop",

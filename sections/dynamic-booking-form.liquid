@@ -1457,36 +1457,33 @@ h3.section-title {
             <h1 class="product-title">{{ product.title }}</h1>
             
             <!-- Review Stars and Rating -->
-            {% comment %} Use Loox dynamic review data {% endcomment %}
-            {%- assign rating_count = 0 -%}
-            {%- assign rating_value = 0 -%}
+            {% comment %} Get Loox review data using proper metafield access {% endcomment %}
+            {%- liquid
+              assign reviews_app = settings.product_card_reviews_app
+              assign rating_count = 0
+              assign rating_value = 0
+              
+              if reviews_app == 'loox'
+                assign rating_value = product.metafields.loox.avg_rating | plus: 0
+                assign rating_count = product.metafields.loox.num_reviews | plus: 0
+              endif
+            -%}
             
-            {% comment %} Try to get Loox data dynamically {% endcomment %}
-            {%- if product.metafields.loox -%}
-              {%- for field in product.metafields.loox -%}
-                {%- if field[0] contains 'num_reviews' or field[0] contains 'reviews_count' -%}
-                  {%- assign rating_count = field[1] -%}
-                {%- elsif field[0] contains 'avg_rating' or field[0] contains 'rating' -%}
-                  {%- assign rating_value = field[1] -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
-            
-            {% comment %} Default sample data when no Loox data available {% endcomment %}
-            {%- if rating_count == 0 -%}
-              {%- assign rating_count = 47 -%}
-              {%- assign rating_value = 4.8 -%}
-            {%- endif -%}
-            
-            <div class="product-rating-summary" onclick="scrollToReviews()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
-                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
-              </svg>
-              <span class="rating-text">{{ rating_value }} ({{ rating_count }})</span>
-              <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </div>
+            {% if rating_count > 0 %}
+              <div class="product-rating-summary" onclick="scrollToReviews()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                </svg>
+                <span class="rating-text">{{ rating_value | round: 1 }} ({{ rating_count }})</span>
+                <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+            {% else %}
+              <div class="new-badge">
+                NEW
+              </div>
+            {% endif %}
           </div>
           
         </div>
@@ -2623,23 +2620,8 @@ function submitFormStyle2(button) {
           }
         }
 
-        // Try to update rating from Loox when available
-        document.addEventListener('DOMContentLoaded', function() {
-          setTimeout(function() {
-            // Check if Loox is loaded and has rating data
-            if (window.loox && window.loox.data && window.loox.data.reviews) {
-              const productId = {{ product.id | default: 0 }};
-              const productReviews = window.loox.data.reviews[productId];
-              
-              if (productReviews && productReviews.rating && productReviews.count) {
-                const ratingText = document.querySelector('.rating-text');
-                if (ratingText) {
-                  ratingText.textContent = `${productReviews.rating} (${productReviews.count})`;
-                }
-              }
-            }
-          }, 2000); // Wait for Loox to load
-        });
+        // Rating is now properly loaded via Liquid templates using Loox metafields
+        // No need for dynamic JavaScript updates since we have the data server-side
       </script>
 
 {% schema %}

@@ -1,0 +1,668 @@
+{% comment %}
+  Dynamic Workshop Content Section
+  Pulls content from metaobjects based on collection handle
+  Provides flexible content areas with images and toggleable sections
+{% endcomment %}
+
+{%- liquid
+  assign collection_handle = collection.handle | default: section.settings.fallback_collection
+  assign workshop_config = shop.metaobjects.workshop_config[collection_handle]
+  
+  assign show_hero_override = section.settings.show_hero_override
+  assign show_benefits = section.settings.show_benefits
+  assign show_process = section.settings.show_process
+  assign show_location_info = section.settings.show_location_info
+  assign show_testimonials = section.settings.show_testimonials
+  assign show_images_with_text = section.settings.show_images_with_text
+-%}
+
+<!-- Dynamic Hero Section Override -->
+{%- if show_hero_override and workshop_config -%}
+  <div class="dynamic-workshop-hero section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.hero_image and workshop_config.hero_content -%}
+        <div class="hero-content-wrapper">
+          <div class="hero-image">
+            <img src="{{ workshop_config.hero_image | img_url: '1200x600' }}" alt="{{ workshop_config.hero_title | escape }}" loading="lazy">
+          </div>
+          <div class="hero-content">
+            {%- if workshop_config.hero_subheading -%}
+              <p class="hero-subheading">{{ workshop_config.hero_subheading }}</p>
+            {%- endif -%}
+            
+            {%- if workshop_config.hero_title -%}
+              <h1 class="hero-title">{{ workshop_config.hero_title }}</h1>
+            {%- else -%}
+              <h1 class="hero-title">{{ collection.title }}</h1>
+            {%- endif -%}
+            
+            {%- if workshop_config.hero_content -%}
+              <div class="hero-description">{{ workshop_config.hero_content }}</div>
+            {%- endif -%}
+            
+            <div class="hero-buttons">
+              {%- if workshop_config.hero_primary_button_text and workshop_config.hero_primary_button_url -%}
+                <a href="{{ workshop_config.hero_primary_button_url }}" class="btn btn--primary">
+                  {{ workshop_config.hero_primary_button_text }}
+                </a>
+              {%- endif -%}
+              
+              {%- if workshop_config.hero_secondary_button_text and workshop_config.hero_secondary_button_url -%}
+                <a href="{{ workshop_config.hero_secondary_button_url }}" class="btn btn--secondary">
+                  {{ workshop_config.hero_secondary_button_text }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Benefits Section -->
+{%- if show_benefits and workshop_config -%}
+  <div class="dynamic-workshop-benefits section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.benefits_title -%}
+        <div class="section-header">
+          <h2 class="section-title">{{ workshop_config.benefits_title }}</h2>
+          {%- if workshop_config.benefits_subtitle -%}
+            <p class="section-subtitle">{{ workshop_config.benefits_subtitle }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if workshop_config.benefits -%}
+        <div class="benefits-grid">
+          {%- for benefit in workshop_config.benefits.value -%}
+            <div class="benefit-card">
+              {%- if benefit.icon -%}
+                <div class="benefit-icon">
+                  <img src="{{ benefit.icon | img_url: '80x80' }}" alt="{{ benefit.title | escape }}">
+                </div>
+              {%- endif -%}
+              
+              {%- if benefit.title -%}
+                <h3 class="benefit-title">{{ benefit.title }}</h3>
+              {%- endif -%}
+              
+              {%- if benefit.description -%}
+                <p class="benefit-description">{{ benefit.description }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Process Section -->
+{%- if show_process and workshop_config -%}
+  <div class="dynamic-workshop-process section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.process_title -%}
+        <div class="section-header">
+          <h2 class="section-title">{{ workshop_config.process_title }}</h2>
+          {%- if workshop_config.process_subtitle -%}
+            <p class="section-subtitle">{{ workshop_config.process_subtitle }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if workshop_config.process_steps -%}
+        <div class="process-steps">
+          {%- for step in workshop_config.process_steps.value -%}
+            <div class="process-step">
+              <div class="step-number">{{ forloop.index }}</div>
+              
+              {%- if step.icon -%}
+                <div class="step-icon">
+                  <img src="{{ step.icon | img_url: '60x60' }}" alt="{{ step.title | escape }}">
+                </div>
+              {%- endif -%}
+              
+              {%- if step.title -%}
+                <h3 class="step-title">{{ step.title }}</h3>
+              {%- endif -%}
+              
+              {%- if step.description -%}
+                <p class="step-description">{{ step.description }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Location Info Section -->
+{%- if show_location_info and workshop_config -%}
+  <div class="dynamic-workshop-location section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="location-content">
+        
+        {%- if workshop_config.location_image -%}
+          <div class="location-image">
+            <img src="{{ workshop_config.location_image | img_url: '600x400' }}" alt="Workshop Location" loading="lazy">
+          </div>
+        {%- endif -%}
+        
+        <div class="location-details">
+          {%- if workshop_config.location_title -%}
+            <h2 class="location-title">{{ workshop_config.location_title }}</h2>
+          {%- endif -%}
+          
+          {%- if workshop_config.location_content -%}
+            <div class="location-description">{{ workshop_config.location_content }}</div>
+          {%- endif -%}
+          
+          {%- if workshop_config.location_address -%}
+            <div class="location-address">
+              <strong>Address:</strong> {{ workshop_config.location_address }}
+            </div>
+          {%- endif -%}
+          
+          {%- if workshop_config.location_phone -%}
+            <div class="location-phone">
+              <strong>Phone:</strong> <a href="tel:{{ workshop_config.location_phone }}">{{ workshop_config.location_phone }}</a>
+            </div>
+          {%- endif -%}
+          
+          {%- if workshop_config.location_hours -%}
+            <div class="location-hours">
+              <strong>Hours:</strong> {{ workshop_config.location_hours }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Images with Text Section -->
+{%- if show_images_with_text and workshop_config -%}
+  <div class="dynamic-workshop-images-text section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.images_text_title -%}
+        <div class="section-header">
+          <h2 class="section-title">{{ workshop_config.images_text_title }}</h2>
+          {%- if workshop_config.images_text_subtitle -%}
+            <p class="section-subtitle">{{ workshop_config.images_text_subtitle }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if workshop_config.images_text_blocks -%}
+        <div class="images-text-container">
+          {%- for block in workshop_config.images_text_blocks.value -%}
+            <div class="image-text-block {% cycle 'image-left', 'image-right' %}">
+              
+              {%- if block.image -%}
+                <div class="block-image">
+                  <img src="{{ block.image | img_url: '600x400' }}" alt="{{ block.title | escape }}" loading="lazy">
+                </div>
+              {%- endif -%}
+              
+              <div class="block-content">
+                {%- if block.title -%}
+                  <h3 class="block-title">{{ block.title }}</h3>
+                {%- endif -%}
+                
+                {%- if block.content -%}
+                  <div class="block-text">{{ block.content }}</div>
+                {%- endif -%}
+                
+                {%- if block.button_text and block.button_url -%}
+                  <div class="block-button">
+                    <a href="{{ block.button_url }}" class="btn btn--secondary">
+                      {{ block.button_text }}
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Testimonials Section -->
+{%- if show_testimonials and workshop_config -%}
+  <div class="dynamic-workshop-testimonials section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      
+      {%- if workshop_config.testimonials_title -%}
+        <div class="section-header">
+          <h2 class="section-title">{{ workshop_config.testimonials_title }}</h2>
+        </div>
+      {%- endif -%}
+
+      {%- if workshop_config.testimonials -%}
+        <div class="testimonials-grid">
+          {%- for testimonial in workshop_config.testimonials.value -%}
+            <div class="testimonial-card">
+              {%- if testimonial.quote -%}
+                <blockquote class="testimonial-quote">{{ testimonial.quote }}</blockquote>
+              {%- endif -%}
+              
+              <div class="testimonial-author">
+                {%- if testimonial.author_image -%}
+                  <img src="{{ testimonial.author_image | img_url: '60x60' }}" alt="{{ testimonial.author_name | escape }}" class="author-image">
+                {%- endif -%}
+                
+                <div class="author-info">
+                  {%- if testimonial.author_name -%}
+                    <div class="author-name">{{ testimonial.author_name }}</div>
+                  {%- endif -%}
+                  
+                  {%- if testimonial.author_title -%}
+                    <div class="author-title">{{ testimonial.author_title }}</div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<style>
+/* Dynamic Workshop Content Styles */
+.section-{{ section.id }} {
+  padding: 40px 0;
+}
+
+/* Hero Section */
+.dynamic-workshop-hero .hero-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.dynamic-workshop-hero .hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.dynamic-workshop-hero .hero-subheading {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.dynamic-workshop-hero .hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.dynamic-workshop-hero .hero-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.dynamic-workshop-hero .hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* Benefits Section */
+.dynamic-workshop-benefits .benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.dynamic-workshop-benefits .benefit-card {
+  text-align: center;
+  padding: 24px;
+}
+
+.dynamic-workshop-benefits .benefit-icon {
+  margin-bottom: 16px;
+}
+
+.dynamic-workshop-benefits .benefit-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.dynamic-workshop-benefits .benefit-description {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Process Section */
+.dynamic-workshop-process .process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+}
+
+.dynamic-workshop-process .process-step {
+  text-align: center;
+  position: relative;
+}
+
+.dynamic-workshop-process .step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #004c3f;
+  color: white;
+  border-radius: 50%;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.dynamic-workshop-process .step-icon {
+  margin-bottom: 16px;
+}
+
+.dynamic-workshop-process .step-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dynamic-workshop-process .step-description {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Location Section */
+.dynamic-workshop-location .location-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.dynamic-workshop-location .location-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.dynamic-workshop-location .location-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.dynamic-workshop-location .location-description {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.dynamic-workshop-location .location-address,
+.dynamic-workshop-location .location-phone,
+.dynamic-workshop-location .location-hours {
+  margin-bottom: 8px;
+}
+
+/* Images with Text Section */
+.dynamic-workshop-images-text .images-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.dynamic-workshop-images-text .image-text-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.dynamic-workshop-images-text .image-text-block.image-right {
+  direction: rtl;
+}
+
+.dynamic-workshop-images-text .image-text-block.image-right > * {
+  direction: ltr;
+}
+
+.dynamic-workshop-images-text .block-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.dynamic-workshop-images-text .block-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.dynamic-workshop-images-text .block-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.dynamic-workshop-images-text .block-button {
+  margin-top: 24px;
+}
+
+.dynamic-workshop-images-text .btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.dynamic-workshop-images-text .btn--secondary {
+  background: transparent;
+  color: #004c3f;
+  border: 2px solid #004c3f;
+}
+
+.dynamic-workshop-images-text .btn--secondary:hover {
+  background: #004c3f;
+  color: white;
+}
+
+/* Testimonials Section */
+.dynamic-workshop-testimonials .testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+}
+
+.dynamic-workshop-testimonials .testimonial-card {
+  background: #f9f9f9;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.dynamic-workshop-testimonials .testimonial-quote {
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.dynamic-workshop-testimonials .testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dynamic-workshop-testimonials .author-image {
+  border-radius: 50%;
+}
+
+.dynamic-workshop-testimonials .author-name {
+  font-weight: 600;
+}
+
+.dynamic-workshop-testimonials .author-title {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dynamic-workshop-hero .hero-content-wrapper,
+  .dynamic-workshop-location .location-content,
+  .dynamic-workshop-images-text .image-text-block {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .dynamic-workshop-hero .hero-title {
+    font-size: 2rem;
+  }
+  
+  .dynamic-workshop-images-text .block-title {
+    font-size: 1.5rem;
+  }
+  
+  .dynamic-workshop-images-text .images-text-container {
+    gap: 40px;
+  }
+  
+  .dynamic-workshop-images-text .image-text-block.image-right {
+    direction: ltr;
+  }
+  
+  .dynamic-workshop-process .process-steps,
+  .dynamic-workshop-benefits .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Section Header Styles */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Dynamic Workshop Content",
+  "tag": "section",
+  "class": "dynamic-workshop-content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Controls"
+    },
+    {
+      "type": "text",
+      "id": "fallback_collection",
+      "label": "Fallback Collection Handle",
+      "info": "Collection to use if no collection is detected",
+      "default": "workshops"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "page-width",
+          "label": "Page width"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Toggle Sections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero_override",
+      "label": "Show Dynamic Hero",
+      "default": true,
+      "info": "Override default hero with metaobject content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_benefits",
+      "label": "Show Benefits Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_process",
+      "label": "Show Process/How It Works",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location_info",
+      "label": "Show Location Information",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images_with_text",
+      "label": "Show Images with Text",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonials",
+      "label": "Show Testimonials",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Workshop Content"
+    }
+  ]
+}
+{% endschema %} 

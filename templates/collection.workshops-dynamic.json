@@ -1,0 +1,401 @@
+{
+  "sections": {
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "hero_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/workshop-hero-default.jpg"
+          }
+        }
+      },
+      "block_order": ["hero_image"],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": "0.8",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "{{ collections[collection.handle].title }}",
+        "heading_size": "h1",
+        "body": "<p>Discover amazing hands-on workshops and creative experiences.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "second_button_text": "Call Us",
+        "second_button_link": "tel:+16502003809",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "workshop_navigation": {
+      "type": "Sub-nav",
+      "disabled": true,
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "{{ collection.handle }}"
+      }
+    },
+    "dynamic_content": {
+      "type": "dynamic-workshop-content",
+      "settings": {
+        "fallback_collection": "workshops",
+        "container_size": "medium",
+        "show_hero_override": true,
+        "show_benefits": true,
+        "show_process": true,
+        "show_location_info": false,
+        "show_images_with_text": false,
+        "show_testimonials": false
+      }
+    },
+    "main_events": {
+      "type": "event-collection",
+      "name": "Workshop Collection",
+      "settings": {
+        "collection": "{{ collection.handle }}",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "featured_categories": {
+      "type": "category-events",
+      "name": "Featured Categories",
+      "disabled": true,
+      "settings": {
+        "collection": "{{ collection.handle }}",
+        "selected_category": "Social & Fun",
+        "subheading": "",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
+    },
+    "trusted_brands": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_apple": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 27,
+            "link": ""
+          }
+        },
+        "logo_google": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_microsoft": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-logo.png",
+            "image_width": 67,
+            "link": ""
+          }
+        },
+        "logo_spotify": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 72,
+            "link": ""
+          }
+        },
+        "logo_figma": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.svg",
+            "image_width": 68,
+            "link": ""
+          }
+        },
+        "logo_paypal": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 70,
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["logo_apple", "logo_google", "logo_microsoft", "logo_spotify", "logo_figma", "logo_paypal"],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Trusted by Leading Companies",
+        "heading_size": "h5",
+        "alignment": "center",
+        "desktop_columns": 6,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "workshop_benefits": {
+      "type": "info-cards",
+      "blocks": {
+        "benefit_1": {
+          "type": "card",
+          "settings": {
+            "card_title": "Amazing Experiences",
+            "card_description": "Create lasting memories through hands-on workshops that bring teams together.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "benefit_2": {
+          "type": "card",
+          "settings": {
+            "card_title": "Expert Guidance",
+            "card_description": "Learn from talented instructors who guide you through each step of the creative process.",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        },
+        "benefit_3": {
+          "type": "card",
+          "settings": {
+            "card_title": "All Materials Included",
+            "card_description": "Everything you need is provided - just bring your creativity and enthusiasm!",
+            "card_link": "",
+            "card_button_text": "Learn More",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": ["benefit_1", "benefit_2", "benefit_3"],
+      "disabled": true,
+      "settings": {
+        "cards_per_row": 3,
+        "gap_between_cards": 20,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "top_padding": 20,
+        "bottom_padding": 50
+      }
+    },
+    "how_it_works": {
+      "type": "multicolumn",
+      "blocks": {
+        "step_1": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "calendar",
+            "icon_size": 64,
+            "title": "1. Book Your Spot",
+            "text": "<p>Choose your workshop and reserve your spot online or by phone.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "step_2": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "fast-delivery",
+            "icon_size": 64,
+            "title": "2. Get Ready",
+            "text": "<p>We'll handle all the materials and setup - just show up ready to create!</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "step_3": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "hand-heart",
+            "icon_size": 64,
+            "title": "3. Create & Enjoy",
+            "text": "<p>Follow expert guidance to create something beautiful while having fun with others.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "How it Works",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "customer_reviews": {
+      "type": "reviews-section",
+      "disabled": true,
+      "settings": {
+        "section_title": "Customer Reviews",
+        "sheet_id": "1eKZDnouIu1__4FV1bnL02-pDV7rCnYFkJ30mZBt2MhM",
+        "api_key": "AIzaSyBSC_eVnk-ByD74Kkfe_KNqYWOdPMfX--I",
+        "workshop_title": "",
+        "reviews_per_page": 10,
+        "container_size": "medium",
+        "top_padding": 20,
+        "bottom_padding": 20
+      }
+    },
+    "additional_info": {
+      "type": "images-with-text",
+      "blocks": {
+        "info_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/workshop-info.jpg"
+          }
+        }
+      },
+      "block_order": ["info_image"],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "0.8",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Additional Information",
+        "heading_size": "h3",
+        "body": "<p>More details about your workshop experience.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Learn More",
+        "first_button_link": "#",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "related_blog_posts": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Related Articles",
+        "heading_size": "h5",
+        "heading_alignment": "center",
+        "blog": "team-engagement",
+        "img_ratio": 0.7,
+        "show_author": false,
+        "show_date": false,
+        "show_comment_count": false,
+        "show_subheading": true,
+        "show_read_more": true,
+        "color_post_background": true,
+        "posts_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_tags": "all",
+        "selected_tags": "",
+        "tags_position": "under_image",
+        "collapse_extra_tags": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_form": {
+      "type": "contact-form",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "title": "Book a Workshop",
+        "heading_size": "h5",
+        "text": "Ready to plan your next workshop? Fill out the form below and we'll get back to you within 24 hours.",
+        "body_size": "body3",
+        "text_align": "left",
+        "input_style": "solid",
+        "show_phone": true,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "collection_banner",
+    "workshop_navigation",
+    "dynamic_content",
+    "main_events",
+    "featured_categories",
+    "trusted_brands",
+    "workshop_benefits",
+    "how_it_works",
+    "customer_reviews",
+    "additional_info",
+    "related_blog_posts",
+    "contact_form"
+  ]
+} 

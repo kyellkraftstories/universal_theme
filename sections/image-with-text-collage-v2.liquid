@@ -1,211 +1,1505 @@
 {%- comment -%}
-image-with-text-collage-v2.liquid: Solda büyük görsel, sağda başlık, açıklama, ikonlu ve altı çizili madde işaretleri, iki modern buton. Kolaj overlay ve video ikonları yok. Tamamen referans görseldeki gibi.
+  Craft Moments Hero Section - Fully dynamic hero with image, content, features, and buttons
 {%- endcomment -%}
 
-<div class="feature-hero-section-v2">
-  <div class="feature-hero-inner-v2">
-    <div class="feature-hero-image-wrap-v2">
-      <img src="{{ section.settings.main_image | img_url: '1200x' }}" alt="Main" class="feature-hero-image-v2" />
-    </div>
-    <div class="feature-hero-content-v2">
-      <h1 class="feature-hero-title-v2">{{ section.settings.hero_title }}</h1>
-      <p class="feature-hero-desc-v2">{{ section.settings.hero_desc }}</p>
-      <ul class="feature-hero-features-v2">
-        {% for i in (1..4) %}
-          {% assign feature_key = "hero_feature_" | append: i %}
-          {% assign feature_link_key = "hero_feature_link_" | append: i %}
-          {% assign feature_icon_key = "hero_feature_icon_" | append: i %}
-          {% assign feature = section.settings[feature_key] %}
-          {% assign feature_link = section.settings[feature_link_key] %}
-          {% assign feature_icon = section.settings[feature_icon_key] %}
-          {% if feature != blank %}
-            <li>
-              <span class="feature-icon-v2">{{ feature_icon }}</span>
-              {% if feature_link != blank %}
-                <a href="{{ feature_link }}" class="feature-text-v2" target="_blank">{{ feature }}</a>
-              {% else %}
-                <span class="feature-text-v2">{{ feature }}</span>
-              {% endif %}
-            </li>
-          {% endif %}
-        {% endfor %}
-      </ul>
-      <div class="feature-hero-buttons-v2">
-        {% if section.settings.hero_cta_text != blank and section.settings.hero_cta_link != blank %}
-          <a href="{{ section.settings.hero_cta_link }}" class="feature-btn-v2 feature-btn-primary-v2">{{ section.settings.hero_cta_text }}</a>
-        {% endif %}
-        {% if section.settings.hero_secondary_text != blank and section.settings.hero_secondary_link != blank %}
-          <a href="{{ section.settings.hero_secondary_link }}" class="feature-btn-v2 feature-btn-secondary-v2"><span class="phone-icon-v2">{{ section.settings.hero_secondary_icon }}</span>{{ section.settings.hero_secondary_text }}</a>
-        {% endif %}
+{%- liquid
+  assign color_scheme = section.settings.color_scheme | default: 'default'
+  assign container_size = section.settings.container_size | default: 'large'
+  assign content_layout = section.settings.content_layout | default: 'image-left'
+  assign content_alignment = section.settings.content_alignment | default: 'left'
+  assign heading_size = section.settings.heading_size | default: 'large'
+  assign description_size = section.settings.description_size | default: 'medium'
+-%}
+
+{% capture css %}
+<style>
+    .craft-hero-section {
+  width: 100%;
+       padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px 0;
+       contain: layout style paint;
+    }
+    
+    .craft-hero-container {
+      max-width: var(--gsc-container-width);
+      margin: 0 auto;
+      padding: 0 var(--gsc-container-gutter);
+    }
+    
+    .craft-hero-inner {
+  display: flex;
+      gap: 3rem;
+  align-items: center;
+      {% if content_layout == 'image-right' %}flex-direction: row-reverse;{% endif %}
+}
+    
+    .craft-hero-image-wrapper {
+  flex: 1 1 50%;
+      max-width: 50%;
+}
+    
+        .craft-hero-image {
+      width: 100%;
+      height: auto;
+      border-radius: 1.5rem;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .craft-hero-image:hover {
+      transform: scale(1.02);
+    }
+    
+    .craft-hero-content {
+  flex: 1 1 50%;
+      max-width: 50%;
+      {% case content_alignment %}
+        {% when 'center' %}text-align: center;{% when 'right' %}text-align: right;{% else %}text-align: left;{% endcase %}
+    }
+    
+    .craft-hero-subheading {
+      color: rgba(var(--gsc-foreground-color), 0.7);
+      font-family: var(--gsc-body-font-family);
+      font-size: var(--gsc-fz-3);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .craft-hero-heading {
+      color: rgba(var(--gsc-text-color), 1);
+      font-family: var(--gsc-headings-font-family);
+      font-weight: var(--gsc-headings-font-weight);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      {% case heading_size %}
+        {% when 'small' %}font-size: calc(var(--gsc-fz-4) * var(--gsc-headings-font-scale));
+        {% when 'large' %}font-size: calc(var(--gsc-fz-6) * var(--gsc-headings-font-scale));
+        {% else %}font-size: calc(var(--gsc-fz-5) * var(--gsc-headings-font-scale));
+      {% endcase %}
+    }
+    
+    .craft-hero-description {
+      color: rgba(var(--gsc-foreground-color), 1);
+      font-family: var(--gsc-body-font-family);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      {% case description_size %}
+        {% when 'small' %}font-size: var(--gsc-fz-2);
+        {% when 'large' %}font-size: var(--gsc-fz-4);
+        {% else %}font-size: var(--gsc-fz-3);
+      {% endcase %}
+    }
+    
+    .craft-hero-features {
+  list-style: none;
+  padding: 0;
+      margin: 0 0 2.5rem 0;
+    }
+    
+    .craft-hero-feature-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+    
+    .craft-hero-feature-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+      color: rgba(var(--gsc-accent-color), 1);
+      margin-top: 0.125rem;
+    }
+    
+    .craft-hero-feature-text {
+      color: rgba(var(--gsc-foreground-color), 1);
+      font-family: var(--gsc-body-font-family);
+      font-size: var(--gsc-fz-3);
+      line-height: 1.5;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    
+    .craft-hero-feature-text:hover {
+      border-bottom-color: rgba(var(--gsc-accent-color), 0.5);
+    }
+    
+    .craft-hero-buttons {
+  display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      {% case content_alignment %}
+        {% when 'center' %}align-items: center;
+        {% when 'right' %}align-items: flex-end;
+        {% else %}align-items: flex-start;
+      {% endcase %}
+    }
+    
+    .craft-hero-buttons-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      {% case content_alignment %}
+        {% when 'center' %}justify-content: center;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: flex-start;
+      {% endcase %}
+    }
+    
+    .craft-hero-btn {
+  display: inline-flex;
+  align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--gsc-btn-border-radius, 0.5rem);
+      font-family: var(--gsc-body-font-family);
+      font-size: var(--gsc-fz-3);
+      font-weight: 600;
+  text-decoration: none;
+      {% if section.settings.enable_animations %}transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);{% else %}transition: none;{% endif %}
+      border: 2px solid transparent;
+      cursor: pointer;
+      min-width: 140px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      {% if section.settings.enable_animations %}will-change: transform;{% endif %}
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    
+    .craft-hero-btn:focus {
+      outline: 2px solid rgba(var(--gsc-accent-color), 0.5);
+      outline-offset: 2px;
+    }
+    
+    .craft-hero-btn:active {
+      transform: translateY(1px);
+    }
+    
+    .craft-hero-btn--outline {
+      background: transparent;
+      color: rgba(var(--gsc-accent-color), 1);
+      border-color: rgba(var(--gsc-accent-color), 1);
+      box-shadow: 0 2px 4px rgba(var(--gsc-accent-color), 0.1);
+    }
+    
+    .craft-hero-btn--outline:hover {
+      {% if section.settings.enable_animations %}
+      background: rgba(var(--gsc-accent-color), 0.05);
+      border-color: rgba(var(--gsc-accent-color), 0.8);
+      box-shadow: 0 4px 8px rgba(var(--gsc-accent-color), 0.15);
+      transform: translateY(-1px);
+      {% else %}
+      background: rgba(var(--gsc-accent-color), 0.1);
+      {% endif %}
+    }
+    
+    .craft-hero-btn--outline:focus {
+      background: rgba(var(--gsc-accent-color), 0.1);
+    }
+    
+    .craft-hero-btn--solid {
+      background: rgba(var(--gsc-accent-color), 1);
+      color: rgba(var(--gsc-accent-contrast-color), 1);
+      border-color: rgba(var(--gsc-accent-color), 1);
+      box-shadow: 0 2px 4px rgba(var(--gsc-accent-color), 0.2);
+    }
+    
+    .craft-hero-btn--solid:hover {
+      {% if section.settings.enable_animations %}
+      background: rgba(var(--gsc-accent-color), 0.9);
+      border-color: rgba(var(--gsc-accent-color), 0.9);
+      box-shadow: 0 6px 12px rgba(var(--gsc-accent-color), 0.3);
+      transform: translateY(-2px);
+      {% else %}
+      background: rgba(var(--gsc-accent-color), 0.8);
+      {% endif %}
+    }
+    
+    .craft-hero-btn--solid:focus {
+      background: rgba(var(--gsc-accent-color), 0.95);
+    }
+    
+    .craft-hero-btn--wide {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    
+    .craft-hero-btn-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      {% if section.settings.enable_animations %}transition: transform 0.2s ease;{% endif %}
+    }
+    
+    .craft-hero-btn:hover .craft-hero-btn-icon {
+      {% if section.settings.enable_animations %}transform: scale(1.1);{% endif %}
+    }
+    
+    @media {% render 'media-queries', screen: 'md' %} {
+      .craft-hero-inner {
+    flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+  }
+      
+      .craft-hero-image-wrapper,
+      .craft-hero-content {
+    flex: 1 1 100%;
+    max-width: 100%;
+      }
+      
+      .craft-hero-image-wrapper {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        border-radius: 1rem;
+      }
+      
+      .craft-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .craft-hero-content {
+        text-align: center;
+      }
+      
+      .craft-hero-buttons {
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .craft-hero-buttons-row {
+        justify-content: center;
+        gap: 0.75rem;
+        flex-wrap: nowrap;
+      }
+      
+      .craft-hero-btn {
+        min-width: 120px;
+        padding: 0.875rem 1.25rem;
+        font-size: var(--gsc-fz-2);
+        flex: 1;
+        max-width: 160px;
+      }
+      
+      .craft-hero-btn--wide {
+        max-width: 280px;
+      }
+      
+      .craft-hero-heading {
+        {% case heading_size %}
+          {% when 'small' %}font-size: calc(var(--gsc-fz-3) * var(--gsc-headings-font-scale));
+          {% when 'large' %}font-size: calc(var(--gsc-fz-5) * var(--gsc-headings-font-scale));
+          {% else %}font-size: calc(var(--gsc-fz-4) * var(--gsc-headings-font-scale));
+        {% endcase %}
+        line-height: 1.3;
+      }
+      
+      .craft-hero-description {
+        font-size: var(--gsc-fz-3);
+        line-height: 1.6;
+      }
+    }
+    
+    @media {% render 'media-queries', screen: 'sm' %} {
+      .craft-hero-section {
+        padding: {{ section.settings.section_spacing_top | times: 0.75 | round }}px {% if section.settings.add_side_paddings %}1rem{% else %}0{% endif %} {{ section.settings.section_spacing_bottom | times: 0.75 | round }}px {% if section.settings.add_side_paddings %}1rem{% else %}0{% endif %};
+      }
+      
+      .craft-hero-inner {
+        gap: 1.5rem;
+      }
+      
+      .craft-hero-image-wrapper {
+        aspect-ratio: 4/3;
+        border-radius: 0.75rem;
+      }
+      
+      .craft-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      
+      .craft-hero-buttons-row {
+        flex-direction: row;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+      
+      .craft-hero-btn {
+        justify-content: center;
+        flex: 1;
+        min-width: auto;
+        padding: 0.875rem 1rem;
+        font-size: var(--gsc-fz-2);
+        max-width: 140px;
+      }
+      
+      .craft-hero-btn--wide {
+        max-width: 240px;
+        width: 100%;
+      }
+      
+      .craft-hero-heading {
+        font-size: calc(var(--gsc-fz-3) * var(--gsc-headings-font-scale));
+        line-height: 1.3;
+        margin-bottom: 1rem;
+      }
+      
+      .craft-hero-description {
+        font-size: var(--gsc-fz-2);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+      
+      .craft-hero-features {
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+      
+      .craft-hero-feature-item {
+        gap: 0.75rem;
+        font-size: var(--gsc-fz-2);
+        margin-bottom: 0.75rem;
+      }
+      
+      .craft-hero-feature-icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    
+    @media {% render 'media-queries', screen: 'xs' %} {
+      .craft-hero-section {
+        padding: {{ section.settings.section_spacing_top | times: 0.5 | round }}px {% if section.settings.add_side_paddings %}0.75rem{% else %}0{% endif %} {{ section.settings.section_spacing_bottom | times: 0.5 | round }}px {% if section.settings.add_side_paddings %}0.75rem{% else %}0{% endif %};
+      }
+      
+      .craft-hero-inner {
+        gap: 1rem;
+      }
+      
+      .craft-hero-image-wrapper {
+        aspect-ratio: 3/2;
+        border-radius: 0.5rem;
+      }
+      
+      .craft-hero-buttons-row {
+        gap: 0.375rem;
+      }
+      
+      .craft-hero-btn {
+        padding: 0.75rem 0.875rem;
+        font-size: var(--gsc-fz-1);
+        max-width: 120px;
+      }
+      
+      .craft-hero-btn--wide {
+        max-width: 200px;
+      }
+      
+      .craft-hero-heading {
+        font-size: calc(var(--gsc-fz-2) * var(--gsc-headings-font-scale));
+        line-height: 1.4;
+        margin-bottom: 0.75rem;
+      }
+      
+      .craft-hero-description {
+        font-size: var(--gsc-fz-1);
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      
+      .craft-hero-features {
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .craft-hero-feature-item {
+        gap: 0.5rem;
+        font-size: var(--gsc-fz-1);
+        margin-bottom: 0.5rem;
+      }
+      
+      .craft-hero-feature-icon {
+        width: 18px;
+        height: 18px;
+      }
+      
+      .craft-hero-btn-icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    
+    {% if section.settings.enable_debug %}
+    .craft-hero-section[data-section-id="{{ section.id }}"] {
+      border: 2px dashed #ff6b6b;
+      position: relative;
+    }
+    
+    .craft-hero-section[data-section-id="{{ section.id }}"]::before {
+      content: "Craft Moments Hero Section (ID: {{ section.id }})";
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #ff6b6b;
+      color: white;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      z-index: 1000;
+    }
+    
+    .craft-hero-section[data-section-id="{{ section.id }}"] .craft-hero-btn {
+      border: 1px solid #4ecdc4;
+    }
+    {% endif %}
+</style>
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='craft-hero-section section-spacing color-{{ color_scheme }} section-{{ section.id }}' 
+     data-section-type="craft-moments-hero"
+     data-section-id="{{ section.id }}">
+  {% render 'get-section-background-color', 
+    section_id: section.id, 
+    color_scheme: color_scheme 
+  %}
+  
+  <div class='craft-hero-container container--{{ container_size }}'>
+    <div class='craft-hero-inner'>
+      
+      <div class='craft-hero-image-wrapper'>
+        {%- if section.settings.main_image != blank -%}
+          {% render 'media-with-art-direction',
+            desktop_img: section.settings.main_image,
+            mobile_img: section.settings.mobile_image | default: section.settings.main_image,
+            class: 'craft-hero-image',
+            alt: section.settings.image_alt | default: section.settings.heading,
+            with_placeholder: true,
+            loading: 'eager',
+            preload: true
+          %}
+        {%- else -%}
+          <div class='craft-hero-image-placeholder'>
+            <svg class="craft-hero-placeholder-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            <div class='craft-hero-placeholder-text'>
+              Select hero image
+            </div>
+          </div>
+        {%- endif -%}
       </div>
+      
+      <div class='craft-hero-content'>
+        {%- if section.settings.subheading != blank -%}
+          <div class='craft-hero-subheading'>{{ section.settings.subheading }}</div>
+        {%- endif -%}
+        
+        {%- if section.settings.heading != blank -%}
+          <h1 class='craft-hero-heading'>{{ section.settings.heading }}</h1>
+        {%- endif -%}
+        
+        {%- if section.settings.description != blank -%}
+          <div class='craft-hero-description rte'>{{ section.settings.description }}</div>
+        {%- endif -%}
+        
+        {%- if section.settings.show_features -%}
+          <ul class='craft-hero-features'>
+            {%- for i in (1..4) -%}
+              {%- assign feature_text = 'feature_' | append: i | append: '_text' -%}
+              {%- assign feature_icon = 'feature_' | append: i | append: '_icon' -%}
+              {%- assign feature_link = 'feature_' | append: i | append: '_link' -%}
+              
+              {%- if section.settings[feature_text] != blank -%}
+                <li class='craft-hero-feature-item'>
+                  <div class='craft-hero-feature-icon'>
+                    {%- if section.settings[feature_icon] != blank -%}
+                      {% render 'icon-pack', icon: section.settings[feature_icon], class: 'craft-hero-feature-icon-svg' %}
+                    {%- else -%}
+                      {% render 'icon-pack', icon: 'checkmark', class: 'craft-hero-feature-icon-svg' %}
+                    {%- endif -%}
+                  </div>
+                  {%- if section.settings[feature_link] != blank -%}
+                    <a href='{{ section.settings[feature_link] }}' class='craft-hero-feature-text'>
+                      {{ section.settings[feature_text] }}
+                    </a>
+                  {%- else -%}
+                    <span class='craft-hero-feature-text'>{{ section.settings[feature_text] }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        
+        <div class='craft-hero-buttons' role="group" aria-label="Call to action buttons">
+          {%- if section.settings.first_button_text != blank or section.settings.second_button_text != blank -%}
+            <div class='craft-hero-buttons-row'>
+              {%- if section.settings.first_button_text != blank -%}
+                <a href='{{ section.settings.first_button_link | default: "#" }}' 
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.first_button_style | default: "outline" }}'
+                   role="button"
+                   aria-label="{{ section.settings.first_button_text }}"
+                   {% if section.settings.first_button_icon != blank %}aria-describedby="first-btn-icon"{% endif %}>
+                  {%- if section.settings.first_button_icon != blank -%}
+                    {% render 'icon-pack', icon: section.settings.first_button_icon, class: 'craft-hero-btn-icon', id: 'first-btn-icon' %}
+                  {%- endif -%}
+                  <span>{{ section.settings.first_button_text }}</span>
+                </a>
+              {%- endif -%}
+              
+              {%- if section.settings.second_button_text != blank -%}
+                <a href='{% if section.settings.second_button_phone != blank %}tel:{{ section.settings.second_button_phone | replace: " ", "" | replace: "(", "" | replace: ")", "" | replace: "-", "" }}{% else %}{{ section.settings.second_button_link | default: "#" }}{% endif %}' 
+                   class='craft-hero-btn craft-hero-btn--{{ section.settings.second_button_style | default: "outline" }}'
+                   role="button"
+                   aria-label="{{ section.settings.second_button_text }}"
+                   {% if section.settings.second_button_phone != blank or section.settings.second_button_icon != blank %}aria-describedby="second-btn-icon"{% endif %}>
+                  {%- if section.settings.second_button_phone != blank -%}
+                    {% render 'icon-pack', icon: 'phone', class: 'craft-hero-btn-icon', id: 'second-btn-icon' %}
+                  {%- elsif section.settings.second_button_icon != blank -%}
+                    {% render 'icon-pack', icon: section.settings.second_button_icon, class: 'craft-hero-btn-icon', id: 'second-btn-icon' %}
+                  {%- endif -%}
+                  <span>{{ section.settings.second_button_text }}</span>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          
+          {%- if section.settings.third_button_text != blank -%}
+            <a href='{{ section.settings.third_button_link | default: "#" }}' 
+               class='craft-hero-btn craft-hero-btn--{{ section.settings.third_button_style | default: "solid" }} craft-hero-btn--wide'
+               role="button"
+               aria-label="{{ section.settings.third_button_text }}"
+               {% if section.settings.third_button_icon != blank %}aria-describedby="third-btn-icon"{% endif %}>
+              {%- if section.settings.third_button_icon != blank -%}
+                {% render 'icon-pack', icon: section.settings.third_button_icon, class: 'craft-hero-btn-icon', id: 'third-btn-icon' %}
+              {%- endif -%}
+              <span>{{ section.settings.third_button_text }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+        
+      </div>
+      
     </div>
   </div>
 </div>
 
-<style>
-.feature-hero-section-v2 {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 56px 0 40px 0;
-  background: #fff;
-}
-.feature-hero-inner-v2 {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  max-width: 1300px;
-  width: 100%;
-  gap: 56px;
-}
-.feature-hero-image-wrap-v2 {
-  flex: 1 1 50%;
-  display: flex;
-  justify-content: flex-end;
-}
-.feature-hero-image-v2 {
-  width: 100%;
-  max-width: 540px;
-  border-radius: 32px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
-  object-fit: cover;
-}
-.feature-hero-content-v2 {
-  flex: 1 1 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding-left: 0;
-}
-.feature-hero-title-v2 {
-  font-size: 2.6rem;
-  font-weight: 700;
-  margin-bottom: 18px;
-  color: #111;
-  line-height: 1.15;
-}
-.feature-hero-desc-v2 {
-  font-size: 1.15rem;
-  color: #333;
-  margin-bottom: 24px;
-  max-width: 520px;
-}
-.feature-hero-features-v2 {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 32px 0;
-}
-.feature-hero-features-v2 li {
-  display: flex;
-  align-items: center;
-  font-size: 1.08rem;
-  margin-bottom: 10px;
-  color: #222;
-}
-.feature-icon-v2 {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25em;
-  margin-right: 10px;
-}
-.feature-text-v2 {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  color: #222;
-  font-size: 1.08rem;
-}
-.feature-hero-features-v2 a.feature-text-v2 {
-  color: #222;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: color 0.2s;
-}
-.feature-hero-features-v2 a.feature-text-v2:hover {
-  color: #388c7a;
-}
-.feature-hero-buttons-v2 {
-  display: flex;
-  gap: 18px;
-  margin-top: 8px;
-}
-.feature-btn-v2 {
-  display: inline-flex;
-  align-items: center;
-  font-size: 1.08rem;
-  font-weight: 500;
-  border-radius: 32px;
-  padding: 14px 32px;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-.feature-btn-primary-v2 {
-  background: #4cae98;
-  color: #fff;
-  border: none;
-}
-.feature-btn-primary-v2:hover {
-  background: #388c7a;
-}
-.feature-btn-secondary-v2 {
-  background: #fff;
-  color: #388c7a;
-  border: 2px solid #4cae98;
-}
-.feature-btn-secondary-v2:hover {
-  background: #eaf7f3;
-}
-.phone-icon-v2 {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 8px;
-  font-size: 1.2em;
-}
-@media (max-width: 900px) {
-  .feature-hero-inner-v2 {
-    flex-direction: column;
-    gap: 32px;
-    align-items: stretch;
-  }
-  .feature-hero-image-wrap-v2, .feature-hero-content-v2 {
-    flex: 1 1 100%;
-    max-width: 100%;
-    padding: 0;
-  }
-  .feature-hero-image-v2 {
-    max-width: 100%;
-    border-radius: 24px;
-  }
-}
-</style>
-
 {% schema %}
 {
-  "name": "Image With Text Collage V2 (Modern Hero)",
+  "name": "Craft Moments Hero",
+  "tag": "section", 
+  "class": "craft-hero-section",
   "settings": [
-    { "type": "image_picker", "id": "main_image", "label": "Main Image" },
-    { "type": "text", "id": "hero_title", "label": "Hero Title", "default": "Craft unforgettable moments, anywhere in the world." },
-    { "type": "textarea", "id": "hero_desc", "label": "Hero Description", "default": "Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios." },
-    { "type": "text", "id": "hero_feature_1", "label": "Hero Feature 1", "default": "Kits shipped to 50+ countries with customs-ready packaging" },
-    { "type": "text", "id": "hero_feature_icon_1", "label": "Hero Feature 1 Icon (emoji or SVG)", "default": "<svg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='10' cy='10' r='10' fill='#4cae98'/><path d='M6 10l2 2 4-4' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
-    { "type": "text", "id": "hero_feature_link_1", "label": "Hero Feature 1 Link", "default": "#" },
-    { "type": "text", "id": "hero_feature_2", "label": "Hero Feature 2", "default": "Coordinated scheduling across 10+ time zones" },
-    { "type": "text", "id": "hero_feature_icon_2", "label": "Hero Feature 2 Icon (emoji or SVG)", "default": "<svg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='10' cy='10' r='10' fill='#4cae98'/><path d='M10 5v5l3 3' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
-    { "type": "text", "id": "hero_feature_link_2", "label": "Hero Feature 2 Link", "default": "#" },
-    { "type": "text", "id": "hero_feature_3", "label": "Hero Feature 3", "default": "Bulk or individual shipping with tracking" },
-    { "type": "text", "id": "hero_feature_icon_3", "label": "Hero Feature 3 Icon (emoji or SVG)", "default": "<svg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='10' cy='10' r='10' fill='#4cae98'/><path d='M6 10h8' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
-    { "type": "text", "id": "hero_feature_link_3", "label": "Hero Feature 3 Link", "default": "#" },
-    { "type": "text", "id": "hero_feature_4", "label": "Hero Feature 4", "default": "Hosted in clear English" },
-    { "type": "text", "id": "hero_feature_icon_4", "label": "Hero Feature 4 Icon (emoji or SVG)", "default": "<svg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='10' cy='10' r='10' fill='#4cae98'/><path d='M10 7v6M7 10h6' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" },
-    { "type": "text", "id": "hero_feature_link_4", "label": "Hero Feature 4 Link", "default": "#" },
-    { "type": "text", "id": "hero_cta_text", "label": "Hero CTA Button Text", "default": "Get Free Estimate" },
-    { "type": "url", "id": "hero_cta_link", "label": "Hero CTA Button Link", "default": "/pages/contact" },
-    { "type": "text", "id": "hero_secondary_text", "label": "Hero Secondary Button Text", "default": "Call us (650) 200-3809" },
-    { "type": "url", "id": "hero_secondary_link", "label": "Hero Secondary Button Link", "default": "tel:6502003809" },
-    { "type": "text", "id": "hero_secondary_icon", "label": "Hero Secondary Button Icon (emoji or SVG)", "default": "<svg width='22' height='22' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='22' height='22' rx='11' fill='none'/><path d='M6.5 7.5c0 4.142 3.358 7.5 7.5 7.5M14 15.5l2.5-2.5M14 15.5c-1.657 0-3-1.343-3-3' stroke='#4cae98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" }
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary", 
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "large",
+      "label": "Container width"
+    },
+    {
+      "type": "select",
+      "id": "content_layout",
+      "options": [
+        {
+          "value": "image-left",
+          "label": "Image on left"
+        },
+        {
+          "value": "image-right",
+          "label": "Image on right"
+        }
+      ],
+      "default": "image-left",
+      "label": "Content layout"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left aligned"
+        },
+        {
+          "value": "center",
+          "label": "Center aligned"
+        },
+        {
+          "value": "right",
+          "label": "Right aligned"
+        }
+      ],
+      "default": "left",
+      "label": "Content alignment"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)",
+      "info": "If not set, desktop image will be used"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "info": "Describe the image for accessibility. If empty, heading will be used."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "placeholder": "Optional subheading above main title"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Craft unforgettable moments, anywhere in the world"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "large",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Description size"
+    },
+    {
+      "type": "header",
+      "content": "Feature Points"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show feature points",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Feature point 1",
+      "default": "Kits shipped to 50+ countries with customs-ready packaging"
+    },
+    {
+      "type": "select",
+      "id": "feature_1_icon",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "delivery-truck",
+          "label": "Shipping Truck"
+        },
+        {
+          "value": "shipping-box",
+          "label": "Shipping Box"
+        },
+        {
+          "value": "clock",
+          "label": "Time/Clock"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "chat",
+          "label": "Chat/Support"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "user",
+          "label": "User/Person"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        },
+        {
+          "value": "love-solid",
+          "label": "Heart"
+        },
+        {
+          "value": "shield",
+          "label": "Security/Shield"
+        },
+        {
+          "value": "medal",
+          "label": "Award/Medal"
+        },
+        {
+          "value": "secure-payment",
+          "label": "Secure Payment"
+        },
+        {
+          "value": "easy-returns",
+          "label": "Easy Returns"
+        },
+        {
+          "value": "customer-support",
+          "label": "Customer Support"
+        },
+        {
+          "value": "eco",
+          "label": "Eco-Friendly"
+        }
+      ],
+      "default": "world",
+      "label": "Feature 1 icon"
+    },
+    {
+      "type": "url",
+      "id": "feature_1_link",
+      "label": "Feature 1 link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Feature point 2",
+      "default": "Coordinated scheduling across 10+ time zones"
+    },
+    {
+      "type": "select",
+      "id": "feature_2_icon",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "delivery-truck",
+          "label": "Shipping Truck"
+        },
+        {
+          "value": "shipping-box",
+          "label": "Shipping Box"
+        },
+        {
+          "value": "clock",
+          "label": "Time/Clock"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "chat",
+          "label": "Chat/Support"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "user",
+          "label": "User/Person"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        },
+        {
+          "value": "love-solid",
+          "label": "Heart"
+        },
+        {
+          "value": "shield",
+          "label": "Security/Shield"
+        },
+        {
+          "value": "medal",
+          "label": "Award/Medal"
+        },
+        {
+          "value": "secure-payment",
+          "label": "Secure Payment"
+        },
+        {
+          "value": "easy-returns",
+          "label": "Easy Returns"
+        },
+        {
+          "value": "customer-support",
+          "label": "Customer Support"
+        },
+        {
+          "value": "eco",
+          "label": "Eco-Friendly"
+        }
+      ],
+      "default": "clock",
+      "label": "Feature 2 icon"
+    },
+    {
+      "type": "url",
+      "id": "feature_2_link",
+      "label": "Feature 2 link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Feature point 3",
+      "default": "Bulk or individual shipping with tracking"
+    },
+    {
+      "type": "select",
+      "id": "feature_3_icon",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "delivery-truck",
+          "label": "Shipping Truck"
+        },
+        {
+          "value": "shipping-box",
+          "label": "Shipping Box"
+        },
+        {
+          "value": "clock",
+          "label": "Time/Clock"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "chat",
+          "label": "Chat/Support"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "user",
+          "label": "User/Person"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        },
+        {
+          "value": "love-solid",
+          "label": "Heart"
+        },
+        {
+          "value": "shield",
+          "label": "Security/Shield"
+        },
+        {
+          "value": "medal",
+          "label": "Award/Medal"
+        },
+        {
+          "value": "secure-payment",
+          "label": "Secure Payment"
+        },
+        {
+          "value": "easy-returns",
+          "label": "Easy Returns"
+        },
+        {
+          "value": "customer-support",
+          "label": "Customer Support"
+        },
+        {
+          "value": "eco",
+          "label": "Eco-Friendly"
+        }
+      ],
+      "default": "fast-delivery",
+      "label": "Feature 3 icon"
+    },
+    {
+      "type": "url",
+      "id": "feature_3_link",
+      "label": "Feature 3 link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "feature_4_text",
+      "label": "Feature point 4",
+      "default": "Hosted in clear English"
+    },
+    {
+      "type": "select",
+      "id": "feature_4_icon",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "delivery-truck",
+          "label": "Shipping Truck"
+        },
+        {
+          "value": "shipping-box",
+          "label": "Shipping Box"
+        },
+        {
+          "value": "clock",
+          "label": "Time/Clock"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "chat",
+          "label": "Chat/Support"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "user",
+          "label": "User/Person"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        },
+        {
+          "value": "love-solid",
+          "label": "Heart"
+        },
+        {
+          "value": "shield",
+          "label": "Security/Shield"
+        },
+        {
+          "value": "medal",
+          "label": "Award/Medal"
+        },
+        {
+          "value": "secure-payment",
+          "label": "Secure Payment"
+        },
+        {
+          "value": "easy-returns",
+          "label": "Easy Returns"
+        },
+        {
+          "value": "customer-support",
+          "label": "Customer Support"
+        },
+        {
+          "value": "eco",
+          "label": "Eco-Friendly"
+        }
+      ],
+      "default": "chat",
+      "label": "Feature 4 icon"
+    },
+    {
+      "type": "url",
+      "id": "feature_4_link",
+      "label": "Feature 4 link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Call-to-Action Buttons"
+    },
+    {
+      "type": "text",
+      "id": "first_button_text",
+      "label": "First button text",
+      "default": "Get Free Estimate"
+    },
+    {
+      "type": "url",
+      "id": "first_button_link",
+      "label": "First button link"
+    },
+    {
+      "type": "select",
+      "id": "first_button_style",
+      "options": [
+        {
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
+        },
+        {
+          "value": "solid",
+          "label": "Solid (colored background)"
+        }
+      ],
+      "default": "outline",
+      "label": "First button style"
+    },
+    {
+      "type": "select",
+      "id": "first_button_icon",
+      "options": [
+        {
+          "value": "",
+          "label": "No icon"
+        },
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        }
+      ],
+      "default": "",
+      "label": "First button icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "second_button_text",
+      "label": "Second button text",
+      "default": "Call us (650) 200-3809"
+    },
+    {
+      "type": "url",
+      "id": "second_button_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "text",
+      "id": "second_button_phone",
+      "label": "Phone number for second button",
+      "info": "If provided, overwrites button link with tel: functionality",
+      "placeholder": "+1-650-200-3809"
+    },
+    {
+      "type": "select",
+      "id": "second_button_style",
+      "options": [
+        {
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
+        },
+        {
+          "value": "solid",
+          "label": "Solid (colored background)"
+        }
+      ],
+      "default": "outline",
+      "label": "Second button style"
+    },
+    {
+      "type": "select",
+      "id": "second_button_icon",
+      "options": [
+        {
+          "value": "",
+          "label": "No icon"
+        },
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        }
+      ],
+      "default": "",
+      "label": "Second button icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "third_button_text",
+      "label": "Third button text",
+      "default": "Get Directions"
+    },
+    {
+      "type": "url",
+      "id": "third_button_link",
+      "label": "Third button link"
+    },
+    {
+      "type": "select",
+      "id": "third_button_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid (colored background)"
+        },
+        {
+          "value": "outline",
+          "label": "Outline (white background, colored border)"
+        }
+      ],
+      "default": "solid",
+      "label": "Third button style"
+    },
+    {
+      "type": "select",
+      "id": "third_button_icon",
+      "options": [
+        {
+          "value": "",
+          "label": "No icon"
+        },
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "world",
+          "label": "Globe/World"
+        },
+        {
+          "value": "fast-delivery",
+          "label": "Fast Delivery"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star-solid",
+          "label": "Star"
+        }
+      ],
+      "default": "",
+      "label": "Third button icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top spacing",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": true,
+      "info": "Add horizontal padding on mobile devices"
+    },
+    {
+      "type": "header",
+      "content": "Performance & Testing"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable button animations",
+      "default": true,
+      "info": "Smooth hover and focus animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_debug",
+      "label": "Enable debug mode",
+      "default": false,
+      "info": "Show section boundaries and debug info"
+    },
+    {
+      "type": "select",
+      "id": "performance_mode",
+      "options": [
+        {
+          "value": "optimized",
+          "label": "Optimized (recommended)"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "high_quality",
+          "label": "High Quality"
+        }
+      ],
+      "default": "optimized",
+      "label": "Performance mode"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft Moments Hero",
+      "settings": {
+        "heading": "Craft unforgettable moments, anywhere in the world",
+        "description": "<p>Bring hands-on creativity to your team, friends, or family — from your living room to our NYC and Honolulu studios.</p>",
+        "show_features": true,
+        "feature_1_text": "Kits shipped to 50+ countries with customs-ready packaging",
+        "feature_1_icon": "world",
+        "feature_2_text": "Coordinated scheduling across 10+ time zones",
+        "feature_2_icon": "clock",
+        "feature_3_text": "Bulk or individual shipping with tracking",
+        "feature_3_icon": "fast-delivery",
+        "feature_4_text": "Hosted in clear English",
+        "feature_4_icon": "chat",
+        "first_button_text": "Get Free Estimate",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "second_button_text": "Call us (650) 200-3809",
+        "second_button_link": "#",
+        "second_button_phone": "+1-650-200-3809",
+        "second_button_style": "outline",
+        "third_button_text": "Get Directions",
+        "third_button_link": "#",
+        "third_button_style": "solid",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80,
+        "add_side_paddings": true,
+        "enable_animations": true,
+        "enable_debug": false,
+        "performance_mode": "optimized"
+      }
+    }
   ]
 }
 {% endschema %} 

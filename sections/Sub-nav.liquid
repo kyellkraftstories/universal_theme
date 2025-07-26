@@ -17,13 +17,7 @@
               {%- comment -%} Check if this item should be active {%- endcomment -%}
               {%- assign active_item = section.settings.active_item_id -%}
               
-              {%- comment -%} DEBUG: Show what we're comparing {%- endcomment -%}
-              {%- if active_item == blank -%}
-                {%- assign active_item_status = 'blank' -%}
-              {%- else -%}
-                {%- assign active_item_status = 'not blank' -%}
-              {%- endif -%}
-              <!-- DEBUG: Item: {{ item.name.value }}, Item System ID: {{ item.system.id }}, Active Item System ID: {{ active_item.system.id }}, Active Item Status: {{ active_item_status }} -->
+
               
               {%- if active_item != blank -%}
                 {%- if item.system.id == active_item.system.id -%}
