@@ -7,9 +7,9 @@
   
   Option 1 (Recommended - Reference Metaobjects):
   1. Create a "schedule_entry" metaobject type with:
-     - days (List): Monday, Tuesday, Wednesday, etc.
-     - time (Text): "4:00 PM"
-  2. In your event metaobject, add a "Reference" field called "schedule_entries"
+     - days (Single line text): "Tuesday, Wednesday, Thursday, Sunday"
+     - time (Single line text): "4:00 PM"
+  2. In your event metaobject, add a "Metaobject" field called "schedule_entries"
      that references the schedule_entry metaobject type
   3. Select the schedule entries you want for each event
   
