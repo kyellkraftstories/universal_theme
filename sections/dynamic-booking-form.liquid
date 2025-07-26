@@ -1735,6 +1735,114 @@ h3.section-title {
               <div class="detail-value">Any platform</div>
             </div>
           {% endif %}
+          
+          <!-- Next Class Information -->
+          {% if section.settings.show_next_class %}
+            <div class="next-class-info" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; margin: 20px 0;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="background: #007bff; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                  📅
+                </div>
+                <h3 style="margin: 0; font-size: 1.2em; color: #333;">Next Available Class</h3>
+              </div>
+              
+              {% if section.settings.next_class_date != blank %}
+                <div style="margin-bottom: 8px;">
+                  <strong style="color: #007bff;">{{ section.settings.next_class_date }}</strong>
+                </div>
+              {% endif %}
+              
+              {% if section.settings.next_class_time != blank %}
+                <div style="margin-bottom: 12px; color: #666;">
+                  <span style="font-weight: 500;">Time:</span> {{ section.settings.next_class_time }}
+                </div>
+              {% endif %}
+              
+              {% if section.settings.next_class_spots != blank %}
+                <div style="margin-bottom: 12px; color: #666;">
+                  <span style="font-weight: 500;">Available Spots:</span> {{ section.settings.next_class_spots }}
+                </div>
+              {% endif %}
+              
+              <div style="background: #fff; border-radius: 8px; padding: 12px; border-left: 4px solid #28a745;">
+                <p style="margin: 0; font-size: 0.9em; color: #28a745; font-weight: 500;">
+                  💡 Book now to secure your spot!
+                </p>
+              </div>
+            </div>
+            
+            <!-- Dynamic Next Class Loading (if Cowlendar API is available) -->
+            {% if section.settings.enable_dynamic_next_class %}
+              <div id="dynamic-next-class" style="display: none;">
+                <!-- This will be populated by JavaScript if Cowlendar API is available -->
+              </div>
+              
+              <script>
+                // Function to fetch next class from Cowlendar API
+                async function fetchNextClass() {
+                  try {
+                    // Replace with your actual Cowlendar API endpoint
+                    const cowlendarApiUrl = '{{ section.settings.cowlendar_api_url }}';
+                    const eventId = '{{ event.handle }}';
+                    
+                    if (!cowlendarApiUrl) {
+                      console.log('Cowlendar API URL not configured');
+                      return;
+                    }
+                    
+                    const response = await fetch(`${cowlendarApiUrl}/events/${eventId}/next-class`);
+                    const data = await response.json();
+                    
+                    if (data.nextClass) {
+                      const nextClassDiv = document.getElementById('dynamic-next-class');
+                      nextClassDiv.innerHTML = `
+                        <div style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); border: 1px solid #2196f3; border-radius: 12px; padding: 20px; margin: 20px 0;">
+                          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div style="background: #2196f3; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                              ⚡
+                            </div>
+                            <h3 style="margin: 0; font-size: 1.2em; color: #1976d2;">Live Availability</h3>
+                          </div>
+                          
+                          <div style="margin-bottom: 8px;">
+                            <strong style="color: #1976d2;">${data.nextClass.date}</strong>
+                          </div>
+                          
+                          <div style="margin-bottom: 12px; color: #666;">
+                            <span style="font-weight: 500;">Time:</span> ${data.nextClass.time}
+                          </div>
+                          
+                          <div style="margin-bottom: 12px; color: #666;">
+                            <span style="font-weight: 500;">Available Spots:</span> ${data.nextClass.availableSpots}
+                          </div>
+                          
+                          <div style="background: #fff; border-radius: 8px; padding: 12px; border-left: 4px solid #4caf50;">
+                            <p style="margin: 0; font-size: 0.9em; color: #4caf50; font-weight: 500;">
+                              🎯 Real-time availability from Cowlendar!
+                            </p>
+                          </div>
+                        </div>
+                      `;
+                      nextClassDiv.style.display = 'block';
+                      
+                      // Hide the static next class info
+                      const staticNextClass = document.querySelector('.next-class-info');
+                      if (staticNextClass) {
+                        staticNextClass.style.display = 'none';
+                      }
+                    }
+                  } catch (error) {
+                    console.log('Could not fetch next class from Cowlendar:', error);
+                  }
+                }
+                
+                // Try to fetch next class when page loads
+                document.addEventListener('DOMContentLoaded', function() {
+                  fetchNextClass();
+                });
+              </script>
+            {% endif %}
+          {% endif %}
         </div>
         
         <!-- All other Rich Text Sections (What to Expect, Kit Content, etc.) -->
@@ -2878,6 +2986,52 @@ function submitFormStyle2(button) {
         }
       ],
       "default": "style1"
+    },
+    {
+      "type": "header",
+      "content": "Next Class Information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_next_class",
+      "label": "Show Next Class Information",
+      "default": false,
+      "info": "Display upcoming class details to encourage booking"
+    },
+    {
+      "type": "text",
+      "id": "next_class_date",
+      "label": "Next Class Date",
+      "info": "e.g., 'Saturday, December 16th' or 'This Saturday'"
+    },
+    {
+      "type": "text",
+      "id": "next_class_time",
+      "label": "Next Class Time",
+      "info": "e.g., '2:00 PM - 3:30 PM' or '2:00 PM PST'"
+    },
+    {
+      "type": "text",
+      "id": "next_class_spots",
+      "label": "Available Spots",
+      "info": "e.g., '5 spots left' or 'Limited availability'"
+    },
+    {
+      "type": "header",
+      "content": "Dynamic Next Class (Cowlendar API)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dynamic_next_class",
+      "label": "Enable Dynamic Next Class",
+      "default": false,
+      "info": "Fetch real-time availability from Cowlendar API (if available)"
+    },
+    {
+      "type": "text",
+      "id": "cowlendar_api_url",
+      "label": "Cowlendar API URL",
+      "info": "Your Cowlendar API endpoint (e.g., 'https://api.cowlendar.com/v1')"
     },
     {
       "type": "header",
