@@ -1,5 +1,12 @@
 {
   "sections": {
+    "sub_nav": {
+      "type": "Sub-nav",
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "honolulu"
+      }
+    },
     "collection_banner": {
       "type": "images-with-text",
       "blocks": {
@@ -54,6 +61,7 @@
     }
   },
   "order": [
+    "sub_nav",
     "collection_banner",
     "main_events"
   ]

@@ -61,15 +61,38 @@ document.addEventListener('DOMContentLoaded', function() {
       const redirectMessage = document.createElement('div');
       redirectMessage.className = 'local-visitor-redirect';
       redirectMessage.innerHTML = `
-        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-          <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
-            <span style="font-size: 28px;">🌺</span>
-            <div>
-              <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">Aloha from Hawaii!</h3>
-              <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in Hawaii. Redirecting you to our Honolulu studio events...</p>
+        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 25px; text-align: center; border-radius: 16px; margin: 20px 0; box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3); border: 2px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden;">
+          <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); animation: shimmer 2s infinite;"></div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1;">
+            <div style="background: rgba(255,255,255,0.2); border-radius: 50%; padding: 15px; backdrop-filter: blur(10px);">
+              <span style="font-size: 32px;">🌺</span>
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+              <h3 style="margin: 0 0 10px 0; font-size: 1.4em; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Aloha from Hawaii!</h3>
+              <p style="margin: 0 0 15px 0; font-size: 1em; opacity: 0.95; line-height: 1.5;">We detected you're in Hawaii. Redirecting you to our Honolulu studio events in <span id="countdown" style="font-weight: bold; color: #FFE5D9;">2</span> seconds...</p>
+              <div style="background: rgba(255,255,255,0.2); height: 4px; border-radius: 2px; overflow: hidden;">
+                <div id="progress-bar" style="background: white; height: 100%; width: 100%; animation: progress 2s linear forwards;"></div>
+              </div>
             </div>
           </div>
         </div>
+        <style>
+          @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+          @keyframes progress {
+            0% { width: 100%; }
+            100% { width: 0%; }
+          }
+          .local-visitor-redirect {
+            animation: slideIn 0.5s ease-out;
+          }
+          @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+          }
+        </style>
       `;
       
       const bookingForm = document.querySelector('.booking-form-container');
