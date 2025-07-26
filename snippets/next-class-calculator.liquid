@@ -6,9 +6,14 @@
   SETUP INSTRUCTIONS:
   
   Option 1 (Recommended - User-Friendly):
-  In your event metaobject, add a "List" field called "schedule_entries" with these sub-fields:
-  - days (List): Select multiple days (Monday, Tuesday, Wednesday, etc.)
-  - time (Text): Enter time like "4:00 PM" or "16:00"
+  In your event metaobject, add multiple text fields for each schedule slot:
+  - schedule_1_days: "Tuesday, Wednesday, Thursday, Sunday"
+  - schedule_1_time: "4:00 PM"
+  - schedule_2_days: "Saturday"
+  - schedule_2_time: "10:00 AM"
+  - schedule_3_days: "Friday"
+  - schedule_3_time: "6:00 PM"
+  (Add as many as needed: schedule_4_days, schedule_4_time, etc.)
   
   Option 2 (Legacy - JSON):
   Add a "JSON" field called "schedule_slots" with array of objects:
@@ -23,7 +28,7 @@
 {% endcomment %}
 
 {% assign has_schedule = false %}
-{% if event.schedule_entries != blank %}
+{% if event.schedule_1_days.value != blank and event.schedule_1_time.value != blank %}
   {% assign has_schedule = true %}
 {% elsif event.schedule_slots.value != blank %}
   {% assign has_schedule = true %}
@@ -53,13 +58,27 @@
       // Try to get schedule entries first (user-friendly format)
       let scheduleSlots = [];
       
-      {% if event.schedule_entries != blank %}
-        // User-friendly format: schedule_entries as structured data
-        {% for entry in event.schedule_entries %}
-          scheduleSlots.push({
-            days: '{{ entry.days.value }}'.split(',').map(day => day.trim().toLowerCase()),
-            time: '{{ entry.time.value }}'
-          });
+      {% comment %} Check for numbered schedule fields (schedule_1_days, schedule_1_time, etc.) {% endcomment %}
+      {% assign schedule_count = 0 %}
+      {% for i in (1..10) %}
+        {% assign days_field = 'schedule_' | append: i | append: '_days' %}
+        {% assign time_field = 'schedule_' | append: i | append: '_time' %}
+        {% if event[days_field].value != blank and event[time_field].value != blank %}
+          {% assign schedule_count = schedule_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+      
+      {% if schedule_count > 0 %}
+        // User-friendly format: numbered schedule fields
+        {% for i in (1..10) %}
+          {% assign days_field = 'schedule_' | append: i | append: '_days' %}
+          {% assign time_field = 'schedule_' | append: i | append: '_time' %}
+          {% if event[days_field].value != blank and event[time_field].value != blank %}
+            scheduleSlots.push({
+              days: '{{ event[days_field].value }}'.split(',').map(day => day.trim().toLowerCase()),
+              time: '{{ event[time_field].value }}'
+            });
+          {% endif %}
         {% endfor %}
       {% elsif event.schedule_slots.value != blank %}
         // Legacy JSON format

@@ -1738,7 +1738,7 @@ h3.section-title {
           
           <!-- Next Class Information (Auto-calculated from metaobject schedule) -->
           {% assign has_schedule = false %}
-          {% if event.schedule_entries != blank %}
+          {% if event.schedule_1_days.value != blank and event.schedule_1_time.value != blank %}
             {% assign has_schedule = true %}
           {% elsif event.schedule_slots.value != blank %}
             {% assign has_schedule = true %}
