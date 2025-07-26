@@ -29,13 +29,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const currentUrl = window.location.href;
     const locationConfig = window.getLocationConfig();
     
-    // Don't show banner on location-specific pages
+    // Don't redirect on location-specific pages
     const isLocationSpecificPage = currentUrl.includes('/collections/honolulu') || 
                                   currentUrl.includes('/collections/nyc') ||
                                   currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                   currentUrl.includes('/pages/new-york-workshops');
     
-    // Only show on generic workshop pages (not location-specific)
+    // Check if on generic workshop pages (not location-specific)
     const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
                                  !isLocationSpecificPage &&
                                  !currentUrl.includes('/collections/virtual');
@@ -46,26 +46,62 @@ document.addEventListener('DOMContentLoaded', function() {
       locationConfig: locationConfig,
       isLocationSpecificPage: isLocationSpecificPage,
       isGenericWorkshopPage: isGenericWorkshopPage,
-      shouldShowBanner: isGenericWorkshopPage,
+      shouldRedirect: isGenericWorkshopPage && !isLocationSpecificPage,
       honoluluCheck: currentUrl.includes('/collections/honolulu'),
       nycCheck: currentUrl.includes('/collections/nyc'),
       honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
       nycPageCheck: currentUrl.includes('/pages/new-york-workshops')
     });
     
-    // If on a generic workshop page, suggest local events
-    if (isGenericWorkshopPage && !isLocationSpecificPage) {
+    // Redirect Hawaii visitors to Honolulu collection on generic workshop pages
+    if (isGenericWorkshopPage && !isLocationSpecificPage && locationConfig.name === 'Hawaii') {
+      // Show a brief message before redirecting
+      const redirectMessage = document.createElement('div');
+      redirectMessage.className = 'local-visitor-redirect';
+      redirectMessage.innerHTML = `
+        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <span style="font-size: 28px;">🌺</span>
+            <div>
+              <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">Aloha from Hawaii!</h3>
+              <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in Hawaii. Redirecting you to our Honolulu studio events...</p>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      const bookingForm = document.querySelector('.booking-form-container');
+      if (bookingForm) {
+        bookingForm.parentNode.insertBefore(redirectMessage, bookingForm);
+      }
+      
+      // Redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = locationConfig.collectionUrl;
+      }, 2000);
+      
+      if (typeof gtag === 'function') {
+        gtag('event', 'location_redirect', {
+          event_category: 'engagement',
+          event_label: 'hawaii_to_honolulu',
+          page_location: window.location.href,
+          redirect_to: locationConfig.collectionUrl
+        });
+      }
+    }
+    // For New York visitors, show banner instead of redirect
+    else if (isGenericWorkshopPage && !isLocationSpecificPage && locationConfig.name === 'New York') {
       const recommendationBanner = document.createElement('div');
       recommendationBanner.className = 'local-visitor-recommendation';
       recommendationBanner.innerHTML = `
-        <div style="background: linear-gradient(135deg, ${locationConfig.name === 'Hawaii' ? '#FF6B35, #F7931E' : '#4A90E2, #357ABD'}); color: white; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div style="background: linear-gradient(135deg, #4A90E2, #357ABD); color: white; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
           <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
-            <span style="font-size: 28px;">${locationConfig.emoji}</span>
+            <span style="font-size: 28px;">🗽</span>
             <div>
-              <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">${locationConfig.welcomeMessage}</h3>
-              <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in ${locationConfig.name}. Check out our local studio events!</p>
+              <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">Welcome from New York!</h3>
+              <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in New York. Check out our local studio events!</p>
             </div>
-            <a href="${locationConfig.collectionUrl}" style="background: white; color: ${locationConfig.name === 'Hawaii' ? '#FF6B35' : '#4A90E2'}; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 14px; transition: all 0.3s ease;">View ${locationConfig.name} Events</a>
+            <a href="${locationConfig.collectionUrl}" style="background: white; color: #4A90E2; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 14px; transition: all 0.3s ease;">View New York Events</a>
           </div>
         </div>
       `;

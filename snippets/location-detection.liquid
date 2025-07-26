@@ -224,18 +224,18 @@
       });
     }
 
-    // Show location recommendations
+    // Show location recommendations or redirect
     showLocationRecommendations() {
       const locationConfig = LOCATION_CONFIG[this.localLocation];
       const currentUrl = window.location.href;
       
-      // Don't show banner on location-specific pages
+      // Don't redirect on location-specific pages
       const isLocationSpecificPage = currentUrl.includes('/collections/honolulu') || 
                                     currentUrl.includes('/collections/nyc') ||
                                     currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                     currentUrl.includes('/pages/new-york-workshops');
       
-      // Only show on generic workshop pages (not location-specific)
+      // Check if on generic workshop pages (not location-specific)
       const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
                                    !isLocationSpecificPage &&
                                    !currentUrl.includes('/collections/virtual');
@@ -246,27 +246,65 @@
         locationConfig: locationConfig,
         isLocationSpecificPage: isLocationSpecificPage,
         isGenericWorkshopPage: isGenericWorkshopPage,
-        shouldShowBanner: isGenericWorkshopPage,
+        shouldRedirect: isGenericWorkshopPage && !isLocationSpecificPage,
         honoluluCheck: currentUrl.includes('/collections/honolulu'),
         nycCheck: currentUrl.includes('/collections/nyc'),
         honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
         nycPageCheck: currentUrl.includes('/pages/new-york-workshops')
       });
       
-      // Only show banner on generic workshop pages
-      if (isGenericWorkshopPage && !isLocationSpecificPage) {
+      // Redirect Hawaii visitors to Honolulu collection on generic workshop pages
+      if (isGenericWorkshopPage && !isLocationSpecificPage && this.localLocation === 'hawaii') {
+        // Show a brief message before redirecting
+        const redirectMessage = document.createElement('div');
+        redirectMessage.className = 'location-redirect-message';
+        redirectMessage.innerHTML = `
+          <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 20px; text-align: center; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+              <span style="font-size: 28px;">🌺</span>
+              <div>
+                <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">Aloha from Hawaii!</h3>
+                <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in Hawaii. Redirecting you to our Honolulu studio events...</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Insert at the top of the page
+        const firstSection = document.querySelector('.section, main > div:first-child');
+        if (firstSection) {
+          firstSection.parentNode.insertBefore(redirectMessage, firstSection);
+        }
+        
+        // Redirect after 2 seconds
+        setTimeout(() => {
+          window.location.href = locationConfig.collectionUrl;
+        }, 2000);
+        
+        // Track the redirect
+        if (typeof gtag === 'function') {
+          gtag('event', 'location_redirect', {
+            event_category: 'engagement',
+            event_label: 'hawaii_to_honolulu',
+            page_location: window.location.href,
+            redirect_to: locationConfig.collectionUrl
+          });
+        }
+      }
+      // For New York visitors, show banner instead of redirect
+      else if (isGenericWorkshopPage && !isLocationSpecificPage && this.localLocation === 'newyork') {
         // Create recommendation banner
         const banner = document.createElement('div');
         banner.className = 'location-recommendation-banner';
         banner.innerHTML = `
-          <div style="background: linear-gradient(135deg, ${this.localLocation === 'hawaii' ? '#FF6B35, #F7931E' : '#4A90E2, #357ABD'}); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="background: linear-gradient(135deg, #4A90E2, #357ABD); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-              <span style="font-size: 24px;">${locationConfig.emoji}</span>
+              <span style="font-size: 24px;">🗽</span>
               <div>
-                <strong>${locationConfig.welcomeMessage}</strong><br>
-                <small>We detected you're in ${locationConfig.name}. Check out our local events!</small>
+                <strong>Welcome from New York!</strong><br>
+                <small>We detected you're in New York. Check out our local events!</small>
               </div>
-              <a href="${locationConfig.collectionUrl}" style="background: white; color: ${this.localLocation === 'hawaii' ? '#FF6B35' : '#4A90E2'}; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View ${locationConfig.name} Events</a>
+              <a href="${locationConfig.collectionUrl}" style="background: white; color: #4A90E2; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View New York Events</a>
             </div>
           </div>
         `;
