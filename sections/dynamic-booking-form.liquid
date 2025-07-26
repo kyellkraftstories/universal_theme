@@ -1737,7 +1737,14 @@ h3.section-title {
           {% endif %}
           
           <!-- Next Class Information (Auto-calculated from metaobject schedule) -->
-          {% if section.settings.show_next_class and event.schedule_days.value != blank and event.schedule_time.value != blank %}
+          {% assign has_schedule = false %}
+          {% if event.schedule_slots.value != blank %}
+            {% assign has_schedule = true %}
+          {% elsif event.schedule_days.value != blank and event.schedule_time.value != blank %}
+            {% assign has_schedule = true %}
+          {% endif %}
+          
+          {% if section.settings.show_next_class and has_schedule %}
             {% render 'next-class-calculator', event: event %}
           {% endif %}
         </div>

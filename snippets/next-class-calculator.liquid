@@ -2,9 +2,20 @@
   Next Class Calculator Snippet
   Automatically calculates and displays the next available class based on metaobject schedule
   Usage: {% render 'next-class-calculator', event: event %}
+  
+  Supports multiple schedule formats:
+  1. Simple format: schedule_days + schedule_time
+  2. Multiple schedules: schedule_slots (JSON array)
 {% endcomment %}
 
-{% if event.schedule_days.value != blank and event.schedule_time.value != blank %}
+{% assign has_schedule = false %}
+{% if event.schedule_slots.value != blank %}
+  {% assign has_schedule = true %}
+{% elsif event.schedule_days.value != blank and event.schedule_time.value != blank %}
+  {% assign has_schedule = true %}
+{% endif %}
+
+{% if has_schedule %}
   <div id="next-class-calculator-{{ event.handle }}" class="next-class-calculator" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; margin: 20px 0;">
     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
       <div style="background: #007bff; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
@@ -21,13 +32,38 @@
   <script>
     // Auto-calculate next class based on metaobject schedule
     function calculateNextClass_{{ event.handle | replace: '-', '_' }}() {
-      const scheduleDays = '{{ event.schedule_days.value }}'.split(',').map(day => day.trim().toLowerCase());
-      const scheduleTime = '{{ event.schedule_time.value }}';
       const timezone = '{{ event.timezone.value | default: "America/Los_Angeles" }}';
       
-      console.log('Schedule Days for {{ event.handle }}:', scheduleDays);
-      console.log('Schedule Time for {{ event.handle }}:', scheduleTime);
+      // Try to get schedule slots first (new format)
+      let scheduleSlots = [];
+      {% if event.schedule_slots.value != blank %}
+        try {
+          scheduleSlots = JSON.parse('{{ event.schedule_slots.value }}');
+        } catch (e) {
+          console.error('Error parsing schedule slots:', e);
+        }
+      {% endif %}
+      
+      // Fallback to old format if no slots
+      if (scheduleSlots.length === 0) {
+        const scheduleDays = '{{ event.schedule_days.value }}'.split(',').map(day => day.trim().toLowerCase());
+        const scheduleTime = '{{ event.schedule_time.value }}';
+        
+        if (scheduleDays.length > 0 && scheduleTime) {
+          scheduleSlots = [{
+            days: scheduleDays,
+            time: scheduleTime
+          }];
+        }
+      }
+      
+      console.log('Schedule Slots for {{ event.handle }}:', scheduleSlots);
       console.log('Timezone for {{ event.handle }}:', timezone);
+      
+      if (scheduleSlots.length === 0) {
+        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">No schedule configured</div>';
+        return;
+      }
       
       // Convert day names to numbers (0 = Sunday, 1 = Monday, etc.)
       const dayMap = {
@@ -40,46 +76,36 @@
         'saturday': 6, 'sat': 6
       };
       
-      const scheduleDayNumbers = scheduleDays.map(day => dayMap[day]).filter(day => day !== undefined);
-      
-      if (scheduleDayNumbers.length === 0) {
-        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">Invalid schedule configuration</div>';
-        return;
-      }
-      
-      // Parse the time (assuming format like "4:00 PM" or "16:00")
-      let hour, minute;
-      if (scheduleTime.includes('PM') || scheduleTime.includes('AM')) {
-        // 12-hour format
-        const timeMatch = scheduleTime.match(/(\d+):(\d+)\s*(AM|PM)/i);
-        if (timeMatch) {
-          hour = parseInt(timeMatch[1]);
-          minute = parseInt(timeMatch[2]);
-          if (timeMatch[3].toUpperCase() === 'PM' && hour !== 12) hour += 12;
-          if (timeMatch[3].toUpperCase() === 'AM' && hour === 12) hour = 0;
+      // Parse time function
+      function parseTime(timeStr) {
+        let hour, minute;
+        if (timeStr.includes('PM') || timeStr.includes('AM')) {
+          // 12-hour format
+          const timeMatch = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+          if (timeMatch) {
+            hour = parseInt(timeMatch[1]);
+            minute = parseInt(timeMatch[2]);
+            if (timeMatch[3].toUpperCase() === 'PM' && hour !== 12) hour += 12;
+            if (timeMatch[3].toUpperCase() === 'AM' && hour === 12) hour = 0;
+          }
+        } else {
+          // 24-hour format
+          const timeMatch = timeStr.match(/(\d+):(\d+)/);
+          if (timeMatch) {
+            hour = parseInt(timeMatch[1]);
+            minute = parseInt(timeMatch[2]);
+          }
         }
-      } else {
-        // 24-hour format
-        const timeMatch = scheduleTime.match(/(\d+):(\d+)/);
-        if (timeMatch) {
-          hour = parseInt(timeMatch[1]);
-          minute = parseInt(timeMatch[2]);
-        }
+        return { hour, minute };
       }
       
-      if (hour === undefined || minute === undefined) {
-        document.getElementById('next-class-result-{{ event.handle }}').innerHTML = '<div style="color: #dc3545;">Invalid time format</div>';
-        return;
-      }
-      
-      // Find the next class
+      // Find next class from all slots
       const now = new Date();
-      const currentDay = now.getDay();
       const currentHour = now.getHours();
       const currentMinute = now.getMinutes();
       
-      let nextClassDate = new Date();
-      let foundNextClass = false;
+      let nextClassDate = null;
+      let nextClassSlot = null;
       
       // Check the next 14 days
       for (let i = 0; i < 14; i++) {
@@ -87,22 +113,37 @@
         checkDate.setDate(now.getDate() + i);
         const checkDay = checkDate.getDay();
         
-        if (scheduleDayNumbers.includes(checkDay)) {
-          // Set the time for this day
-          checkDate.setHours(hour, minute, 0, 0);
+        // Check each schedule slot
+        for (const slot of scheduleSlots) {
+          const slotDays = slot.days.map(day => dayMap[day.toLowerCase()]).filter(day => day !== undefined);
           
-          // If this is today, check if the time has passed
-          if (i === 0 && (currentHour > hour || (currentHour === hour && currentMinute >= minute))) {
-            continue; // Time has passed today, look for next occurrence
+          if (slotDays.includes(checkDay)) {
+            const { hour, minute } = parseTime(slot.time);
+            
+            if (hour === undefined || minute === undefined) continue;
+            
+            // Set the time for this day
+            const slotDate = new Date(checkDate);
+            slotDate.setHours(hour, minute, 0, 0);
+            
+            // If this is today, check if the time has passed
+            if (i === 0 && (currentHour > hour || (currentHour === hour && currentMinute >= minute))) {
+              continue; // Time has passed today, look for next occurrence
+            }
+            
+            // Found a valid next class
+            if (!nextClassDate || slotDate < nextClassDate) {
+              nextClassDate = slotDate;
+              nextClassSlot = slot;
+            }
           }
-          
-          nextClassDate = checkDate;
-          foundNextClass = true;
-          break;
         }
+        
+        // If we found a next class, we can stop looking
+        if (nextClassDate) break;
       }
       
-      if (foundNextClass) {
+      if (nextClassDate && nextClassSlot) {
         // Format the date and time
         const options = { 
           weekday: 'long', 
@@ -134,6 +175,28 @@
           urgencyMessage = `${daysUntil} days away`;
         }
         
+        // Show all available times for this day if there are multiple slots
+        let additionalTimes = '';
+        if (scheduleSlots.length > 1) {
+          const sameDaySlots = scheduleSlots.filter(slot => {
+            const slotDays = slot.days.map(day => dayMap[day.toLowerCase()]).filter(day => day !== undefined);
+            return slotDays.includes(nextClassDate.getDay());
+          });
+          
+          if (sameDaySlots.length > 1) {
+            const otherTimes = sameDaySlots
+              .filter(slot => slot.time !== nextClassSlot.time)
+              .map(slot => slot.time)
+              .join(', ');
+            
+            if (otherTimes) {
+              additionalTimes = `<div style="color: #666; font-size: 0.9em; margin-top: 4px;">
+                <span style="font-weight: 500;">Also available:</span> ${otherTimes}
+              </div>`;
+            }
+          }
+        }
+        
         document.getElementById('next-class-result-{{ event.handle }}').innerHTML = `
           <div style="margin-bottom: 12px;">
             <div style="font-size: 1.3em; font-weight: bold; color: #007bff; margin-bottom: 4px;">
@@ -142,6 +205,7 @@
             <div style="color: #666; margin-bottom: 8px;">
               <span style="font-weight: 500;">Time:</span> ${timeOnly}
             </div>
+            ${additionalTimes}
             <div style="background: #fff; border-radius: 8px; padding: 12px; border-left: 4px solid #28a745;">
               <p style="margin: 0; font-size: 0.9em; color: #28a745; font-weight: 500;">
                 💡 ${urgencyMessage} Book now to secure your spot!
