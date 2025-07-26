@@ -152,7 +152,12 @@
 
     // Set detected location
     setLocation(location, method) {
-      if (this.detectedLocation) return; // Already detected
+      console.log('setLocation called with:', { location, method });
+      
+      if (this.detectedLocation) {
+        console.log('Location already detected, skipping');
+        return; // Already detected
+      }
 
       this.detectedLocation = {
         location: location,
@@ -163,6 +168,12 @@
 
       this.isLocalVisitor = true;
       this.localLocation = location;
+      
+      console.log('Location set successfully:', {
+        detectedLocation: this.detectedLocation,
+        isLocalVisitor: this.isLocalVisitor,
+        localLocation: this.localLocation
+      });
       
       // Store in session storage
       sessionStorage.setItem('kraftstories_detected_location', JSON.stringify(this.detectedLocation));
@@ -176,10 +187,21 @@
 
     // Apply location-based features
     applyLocationBasedFeatures() {
-      if (!this.isLocalVisitor || !this.localLocation) return;
+      console.log('applyLocationBasedFeatures called:', {
+        isLocalVisitor: this.isLocalVisitor,
+        localLocation: this.localLocation
+      });
+      
+      if (!this.isLocalVisitor || !this.localLocation) {
+        console.log('Not a local visitor or no location, returning');
+        return;
+      }
 
       const locationConfig = LOCATION_CONFIG[this.localLocation];
-      if (!locationConfig) return;
+      if (!locationConfig) {
+        console.log('No location config found for:', this.localLocation);
+        return;
+      }
 
       // 1. Show location-specific content
       this.showLocationContent();
@@ -244,16 +266,28 @@
       console.log('Location Detection Snippet Debug:', {
         currentUrl: currentUrl,
         locationConfig: locationConfig,
+        thisLocalLocation: this.localLocation,
         isLocationSpecificPage: isLocationSpecificPage,
         isGenericWorkshopPage: isGenericWorkshopPage,
         shouldRedirect: isGenericWorkshopPage && !isLocationSpecificPage,
+        isHawaii: this.localLocation === 'hawaii',
+        isNewYork: this.localLocation === 'newyork',
         honoluluCheck: currentUrl.includes('/collections/honolulu'),
         nycCheck: currentUrl.includes('/collections/nyc'),
         honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
-        nycPageCheck: currentUrl.includes('/pages/new-york-workshops')
+        nycPageCheck: currentUrl.includes('/pages/new-york-workshops'),
+        virtualCheck: currentUrl.includes('/collections/virtual')
       });
       
       // Redirect Hawaii visitors to Honolulu collection on generic workshop pages
+      console.log('Checking redirect conditions:', {
+        isGenericWorkshopPage: isGenericWorkshopPage,
+        isLocationSpecificPage: isLocationSpecificPage,
+        thisLocalLocation: this.localLocation,
+        isHawaii: this.localLocation === 'hawaii',
+        allConditionsMet: isGenericWorkshopPage && !isLocationSpecificPage && this.localLocation === 'hawaii'
+      });
+      
       if (isGenericWorkshopPage && !isLocationSpecificPage && this.localLocation === 'hawaii') {
         // Show a brief message before redirecting
         const redirectMessage = document.createElement('div');
@@ -277,7 +311,9 @@
         }
         
         // Redirect after 2 seconds
+        console.log('Setting up redirect to:', locationConfig.collectionUrl);
         setTimeout(() => {
+          console.log('Executing redirect to:', locationConfig.collectionUrl);
           window.location.href = locationConfig.collectionUrl;
         }, 2000);
         
