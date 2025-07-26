@@ -282,7 +282,7 @@
           "type": "column",
           "settings": {
             "title": "Request a Time",
-            "text": "Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.",
+            "text": "<p>Book a workshop at a time that suits your team using each workshop's calendar. Feel free to ask any questions if you need more information.</p>",
             "icon": "calendar"
           }
         },
@@ -290,7 +290,7 @@
           "type": "column",
           "settings": {
             "title": "Receive Kits",
-            "text": "Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.",
+            "text": "<p>Send us the addresses, and we'll arrange the shipments individually. Free shipping within the USA.</p>",
             "icon": "fast-delivery"
           }
         },
@@ -298,7 +298,7 @@
           "type": "column",
           "settings": {
             "title": "Meet Virtually",
-            "text": "We will send a Zoom or Google Meet link, or you can provide your own.",
+            "text": "<p>We will send a Zoom or Google Meet link, or you can provide your own.</p>",
             "icon": "mobile"
           }
         }
@@ -364,7 +364,7 @@
         "container_size": "xsmall",
         "title": "Book Workshop",
         "heading_size": "h5",
-        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "text": "<p>Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.</p>",
         "body_size": "body3",
         "text_align": "left",
         "input_style": "solid",
