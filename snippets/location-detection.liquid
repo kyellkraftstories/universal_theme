@@ -1,0 +1,281 @@
+{% comment %}
+  Location Detection Snippet
+  Detects visitor location and provides location-based recommendations
+  Usage: {% render 'location-detection' %}
+{% endcomment %}
+
+<script>
+// Location Detection System
+(function() {
+  'use strict';
+  
+  // Configuration
+  const LOCATION_CONFIG = {
+    hawaii: {
+      name: 'Hawaii',
+      timezone: 'Pacific/Honolulu',
+      coordinates: {
+        lat: { min: 18.9, max: 22.2 },  // Hawaii latitude range
+        lng: { min: -160.2, max: -154.8 } // Hawaii longitude range
+      },
+      zipCodes: [
+        // Major Hawaii ZIP codes
+        '96701', '96706', '96707', '96708', '96709', '96710', '96712', '96713', '96714', '96715', '96716', '96717', '96718', '96719', '96720', '96721', '96722', '96725', '96726', '96727', '96728', '96729', '96730', '96731', '96732', '96733', '96734', '96737', '96738', '96739', '96740', '96741', '96742', '96743', '96744', '96745', '96746', '96747', '96748', '96749', '96750', '96751', '96752', '96753', '96754', '96755', '96756', '96757', '96759', '96760', '96761', '96762', '96763', '96764', '96765', '96766', '96767', '96768', '96769', '96770', '96771', '96772', '96773', '96774', '96776', '96777', '96778', '96779', '96780', '96781', '96782', '96783', '96784', '96785', '96786', '96788', '96789', '96790', '96791', '96792', '96793', '96795', '96796', '96797', '96801', '96802', '96803', '96804', '96805', '96806', '96807', '96808', '96809', '96810', '96811', '96812', '96813', '96814', '96815', '96816', '96817', '96818', '96819', '96820', '96821', '96822', '96823', '96824', '96825', '96826', '96827', '96828', '96830', '96835', '96836', '96837', '96838', '96839', '96840', '96841', '96843', '96844', '96846', '96847', '96848', '96849', '96850', '96853', '96854', '96857', '96858', '96859', '96860', '96861', '96863', '96898'
+      ]
+    }
+  };
+
+  // Location Detection Class
+  class LocationDetector {
+    constructor() {
+      this.detectedLocation = null;
+      this.detectionMethods = [];
+      this.isHawaiiVisitor = false;
+      this.init();
+    }
+
+    init() {
+      // Store detection result in session storage to avoid repeated API calls
+      const storedLocation = sessionStorage.getItem('kraftstories_detected_location');
+      if (storedLocation) {
+        this.detectedLocation = JSON.parse(storedLocation);
+        this.isHawaiiVisitor = this.detectedLocation?.isHawaii || false;
+        this.applyLocationBasedFeatures();
+        return;
+      }
+
+      // Run detection methods
+      this.detectByTimezone();
+      this.detectByGeolocation();
+      this.detectByIP();
+    }
+
+    // Method 1: Timezone Detection
+    detectByTimezone() {
+      try {
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (timezone === LOCATION_CONFIG.hawaii.timezone) {
+          this.setLocation('hawaii', 'timezone');
+        }
+      } catch (e) {
+        console.log('Timezone detection failed:', e);
+      }
+    }
+
+    // Method 2: Browser Geolocation
+    detectByGeolocation() {
+      if (!navigator.geolocation) return;
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          const hawaii = LOCATION_CONFIG.hawaii.coordinates;
+          
+          if (latitude >= hawaii.coordinates.lat.min && 
+              latitude <= hawaii.coordinates.lat.max &&
+              longitude >= hawaii.coordinates.lng.min && 
+              longitude <= hawaii.coordinates.lng.max) {
+            this.setLocation('hawaii', 'geolocation');
+          }
+        },
+        (error) => {
+          console.log('Geolocation failed:', error);
+        },
+        { timeout: 5000, enableHighAccuracy: false }
+      );
+    }
+
+    // Method 3: IP-based Geolocation
+    async detectByIP() {
+      try {
+        // Use a free IP geolocation service
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+        
+        if (data.country_code === 'US' && data.region_code === 'HI') {
+          this.setLocation('hawaii', 'ip');
+        }
+      } catch (e) {
+        console.log('IP geolocation failed:', e);
+      }
+    }
+
+    // Set detected location
+    setLocation(location, method) {
+      if (this.detectedLocation) return; // Already detected
+
+      this.detectedLocation = {
+        location: location,
+        method: method,
+        isHawaii: location === 'hawaii',
+        timestamp: Date.now()
+      };
+
+      this.isHawaiiVisitor = this.detectedLocation.isHawaii;
+      
+      // Store in session storage
+      sessionStorage.setItem('kraftstories_detected_location', JSON.stringify(this.detectedLocation));
+      
+      // Apply location-based features
+      this.applyLocationBasedFeatures();
+      
+      // Track detection
+      this.trackLocationDetection();
+    }
+
+    // Apply location-based features
+    applyLocationBasedFeatures() {
+      if (!this.isHawaiiVisitor) return;
+
+      // 1. Show Honolulu-specific content
+      this.showHonoluluContent();
+      
+      // 2. Update navigation to highlight Honolulu
+      this.updateNavigation();
+      
+      // 3. Show location-specific recommendations
+      this.showLocationRecommendations();
+      
+      // 4. Track the location detection
+      this.trackLocationDetection();
+    }
+
+    // Show Honolulu-specific content
+    showHonoluluContent() {
+      // Look for Honolulu-specific elements and show them
+      const honoluluElements = document.querySelectorAll('[data-location="honolulu"], .honolulu-content, .hawaii-content');
+      honoluluElements.forEach(el => {
+        el.style.display = 'block';
+        el.classList.add('location-detected');
+      });
+
+      // Update page title if it's a generic workshop page
+      if (document.title.includes('Workshop') && !document.title.includes('Honolulu')) {
+        document.title = document.title.replace('Workshop', 'Honolulu Workshop');
+      }
+
+      // Show a welcome message
+      this.showWelcomeMessage();
+    }
+
+    // Update navigation
+    updateNavigation() {
+      const honoluluNavItems = document.querySelectorAll('a[href*="honolulu"], a[href*="hawaii"]');
+      honoluluNavItems.forEach(item => {
+        item.classList.add('location-active');
+        item.style.fontWeight = 'bold';
+      });
+    }
+
+    // Show location recommendations
+    showLocationRecommendations() {
+      // Create recommendation banner
+      const banner = document.createElement('div');
+      banner.className = 'location-recommendation-banner';
+      banner.innerHTML = `
+        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <span style="font-size: 24px;">🌺</span>
+            <div>
+              <strong>Aloha from Hawaii!</strong><br>
+              <small>We detected you're in Hawaii. Check out our Honolulu studio events!</small>
+            </div>
+            <a href="/collections/honolulu" style="background: white; color: #FF6B35; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px;">View Honolulu Events</a>
+          </div>
+        </div>
+      `;
+
+      // Insert at the top of the page
+      const firstSection = document.querySelector('.section, main > div:first-child');
+      if (firstSection) {
+        firstSection.parentNode.insertBefore(banner, firstSection);
+      }
+    }
+
+    // Show welcome message
+    showWelcomeMessage() {
+      // You can customize this message
+      console.log('🌺 Aloha! Welcome to KraftStories Honolulu!');
+    }
+
+    // Track location detection
+    trackLocationDetection() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'location_detected', {
+          event_category: 'engagement',
+          event_label: this.detectedLocation?.location || 'unknown',
+          detection_method: this.detectedLocation?.method || 'unknown',
+          is_hawaii_visitor: this.isHawaiiVisitor
+        });
+      }
+    }
+
+    // Public method to check if visitor is from Hawaii
+    isFromHawaii() {
+      return this.isHawaiiVisitor;
+    }
+
+    // Public method to get detected location
+    getLocation() {
+      return this.detectedLocation;
+    }
+  }
+
+  // Initialize location detection when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      window.locationDetector = new LocationDetector();
+    });
+  } else {
+    window.locationDetector = new LocationDetector();
+  }
+
+  // Expose utility functions
+  window.isHawaiiVisitor = () => {
+    return window.locationDetector?.isFromHawaii() || false;
+  };
+
+  window.getDetectedLocation = () => {
+    return window.locationDetector?.getLocation() || null;
+  };
+
+})();
+</script>
+
+<style>
+.location-recommendation-banner {
+  animation: slideDown 0.5s ease-out;
+}
+
+.location-detected {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.location-active {
+  position: relative;
+}
+
+.location-active::after {
+  content: '🌺';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 12px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style> 

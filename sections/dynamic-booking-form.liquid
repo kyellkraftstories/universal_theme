@@ -19,6 +19,56 @@
   {% assign event = shop.metaobjects.event[event_handle] %}
 {% endif %}
 
+<!-- Location-based event detection for Hawaii visitors -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Check if location detection is enabled for this section
+  {% if section.settings.enable_location_detection != false %}
+  // Check if visitor is from Hawaii and redirect to Honolulu events
+  if (window.isHawaiiVisitor && window.isHawaiiVisitor()) {
+    const currentUrl = window.location.href;
+    const isGenericWorkshopPage = currentUrl.includes('/collections/') && 
+                                 !currentUrl.includes('/collections/honolulu') &&
+                                 !currentUrl.includes('/collections/virtual');
+    
+    // If on a generic workshop page, suggest Honolulu events
+    if (isGenericWorkshopPage) {
+      // Create a Hawaii-specific recommendation
+      const hawaiiRecommendation = document.createElement('div');
+      hawaiiRecommendation.className = 'hawaii-visitor-recommendation';
+      hawaiiRecommendation.innerHTML = `
+        <div style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <span style="font-size: 28px;">🌺</span>
+            <div>
+              <h3 style="margin: 0 0 8px 0; font-size: 1.2em;">Aloha from Hawaii!</h3>
+              <p style="margin: 0 0 15px 0; font-size: 0.9em;">We detected you're in Hawaii. Check out our Honolulu studio events!</p>
+            </div>
+            <a href="/collections/honolulu" style="background: white; color: #FF6B35; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 14px; transition: all 0.3s ease;">View Honolulu Events</a>
+          </div>
+        </div>
+      `;
+      
+      // Insert at the top of the booking form
+      const bookingForm = document.querySelector('.booking-form-container');
+      if (bookingForm) {
+        bookingForm.parentNode.insertBefore(hawaiiRecommendation, bookingForm);
+      }
+      
+      // Track the recommendation
+      if (typeof gtag === 'function') {
+        gtag('event', 'hawaii_visitor_recommendation', {
+          event_category: 'engagement',
+          event_label: 'honolulu_events',
+          page_location: window.location.href
+        });
+      }
+          }
+    }
+  {% endif %}
+  });
+</script>
+
 {% assign color_scheme = section.settings.color_scheme %}
 
 <style>
@@ -2691,6 +2741,17 @@ function submitFormStyle2(button) {
         }
       ],
       "default": "style1"
+    },
+    {
+      "type": "header",
+      "content": "Location Detection"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_location_detection",
+      "label": "Enable Location Detection",
+      "default": true,
+      "info": "Automatically detect visitor location and show relevant events (e.g., Honolulu events for Hawaii visitors)"
     },
     {
       "type": "header",
