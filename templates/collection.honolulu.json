@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "sub_nav": {
@@ -7,24 +16,68 @@
         "active_item_id": "honolulu"
       }
     },
+    "video_banner_diHLEh": {
+      "type": "video-banner",
+      "name": "t:sections.video_banner.name",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "shopify_video": "shopify://files/videos/07.31 Web 2.35-_1.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "VIDEO BANNER",
+        "heading": "Video with text",
+        "heading_size": "h2",
+        "text": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 20
+      }
+    },
     "collection_banner": {
       "type": "images-with-text",
       "blocks": {
-        "hero_image": {
+        "image_XY4JNx": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/workshop 4 location.mov"
+          }
+        },
+        "image_iPpkcQ": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/hawaii.jpg"
+            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
           }
         }
       },
-      "block_order": ["hero_image"],
+      "block_order": [
+        "image_XY4JNx",
+        "image_iPpkcQ"
+      ],
       "settings": {
         "color_scheme": "default",
         "container_size": "small",
         "content_layout": "left",
         "image_layout": "grid",
-        "img_ratio": "0.7",
-        "rotate_images": true,
+        "img_ratio": "fit",
+        "rotate_images": false,
         "icon": "none",
         "subheading": "",
         "heading": "Craft Classes in Honolulu",
@@ -62,7 +115,8 @@
   },
   "order": [
     "sub_nav",
+    "video_banner_diHLEh",
     "collection_banner",
     "main_events"
   ]
-} 
+}
