@@ -14,6 +14,7 @@
   assign show_location_info = section.settings.show_location_info
   assign show_testimonials = section.settings.show_testimonials
   assign show_images_with_text = section.settings.show_images_with_text
+  assign show_kit_content = section.settings.show_kit_content
 -%}
 
 <!-- Dynamic Hero Section Override -->
@@ -57,6 +58,25 @@
           </div>
         </div>
       {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- Dynamic Kit Content Image Section -->
+{%- if show_kit_content and workshop_config.kit_content_image -%}
+  <div class="dynamic-workshop-kit section section-{{ section.id }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="kit-content-wrapper">
+        <div class="section-header">
+          <h2 class="section-title">What's Inside Your Kit</h2>
+        </div>
+        <div class="kit-image">
+          <img src="{{ workshop_config.kit_content_image | img_url: '1200x1200', crop: 'center' }}" 
+               alt="Kit Contents" 
+               loading="lazy"
+               class="kit-content-photo">
+        </div>
+      </div>
     </div>
   </div>
 {%- endif -%}
@@ -281,6 +301,24 @@
 /* Dynamic Workshop Content Styles */
 .section-{{ section.id }} {
   padding: 40px 0;
+}
+
+/* Kit Content Section */
+.dynamic-workshop-kit .kit-content-wrapper {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.dynamic-workshop-kit .kit-image {
+  margin-top: 30px;
+}
+
+.dynamic-workshop-kit .kit-content-photo {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 /* Hero Section */
@@ -657,6 +695,13 @@
       "id": "show_testimonials",
       "label": "Show Testimonials",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_kit_content",
+      "label": "Show Kit Content Image",
+      "default": true,
+      "info": "Display the kit contents photo if available"
     }
   ],
   "presets": [
