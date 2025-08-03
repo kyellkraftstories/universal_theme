@@ -803,18 +803,20 @@
     overflow-x: auto !important;
     grid-template-columns: none !important;
     grid-template-rows: none !important;
-    height: auto !important;
+    height: 450px !important; /* Match container height */
     gap: 15px !important;
-    padding-bottom: 15px !important; /* For scrollbar space */
+    padding: 0 !important;
+    align-items: stretch !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
     aspect-ratio: 9/16 !important;
-    height: 400px !important;
-    min-width: 225px !important;
+    height: 100% !important; /* Fill container height */
+    width: auto !important;
     flex: 0 0 auto !important;
     display: block !important;
     margin: 0 !important;
+    position: relative !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block.featured-image {
@@ -822,10 +824,12 @@
     grid-row: auto !important;
   }
 
-  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
-    object-fit: cover;
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img,
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
     height: 100% !important;
-    width: 100% !important;
+    width: auto !important; /* Let width be determined by aspect ratio */
+    object-fit: cover !important;
+    position: relative !important;
   }
 
   /* Hide scrollbar but keep functionality */
@@ -870,8 +874,8 @@
 
   /* Featured image orientation overrides */
   .media-gallery-container[data-orientation="vertical"] .featured-image {
-    max-height: 450px !important;
-    max-width: 253px !important;
+    height: 100% !important;
+    width: auto !important;
   }
 
   .media-gallery-container[data-orientation="horizontal"] .featured-image {
