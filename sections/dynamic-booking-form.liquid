@@ -2789,7 +2789,7 @@ function submitFormStyle2(button) {
     </script>
 
     <!-- Product-Specific Loox Reviews Section -->
-    {% if product %}
+    {% if product and product.metafields.loox.num_reviews and product.metafields.loox.num_reviews > 0 %}
       <div class="loox-reviews-section" style="margin-top: 60px; padding: 40px 0 0 0; border-top: 1px solid #e0e0e0;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
           
