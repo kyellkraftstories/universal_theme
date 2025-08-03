@@ -1628,6 +1628,25 @@ h3.section-title {
     margin: 20px 0;
   }
 
+  /* Google Reviews Widget Container */
+  .google-reviews-widget-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .google-reviews-widget-container .reputon-google-reviews-widget {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .google-reviews-widget-container .reputon-google-reviews-widget * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
   @media (max-width: 768px) {
     .location-actions {
       flex-direction: column;
@@ -1985,7 +2004,7 @@ h3.section-title {
         {% endif %}
         
         {% if event_location != '' %}
-          <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px;">
+          <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px; width: 100%; max-width: 100%; overflow-x: hidden; box-sizing: border-box;">
             <div style="text-align: center; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
               <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin: 0;">
                 {% if event_location == 'nyc' %}
@@ -2010,7 +2029,8 @@ h3.section-title {
                  data-theme="light"
                  data-type="standard"
                  data-show-review-photos="true"
-                 data-write-review="true">
+                 data-write-review="true"
+                 style="width: 100%; max-width: 100%; overflow-x: hidden;">
             </div>
           </div>
         {% endif %}
