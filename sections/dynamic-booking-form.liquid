@@ -1859,48 +1859,49 @@ h3.section-title {
 
         <!-- Host Details -->
         {% if event.host_name.value != blank %}
-          {% assign host_bio = event.host_bio.value %}
-          {% if host_bio != blank %}
-            <h3 class="section-title" style="font-size: 1.25em;">Meet Your Host</h3>
-          {% else %}
-            <h3 class="section-title" style="font-size: 1.25em;">
-              <a href="https://kraftstories.com/pages/workshop-instructors" style="color: inherit; text-decoration: none;">Meet Your Host</a>
-            </h3>
-          {% endif %}
-          <div class="host-details-container">
-              <div class="host-photo-container">
-              <img class="host-photo" src="{{ event.host_photo.value | img_url: 'master' }}" alt="Photo of {{ event.host_name.value }}">
-              </div>
-            <div class="host-info">
-              {% if host_bio != blank %}
-                <h3 class="host-name">{{ event.host_name.value | default: "Host" }}</h3>
-              {% else %}
-                <h3 class="host-name">
-                  <a href="https://kraftstories.com/pages/workshop-instructors" style="color: inherit; text-decoration: none;">{{ event.host_name.value | default: "Host" }}</a>
-                </h3>
-              {% endif %}
-              {% if host_bio != blank %}
-                <div class="host-bio-container" data-expanded="false">
-                  <div class="host-bio-truncated">
-                    {% if host_bio contains '"type":"doc"' %}
-                      {% assign bio_parts = host_bio | split: '"text":"' %}
-                      {% for part in bio_parts %}
-                        {% unless forloop.first %}
-                          {% assign text_content = part | split: '"' | first %}
-                          {% unless text_content == blank %}<p>{{ text_content | strip }}</p>{% endunless %}
-                        {% endunless %}
-                      {% endfor %}
-                    {% else %}
-                      <p>{{ host_bio }}</p>
-                    {% endif %}
+          <details class="accordion-item">
+            <summary>
+              <h3>Meet Your Host</h3>
+              <span class="accordion-icon">+</span>
+            </summary>
+            <div class="accordion-content">
+              {% assign host_bio = event.host_bio.value %}
+              <div class="host-details-container">
+                  <div class="host-photo-container">
+                  <img class="host-photo" src="{{ event.host_photo.value | img_url: 'master' }}" alt="Photo of {{ event.host_name.value }}">
                   </div>
-                  <button class="read-more-btn" onclick="this.parentElement.setAttribute('data-expanded', this.parentElement.getAttribute('data-expanded') === 'false' ? 'true' : 'false')">Read more</button>
+                <div class="host-info">
+                  {% if host_bio != blank %}
+                    <h3 class="host-name">{{ event.host_name.value | default: "Host" }}</h3>
+                  {% else %}
+                    <h3 class="host-name">
+                      <a href="https://kraftstories.com/pages/workshop-instructors" style="color: inherit; text-decoration: none;">{{ event.host_name.value | default: "Host" }}</a>
+                    </h3>
+                  {% endif %}
+                  {% if host_bio != blank %}
+                    <div class="host-bio-container" data-expanded="false">
+                      <div class="host-bio-truncated">
+                        {% if host_bio contains '"type":"doc"' %}
+                          {% assign bio_parts = host_bio | split: '"text":"' %}
+                          {% for part in bio_parts %}
+                            {% unless forloop.first %}
+                              {% assign text_content = part | split: '"' | first %}
+                              {% unless text_content == blank %}<p>{{ text_content | strip }}</p>{% endunless %}
+                            {% endunless %}
+                          {% endfor %}
+                        {% else %}
+                          <p>{{ host_bio }}</p>
+                        {% endif %}
+                      </div>
+                      <button class="read-more-btn" onclick="this.parentElement.setAttribute('data-expanded', this.parentElement.getAttribute('data-expanded') === 'false' ? 'true' : 'false')">Read more</button>
+                    </div>
+                  {% else %}
+                    <p><a href="https://kraftstories.com/pages/workshop-instructors" style="color: #3498db; text-decoration: none;">Learn more about our workshop instructors →</a></p>
+                  {% endif %}
                 </div>
-              {% else %}
-                <p><a href="https://kraftstories.com/pages/workshop-instructors" style="color: #3498db; text-decoration: none;">Learn more about our workshop instructors →</a></p>
-              {% endif %}
+              </div>
             </div>
-          </div>
+          </details>
         {% endif %}
 
         <!-- Google Reviews Widget for NYC In-Person Events Only -->
