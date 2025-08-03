@@ -179,9 +179,10 @@
                 data-image-url="{{ media | img_url: '2048x' }}"
                 data-caption="{{ media.alt | escape }}">
                 <img 
-                  src="{{ media | img_url: '800x' }}" 
+                  src="{{ media | img_url: 'master' }}" 
                   alt="{{ media.alt | escape }}"
                   loading="lazy"
+                  style="width: {{ media.width }}px;"
                   data-original-width="{{ media.width }}"
                   data-original-height="{{ media.height }}">
               </a>
@@ -821,9 +822,7 @@
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
-    aspect-ratio: 9/16 !important;
     height: 100% !important; /* Fill container height */
-    width: auto !important;
     flex: 0 0 auto !important;
     display: block !important;
     margin: 0 !important;
@@ -838,9 +837,14 @@
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img,
   .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
     height: 100% !important;
-    width: auto !important; /* Let width be determined by aspect ratio */
-    object-fit: cover !important;
+    width: auto !important;
+    object-fit: contain !important;
     position: relative !important;
+  }
+
+  /* Calculate width based on original image dimensions */
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
+    aspect-ratio: attr(data-original-width) / attr(data-original-height);
   }
 
   /* Hide scrollbar but keep functionality */
