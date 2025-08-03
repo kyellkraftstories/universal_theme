@@ -584,6 +584,19 @@
     right: 15px;
   }
 
+  /* Ensure navigation arrows are visible for vertical layout */
+  .media-gallery-container[data-orientation="vertical"] ~ .gallery-nav {
+    display: flex !important;
+  }
+
+  .media-gallery-container[data-orientation="vertical"] ~ .gallery-nav.prev {
+    left: 0;
+  }
+
+  .media-gallery-container[data-orientation="vertical"] ~ .gallery-nav.next {
+    right: 0;
+  }
+
   /* Hide navigation when 5 or fewer images */
   .gallery-nav.hidden,
   .desktop-pagination-controls.hidden {
@@ -1182,34 +1195,38 @@
     
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        // Check if we're on desktop (grid layout) or mobile (scroll layout)
+        const orientation = container.dataset.orientation;
+        const isVertical = orientation === 'vertical';
         const isDesktop = window.innerWidth >= 768;
         
-        if (isDesktop && totalImages > desktopColumns * 2) {
-          // Desktop: Use pagination logic
+        if (isVertical || !isDesktop) {
+          // For vertical (Instagram) layout or mobile: Use smooth scroll
+          const scrollAmount = container.clientWidth * 0.8; // Scroll 80% of container width
+          container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else if (isDesktop && totalImages > desktopColumns * 2) {
+          // For other layouts on desktop: Use pagination logic
           if (currentIndex > 0) {
             goToPage(currentIndex - 1);
           }
-        } else {
-          // Mobile: Use scroll logic
-          container.scrollBy({ left: -300, behavior: 'smooth' });
         }
       });
     }
     
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        // Check if we're on desktop (grid layout) or mobile (scroll layout)
+        const orientation = container.dataset.orientation;
+        const isVertical = orientation === 'vertical';
         const isDesktop = window.innerWidth >= 768;
         
-        if (isDesktop && totalImages > desktopColumns * 2) {
-          // Desktop: Use pagination logic
+        if (isVertical || !isDesktop) {
+          // For vertical (Instagram) layout or mobile: Use smooth scroll
+          const scrollAmount = container.clientWidth * 0.8; // Scroll 80% of container width
+          container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        } else if (isDesktop && totalImages > desktopColumns * 2) {
+          // For other layouts on desktop: Use pagination logic
           if (currentIndex < Math.ceil(totalImages / (desktopColumns * 2)) - 1) {
             goToPage(currentIndex + 1);
           }
-        } else {
-          // Mobile: Use scroll logic
-          container.scrollBy({ left: 300, behavior: 'smooth' });
         }
       });
     }
