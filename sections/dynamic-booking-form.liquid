@@ -1601,6 +1601,11 @@ h3.section-title {
       grid-template-columns: 1fr;
       gap: 15px;
     }
+    
+    .kit-content-grid {
+      grid-template-columns: 1fr !important;
+      gap: 15px !important;
+    }
   }
 </style>
 
@@ -1831,14 +1836,20 @@ h3.section-title {
                   <span class="accordion-icon">+</span>
                 </summary>
                 <div class="accordion-content rte">
-                  {{- field_value | metafield_tag -}}
                   {% if field_key == 'kit_content' and event.kit_content_image != blank %}
-                    <div class="kit-content-image-container" style="margin-top: 15px;">
-                      <img src="{{ event.kit_content_image | img_url: '400x400', crop: 'center' }}" 
-                           alt="Kit Contents" 
-                           loading="lazy"
-                           style="max-width: 300px; height: auto;">
+                    <div class="kit-content-grid" style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start;">
+                      <div class="kit-content-text">
+                        {{- field_value | metafield_tag -}}
+                      </div>
+                      <div class="kit-content-image-container">
+                        <img src="{{ event.kit_content_image | img_url: '400x400', crop: 'center' }}" 
+                             alt="Kit Contents" 
+                             loading="lazy"
+                             style="max-width: 250px; height: auto;">
+                      </div>
                     </div>
+                  {% else %}
+                    {{- field_value | metafield_tag -}}
                   {% endif %}
                 </div>
               </details>
