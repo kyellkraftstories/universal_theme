@@ -1521,15 +1521,37 @@ h3.section-title {
   font-weight: bold;
   color: #333;
   margin: 0;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.accordion-item h3::before {
+  content: "→";
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: #666;
 }
 
 .accordion-item:hover h3 {
   color: #000;
+  transform: translateX(10px);
+}
+
+.accordion-item:hover h3::before {
+  opacity: 1;
+  left: -15px;
 }
 
 .accordion-item[open] h3 {
   color: #000;
+  transform: translateX(10px);
+}
+
+.accordion-item[open] h3::before {
+  opacity: 1;
+  left: -15px;
 }
 
 .accordion-item .accordion-content {
