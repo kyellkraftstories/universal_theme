@@ -1518,9 +1518,18 @@ h3.section-title {
 
 .accordion-item h3 {
   font-size: 1.25em;
-  font-weight: normal;
+  font-weight: bold;
   color: #333;
   margin: 0;
+  transition: color 0.3s ease;
+}
+
+.accordion-item:hover h3 {
+  color: #000;
+}
+
+.accordion-item[open] h3 {
+  color: #000;
 }
 
 .accordion-item .accordion-content {
@@ -1528,14 +1537,21 @@ h3.section-title {
 }
 
 .accordion-item .accordion-icon {
-  transition: transform 0.3s ease;
+  transition: all 0.3s ease;
   font-size: 1.5em;
   font-weight: bold;
+  color: #666;
+}
+
+.accordion-item:hover .accordion-icon {
+  color: #333;
+  transform: scale(1.1);
 }
 
 .accordion-item[open] summary .accordion-icon {
-  transform: rotate(45deg);
-  }
+  transform: rotate(45deg) scale(1.1);
+  color: #000;
+}
 
   .discount-info {
     color: #ff6a00;
