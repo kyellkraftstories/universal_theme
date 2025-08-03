@@ -1895,17 +1895,25 @@ h3.section-title {
                 </div>
               {% endif %}
               {% if event.location_coordinates.value != blank %}
-                <div class="google-maps-container">
-                  <iframe 
-                    src="{{ event.location_coordinates.value }}" 
-                    width="100%" 
-                    height="350" 
-                    style="border:0; width: 100%; max-width: 100%;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                  </iframe>
-                </div>
+                <details class="accordion-item">
+                  <summary>
+                    <h3>View on Map</h3>
+                    <span class="accordion-icon">+</span>
+                  </summary>
+                  <div class="accordion-content">
+                    <div class="google-maps-container">
+                      <iframe 
+                        src="{{ event.location_coordinates.value }}" 
+                        width="100%" 
+                        height="350" 
+                        style="border:0; width: 100%; max-width: 100%;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                      </iframe>
+                    </div>
+                  </div>
+                </details>
               {% endif %}
             </div>
           {% endif %}
