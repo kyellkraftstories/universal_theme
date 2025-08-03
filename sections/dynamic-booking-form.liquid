@@ -1894,22 +1894,31 @@ h3.section-title {
         {% assign event_title = event.title.value | default: '' | downcase %}
         {% assign event_description = event.description.value | default: '' | downcase %}
         
-        {% assign is_nyc_event = false %}
+        {% assign event_location = '' %}
         
-        {% comment %} Only show for New York events {% endcomment %}
+        {% comment %} Determine event location {% endcomment %}
         {% if event_type == 'new york' %}
-          {% assign is_nyc_event = true %}
+          {% assign event_location = 'nyc' %}
+        {% elsif event_type == 'honolulu' or event_location contains 'honolulu' or event_address contains 'honolulu' %}
+          {% assign event_location = 'honolulu' %}
         {% endif %}
         
-        {% if is_nyc_event %}
-                      <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px;">
+        {% if event_location != '' %}
+          <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px;">
             <div style="text-align: center; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
               <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin: 0;">
-                What Our NYC Workshop Guests Say
+                {% if event_location == 'nyc' %}
+                  What Our NYC Workshop Guests Say
+                  <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/I-love-nyc.png?v=1751275437" 
+                       alt="I Love NYC" 
+                       style="height: 32px; width: auto; opacity: 0.9; transform: rotate(-8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                {% else %}
+                  What Our Honolulu Workshop Guests Say
+                  <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/hawaii-icon.png" 
+                       alt="Aloha Hawaii" 
+                       style="height: 32px; width: auto; opacity: 0.9; transform: rotate(-8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                {% endif %}
               </h3>
-              <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/I-love-nyc.png?v=1751275437" 
-                   alt="I Love NYC" 
-                   style="height: 32px; width: auto; opacity: 0.9; transform: rotate(-8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
             </div>
             
             <script 
@@ -1919,15 +1928,13 @@ h3.section-title {
             </script>
             
             <div class="reputon-google-reviews-widget"
-                 data-content-index="1"
+                 data-content-index="{% if event_location == 'nyc' %}1{% else %}2{% endif %}"
                  data-theme="light"
                  data-type="masonry"
                  data-review-photos-type="small"
                  data-show-rating="true"
                  data-write-review="true">
             </div>
-            
-
           </div>
         {% endif %}
 
