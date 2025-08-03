@@ -47,6 +47,49 @@
     },
     {
       "type": "header",
+      "content": "Gallery Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_first",
+      "label": "Show Video First",
+      "default": true,
+      "info": "If enabled, videos will appear first in the gallery"
+    },
+    {
+      "type": "select",
+      "id": "image_orientation",
+      "label": "Image Orientation",
+      "options": [
+        { "value": "auto", "label": "Auto (Based on image dimensions)" },
+        { "value": "vertical", "label": "Vertical (Instagram-style)" },
+        { "value": "horizontal", "label": "Horizontal (Landscape)" },
+        { "value": "square", "label": "Square" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Desktop Columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "info": "Number of columns to show on desktop"
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Mobile Columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "info": "Number of columns to show on mobile"
+    },
+    {
+      "type": "header",
       "content": "Product Settings"
     },
     {
@@ -82,6 +125,15 @@
   assign product_form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
   assign add_to_cart_label = 'product.store_front.add_to_cart' | t
   assign sold_out_label = 'product.store_front.sold_out' | t
+  
+  # Sort media to prioritize videos if enabled
+  assign sorted_media = product.media
+  if section.settings.video_first
+    assign video_media = product.media | where: "media_type", "video"
+    assign external_video_media = product.media | where: "media_type", "external_video"
+    assign image_media = product.media | where: "media_type", "image"
+    assign sorted_media = video_media | concat: external_video_media | concat: image_media
+  endif
 -%}
 
 <div class="media-gallery-with-product-wrapper container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
@@ -89,13 +141,13 @@
   <!-- Gallery Section -->
   <div class="gallery-section">
     <!-- Navigation Arrows positioned on gallery section -->
-    <button class="gallery-nav prev {% if product.media.size <= 5 %}hidden{% endif %}">&lt;</button>
-    <button class="gallery-nav next {% if product.media.size <= 5 %}hidden{% endif %}">&gt;</button>
+    <button class="gallery-nav prev {% if sorted_media.size <= 5 %}hidden{% endif %}">&lt;</button>
+    <button class="gallery-nav next {% if sorted_media.size <= 5 %}hidden{% endif %}">&gt;</button>
     
-    <div class="media-gallery-container">
+    <div class="media-gallery-container" data-desktop-columns="{{ section.settings.desktop_columns }}" data-mobile-columns="{{ section.settings.mobile_columns }}" data-orientation="{{ section.settings.image_orientation }}">
       {% if product %}
-        {% for media in product.media %}
-          <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %}" data-index="{{ forloop.index0 }}" data-media-type="{{ media.media_type }}">
+        {% for media in sorted_media %}
+          <div class="media-gallery-image-block {% if forloop.first %}featured-image{% endif %} {% if media.media_type == 'video' or media.media_type == 'external_video' %}video-block{% endif %}" data-index="{{ forloop.index0 }}" data-media-type="{{ media.media_type }}">
             {% if media.media_type == 'video' %}
               <div class="media-gallery-video-container">
                 <video 
@@ -131,7 +183,9 @@
                 <img 
                   src="{{ media | img_url: '800x' }}" 
                   alt="{{ media.alt | escape }}"
-                  loading="lazy">
+                  loading="lazy"
+                  data-original-width="{{ media.width }}"
+                  data-original-height="{{ media.height }}">
               </a>
             {% endif %}
           </div>
@@ -554,13 +608,8 @@
     margin-top: 15px;
   }
 
-
-
-
-
   /* Mobile layout (default) */
   @media (max-width: 767px) {
-
     .media-gallery-container {
       display: flex;
       overflow-x: auto;
@@ -581,6 +630,17 @@
       height: calc(50vw - 15px);
       scroll-snap-align: start;
       aspect-ratio: 1;
+    }
+
+    /* Mobile column variations */
+    .media-gallery-container[data-mobile-columns="1"] .media-gallery-image-block {
+      flex: 0 0 calc(100vw - 30px);
+      height: calc(100vw - 30px);
+    }
+
+    .media-gallery-container[data-mobile-columns="3"] .media-gallery-image-block {
+      flex: 0 0 calc(33.333vw - 10px);
+      height: calc(33.333vw - 10px);
     }
 
     .product-overlay {
@@ -632,12 +692,31 @@
     
     .media-gallery-container {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(2, minmax(200px, 1fr));
       grid-gap: 15px;
-      height: 450px; /* Fixed height for consistency */
+      height: 450px;
       overflow: hidden;
       white-space: normal;
+    }
+
+    /* Dynamic grid columns based on setting */
+    .media-gallery-container[data-desktop-columns="2"] {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .media-gallery-container[data-desktop-columns="3"] {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .media-gallery-container[data-desktop-columns="4"] {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .media-gallery-container[data-desktop-columns="5"] {
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
     }
 
     .media-gallery-image-block {
@@ -648,6 +727,7 @@
       display: none;
     }
 
+    /* Show first 5 images by default */
     .media-gallery-image-block[data-index="0"],
     .media-gallery-image-block[data-index="1"],
     .media-gallery-image-block[data-index="2"],
@@ -660,9 +740,20 @@
       grid-column: 1 / 3;
       grid-row: 1 / 3;
     }
+
+    /* Video blocks - always vertical Instagram style */
+    .video-block {
+      aspect-ratio: 9/16 !important;
+      max-height: 400px !important;
+    }
+
+    .video-block.featured-image {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
   }
 
-  /* Image */
+  /* Image orientation styles */
   .media-gallery-image-block img {
     display: block;
     height: 100%;
@@ -673,6 +764,38 @@
     cursor: pointer;
     filter: brightness(1);
     transform-origin: center;
+  }
+
+  /* Auto orientation - based on image dimensions */
+  .media-gallery-container[data-orientation="auto"] .media-gallery-image-block img {
+    object-fit: cover;
+  }
+
+  /* Vertical orientation - Instagram style */
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
+    aspect-ratio: 9/16;
+  }
+
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
+    object-fit: cover;
+  }
+
+  /* Horizontal orientation */
+  .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block {
+    aspect-ratio: 16/9;
+  }
+
+  .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block img {
+    object-fit: cover;
+  }
+
+  /* Square orientation */
+  .media-gallery-container[data-orientation="square"] .media-gallery-image-block {
+    aspect-ratio: 1/1;
+  }
+
+  .media-gallery-container[data-orientation="square"] .media-gallery-image-block img {
+    object-fit: cover;
   }
 
   .media-gallery-image-block:hover img {
@@ -698,6 +821,13 @@
     border-radius: 15px;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     cursor: pointer;
+  }
+
+  /* Videos always vertical Instagram style */
+  .video-block .media-gallery-video,
+  .video-block .media-gallery-external-video {
+    aspect-ratio: 9/16;
+    object-fit: cover;
   }
 
   .media-gallery-image-block:hover .media-gallery-video,
@@ -920,27 +1050,29 @@
       });
     }
     
-    // Gallery functionality (reuse from original media gallery)
+    // Gallery functionality with new features
     let currentIndex = 0;
     const images = document.querySelectorAll('.media-gallery-image-block');
     const totalImages = images.length;
+    const container = document.querySelector('.media-gallery-container');
+    const desktopColumns = parseInt(container.dataset.desktopColumns) || 4;
+    const mobileColumns = parseInt(container.dataset.mobileColumns) || 2;
+    const orientation = container.dataset.orientation || 'auto';
     
-    // Handle desktop layout for 5 or fewer images
-    if (totalImages <= 5) {
-      // Show all images on desktop when 5 or fewer
+    // Handle desktop layout for dynamic columns
+    if (totalImages <= desktopColumns * 2) {
+      // Show all images on desktop when they fit in the grid
       images.forEach((img, index) => {
-        if (index < 5) {
+        if (index < desktopColumns * 2) {
           img.style.display = 'block';
         }
       });
     }
     
-    // Pagination dots removed - using arrows only
-    
     // Navigation functions
     function goToPage(pageIndex) {
-      const startIndex = pageIndex * 5;
-      const endIndex = Math.min(startIndex + 5, totalImages);
+      const startIndex = pageIndex * (desktopColumns * 2);
+      const endIndex = Math.min(startIndex + (desktopColumns * 2), totalImages);
       
       // Hide all images
       images.forEach(img => img.style.display = 'none');
@@ -952,8 +1084,6 @@
         }
       }
       
-      // Pagination dots removed
-      
       currentIndex = pageIndex;
     }
     
@@ -964,10 +1094,9 @@
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         // Check if we're on desktop (grid layout) or mobile (scroll layout)
-        const container = document.querySelector('.media-gallery-container');
         const isDesktop = window.innerWidth >= 768;
         
-        if (isDesktop && totalImages > 5) {
+        if (isDesktop && totalImages > desktopColumns * 2) {
           // Desktop: Use pagination logic
           if (currentIndex > 0) {
             goToPage(currentIndex - 1);
@@ -982,12 +1111,11 @@
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         // Check if we're on desktop (grid layout) or mobile (scroll layout)
-        const container = document.querySelector('.media-gallery-container');
         const isDesktop = window.innerWidth >= 768;
         
-        if (isDesktop && totalImages > 5) {
+        if (isDesktop && totalImages > desktopColumns * 2) {
           // Desktop: Use pagination logic
-          if (currentIndex < Math.ceil(totalImages / 5) - 1) {
+          if (currentIndex < Math.ceil(totalImages / (desktopColumns * 2)) - 1) {
             goToPage(currentIndex + 1);
           }
         } else {
@@ -997,7 +1125,31 @@
       });
     }
     
-
+    // Auto-orientation detection for images
+    if (orientation === 'auto') {
+      images.forEach(img => {
+        const imageElement = img.querySelector('img');
+        if (imageElement) {
+          const originalWidth = parseInt(imageElement.dataset.originalWidth);
+          const originalHeight = parseInt(imageElement.dataset.originalHeight);
+          
+          if (originalWidth && originalHeight) {
+            const aspectRatio = originalWidth / originalHeight;
+            
+            if (aspectRatio > 1.2) {
+              // Horizontal image
+              img.style.aspectRatio = '16/9';
+            } else if (aspectRatio < 0.8) {
+              // Vertical image
+              img.style.aspectRatio = '9/16';
+            } else {
+              // Square-ish image
+              img.style.aspectRatio = '1/1';
+            }
+          }
+        }
+      });
+    }
     
     // Modal functionality
     const modal = document.getElementById('media-gallery-modal');
