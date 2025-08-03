@@ -797,19 +797,45 @@
   }
 
   /* Vertical orientation - Instagram style - OVERRIDE GRID */
+  .media-gallery-container[data-orientation="vertical"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    height: auto !important;
+    gap: 15px !important;
+    padding-bottom: 15px !important; /* For scrollbar space */
+  }
+
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
     aspect-ratio: 9/16 !important;
-    height: auto !important;
-    max-height: 400px !important;
-    width: auto !important;
-    max-width: 225px !important;
-    margin: 0 auto !important;
+    height: 400px !important;
+    min-width: 225px !important;
+    flex: 0 0 auto !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block.featured-image {
+    grid-column: auto !important;
+    grid-row: auto !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
     object-fit: cover;
     height: 100% !important;
     width: 100% !important;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .media-gallery-container[data-orientation="vertical"]::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .media-gallery-container[data-orientation="vertical"] {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   /* Horizontal orientation - OVERRIDE GRID */
