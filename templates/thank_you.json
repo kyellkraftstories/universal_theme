@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "thank_you_content": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'google-customer-reviews' %}\n\n<div class='thank-you-page'>\n  <div class='container'>\n    <h1>{{ 'Thank You for Your Order!' | t }}</h1>\n    <p>{{ 'Your order has been successfully placed. You will receive a confirmation email shortly.' | t }}</p>\n    \n    {% if order %}\n      <div class='order-details'>\n        <h2>{{ 'Order Details' | t }}</h2>\n        <p><strong>{{ 'Order Number:' | t }}</strong> {{ order.name }}</p>\n        <p><strong>{{ 'Order Date:' | t }}</strong> {{ order.created_at | date: '%B %d, %Y' }}</p>\n        <p><strong>{{ 'Total:' | t }}</strong> {{ order.total_price | money }}</p>\n      </div>\n    {% endif %}\n    \n    <div class='next-steps'>\n      <h2>{{ 'What\\'s Next?' | t }}</h2>\n      <ul>\n        <li>{{ 'You\\'ll receive an order confirmation email' | t }}</li>\n        <li>{{ 'We\\'ll notify you when your order ships' | t }}</li>\n        <li>{{ 'Track your order in your account' | t }}</li>\n      </ul>\n    </div>\n    \n    <div class='actions'>\n      <a href='/' class='btn'>{{ 'Continue Shopping' | t }}</a>\n      <a href='/account' class='btn'>{{ 'View My Account' | t }}</a>\n    </div>\n  </div>\n</div>"
+      }
+    }
+  },
+  "order": ["thank_you_content"]
+} 

@@ -1,0 +1,35 @@
+{% comment %}
+  Google Customer Reviews Integration
+  This snippet should be included on the order confirmation page
+  to enable Google Customer Reviews opt-in surveys.
+{% endcomment %}
+
+{% if template contains 'customers/order' and order %}
+  <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
+
+  <script>
+    window.renderOptIn = function() {
+      window.gapi.load('surveyoptin', function() {
+        window.gapi.surveyoptin.render(
+          {
+            // REQUIRED FIELDS
+            "merchant_id": 5389360291,
+            "order_id": "{{ order.name }}",
+            "email": "{{ order.email }}",
+            "delivery_country": "{{ order.shipping_address.country_code | default: 'US' }}",
+            "estimated_delivery_date": "{{ order.created_at | date: '%Y-%m-%d' | plus: 7 | date: '%Y-%m-%d' }}",
+
+            // OPTIONAL FIELDS
+            "products": [
+              {% for line_item in order.line_items %}
+                {% if line_item.product.barcode != blank %}
+                  {"gtin":"{{ line_item.product.barcode }}"}
+                {% endif %}
+                {% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ]
+          });
+      });
+    }
+  </script>
+{% endif %} 

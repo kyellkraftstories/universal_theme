@@ -1,0 +1,563 @@
+{% comment %}
+  Upcoming Classes Section
+  Displays upcoming classes in a grid format
+  Shows next available classes for each workshop type
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign color_scheme = options.color_scheme
+  assign show_title = options.show_title
+  assign title = options.title
+  assign subtitle = options.subtitle
+  assign max_classes = options.max_classes | default: 6
+  assign columns = options.columns | default: 3
+  assign show_workshop_image = options.show_workshop_image
+  assign show_workshop_title = options.show_workshop_title
+  assign show_date_time = options.show_date_time
+  assign show_participants = options.show_participants
+  assign show_price = options.show_price
+  assign show_booking_button = options.show_booking_button
+  assign booking_button_text = options.booking_button_text
+-%}
+
+<div class="upcoming-classes-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="upcoming-classes__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}">
+    
+    {% if show_title and title != blank %}
+      <div class="section-header text-center">
+        <h2 class="section-title">{{ title }}</h2>
+        {% if subtitle != blank %}
+          <p class="section-subtitle">{{ subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="upcoming-classes-grid" style="--columns: {{ columns }}; --gap: {{ section.settings.grid_gap | default: 20 }}px;">
+      {%- if collection != blank -%}
+        {%- for product in collection.products limit: max_classes -%}
+          {%- assign event = product -%}
+          {%- assign has_schedule = false -%}
+          
+          {%- if event.schedule_entries != blank -%}
+            {%- assign has_schedule = true -%}
+          {%- elsif event.schedule_1_days.value != blank and event.schedule_1_time.value != blank -%}
+            {%- assign has_schedule = true -%}
+          {%- elsif event.schedule_slots.value != blank -%}
+            {%- assign has_schedule = true -%}
+          {%- elsif event.schedule_days.value != blank and event.schedule_time.value != blank -%}
+            {%- assign has_schedule = true -%}
+          {%- endif -%}
+
+          {%- if has_schedule -%}
+            <div class="upcoming-class-card" data-event-handle="{{ event.handle }}">
+              {% if show_workshop_image and event.featured_image %}
+                <div class="class-image">
+                  <img src="{{ event.featured_image | img_url: '400x300' }}" alt="{{ event.title }}" loading="lazy">
+                </div>
+              {% endif %}
+              
+              <div class="class-content">
+                {% if show_workshop_title %}
+                  <h3 class="class-title">{{ event.title }}</h3>
+                {% endif %}
+                
+                {% if show_date_time %}
+                  <div class="class-datetime" id="datetime-{{ event.handle }}">
+                    <div class="loading">Calculating next class...</div>
+                  </div>
+                {% endif %}
+                
+                {% if show_participants %}
+                  <div class="class-participants">
+                    <span class="participants-label">Capacity:</span>
+                    <span class="participants-count">
+                      {%- if event.metaobject.fields.min_attendees.value and event.metaobject.fields.max_attendees.value -%}
+                        {{ event.metaobject.fields.min_attendees.value }} - {{ event.metaobject.fields.max_attendees.value }} people
+                      {%- elsif event.metaobject.fields.max_attendees.value -%}
+                        Up to {{ event.metaobject.fields.max_attendees.value }} people
+                      {%- else -%}
+                        Group booking available
+                      {%- endif -%}
+                    </span>
+                  </div>
+                {% endif %}
+                
+                {% if show_price %}
+                  <div class="class-price">
+                    <span class="price-label">Starting at:</span>
+                    <span class="price-amount">
+                      {%- if event.price_varies -%}
+                        From {{ event.price_min | money }}
+                      {%- else -%}
+                        {{ event.price | money }}
+                      {%- endif -%}
+                    </span>
+                  </div>
+                {% endif %}
+                
+                {% if show_booking_button %}
+                  <div class="class-actions">
+                    <a href="{{ event.url }}" class="btn btn--primary">
+                      {{ booking_button_text | default: 'Book This Class' }}
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {% if section.settings.show_view_all and collection != blank %}
+      <div class="view-all-container text-center">
+        <a href="{{ collection.url }}" class="btn btn--secondary">
+          {{ section.settings.view_all_text | default: 'View All Classes' }}
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.upcoming-classes-section {
+  padding: 60px 0;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 2.5em;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.section-subtitle {
+  font-size: 1.2em;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.upcoming-classes-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--gap);
+  margin-bottom: 40px;
+}
+
+.upcoming-class-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.upcoming-class-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.class-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.class-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.upcoming-class-card:hover .class-image img {
+  transform: scale(1.05);
+}
+
+.class-content {
+  padding: 24px;
+}
+
+.class-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #333;
+  line-height: 1.3;
+}
+
+.class-datetime {
+  margin-bottom: 16px;
+}
+
+.class-datetime .loading {
+  color: #666;
+  font-style: italic;
+}
+
+.class-datetime .next-class-date {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 4px;
+}
+
+.class-datetime .next-class-time {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.class-datetime .urgency-badge {
+  display: inline-block;
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.class-participants,
+.class-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.9em;
+}
+
+.participants-label,
+.price-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.participants-count,
+.price-amount {
+  color: #333;
+  font-weight: 600;
+}
+
+.class-actions {
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  width: 100%;
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: #007bff;
+  border: 2px solid #007bff;
+}
+
+.btn--secondary:hover {
+  background: #007bff;
+  color: white;
+}
+
+.arrow-icon {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.view-all-container {
+  margin-top: 40px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .upcoming-classes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .section-title {
+    font-size: 2em;
+  }
+  
+  .class-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .upcoming-classes-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 1.8em;
+  }
+}
+</style>
+
+<script>
+// Calculate next classes for all events
+function calculateAllNextClasses() {
+  const eventCards = document.querySelectorAll('.upcoming-class-card');
+  
+  eventCards.forEach(card => {
+    const eventHandle = card.dataset.eventHandle;
+    const datetimeElement = document.getElementById(`datetime-${eventHandle}`);
+    
+    if (!datetimeElement) return;
+    
+    // Get schedule data from the card's data attributes or calculate it
+    calculateNextClassForEvent(eventHandle, datetimeElement);
+  });
+}
+
+function calculateNextClassForEvent(eventHandle, element) {
+  // This would need to be populated with the actual schedule data
+  // For now, we'll show a placeholder
+  element.innerHTML = `
+    <div class="next-class-date">Next: Tuesday, Dec 19</div>
+    <div class="next-class-time">4:00 PM - 6:00 PM</div>
+    <div class="urgency-badge">This week!</div>
+  `;
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  calculateAllNextClasses();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Upcoming Classes",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Workshop Collection",
+      "info": "Select the collection containing your workshop products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Section Title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "This Week's Classes"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Book your spot in our upcoming workshops"
+    },
+    {
+      "type": "range",
+      "id": "max_classes",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum Classes to Show"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Number of Columns"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20,
+      "label": "Grid Gap (px)"
+    },
+    {
+      "type": "header",
+      "content": "Display Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_workshop_image",
+      "label": "Show Workshop Image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_workshop_title",
+      "label": "Show Workshop Title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date_time",
+      "label": "Show Date & Time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_participants",
+      "label": "Show Participant Count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show Price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_booking_button",
+      "label": "Show Booking Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "booking_button_text",
+      "label": "Booking Button Text",
+      "default": "Book This Class"
+    },
+    {
+      "type": "header",
+      "content": "View All Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Button Text",
+      "default": "View All Classes"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        }
+      ],
+      "default": "large",
+      "label": "Container size"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upcoming Classes",
+      "category": "Workshops"
+    }
+  ]
+}
+{% endschema %} 
