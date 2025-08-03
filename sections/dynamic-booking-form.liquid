@@ -1974,18 +1974,14 @@ h3.section-title {
           {% assign event_location = 'honolulu' %}
         {% endif %}
         
-        {% if event_location != '' %}
+        {% if event_location == 'nyc' %}
           <div class="google-reviews-widget-container" style="margin: 40px 0; padding: 30px;">
             <div style="text-align: center; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
               <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin: 0;">
-                {% if event_location == 'nyc' %}
-                  What Our NYC Workshop Guests Say
-                  <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/I-love-nyc.png?v=1751275437" 
-                       alt="I Love NYC" 
-                       style="height: 32px; width: auto; opacity: 0.9; transform: rotate(-8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-                {% else %}
-                  What Our Honolulu Workshop Guests Say
-                {% endif %}
+                What Our NYC Workshop Guests Say
+                <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/I-love-nyc.png?v=1751275437" 
+                     alt="I Love NYC" 
+                     style="height: 32px; width: auto; opacity: 0.9; transform: rotate(-8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
               </h3>
             </div>
             
@@ -1996,7 +1992,7 @@ h3.section-title {
             </script>
             
             <div class="reputon-google-reviews-widget"
-                 data-content-index="{% if event_location == 'nyc' %}1{% else %}2{% endif %}"
+                 data-content-index="1"
                  data-theme="light"
                  data-type="standard"
                  data-show-review-photos="true"
