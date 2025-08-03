@@ -237,10 +237,15 @@
     transform: translateZ(0);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 768px) {
     .media-gallery-with-product-wrapper {
-      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
-      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+    
+    .media-gallery-with-product-wrapper.container--with-aside-paddings {
+      padding-left: 8px !important;
+      padding-right: 8px !important;
     }
   }
 
@@ -652,7 +657,7 @@
   }
 
   /* Mobile layout (default) */
-  @media (max-width: 767px) {
+  @media (max-width: 768px) {
     .media-gallery-container {
       display: -webkit-flex;
       display: flex;
@@ -662,7 +667,7 @@
       -ms-overflow-style: none;
       scroll-snap-type: x mandatory;
       -webkit-scroll-snap-type: x mandatory;
-      padding: {{ section.settings.mobile_side_padding | default: 20 }}px;
+      padding: 15px;
       gap: 10px;
       width: 100%;
       max-width: 100%;
