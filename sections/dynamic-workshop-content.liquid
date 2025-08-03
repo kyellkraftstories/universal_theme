@@ -63,18 +63,27 @@
 {%- endif -%}
 
 <!-- Dynamic Kit Content Section -->
-{%- if show_kit_content and workshop_config.kit_content_image -%}
+{%- if show_kit_content and workshop_config -%}
   <div class="dynamic-workshop-kit section section-{{ section.id }}">
     <div class="container container--{{ section.settings.container_size }}">
       <div class="kit-content-wrapper">
         <div class="section-header">
           <h2 class="section-title">What's Inside Your Kit</h2>
         </div>
-        <div class="kit-image">
-          <img src="{{ workshop_config.kit_content_image | img_url: '1200x1200', crop: 'center' }}" 
-               alt="Kit Contents" 
-               loading="lazy"
-               class="kit-content-photo">
+        <div class="kit-content-grid">
+          {%- if workshop_config.kit_content -%}
+            <div class="kit-content-list">
+              {{ workshop_config.kit_content | newline_to_br }}
+            </div>
+          {%- endif -%}
+          {%- if workshop_config.kit_content_image -%}
+            <div class="kit-image">
+              <img src="{{ workshop_config.kit_content_image | img_url: '800x800', crop: 'center' }}" 
+                   alt="Kit Contents" 
+                   loading="lazy"
+                   class="kit-content-photo">
+            </div>
+          {%- endif -%}
         </div>
       </div>
     </div>
@@ -305,17 +314,30 @@
 
 /* Kit Content Section */
 .dynamic-workshop-kit .kit-content-wrapper {
-  text-align: center;
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .dynamic-workshop-kit .section-header {
-  margin-bottom: 30px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.dynamic-workshop-kit .kit-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.dynamic-workshop-kit .kit-content-list {
+  font-size: 1.1em;
+  line-height: 1.8;
+  white-space: pre-wrap;
 }
 
 .dynamic-workshop-kit .kit-image {
-  margin-top: 20px;
+  text-align: center;
 }
 
 .dynamic-workshop-kit .kit-content-photo {
@@ -323,6 +345,21 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .dynamic-workshop-kit .kit-content-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .dynamic-workshop-kit .kit-content-list {
+    order: 2;
+  }
+  
+  .dynamic-workshop-kit .kit-image {
+    order: 1;
+  }
 }
 
 /* Hero Section */
