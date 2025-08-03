@@ -1386,15 +1386,35 @@
       }
     });
     
-    // Auto-start all videos when page loads
-    setTimeout(() => {
+    // Auto-start all videos when page loads and ensure they keep playing
+    function startAllVideos() {
       const videos = document.querySelectorAll('.media-gallery-video');
       videos.forEach(video => {
+        // Ensure video is muted for autoplay
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        
+        // Start playing
         video.play().catch(e => {
           console.log('Autoplay prevented for video:', e);
         });
+        
+        // Ensure video keeps playing if it gets paused
+        video.addEventListener('pause', function() {
+          if (!video.ended) {
+            video.play().catch(e => {
+              console.log('Failed to resume video:', e);
+            });
+          }
+        });
       });
-    }, 500);
+    }
+    
+    // Start videos immediately and after a delay
+    startAllVideos();
+    setTimeout(startAllVideos, 500);
+    setTimeout(startAllVideos, 1000);
   });
 
   // Video Control Functions
