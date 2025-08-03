@@ -1832,7 +1832,16 @@ h3.section-title {
                 </summary>
                 <div class="accordion-content rte">
                   {{- field_value | metafield_tag -}}
-          </div>
+                  {% if field_key == 'kit_content' and event.kit_content_image != blank %}
+                    <div class="kit-content-image-container" style="margin-top: 20px;">
+                      <img src="{{ event.kit_content_image | img_url: '800x800', crop: 'center' }}" 
+                           alt="Kit Contents" 
+                           loading="lazy"
+                           class="kit-content-photo"
+                           style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                    </div>
+                  {% endif %}
+                </div>
               </details>
             {% endif %}
           {% endfor %}
