@@ -179,10 +179,9 @@
                 data-image-url="{{ media | img_url: '2048x' }}"
                 data-caption="{{ media.alt | escape }}">
                 <img 
-                  src="{{ media | img_url: 'master' }}" 
+                  src="{{ media | img_url: '800x' }}" 
                   alt="{{ media.alt | escape }}"
                   loading="lazy"
-                  style="width: {{ media.width }}px;"
                   data-original-width="{{ media.width }}"
                   data-original-height="{{ media.height }}">
               </a>
@@ -823,6 +822,7 @@
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
     height: 100% !important; /* Fill container height */
+    width: auto !important;
     flex: 0 0 auto !important;
     display: block !important;
     margin: 0 !important;
@@ -834,17 +834,26 @@
     grid-row: auto !important;
   }
 
-  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img,
-  .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
     height: 100% !important;
     width: auto !important;
-    object-fit: contain !important;
+    object-fit: none !important;
     position: relative !important;
   }
 
-  /* Calculate width based on original image dimensions */
-  .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
-    aspect-ratio: attr(data-original-width) / attr(data-original-height);
+  /* Special handling for videos to maintain aspect ratio */
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
+    height: 100% !important;
+    width: auto !important;
+    aspect-ratio: 16/9 !important; /* Standard video aspect ratio */
+    position: relative !important;
+  }
+
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-video,
+  .media-gallery-container[data-orientation="vertical"] .media-gallery-external-video {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
   }
 
   /* Hide scrollbar but keep functionality */
