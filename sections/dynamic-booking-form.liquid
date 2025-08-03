@@ -318,13 +318,13 @@ document.addEventListener('DOMContentLoaded', function() {
   @media (max-width: 768px) {
     .booking__container {
       grid-template-columns: 1fr;
-      padding-left: 8px !important;
-      padding-right: 8px !important;
+      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
     }
     
     .booking__container.container--with-aside-paddings {
-      padding-left: 8px !important;
-      padding-right: 8px !important;
+      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
     }
   }
 
