@@ -117,6 +117,10 @@
         "add_side_paddings": false,
         "top_padding": 10,
         "bottom_padding": 10,
+        "video_first": true,
+        "image_orientation": "vertical",
+        "desktop_columns": 4,
+        "mobile_columns": 2,
         "product": "",
         "show_product_title": true,
         "show_quantity_selector": true
@@ -132,6 +136,8 @@
         "custom_booking_code": "",
         "color_scheme": "",
         "private_booking_style": "style2",
+        "show_next_class": true,
+        "enable_location_detection": true,
         "google_maps_api_key": ""
       }
     },
