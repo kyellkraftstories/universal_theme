@@ -814,19 +814,22 @@
     overflow-x: auto !important;
     grid-template-columns: none !important;
     grid-template-rows: none !important;
-    height: 450px !important; /* Match container height */
+    height: 100% !important; /* Match parent height */
+    max-height: 450px !important;
     gap: 15px !important;
     padding: 0 !important;
-    align-items: stretch !important;
+    align-items: center !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
-    height: 100% !important; /* Fill container height */
+    height: 100% !important;
+    max-height: 450px !important;
     width: auto !important;
     flex: 0 0 auto !important;
     display: block !important;
     margin: 0 !important;
     position: relative !important;
+    overflow: hidden !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block.featured-image {
@@ -836,24 +839,28 @@
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
     height: 100% !important;
+    max-height: 450px !important;
     width: auto !important;
-    object-fit: none !important;
+    object-fit: contain !important;
     position: relative !important;
   }
 
   /* Special handling for videos to maintain aspect ratio */
   .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
     height: 100% !important;
+    max-height: 450px !important;
     width: auto !important;
     aspect-ratio: 16/9 !important; /* Standard video aspect ratio */
     position: relative !important;
+    overflow: hidden !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-video,
   .media-gallery-container[data-orientation="vertical"] .media-gallery-external-video {
     height: 100% !important;
+    max-height: 450px !important;
     width: 100% !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
   }
 
   /* Hide scrollbar but keep functionality */
