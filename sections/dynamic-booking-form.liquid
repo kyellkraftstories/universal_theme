@@ -1833,12 +1833,11 @@ h3.section-title {
                 <div class="accordion-content rte">
                   {{- field_value | metafield_tag -}}
                   {% if field_key == 'kit_content' and event.kit_content_image != blank %}
-                    <div class="kit-content-image-container" style="margin-top: 20px;">
-                      <img src="{{ event.kit_content_image | img_url: '800x800', crop: 'center' }}" 
+                    <div class="kit-content-image-container" style="margin-top: 15px;">
+                      <img src="{{ event.kit_content_image | img_url: '400x400', crop: 'center' }}" 
                            alt="Kit Contents" 
                            loading="lazy"
-                           class="kit-content-photo"
-                           style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                           style="max-width: 300px; height: auto;">
                     </div>
                   {% endif %}
                 </div>
