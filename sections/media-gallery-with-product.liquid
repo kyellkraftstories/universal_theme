@@ -49,13 +49,7 @@
       "type": "header",
       "content": "Gallery Settings"
     },
-    {
-      "type": "checkbox",
-      "id": "video_first",
-      "label": "Show Video First",
-      "default": true,
-      "info": "If enabled, videos will appear first in the gallery"
-    },
+
     {
       "type": "select",
       "id": "image_orientation",
@@ -126,14 +120,18 @@
   assign add_to_cart_label = 'product.store_front.add_to_cart' | t
   assign sold_out_label = 'product.store_front.sold_out' | t
   
-  # Sort media to prioritize videos if enabled
-  assign sorted_media = product.media
-  if section.settings.video_first
-    assign video_media = product.media | where: "media_type", "video"
-    assign external_video_media = product.media | where: "media_type", "external_video"
-    assign image_media = product.media | where: "media_type", "image"
-    assign sorted_media = video_media | concat: external_video_media | concat: image_media
-  endif
+  # Sort media to place videos third
+  assign video_media = product.media | where: "media_type", "video"
+  assign external_video_media = product.media | where: "media_type", "external_video"
+  assign image_media = product.media | where: "media_type", "image"
+  
+  # Get first two images
+  assign first_two_images = image_media | slice: 0, 2
+  # Get remaining images after first two
+  assign remaining_images = image_media | slice: 2, 999
+  
+  # Combine: first two images + videos + remaining images
+  assign sorted_media = first_two_images | concat: video_media | concat: external_video_media | concat: remaining_images
 -%}
 
 <div class="media-gallery-with-product-wrapper container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
