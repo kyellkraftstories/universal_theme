@@ -650,6 +650,22 @@
       aspect-ratio: 1 !important;
     }
 
+    /* Mobile orientation overrides */
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
+      aspect-ratio: 9/16 !important;
+      height: calc(50vw * 1.78) !important;
+    }
+
+    .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block {
+      aspect-ratio: 16/9 !important;
+      height: calc(50vw * 0.56) !important;
+    }
+
+    .media-gallery-container[data-orientation="square"] .media-gallery-image-block {
+      aspect-ratio: 1/1 !important;
+      height: calc(50vw - 15px) !important;
+    }
+
     .product-overlay {
       position: relative;
       top: auto;
@@ -762,7 +778,7 @@
     }
   }
 
-  /* Image orientation styles */
+  /* Image orientation styles - these override grid constraints */
   .media-gallery-image-block img {
     display: block;
     height: 100%;
@@ -780,31 +796,66 @@
     object-fit: cover;
   }
 
-  /* Vertical orientation - Instagram style */
+  /* Vertical orientation - Instagram style - OVERRIDE GRID */
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
-    aspect-ratio: 9/16;
+    aspect-ratio: 9/16 !important;
+    height: auto !important;
+    max-height: 400px !important;
+    width: auto !important;
+    max-width: 225px !important;
+    margin: 0 auto !important;
   }
 
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
     object-fit: cover;
+    height: 100% !important;
+    width: 100% !important;
   }
 
-  /* Horizontal orientation */
+  /* Horizontal orientation - OVERRIDE GRID */
   .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block {
-    aspect-ratio: 16/9;
+    aspect-ratio: 16/9 !important;
+    height: auto !important;
+    max-height: 253px !important;
+    width: 100% !important;
   }
 
   .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block img {
     object-fit: cover;
+    height: 100% !important;
+    width: 100% !important;
   }
 
-  /* Square orientation */
+  /* Square orientation - OVERRIDE GRID */
   .media-gallery-container[data-orientation="square"] .media-gallery-image-block {
-    aspect-ratio: 1/1;
+    aspect-ratio: 1/1 !important;
+    height: auto !important;
+    max-height: 300px !important;
+    width: auto !important;
+    max-width: 300px !important;
+    margin: 0 auto !important;
   }
 
   .media-gallery-container[data-orientation="square"] .media-gallery-image-block img {
     object-fit: cover;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Featured image orientation overrides */
+  .media-gallery-container[data-orientation="vertical"] .featured-image {
+    max-height: 450px !important;
+    max-width: 253px !important;
+  }
+
+  .media-gallery-container[data-orientation="horizontal"] .featured-image {
+    max-height: 225px !important;
+    width: 100% !important;
+  }
+
+  .media-gallery-container[data-orientation="square"] .featured-image {
+    max-height: 450px !important;
+    max-width: 450px !important;
   }
 
   .media-gallery-image-block:hover img {
