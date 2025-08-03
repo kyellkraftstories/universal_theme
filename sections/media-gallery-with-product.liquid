@@ -178,7 +178,7 @@
               <a 
                 href="#modal" 
                 class="media-gallery-open-modal" 
-                data-image-url="{{ media | img_url: '1024x' }}"
+                data-image-url="{{ media | img_url: '2048x' }}"
                 data-caption="{{ media.alt | escape }}">
                 <img 
                   src="{{ media | img_url: '800x' }}" 
@@ -1011,13 +1011,19 @@
   }
 
   .media-gallery-modal-image-container {
-    max-width: 90%;
-    max-height: 90%;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .media-gallery-modal-image-container img {
-    width: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
     height: auto;
+    object-fit: contain;
     border-radius: 10px;
   }
 
