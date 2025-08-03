@@ -1842,11 +1842,19 @@ h3.section-title {
                   <p><strong>Address:</strong> {{ event.location_address.value }}</p>
                 </div>
                 <div class="images-with-text__buttons">
-                  <a href="https://maps.google.com/?q={{ event.location_address.value | url_encode }}" 
-                     target="_blank" 
-                     class="btn btn--solid images-with-text__button">
-                    Get Directions
-                  </a>
+                  {% if event.location_coordinates.value != blank %}
+                    <a href="https://maps.google.com/?q={{ event.location_coordinates.value | url_encode }}" 
+                       target="_blank" 
+                       class="btn btn--solid images-with-text__button">
+                      Get Directions
+                    </a>
+                  {% else %}
+                    <a href="https://maps.google.com/?q={{ event.location_address.value | url_encode }}" 
+                       target="_blank" 
+                       class="btn btn--solid images-with-text__button">
+                      Get Directions
+                    </a>
+                  {% endif %}
                   <a href="tel:(650) 200-3809" 
                      class="btn btn--outline images-with-text__button">
                     Call (650) 200-3809
