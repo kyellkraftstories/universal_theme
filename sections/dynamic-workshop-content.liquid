@@ -63,29 +63,18 @@
 {%- endif -%}
 
 <!-- Dynamic Kit Content Section -->
-{%- if show_kit_content and workshop_config -%}
+{%- if show_kit_content and workshop_config.kit_content_image -%}
   <div class="dynamic-workshop-kit section section-{{ section.id }}">
     <div class="container container--{{ section.settings.container_size }}">
       <div class="kit-content-wrapper">
         <div class="section-header">
           <h2 class="section-title">What's Inside Your Kit</h2>
         </div>
-        <div class="kit-content-grid">
-          <div class="kit-content-list">
-            {%- if workshop_config.kit_content_list -%}
-              <div class="kit-list">
-                {{ workshop_config.kit_content_list }}
-              </div>
-            {%- endif -%}
-          </div>
-          {%- if workshop_config.kit_content_image -%}
-            <div class="kit-image">
-              <img src="{{ workshop_config.kit_content_image | img_url: '800x800', crop: 'center' }}" 
-                   alt="Kit Contents" 
-                   loading="lazy"
-                   class="kit-content-photo">
-            </div>
-          {%- endif -%}
+        <div class="kit-image">
+          <img src="{{ workshop_config.kit_content_image | img_url: '1200x1200', crop: 'center' }}" 
+               alt="Kit Contents" 
+               loading="lazy"
+               class="kit-content-photo">
         </div>
       </div>
     </div>
@@ -316,52 +305,17 @@
 
 /* Kit Content Section */
 .dynamic-workshop-kit .kit-content-wrapper {
-  max-width: 1200px;
+  text-align: center;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .dynamic-workshop-kit .section-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.dynamic-workshop-kit .kit-content-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.dynamic-workshop-kit .kit-content-list {
-  padding: 20px;
-}
-
-.dynamic-workshop-kit .kit-list {
-  font-size: 1.1em;
-  line-height: 1.6;
-}
-
-.dynamic-workshop-kit .kit-list ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-}
-
-.dynamic-workshop-kit .kit-list li {
-  margin-bottom: 12px;
-  padding-left: 24px;
-  position: relative;
-}
-
-.dynamic-workshop-kit .kit-list li:before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  color: #004c3f;
+  margin-bottom: 30px;
 }
 
 .dynamic-workshop-kit .kit-image {
-  text-align: center;
+  margin-top: 20px;
 }
 
 .dynamic-workshop-kit .kit-content-photo {
@@ -369,22 +323,6 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-@media (max-width: 768px) {
-  .dynamic-workshop-kit .kit-content-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  
-  .dynamic-workshop-kit .kit-content-list {
-    order: 2;
-    padding: 0;
-  }
-  
-  .dynamic-workshop-kit .kit-image {
-    order: 1;
-  }
 }
 
 /* Hero Section */

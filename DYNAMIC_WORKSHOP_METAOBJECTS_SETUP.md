@@ -35,7 +35,6 @@ hero_primary_button_url    | URL  | Primary Button URL
 hero_secondary_button_text | Text | Secondary Button Text
 hero_secondary_button_url  | URL  | Secondary Button URL
 kit_content_image   | File    | Kit Content Photo
-kit_content_list    | Rich Text | Kit Content List
 ```
 
 #### Benefits Section Fields
