@@ -1837,15 +1837,15 @@ h3.section-title {
                 </summary>
                 <div class="accordion-content rte">
                   {% if field_key == 'kit_content' and event.kit_content_image != blank %}
-                    <div class="kit-content-grid" style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start;">
-                      <div class="kit-content-text">
-                        {{- field_value | metafield_tag -}}
-                      </div>
+                    <div class="kit-content-grid" style="display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;">
                       <div class="kit-content-image-container">
                         <img src="{{ event.kit_content_image | img_url: '400x400', crop: 'center' }}" 
                              alt="Kit Contents" 
                              loading="lazy"
                              style="max-width: 250px; height: auto;">
+                      </div>
+                      <div class="kit-content-text">
+                        {{- field_value | metafield_tag -}}
                       </div>
                     </div>
                   {% else %}
