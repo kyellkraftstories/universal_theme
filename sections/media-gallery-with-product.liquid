@@ -27,6 +27,17 @@
     },
     {
       "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Mobile Side Padding",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20,
+      "unit": "px",
+      "info": "Side padding for mobile devices"
+    },
+    {
+      "type": "range",
       "id": "top_padding",
       "label": "Top Padding",
       "min": 0,
@@ -228,8 +239,8 @@
 
   @media (max-width: 767px) {
     .media-gallery-with-product-wrapper {
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
     }
   }
 
@@ -651,7 +662,7 @@
       -ms-overflow-style: none;
       scroll-snap-type: x mandatory;
       -webkit-scroll-snap-type: x mandatory;
-      padding: 20px;
+      padding: {{ section.settings.mobile_side_padding | default: 20 }}px;
       gap: 10px;
       width: 100%;
       max-width: 100%;

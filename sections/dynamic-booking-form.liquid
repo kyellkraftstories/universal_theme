@@ -318,13 +318,13 @@ document.addEventListener('DOMContentLoaded', function() {
   @media (max-width: 768px) {
     .booking__container {
       grid-template-columns: 1fr;
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
     }
     
     .booking__container.container--with-aside-paddings {
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
+      padding-right: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
     }
   }
 
@@ -2938,6 +2938,17 @@ function submitFormStyle2(button) {
       "id": "add_side_paddings",
       "label": "Add Side Paddings",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Mobile Side Padding",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20,
+      "unit": "px",
+      "info": "Side padding for mobile devices"
     },
     {
       "type": "html",
