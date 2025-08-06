@@ -145,7 +145,50 @@
   assign sorted_media = first_two_images | concat: video_media | concat: external_video_media | concat: remaining_images
 -%}
 
+{%- liquid
+  # Determine the appropriate collection based on event type
+  assign collection_url = ''
+  assign collection_text = ''
+  
+  if product and product.metafields.custom.event_handle != blank
+    assign event_handle = product.metafields.custom.event_handle.value
+    assign event = shop.metaobjects.event[event_handle]
+    
+    if event and event.event_type.value != blank
+      assign event_type_val = event.event_type.value | downcase
+      if event_type_val contains 'honolulu'
+        assign collection_url = '/collections/honolulu'
+        assign collection_text = 'See All Honolulu Classes'
+      elsif event_type_val contains 'new york' or event_type_val contains 'nyc'
+        assign collection_url = '/collections/nyc'
+        assign collection_text = 'See All NYC Classes'
+      elsif event_type_val contains 'san francisco' or event_type_val contains 'sf'
+        assign collection_url = '/collections/san-francisco'
+        assign collection_text = 'See All San Francisco Classes'
+      elsif event_type_val contains 'virtual'
+        assign collection_url = '/collections/virtual'
+        assign collection_text = 'See All Virtual Classes'
+      else
+        assign collection_url = '/collections/workshops-dynamic'
+        assign collection_text = 'See All Classes'
+      endif
+    endif
+  endif
+-%}
+
 <div class="media-gallery-with-product-wrapper container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+  
+  {% if collection_url != '' %}
+    <!-- Back to Collection Button -->
+    <div class="back-to-collection-container">
+      <a href="{{ collection_url }}" class="back-to-collection-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        {{ collection_text }}
+      </a>
+    </div>
+  {% endif %}
   
   <!-- Gallery Section -->
   <div class="gallery-section">
@@ -223,6 +266,55 @@
 </div>
 
 <style>
+  /* Back to Collection Button Styles (Sub-nav inspired) */
+  .back-to-collection-container {
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .back-to-collection-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #253230;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid #253230;
+    background-color: transparent;
+  }
+
+  .back-to-collection-btn:hover {
+    background-color: rgba(37, 50, 48, 0.08);
+    color: #253230;
+  }
+
+  .back-to-collection-btn svg {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .back-to-collection-btn:hover svg {
+    transform: translateX(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .back-to-collection-container {
+      margin-bottom: 15px;
+    }
+    
+    .back-to-collection-btn {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+  }
+
   .media-gallery-with-product-wrapper {
     position: relative;
     display: -webkit-flex;
