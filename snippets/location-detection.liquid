@@ -65,9 +65,8 @@
         return;
       }
 
-      // Run detection methods
+      // Run detection methods (no geolocation to avoid permission prompts)
       this.detectByTimezone();
-      this.detectByGeolocation();
       this.detectByIP();
     }
 
@@ -92,42 +91,9 @@
       }
     }
 
-    // Method 2: Browser Geolocation
-    detectByGeolocation() {
-      if (!navigator.geolocation) return;
 
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          
-          // Check Hawaii coordinates
-          const hawaii = LOCATION_CONFIG.hawaii.coordinates;
-          if (latitude >= hawaii.coordinates.lat.min && 
-              latitude <= hawaii.coordinates.lat.max &&
-              longitude >= hawaii.coordinates.lng.min && 
-              longitude <= hawaii.coordinates.lng.max) {
-            this.setLocation('hawaii', 'geolocation');
-            return;
-          }
-          
-          // Check New York coordinates
-          const newyork = LOCATION_CONFIG.newyork.coordinates;
-          if (latitude >= newyork.coordinates.lat.min && 
-              latitude <= newyork.coordinates.lat.max &&
-              longitude >= newyork.coordinates.lng.min && 
-              longitude <= newyork.coordinates.lng.max) {
-            this.setLocation('newyork', 'geolocation');
-            return;
-          }
-        },
-        (error) => {
-          console.log('Geolocation failed:', error);
-        },
-        { timeout: 5000, enableHighAccuracy: false }
-      );
-    }
 
-    // Method 3: IP-based Geolocation
+    // Method 2: IP-based Geolocation
     async detectByIP() {
       try {
         // Use a free IP geolocation service
