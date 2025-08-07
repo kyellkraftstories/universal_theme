@@ -2014,6 +2014,59 @@ h3.section-title {
     </div>
     
     <div class="booking-form-container">
+      <!-- Alternative Private Booking Form - Style 2 (New Dark Theme) -->
+      {% if section.settings.private_booking_style == 'style2' %}
+      
+      <div class="private-booking-card-v2" data-price-per-person="{{ price_per_person }}">
+
+        <div class="private-event-title-internal">
+          <h2>Book Private Event</h2>
+        </div>
+
+        <div class="team-size-selector">
+          <select id="private_participant_count_style2" name="participant_count" onchange="calculatePrivateTotalStyle2()">
+            {% for i in (1..100) %}
+              <option value="{{ i }}" {% if i == 10 %}selected{% endif %}>{{ i }} people</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-fields-v2">
+          <input type="text" id="private_name_style2" name="name" placeholder="Enter your name" required>
+          <input type="email" id="private_email_style2" name="email" placeholder="Enter your email" required>
+          <textarea id="private_message_style2" name="message" placeholder="Add Note" rows="3" required></textarea>
+        </div>
+
+        <button type="button" class="quote-button-v2" onclick="submitFormStyle2(this)">
+          Get Instant Quote
+              </button>
+
+        <div class="success-message-style2" style="display: none;">
+          <div class="success-icon">✓</div>
+          <p>Awesome! We'll send you a custom quote within 2 hours!</p>
+            </div>
+
+          </div>
+      
+      <!-- Contact Buttons - Outside Container -->
+      <div class="contact-buttons-external">
+        <a href="tel:650-200-3809" class="contact-button-external">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Call (650) 200-3809</span>
+        </a>
+        <a href="mailto:info@kraftstories.com" class="contact-button-external">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Email Us</span>
+        </a>
+      </div>
+      
+      {% endif %}
+      
       <!-- Custom Booking Code Area -->
       {% if section.settings.custom_booking_code != blank %}
       <div class="custom-booking-container" style="margin-bottom: 30px;">
@@ -2308,58 +2361,7 @@ h3.section-title {
       </div>
       {% endif %}
       
-      <!-- Alternative Private Booking Form - Style 2 (New Dark Theme) -->
-      {% if section.settings.private_booking_style == 'style2' %}
-      
-      <div class="private-booking-card-v2" data-price-per-person="{{ price_per_person }}">
 
-        <div class="private-event-title-internal">
-          <h2>Book Private Event</h2>
-        </div>
-
-        <div class="team-size-selector">
-          <select id="private_participant_count_style2" name="participant_count" onchange="calculatePrivateTotalStyle2()">
-            {% for i in (1..100) %}
-              <option value="{{ i }}" {% if i == 10 %}selected{% endif %}>{{ i }} people</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <div class="form-fields-v2">
-          <input type="text" id="private_name_style2" name="name" placeholder="Enter your name" required>
-          <input type="email" id="private_email_style2" name="email" placeholder="Enter your email" required>
-          <textarea id="private_message_style2" name="message" placeholder="Add Note" rows="3" required></textarea>
-        </div>
-
-        <button type="button" class="quote-button-v2" onclick="submitFormStyle2(this)">
-          Get Instant Quote
-              </button>
-
-        <div class="success-message-style2" style="display: none;">
-          <div class="success-icon">✓</div>
-          <p>Awesome! We'll send you a custom quote within 2 hours!</p>
-            </div>
-
-          </div>
-      
-      <!-- Contact Buttons - Outside Container -->
-      <div class="contact-buttons-external">
-        <a href="tel:650-200-3809" class="contact-button-external">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>Call (650) 200-3809</span>
-        </a>
-        <a href="mailto:info@kraftstories.com" class="contact-button-external">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          <span>Email Us</span>
-        </a>
-      </div>
-      
-      {% endif %}
         </div>
       </div>
     </div>
