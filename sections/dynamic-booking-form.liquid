@@ -2729,6 +2729,22 @@ function submitFormStyle2(button) {
   const eventTitle = document.querySelector('h1')?.textContent || 'Dynamic Event';
   const eventFormat = "Private Team Event"; // Style 2 is specifically for private events
   
+  // Get dynamic location from event type
+  let locationDetails = "Private event - location to be determined";
+  const eventTypeElement = document.querySelector('.event-type span');
+  if (eventTypeElement) {
+    const eventType = eventTypeElement.textContent.toLowerCase();
+    if (eventType.includes('honolulu')) {
+      locationDetails = "Private event - Honolulu, Hawaii";
+    } else if (eventType.includes('new york')) {
+      locationDetails = "Private event - New York, NY";
+    } else if (eventType.includes('virtual')) {
+      locationDetails = "Private event - Virtual/Online";
+    } else if (eventType.includes('san francisco')) {
+      locationDetails = "Private event - San Francisco, CA";
+    }
+  }
+  
   // Prepare the email template parameters
   const templateParams = {
     to_email: "info@kraftstories.com",
@@ -2740,7 +2756,7 @@ function submitFormStyle2(button) {
     event_time: "To be scheduled",
     participant_count: participantCount,
     total_amount: `$${estimatedTotal} (estimated)`,
-    location_details: "Private event - location to be determined",
+    location_details: locationDetails,
     optional_message: message,
     event_page_link: eventPageLink
   };
@@ -2764,7 +2780,7 @@ function submitFormStyle2(button) {
         event_time: "To be scheduled",
         participant_count: participantCount,
         total_amount: `$${estimatedTotal} (estimated)`,
-        location_details: "Private event - location to be determined",
+        location_details: locationDetails,
         event_page_link: eventPageLink
       };
       
