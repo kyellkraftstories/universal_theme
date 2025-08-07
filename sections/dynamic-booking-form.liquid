@@ -315,8 +315,7 @@ document.addEventListener('DOMContentLoaded', function() {
     padding-right: var(--container-aside-padding, 40px);
   }
 
-
-    
+  @media (max-width: 768px) {
     .booking__container {
       grid-template-columns: 1fr;
       padding-left: {{ section.settings.mobile_side_padding | default: 20 }}px !important;
