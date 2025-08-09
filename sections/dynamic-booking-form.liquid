@@ -2613,12 +2613,15 @@ function submitForm(button) {
   // Temporarily remove image to test template corruption
   const productImage = '';
   
-  // Prepare the email template parameters - minimal test
+  // Prepare the email template parameters - adding back event details
   const templateParams = {
     to_email: "info@kraftstories.com",
     from_email: email,
     customer_name: name,
     event_title: eventTitle,
+    event_format: eventFormat,
+    event_date: eventDate,
+    event_time: eventTime,
     participant_count: participantCount,
     total_amount: `$${totalAmount}`
   };
@@ -2631,12 +2634,15 @@ function submitForm(button) {
   emailjs
     .send("service_u73j0v4", "template_wm8mibh", templateParams)
     .then(() => {
-      // Send confirmation email to customer - minimal test
+      // Send confirmation email to customer - adding back event details
       const customerTemplateParams = {
         to_email: email,
         from_email: "info@kraftstories.com",
         customer_name: name,
         event_title: eventTitle,
+        event_format: eventFormat,
+        event_date: eventDate,
+        event_time: eventTime,
         participant_count: participantCount,
         total_amount: `$${totalAmount}`
       };
