@@ -2610,8 +2610,8 @@ function submitForm(button) {
   
   const locationDetails = "The event will be hosted online. A meeting link will be shared after booking confirmation.";
   
-  // Add back the simple featured image - no fallback
-  const productImage = '{{ product.featured_image | img_url: "medium" }}';
+  // Use a static image URL that works
+  const productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_medium.jpg?v=1754217171';
   
   // Prepare the email template parameters - adding back event details
   const templateParams = {
@@ -2726,8 +2726,8 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Add back the simple featured image - no fallback
-  const productImage = '{{ product.featured_image | img_url: "medium" }}';
+  // Use a static image URL that works
+  const productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_medium.jpg?v=1754217171';
   
   // Prepare the email template parameters
   const templateParams = {
