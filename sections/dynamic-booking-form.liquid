@@ -2610,8 +2610,8 @@ function submitForm(button) {
   
   const locationDetails = "The event will be hosted online. A meeting link will be shared after booking confirmation.";
   
-  // Temporarily remove image to test template corruption
-  const productImage = '';
+  // Add back the simple featured image
+  const productImage = '{{ product.featured_image | img_url: "medium" }}' || '';
   
   // Prepare the email template parameters - adding back event details
   const templateParams = {
@@ -2623,7 +2623,8 @@ function submitForm(button) {
     event_date: eventDate,
     event_time: eventTime,
     participant_count: participantCount,
-    total_amount: `$${totalAmount}`
+    total_amount: `$${totalAmount}`,
+    event_image: productImage
   };
   
   const submitButton = button;
@@ -2644,7 +2645,8 @@ function submitForm(button) {
         event_date: eventDate,
         event_time: eventTime,
         participant_count: participantCount,
-        total_amount: `$${totalAmount}`
+        total_amount: `$${totalAmount}`,
+        event_image: productImage
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
@@ -2724,8 +2726,8 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Temporarily remove image to test template corruption
-  const productImage = '';
+  // Add back the simple featured image
+  const productImage = '{{ product.featured_image | img_url: "medium" }}' || '';
   
   // Prepare the email template parameters
   const templateParams = {
