@@ -2258,10 +2258,7 @@ h3.section-title {
                 </div>
               </div>
 
-              <!-- Discount Card -->
-              <div class="discount-card" id="discount-card" style="display: none;">
-              <p id="discount-message">🎉 10% discount applies for 10+ people!</p>
-              </div>
+
 
             <!-- Calendar Date Selector -->
             <div class="calendar-container">
@@ -2328,7 +2325,6 @@ h3.section-title {
             <div class="total-price-container">
               <strong>Total:</strong> 
               <span id="private_total_price">$0.00</span>
-              <span id="discount_tag" class="discount-tag" style="display: none;"></span>
             </div>
             
             <!-- Book Button -->
@@ -2562,33 +2558,18 @@ function togglePrivateBookingForm() {
 function calculatePrivateTotal() {
   const participantCount = parseInt(document.getElementById("private_participant_count").value) || 0;
   const pricePerPerson = parseFloat(basePrice);
-  const discountThreshold1 = 10;
-  const discountRate1 = 10;
   
-  let discountRate = 0;
-  
-  // Determine applicable discount rate
-        if (participantCount >= discountThreshold1) {
-    discountRate = discountRate1;
-  }
-  
-  // Calculate discounted price and total
-  const discountedPricePerPerson = pricePerPerson * (1 - discountRate / 100);
-  const total = participantCount * discountedPricePerPerson;
+  // Calculate total without any discounts
+  const total = participantCount * pricePerPerson;
   
   // Update UI
   document.getElementById("original_price_per_person").textContent = `$${pricePerPerson.toFixed(2)}`;
-  document.getElementById("discounted_price_per_person").textContent = `$${discountedPricePerPerson.toFixed(2)}`;
+  document.getElementById("discounted_price_per_person").textContent = `$${pricePerPerson.toFixed(2)}`;
   document.getElementById("private_total_price").textContent = `$${total.toFixed(2)}`;
   
-  // Handle discount message visibility
+  // Hide discount card completely
   const discountCard = document.getElementById("discount-card");
-  const discountMessage = document.getElementById("discount-message");
-  
-  if (discountRate > 0) {
-    discountCard.style.display = "block";
-    discountMessage.textContent = `${discountRate}% discount applies for ${participantCount}+ people!`;
-        } else {
+  if (discountCard) {
     discountCard.style.display = "none";
   }
 }
