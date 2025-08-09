@@ -2639,17 +2639,7 @@ function submitForm(button) {
     event_image: productImage,
     event_image_2: productImage2,
     event_image_3: productImage3,
-    event_gallery: productImages.length > 1 ? 'true' : 'false',
-    gallery_html: productImages.length > 1 ? `
-      <div style="padding: 25px 20px; background: #ffffff; text-align: center; border-bottom: 1px solid #e9ecef;">
-        <h3 style="color: #2c3e50; margin: 0 0 15px 0; font-size: 18px; font-weight: 600;">🖼️ Workshop Gallery</h3>
-        <div style="display: flex; gap: 10px; margin: 20px 0; justify-content: center;">
-          ${productImage ? `<img src="${productImage}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-          ${productImage2 ? `<img src="${productImage2}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-          ${productImage3 ? `<img src="${productImage3}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-        </div>
-      </div>
-    ` : ''
+    has_gallery: productImages.length > 1 ? 'true' : 'false'
   };
   
   const submitButton = button;
@@ -2676,17 +2666,7 @@ function submitForm(button) {
         event_image: productImage,
         event_image_2: productImage2,
         event_image_3: productImage3,
-        event_gallery: productImages.length > 1 ? 'true' : 'false',
-        gallery_html: productImages.length > 1 ? `
-          <div style="padding: 25px 20px; background: #ffffff; text-align: center; border-bottom: 1px solid #e9ecef;">
-            <h3 style="color: #2c3e50; margin: 0 0 15px 0; font-size: 18px; font-weight: 600;">🖼️ Workshop Gallery</h3>
-            <div style="display: flex; gap: 10px; margin: 20px 0; justify-content: center;">
-              ${productImage ? `<img src="${productImage}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-              ${productImage2 ? `<img src="${productImage2}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-              ${productImage3 ? `<img src="${productImage3}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-            </div>
-          </div>
-        ` : ''
+        has_gallery: productImages.length > 1 ? 'true' : 'false'
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
