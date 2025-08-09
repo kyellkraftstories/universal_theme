@@ -2624,8 +2624,7 @@ function submitForm(button) {
     event_time: eventTime,
     participant_count: participantCount,
     total_amount: `$${totalAmount}`,
-    event_image: productImage,
-    product_image: productImage
+    event_image: productImage
   };
   
   const submitButton = button;
@@ -2647,8 +2646,7 @@ function submitForm(button) {
         event_time: eventTime,
         participant_count: participantCount,
         total_amount: `$${totalAmount}`,
-        event_image: productImage,
-        product_image: productImage
+        event_image: productImage
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
