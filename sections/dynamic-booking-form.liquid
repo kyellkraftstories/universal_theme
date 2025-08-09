@@ -2610,13 +2610,8 @@ function submitForm(button) {
   
   const locationDetails = "The event will be hosted online. A meeting link will be shared after booking confirmation.";
   
-  // Get the main product image - specifically target the first product photo
-  const productImage = document.querySelector('.product__media img[src*="products"]')?.src || 
-                      document.querySelector('.media img[src*="products"]')?.src || 
-                      document.querySelector('.product__media img')?.src || 
-                      document.querySelector('.media img')?.src || 
-                      document.querySelector('img[src*="cdn.shopify.com/s/files/1/"]')?.src || 
-                      '';
+  // Get the main product image - use the product's featured image directly
+  const productImage = '{{ product.featured_image | img_url: "large" }}';
   
   // Prepare the email template parameters
   const templateParams = {
@@ -2736,13 +2731,8 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Get the main product image - specifically target the first product photo
-  const productImage = document.querySelector('.product__media img[src*="products"]')?.src || 
-                      document.querySelector('.media img[src*="products"]')?.src || 
-                      document.querySelector('.product__media img')?.src || 
-                      document.querySelector('.media img')?.src || 
-                      document.querySelector('img[src*="cdn.shopify.com/s/files/1/"]')?.src || 
-                      '';
+  // Get the main product image - use the product's featured image directly
+  const productImage = '{{ product.featured_image | img_url: "large" }}';
   
   // Prepare the email template parameters
   const templateParams = {
