@@ -2610,17 +2610,8 @@ function submitForm(button) {
   
   const locationDetails = "The event will be hosted online. A meeting link will be shared after booking confirmation.";
   
-  // Get multiple product images for mini gallery
-  const productImages = [
-    '{{ product.featured_image | img_url: "medium" }}',
-    '{{ product.images[1] | img_url: "medium" }}',
-    '{{ product.images[2] | img_url: "medium" }}'
-  ].filter(img => img && img !== '{{ product.images[1] | img_url: "medium" }}' && img !== '{{ product.images[2] | img_url: "medium" }}');
-  
-  // For backward compatibility, keep single image
-  const productImage = productImages[0] || '';
-  const productImage2 = productImages[1] || '';
-  const productImage3 = productImages[2] || '';
+  // Get product image - simplified to avoid template corruption
+  const productImage = '{{ product.featured_image | img_url: "medium" }}' || '';
   
   // Prepare the email template parameters
   const templateParams = {
@@ -2636,10 +2627,7 @@ function submitForm(button) {
     location_details: locationDetails,
     optional_message: optionalMessage,
     event_page_link: eventPageLink,
-    event_image: productImage,
-    event_image_2: productImage2,
-    event_image_3: productImage3,
-    has_gallery: productImages.length > 1 ? 'true' : 'false'
+    event_image: productImage
   };
   
   const submitButton = button;
@@ -2663,10 +2651,7 @@ function submitForm(button) {
         total_amount: `$${totalAmount}`,
         location_details: locationDetails,
         event_page_link: eventPageLink,
-        event_image: productImage,
-        event_image_2: productImage2,
-        event_image_3: productImage3,
-        has_gallery: productImages.length > 1 ? 'true' : 'false'
+        event_image: productImage
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
@@ -2746,17 +2731,8 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Get multiple product images for mini gallery
-  const productImages = [
-    '{{ product.featured_image | img_url: "medium" }}',
-    '{{ product.images[1] | img_url: "medium" }}',
-    '{{ product.images[2] | img_url: "medium" }}'
-  ].filter(img => img && img !== '{{ product.images[1] | img_url: "medium" }}' && img !== '{{ product.images[2] | img_url: "medium" }}');
-  
-  // For backward compatibility, keep single image
-  const productImage = productImages[0] || '';
-  const productImage2 = productImages[1] || '';
-  const productImage3 = productImages[2] || '';
+  // Get product image - simplified to avoid template corruption
+  const productImage = '{{ product.featured_image | img_url: "medium" }}' || '';
   
   // Prepare the email template parameters
   const templateParams = {
@@ -2772,20 +2748,7 @@ function submitFormStyle2(button) {
     location_details: locationDetails,
     optional_message: message,
     event_page_link: eventPageLink,
-    event_image: productImage,
-    event_image_2: productImage2,
-    event_image_3: productImage3,
-    event_gallery: productImages.length > 1 ? 'true' : 'false',
-    gallery_html: productImages.length > 1 ? `
-      <div style="padding: 25px 20px; background: #ffffff; text-align: center; border-bottom: 1px solid #e9ecef;">
-        <h3 style="color: #2c3e50; margin: 0 0 15px 0; font-size: 18px; font-weight: 600;">🖼️ Workshop Gallery</h3>
-        <div style="display: flex; gap: 10px; margin: 20px 0; justify-content: center;">
-          ${productImage ? `<img src="${productImage}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-          ${productImage2 ? `<img src="${productImage2}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-          ${productImage3 ? `<img src="${productImage3}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-        </div>
-      </div>
-    ` : ''
+    event_image: productImage
   };
   
   const submitButton = button;
@@ -2809,20 +2772,7 @@ function submitFormStyle2(button) {
         total_amount: `$${estimatedTotal} (estimated)`,
         location_details: locationDetails,
         event_page_link: eventPageLink,
-        event_image: productImage,
-        event_image_2: productImage2,
-        event_image_3: productImage3,
-        event_gallery: productImages.length > 1 ? 'true' : 'false',
-        gallery_html: productImages.length > 1 ? `
-          <div style="padding: 25px 20px; background: #ffffff; text-align: center; border-bottom: 1px solid #e9ecef;">
-            <h3 style="color: #2c3e50; margin: 0 0 15px 0; font-size: 18px; font-weight: 600;">🖼️ Workshop Gallery</h3>
-            <div style="display: flex; gap: 10px; margin: 20px 0; justify-content: center;">
-              ${productImage ? `<img src="${productImage}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-              ${productImage2 ? `<img src="${productImage2}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-              ${productImage3 ? `<img src="${productImage3}" alt="${eventTitle}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">` : ''}
-            </div>
-          </div>
-        ` : ''
+        event_image: productImage
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
