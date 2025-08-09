@@ -2219,7 +2219,7 @@ h3.section-title {
         {% endif %}
 
         <!-- Private Booking Form -->
-      {% assign price_per_person = event.price_per_person.value | default: 99 %}
+      {% assign price_per_person = product.selected_or_first_available_variant.price | money_without_currency | default: 99 %}
       {% if section.settings.private_booking_style == 'style1' or section.settings.private_booking_style == blank %}
         <div class="booking-form private" style="margin-top: 30px;" data-price-per-person="{{ price_per_person }}">
         <h2 class="booking-title" onclick="togglePrivateBookingForm()">
