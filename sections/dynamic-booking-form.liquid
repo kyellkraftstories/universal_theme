@@ -2004,6 +2004,34 @@ h3.section-title {
           </div>
         {% endif %}
 
+        <!-- Google Reviews Widget for Honolulu In-Person Events -->
+        {% if event_location == 'honolulu' %}
+          <div class="google-reviews-widget-container honolulu-reviews" style="margin: 40px 0; padding: 30px;">
+            <div style="text-align: center; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+              <h3 style="font-size: 1.4em; font-weight: bold; color: #333; margin: 0;">
+                What Our Honolulu Workshop Guests Say
+                <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/hawaii-palm-tree.png?v=1751275437" 
+                     alt="Hawaii Palm Tree" 
+                     style="height: 32px; width: auto; opacity: 0.9; transform: rotate(8deg); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+              </h3>
+            </div>
+            
+            <script 
+              type="text/javascript" 
+              src="https://cdn.grw.reputon.com/assets/widget.js?shop=611249-3.myshopify.com" 
+              defer>
+            </script>
+            
+            <div class="reputon-google-reviews-widget honolulu-widget"
+                 data-content-index="1"
+                 data-theme="light"
+                 data-type="standard"
+                 data-show-review-photos="true"
+                 data-write-review="true">
+            </div>
+          </div>
+        {% endif %}
+
       {% else %}
         <div class="event-not-found">
           <h2>Event not found</h2>
