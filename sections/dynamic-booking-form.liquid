@@ -2084,22 +2084,19 @@ h3.section-title {
            data-position-horizontal="right">
       </div>
       
-      <style>
-        /* Make Google Reviews widget minimal only on mobile */
-        @media (max-width: 768px) {
-          .reputon-google-reviews-widget {
-            transform: scale(0.8);
-            transform-origin: bottom right;
+      <script>
+        // Auto-minimize Google Reviews widget on mobile
+        function setMobileMinimize() {
+          const widget = document.querySelector('.reputon-google-reviews-widget');
+          if (widget && window.innerWidth <= 768) {
+            widget.setAttribute('data-minimize', 'true');
           }
         }
         
-        @media (max-width: 480px) {
-          .reputon-google-reviews-widget {
-            transform: scale(0.7);
-            transform-origin: bottom right;
-          }
-        }
-      </style>
+        // Set on load and resize
+        document.addEventListener('DOMContentLoaded', setMobileMinimize);
+        window.addEventListener('resize', setMobileMinimize);
+      </script>
       
       <!-- Custom Booking Code Area -->
       {% if section.settings.custom_booking_code != blank %}
