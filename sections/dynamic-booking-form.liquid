@@ -2638,15 +2638,58 @@ function submitForm(button) {
   
   const locationDetails = "The event will be hosted online. A meeting link will be shared after booking confirmation.";
   
-  // Get the current product's image dynamically
-  const productImage = document.querySelector('.product-media__image')?.src || 
-                      document.querySelector('.product__media img')?.src || 
-                      document.querySelector('.product-single__media img')?.src ||
-                      document.querySelector('.product__image img')?.src ||
-                      'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171'; // fallback
+  // Get the current product's image dynamically - get product first, then image
+  let productImage = null;
   
-  // Debug: Log the detected image URL
-  console.log('Dynamic Booking Form - Detected product image:', productImage);
+  // Method 1: Try to get from Shopify product object
+  if (typeof window.Shopify !== 'undefined' && window.Shopify.product) {
+    productImage = window.Shopify.product.featured_image;
+    console.log('Dynamic Booking Form - Found image from Shopify.product:', productImage);
+  }
+  
+  // Method 2: Try to get from product data attribute if available
+  if (!productImage) {
+    const productElement = document.querySelector('[data-product-id]') || 
+                          document.querySelector('[data-product-handle]') ||
+                          document.querySelector('.product-form');
+    
+    if (productElement) {
+      const productId = productElement.dataset.productId || 
+                       productElement.dataset.productHandle ||
+                       window.location.pathname.split('/').pop();
+      
+      if (productId) {
+        // Try to get product data from Shopify
+        fetch(`/products/${productId}.js`)
+          .then(response => response.json())
+          .then(product => {
+            if (product.featured_image) {
+              productImage = product.featured_image;
+              console.log('Dynamic Booking Form - Found image from product API:', productImage);
+            }
+          })
+          .catch(error => console.log('Could not fetch product data:', error));
+      }
+    }
+  }
+  
+  // Method 3: Try to get from meta tags
+  if (!productImage) {
+    const metaImage = document.querySelector('meta[property="og:image"]')?.content ||
+                     document.querySelector('meta[name="twitter:image"]')?.content;
+    if (metaImage) {
+      productImage = metaImage;
+      console.log('Dynamic Booking Form - Found image from meta tag:', productImage);
+    }
+  }
+  
+  // Fallback to Turkish Mosaic Lamp image if nothing found
+  if (!productImage) {
+    productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171';
+    console.log('Dynamic Booking Form - Using fallback image');
+  }
+  
+  console.log('Dynamic Booking Form - Final product image:', productImage);
   
   // Prepare the email template parameters - adding back event details
   const templateParams = {
@@ -2761,15 +2804,58 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Get the current product's image dynamically
-  const productImage = document.querySelector('.product-media__image')?.src || 
-                      document.querySelector('.product__media img')?.src || 
-                      document.querySelector('.product-single__media img')?.src ||
-                      document.querySelector('.product__image img')?.src ||
-                      'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171'; // fallback
+  // Get the current product's image dynamically - get product first, then image
+  let productImage = null;
   
-  // Debug: Log the detected image URL
-  console.log('Dynamic Booking Form Style2 - Detected product image:', productImage);
+  // Method 1: Try to get from Shopify product object
+  if (typeof window.Shopify !== 'undefined' && window.Shopify.product) {
+    productImage = window.Shopify.product.featured_image;
+    console.log('Dynamic Booking Form Style2 - Found image from Shopify.product:', productImage);
+  }
+  
+  // Method 2: Try to get from product data attribute if available
+  if (!productImage) {
+    const productElement = document.querySelector('[data-product-id]') || 
+                          document.querySelector('[data-product-handle]') ||
+                          document.querySelector('.product-form');
+    
+    if (productElement) {
+      const productId = productElement.dataset.productId || 
+                       productElement.dataset.productHandle ||
+                       window.location.pathname.split('/').pop();
+      
+      if (productId) {
+        // Try to get product data from Shopify
+        fetch(`/products/${productId}.js`)
+          .then(response => response.json())
+          .then(product => {
+            if (product.featured_image) {
+              productImage = product.featured_image;
+              console.log('Dynamic Booking Form Style2 - Found image from product API:', productImage);
+            }
+          })
+          .catch(error => console.log('Could not fetch product data:', error));
+      }
+    }
+  }
+  
+  // Method 3: Try to get from meta tags
+  if (!productImage) {
+    const metaImage = document.querySelector('meta[property="og:image"]')?.content ||
+                     document.querySelector('meta[name="twitter:image"]')?.content;
+    if (metaImage) {
+      productImage = metaImage;
+      console.log('Dynamic Booking Form Style2 - Found image from meta tag:', productImage);
+    }
+  }
+  
+  // Fallback to Turkish Mosaic Lamp image if nothing found
+  if (!productImage) {
+    productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171';
+    console.log('Dynamic Booking Form Style2 - Using fallback image');
+  }
+  
+  console.log('Dynamic Booking Form Style2 - Final product image:', productImage);
   
   // Prepare the email template parameters
   const templateParams = {
