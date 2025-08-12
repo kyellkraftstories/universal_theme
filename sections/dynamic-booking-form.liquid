@@ -2078,11 +2078,28 @@ h3.section-title {
            data-content-index="2"
            data-theme="light"
            data-type="basic"
-           data-minimize="true"
+           data-minimize="false"
            data-sticky="true"
            data-position-vertical="bottom"
            data-position-horizontal="right">
       </div>
+      
+      <style>
+        /* Make Google Reviews widget minimal only on mobile */
+        @media (max-width: 768px) {
+          .reputon-google-reviews-widget {
+            transform: scale(0.8);
+            transform-origin: bottom right;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .reputon-google-reviews-widget {
+            transform: scale(0.7);
+            transform-origin: bottom right;
+          }
+        }
+      </style>
       
       <!-- Custom Booking Code Area -->
       {% if section.settings.custom_booking_code != blank %}
