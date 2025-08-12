@@ -2754,8 +2754,11 @@ function submitFormStyle2(button) {
     }
   }
   
-  // Use a high quality static image URL
-  const productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171';
+  // Get the current product's image dynamically
+  const productImage = document.querySelector('.product__media img')?.src || 
+                      document.querySelector('.product-single__media img')?.src ||
+                      document.querySelector('.product__image img')?.src ||
+                      'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171'; // fallback
   
   // Prepare the email template parameters
   const templateParams = {
