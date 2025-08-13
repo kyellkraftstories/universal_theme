@@ -16,6 +16,53 @@
         "active_item_id": "honolulu"
       }
     },
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_XY4JNx": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/workshop 4 location.mov"
+          }
+        },
+        "image_iPpkcQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_XY4JNx",
+        "image_iPpkcQ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "left",
+        "image_layout": "grid",
+        "img_ratio": "fit",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "Make Your Own Hawaiian Souvenir",
+        "heading": "Fun and Creative Craft Classes in Honolulu",
+        "heading_size": "h1",
+        "body": "<p><strong>Welcome to KraftStories – Your Creative Escape in Chinatown, Honolulu!</strong></p><p>🎨 <strong>Hands-on craft classes</strong> – paint, assemble, stitch & design your own Hawaiian-inspired keepsake<br/><br/>🌺 <strong>Inspired by Hawaii</strong> – themes include tropical nature, ocean life, and island vibes<br/><br/>🧑‍🤝‍🧑 <strong>Perfect for everyone</strong> – tourists, locals, families, team events & special occasions<br/><br/>🚶‍♀️ <strong>Walk-ins welcome</strong> – or book a private workshop for your group!</p><p><strong>Come as you are and leave with something beautiful you made yourself!</strong></p><p>Get Directions <a href=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\" target=\"_blank\" title=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\">15 N Pauahi St, Honolulu, HI 96817</a></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 560,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "link",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
     "video_banner_diHLEh": {
       "type": "video-banner",
       "name": "t:sections.video_banner.name",
@@ -50,53 +97,6 @@
         "section_spacing_bottom": 20
       }
     },
-    "collection_banner": {
-      "type": "images-with-text",
-      "blocks": {
-        "image_XY4JNx": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "video": "shopify://files/videos/workshop 4 location.mov"
-          }
-        },
-        "image_iPpkcQ": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
-          }
-        }
-      },
-      "block_order": [
-        "image_XY4JNx",
-        "image_iPpkcQ"
-      ],
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_layout": "left",
-        "image_layout": "grid",
-        "img_ratio": "fit",
-        "rotate_images": false,
-        "icon": "none",
-        "subheading": "Make Your Own Hawaiian Souvenir",
-        "heading": "Fun and Creative Craft Classes in Honolulu",
-        "heading_size": "h1",
-        "body": "<p><strong>Welcome to KraftStories – Your Creative Escape in Chinatown, Honolulu!</strong></p><p>🎨 <strong>Hands-on craft classes</strong> – paint, assemble, stitch & design your own Hawaiian-inspired keepsake<br/><br/>🌺 <strong>Inspired by Hawaii</strong> – themes include tropical nature, ocean life, and island vibes<br/><br/>🧑‍🤝‍🧑 <strong>Perfect for everyone</strong> – tourists, locals, families, team events & special occasions<br/><br/>🚶‍♀️ <strong>Walk-ins welcome</strong> – or book a private workshop for your group!</p><p><strong>Come as you are and leave with something beautiful you made yourself!</strong></p><p>Get Directions <a href=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\" target=\"_blank\" title=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\">15 N Pauahi St, Honolulu, HI 96817</a></p>",
-        "body_size": "body3",
-        "content_alignment": "left",
-        "desktop_content_width": 360,
-        "first_button_text": "Contact Us",
-        "first_button_link": "/pages/contact",
-        "first_button_style": "outline",
-        "call_button_text": "Call us",
-        "call_button_phone": "(650) 200-3809",
-        "call_button_style": "link",
-        "add_side_paddings": true,
-        "section_spacing_top": 30,
-        "section_spacing_bottom": 30
-      }
-    },
     "main_events": {
       "type": "event-collection",
       "name": "Workshop Collection",
@@ -115,8 +115,8 @@
   },
   "order": [
     "sub_nav",
-    "video_banner_diHLEh",
     "collection_banner",
+    "video_banner_diHLEh",
     "main_events"
   ]
 }
