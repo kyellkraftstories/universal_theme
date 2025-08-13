@@ -140,14 +140,12 @@ Go to Content → Metaobjects → Navigation Groups:
 ## New Feature: Open Links in New Tab
 
 ✅ **New Tab Option**: Each navigation item now has an "Open in New Tab" checkbox
-✅ **Visual Indicator**: Links that open in new tabs show a small external link icon
+✅ **Automatic Behavior**: Links automatically open in new tabs when the option is checked
 ✅ **Security**: Uses `rel="noopener noreferrer"` for security when opening external links
-✅ **Responsive**: Icon scales appropriately on mobile devices
 
 ### How to Use:
 1. When editing a Navigation Item, check the "Open in New Tab" checkbox
 2. The link will automatically open in a new tab/window
-3. A small external link icon will appear next to the item name
-4. Perfect for external links or when you want users to stay on your current page
+3. Perfect for external links or when you want users to stay on your current page
 
 Perfect for location-based navigation! 🌴🗽💻 
