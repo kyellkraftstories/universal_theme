@@ -2002,6 +2002,36 @@ h3.section-title {
                  data-write-review="true">
             </div>
           </div>
+          
+          <!-- Mobile-Responsive Google Reviews Widget for NYC -->
+          <script 
+            type="text/javascript" 
+            src="https://cdn.grw.reputon.com/assets/widget.js?shop=611249-3.myshopify.com" 
+            defer>
+          </script>
+          <div class="reputon-google-reviews-widget nyc-widget"
+               data-content-index="1"
+               data-theme="light"
+               data-type="basic"
+               data-minimize="false"
+               data-sticky="true"
+               data-position-vertical="bottom"
+               data-position-horizontal="right">
+          </div>
+          
+          <script>
+            // Auto-minimize NYC Google Reviews widget on mobile
+            function setNYCMobileMinimize() {
+              const nycWidget = document.querySelector('.reputon-google-reviews-widget.nyc-widget');
+              if (nycWidget && window.innerWidth <= 768) {
+                nycWidget.setAttribute('data-minimize', 'true');
+              }
+            }
+            
+            // Set on load and resize
+            document.addEventListener('DOMContentLoaded', setNYCMobileMinimize);
+            window.addEventListener('resize', setNYCMobileMinimize);
+          </script>
         {% endif %}
 
 
