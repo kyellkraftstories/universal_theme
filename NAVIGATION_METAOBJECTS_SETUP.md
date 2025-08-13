@@ -30,6 +30,13 @@ In Shopify Admin → Settings → Metaobjects:
       "type": "file_reference",
       "required": false,
       "description": "Upload a square icon (44x44px recommended)"
+    },
+    {
+      "key": "open_in_new_tab",
+      "name": "Open in New Tab",
+      "type": "boolean",
+      "required": false,
+      "description": "Check this to open the link in a new tab/window"
     }
   ]
 }
@@ -128,5 +135,19 @@ Go to Content → Metaobjects → Navigation Groups:
 - **Icons**: Use 44x44px square icons for best results
 - **Order**: Items appear in the order you select them in the navigation group
 - **Reusable**: Create different navigation groups for different sections (e.g., "Workshop Types Menu", "Location Menu", etc.)
+- **External Links**: Use the "Open in New Tab" option for external links or when you want users to stay on your site
+
+## New Feature: Open Links in New Tab
+
+✅ **New Tab Option**: Each navigation item now has an "Open in New Tab" checkbox
+✅ **Visual Indicator**: Links that open in new tabs show a small external link icon
+✅ **Security**: Uses `rel="noopener noreferrer"` for security when opening external links
+✅ **Responsive**: Icon scales appropriately on mobile devices
+
+### How to Use:
+1. When editing a Navigation Item, check the "Open in New Tab" checkbox
+2. The link will automatically open in a new tab/window
+3. A small external link icon will appear next to the item name
+4. Perfect for external links or when you want users to stay on your current page
 
 Perfect for location-based navigation! 🌴🗽💻 

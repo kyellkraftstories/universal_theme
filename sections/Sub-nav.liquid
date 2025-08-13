@@ -33,7 +33,7 @@
                 {%- endif -%}
               {%- endif -%}
               
-              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}">
+              <a href="{{ item.url.value }}" class="nav-item {% if is_active %}active{% endif %}" {% if item.open_in_new_tab.value == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
                 <span class="icon">
                   {%- if item.icon -%}
                     <img src="{{ item.icon | img_url: '44x' }}" alt="{{ item.name.value }} icon" class="custom-icon" width="22" height="22" />
@@ -43,6 +43,15 @@
                   {%- endif -%}
                 </span>
                 <span>{{ item.name.value }}</span>
+                {%- if item.open_in_new_tab.value == true -%}
+                  <span class="new-tab-indicator">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15,3 21,3 21,9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </span>
+                {%- endif -%}
               </a>
             {%- endfor -%}
           {%- endif -%}
@@ -152,6 +161,23 @@
   filter: brightness(1.7);
 }
 
+/* New tab indicator styles */
+.section-{{ section.id }} .new-tab-indicator {
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.section-{{ section.id }} .nav-item:hover .new-tab-indicator {
+  opacity: 1;
+}
+
+.section-{{ section.id }} .nav-item.active .new-tab-indicator svg {
+  stroke: #f3fc81;
+}
+
 .section-{{ section.id }} .nav-placeholder {
   padding: 16px 24px;
   text-align: center;
@@ -187,6 +213,15 @@
   
   .section-{{ section.id }} .custom-icon {
     height: 16px;
+  }
+
+  .section-{{ section.id }} .new-tab-indicator {
+    margin-left: 4px;
+  }
+
+  .section-{{ section.id }} .new-tab-indicator svg {
+    width: 10px;
+    height: 10px;
   }
 
   .section-{{ section.id }} .nav-label {
