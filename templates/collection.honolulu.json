@@ -21,9 +21,8 @@
       "blocks": {
         "image_XY4JNx": {
           "type": "image",
-          "disabled": true,
           "settings": {
-            "video": "shopify://files/videos/workshop 4 location.mov"
+            "image": "shopify://shop_images/Terrarium_craft_workshop_hawaii4.jpg"
           }
         },
         "image_iPpkcQ": {
@@ -39,10 +38,10 @@
       ],
       "settings": {
         "color_scheme": "default",
-        "container_size": "medium",
+        "container_size": "small",
         "content_layout": "left",
-        "image_layout": "grid",
-        "img_ratio": "fit",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
         "rotate_images": false,
         "icon": "none",
         "subheading": "Make Your Own Hawaiian Souvenir",
