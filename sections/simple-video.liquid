@@ -1,0 +1,243 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign title = options.title
+  assign container_size = options.container_size
+  assign video = options.video
+  assign video_url = options.video_url
+  assign heading_size = options.heading_size
+  assign content_alignment = options.content_alignment
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+    
+    .simple-video__title {
+      text-align: {{ content_alignment }};
+      margin-bottom: 24px;
+    }
+    
+    .simple-video__wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .simple-video__video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class="simple-video section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}">
+    
+    {%- if title != blank -%}
+      <h2 class="simple-video__title {{ heading_size }}">{{ title }}</h2>
+    {%- endif -%}
+    
+    <div class="simple-video__wrapper">
+      {%- if video != blank -%}
+        {% render 'video-with-alt',
+          video: video,
+          class: 'simple-video__video',
+          autoplay: false,
+          loop: false,
+          muted: false,
+          controls: true,
+          loading: 'lazy'
+        %}
+      {%- elsif video_url != blank -%}
+        <video class="simple-video__video" controls>
+          <source src="{{ video_url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-image simple-video__video' }}
+      {%- endif -%}
+    </div>
+    
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Simple Video",
+  "tag": "section",
+  "class": "simple-video-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "custom-5",
+          "label": "Custom 5"
+        }
+      ],
+      "default": "default",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "Full Screen"
+        },
+        {
+          "value": "page-width",
+          "label": "Page Width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "medium",
+      "label": "Container Size"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Video Title"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Title Size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Small"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (Shopify hosted)"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (alternative)",
+      "info": "Use this if you want to use an external video URL instead of Shopify hosted video"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "px",
+      "label": "Top Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "px",
+      "label": "Bottom Spacing"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Simple Video"
+    }
+  ]
+}
+{% endschema %}
