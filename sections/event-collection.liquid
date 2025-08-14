@@ -11,6 +11,23 @@
 
 <div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
   <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    <!-- Header Section -->
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="workshop-collection-header" style="text-align: {{ section.settings.text_alignment | default: 'center' }}; margin-bottom: {{ section.settings.header_spacing | default: 40 }}px;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="workshop-collection-title" style="font-size: {{ section.settings.title_size | default: 36 }}px; margin-bottom: 16px; font-weight: 600;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="workshop-collection-subtitle" style="font-size: {{ section.settings.subtitle_size | default: 18 }}px; color: #666; margin-bottom: 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+            {{ section.settings.subheading }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
     <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
       {%- if collection != blank -%}
         {%- for product in collection.products -%}
@@ -225,6 +242,72 @@
       "type": "collection",
       "id": "collection",
       "label": "Event Collection"
+    },
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Our Workshops"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading", 
+      "label": "Subtitle",
+      "default": "Discover our creative workshops and craft your next masterpiece"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center", 
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Text Alignment"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size", 
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Header Bottom Spacing",
+      "default": 40
     },
     {
       "type": "range",
