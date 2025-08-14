@@ -96,6 +96,60 @@
         "section_spacing_bottom": 20
       }
     },
+    "current_workshops_of_day_iW4egr": {
+      "type": "current-workshops-of-day",
+      "blocks": {
+        "workshop_mxAwfN": {
+          "type": "workshop",
+          "settings": {
+            "product": "turkish-mosaic-lamp-workshop-honolulu",
+            "time": "",
+            "duration": "2 hours",
+            "description": "",
+            "price": "",
+            "status": "Limited Spots",
+            "cta_text": "Book Now",
+            "cta_url": "",
+            "open_in_new_tab": false,
+            "secondary_button_text": "",
+            "secondary_button_url": "",
+            "secondary_button_open_new_tab": false
+          }
+        },
+        "workshop_Unjzpi": {
+          "type": "workshop",
+          "settings": {
+            "product": "",
+            "time": "",
+            "duration": "2 hours",
+            "description": "",
+            "price": "",
+            "status": "Limited Spots",
+            "cta_text": "Book Now",
+            "cta_url": "",
+            "open_in_new_tab": false,
+            "secondary_button_text": "",
+            "secondary_button_url": "",
+            "secondary_button_open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "workshop_mxAwfN",
+        "workshop_Unjzpi"
+      ],
+      "name": "Current Workshops of Day",
+      "settings": {
+        "title": "Today's Available Workshops",
+        "subtitle": "Book your spot in today's featured workshops",
+        "background_color": "#f8f9fa",
+        "text_color": "#253230",
+        "accent_color": "#f3fc81",
+        "no_workshops_text": "No workshops available for today. Check back soon!",
+        "show_date": true,
+        "show_time": true
+      }
+    },
     "main_events": {
       "type": "event-collection",
       "name": "Workshop Collection",
@@ -116,6 +170,7 @@
     "sub_nav",
     "collection_banner",
     "video_banner_diHLEh",
+    "current_workshops_of_day_iW4egr",
     "main_events"
   ]
 }
