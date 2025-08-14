@@ -47,20 +47,40 @@
     {%- if collection != blank and collection.products.size > 0 -%}
       
       {%- if show_categories and category_layout == 'grouped' -%}
-        <!-- Category Grouped Layout -->
+        <!-- Category Grouped Layout using Event Metafields -->
         {%- assign categories = '' | split: '' -%}
         {%- for product in collection.products -%}
-          {%- assign product_categories = product.type | split: ',' -%}
-          {%- for cat in product_categories -%}
-            {%- assign cat_trimmed = cat | strip -%}
-            {%- unless categories contains cat_trimmed -%}
-              {%- assign categories = categories | push: cat_trimmed -%}
-            {%- endunless -%}
-          {%- endfor -%}
+          {%- assign event_handle = product.metafields.custom.event_handle -%}
+          {%- if event_handle != blank -%}
+            {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+            {%- if event_obj != blank and event_obj.category != blank -%}
+              {%- for cat in event_obj.category -%}
+                {%- assign cat_name = cat.name | strip -%}
+                {%- unless categories contains cat_name -%}
+                  {%- assign categories = categories | push: cat_name -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
         {%- endfor -%}
 
         {%- for category in categories -%}
-          {%- assign category_products = collection.products | where: 'type', category -%}
+          {%- assign category_products = '' | split: '' -%}
+          {%- for product in collection.products -%}
+            {%- assign event_handle = product.metafields.custom.event_handle -%}
+            {%- if event_handle != blank -%}
+              {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+              {%- if event_obj != blank and event_obj.category != blank -%}
+                {%- for cat in event_obj.category -%}
+                  {%- if cat.name == category -%}
+                    {%- assign category_products = category_products | push: product -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          
           {%- if category_products.size > 0 -%}
             <div class="category-group">
               <h3 class="category-title">{{ category }}</h3>

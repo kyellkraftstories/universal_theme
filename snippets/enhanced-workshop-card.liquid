@@ -37,16 +37,40 @@
       </div>
       
       <div class="workshop-content">
-        <!-- Category -->
-        {%- if product.type != blank -%}
+        <!-- Category from Event Metafields -->
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          {%- if event_obj != blank and event_obj.category != blank -%}
+            <p class="workshop-category">
+              {%- for cat in event_obj.category -%}
+                {{ cat.name }}{% unless forloop.last %} • {% endunless %}
+              {%- endfor -%}
+            </p>
+          {%- endif -%}
+        {%- elsif product.type != blank -%}
           <p class="workshop-category">{{ product.type }}</p>
         {%- endif -%}
         
         <!-- Title -->
         <h3 class="workshop-title">{{ product.title }}</h3>
         
-        <!-- Description -->
-        {%- if product.description != blank -%}
+        <!-- Description from Event Metafields -->
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          {%- assign short_desc = event_obj.short_description -%}
+          {%- assign event_description = event_obj.event_description -%}
+        {%- else -%}
+          {%- assign short_desc = blank -%}
+          {%- assign event_description = blank -%}
+        {%- endif -%}
+        
+        {%- if short_desc != blank -%}
+          <p class="workshop-description">{{ short_desc | truncatewords: 15 }}</p>
+        {%- elsif event_description != blank -%}
+          <p class="workshop-description">{{ event_description | strip_html | truncatewords: 15 }}</p>
+        {%- elsif product.description != blank -%}
           <p class="workshop-description">{{ product.description | strip_html | truncatewords: 15 }}</p>
         {%- endif -%}
         
