@@ -105,7 +105,6 @@
                   {%- endif -%}
                   
                   <button class="workshop-cta-large add-to-cart-btn" 
-                          style="background-color: {{ accent_color }}; color: {{ text_color }};"
                           data-product-id="{{ product.id }}"
                           data-product-title="{{ product.title | escape }}">
                     {%- if workshop.settings.cta_text != blank -%}
@@ -192,16 +191,15 @@
                     </div>
                   {%- endif -%}
                   
-                  <button class="workshop-cta add-to-cart-btn" 
-                          style="background-color: {{ accent_color }}; color: {{ text_color }};"
-                          data-product-id="{{ product.id }}"
-                          data-product-title="{{ product.title | escape }}">
-                    {%- if workshop.settings.cta_text != blank -%}
-                      {{ workshop.settings.cta_text }}
-                    {%- else -%}
-                      Book Now
-                    {%- endif -%}
-                  </button>
+                                      <button class="workshop-cta add-to-cart-btn" 
+                            data-product-id="{{ product.id }}"
+                            data-product-title="{{ product.title | escape }}">
+                      {%- if workshop.settings.cta_text != blank -%}
+                        {{ workshop.settings.cta_text }}
+                      {%- else -%}
+                        Book Now
+                      {%- endif -%}
+                    </button>
                 </div>
               </div>
             {%- endif -%}
@@ -318,7 +316,7 @@
 .section-{{ section.id }} .price-amount-large {
   font-size: 1.8em;
   font-weight: 700;
-  color: {{ accent_color }};
+  color: #46897b;
 }
 
 .section-{{ section.id }} .workshop-cta-large {
@@ -517,24 +515,10 @@
 .section-{{ section.id }} .price-amount {
   font-size: 1.5rem;
   font-weight: 700;
-  color: inherit;
+  color: #46897b;
 }
 
-.section-{{ section.id }} .workshop-cta {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  text-align: center;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-}
 
-.section-{{ section.id }} .workshop-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
 
 .section-{{ section.id }} .no-workshops {
   text-align: center;
@@ -597,11 +581,17 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  background: #46897b;
+  color: #fffdf5;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 1em;
 }
 
 .section-{{ section.id }} .add-to-cart-btn:hover {
+  background: #3a7266;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 25px rgba(70, 137, 123, 0.3);
 }
 
 .section-{{ section.id }} .add-to-cart-btn:active {
@@ -611,6 +601,48 @@
 .section-{{ section.id }} .add-to-cart-btn.loading {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+/* Workshop CTA Large Button */
+.section-{{ section.id }} .workshop-cta-large {
+  background: #46897b !important;
+  color: #fffdf5 !important;
+  padding: 18px 36px;
+  font-size: 1.1em;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .workshop-cta-large:hover {
+  background: #3a7266 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(70, 137, 123, 0.3);
+}
+
+/* Workshop CTA Regular Button */
+.section-{{ section.id }} .workshop-cta {
+  background: #46897b !important;
+  color: #fffdf5 !important;
+  padding: 12px 24px;
+  font-size: 0.95em;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-{{ section.id }} .workshop-cta:hover {
+  background: #3a7266 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(70, 137, 123, 0.3);
 }
 </style>
 
