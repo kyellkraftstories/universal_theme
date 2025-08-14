@@ -10,7 +10,7 @@
 
 {%- liquid
   assign options = section.settings
-  assign collection = options.collection
+  assign collection = collections[options.collection]
   assign color_scheme = options.color_scheme
   
   assign main_title = section.settings.main_title | default: collection.title
@@ -34,6 +34,16 @@
       </div>
     {%- endif -%}
 
+    <!-- Debug Info -->
+    <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; font-family: monospace; font-size: 12px;">
+      <strong>Debug Info:</strong><br>
+      Collection Handle: {{ options.collection }}<br>
+      Collection Object: {{ collection | json }}<br>
+      Collection Title: {{ collection.title }}<br>
+      Products Count: {{ collection.products.size }}<br>
+      Collection Products: {{ collection.products | map: 'title' | json }}
+    </div>
+    
     {%- if collection != blank and collection.products.size > 0 -%}
       
       {%- if show_categories and category_layout == 'grouped' -%}
