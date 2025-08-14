@@ -41,19 +41,29 @@
         {%- assign event_handle = product.metafields.custom.event_handle -%}
         {%- if event_handle != blank -%}
           {%- assign event = shop.metaobjects.event[event_handle] -%}
-          {%- if event != blank and event.category != blank -%}
+          {%- if event != blank -%}
             <p class="workshop-category">
-              {%- for cat_ref in event.category -%}
-                {%- comment -%} Resolve category reference - try multiple approaches {%- endcomment -%}
-                {%- assign cat_handle = cat_ref | split: '/' | last -%}
-                {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
-                {%- unless category_obj -%}
-                  {%- assign category_obj = metaobjects[cat_handle] -%}
-                {%- endunless -%}
-                {%- if category_obj != blank and category_obj.name != blank -%}
-                  {{ category_obj.name }}{% unless forloop.last %} • {% endunless %}
-                {%- endif -%}
-              {%- endfor -%}
+              {%- comment -%} Try both event.category and event.category.value {%- endcomment -%}
+              {%- assign category_field = event.category -%}
+              {%- unless category_field -%}
+                {%- assign category_field = event.category.value -%}
+              {%- endunless -%}
+              
+              {%- if category_field != blank -%}
+                {%- for cat_ref in category_field -%}
+                  {%- comment -%} Resolve category reference {%- endcomment -%}
+                  {%- assign cat_handle = cat_ref | split: '/' | last -%}
+                  {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+                  {%- unless category_obj -%}
+                    {%- assign category_obj = metaobjects[cat_handle] -%}
+                  {%- endunless -%}
+                  {%- if category_obj != blank and category_obj.name != blank -%}
+                    {{ category_obj.name }}{% unless forloop.last %} • {% endunless %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                Event
+              {%- endif -%}
             </p>
           {%- else -%}
             <p class="workshop-category">Event</p>
@@ -65,20 +75,22 @@
         <!-- Debug Info -->
         <div style="font-size: 10px; color: #999; background: #f5f5f5; padding: 4px; margin: 4px 0; border-radius: 3px;">
           Handle: {{ event_handle | default: 'none' }}<br>
-          Category Raw: {{ event.category }}<br>
-          {%- if event.category != blank -%}
+          Event: {{ event | json }}<br>
+          Category Direct: {{ event.category }}<br>
+          Category Value: {{ event.category.value }}<br>
+          {%- assign category_field = event.category -%}
+          {%- unless category_field -%}
+            {%- assign category_field = event.category.value -%}
+          {%- endunless -%}
+          Category Field Used: {{ category_field }}<br>
+          {%- if category_field != blank -%}
             Category Processing:<br>
-            {%- for cat_ref in event.category -%}
+            {%- for cat_ref in category_field -%}
               - Raw Ref: {{ cat_ref }}<br>
               {%- assign cat_handle = cat_ref | split: '/' | last -%}
-              - Extracted Handle: {{ cat_handle }}<br>
+              - Handle: {{ cat_handle }}<br>
               {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
-              - Category Object: {{ category_obj | json }}<br>
-              {%- if category_obj != blank -%}
-                - Category Name: {{ category_obj.name }}<br>
-              {%- else -%}
-                - Category Object: BLANK<br>
-              {%- endif -%}
+              - Cat Obj: {{ category_obj != blank }}<br>
             {%- endfor -%}
           {%- endif -%}
         </div>
