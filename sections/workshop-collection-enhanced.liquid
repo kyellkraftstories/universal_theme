@@ -53,11 +53,43 @@
           - Event Object: {{ event_obj | json }}<br>
           - Event Category: {{ event_obj.category | json }}<br>
           - Event Category Type: {{ event_obj.category.type }}<br>
+          - Event Category Size: {{ event_obj.category.size }}<br>
+          {%- if event_obj.category != blank -%}
+            {%- for cat in event_obj.category -%}
+              - Category Item: {{ cat | json }}<br>
+              - Category Item Type: {{ cat.type }}<br>
+              - Category Title: {{ cat.title }}<br>
+              - Category Name: {{ cat.name }}<br>
+              - Category Handle: {{ cat.handle }}<br>
+            {%- endfor -%}
+          {%- endif -%}
         {%- else -%}
           - No event_handle metafield found<br>
         {%- endif -%}
         <br>
       {%- endfor -%}
+      
+      <strong>Category Processing Debug:</strong><br>
+      {%- assign debug_categories = '' | split: '' -%}
+      {%- for product in collection.products -%}
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          {%- if event_obj != blank and event_obj.category != blank -%}
+            {%- for cat in event_obj.category -%}
+              {%- if cat.title != blank -%}
+                {%- assign cat_name = cat.title | strip -%}
+                {%- unless debug_categories contains cat_name -%}
+                  {%- assign debug_categories = debug_categories | push: cat_name -%}
+                  - Found Category: "{{ cat_name }}"<br>
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      - Total Categories Found: {{ debug_categories.size }}<br>
+      - Categories Array: {{ debug_categories | json }}<br>
     </div>
     
     {%- if collection != blank and collection.products.size > 0 -%}
