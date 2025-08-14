@@ -18,16 +18,6 @@
         --gsc-video-banner-content-alignment: {{ options.mobile_content_align }};
         --gsc-video-banner-poster-overlay-opacity: {{ options.mobile_overlay_opacity | times: 0.01 }};
     }
-    
-    .section-{{section.id}} .video-banner__section-header {
-        margin-bottom: {{ options.section_title_spacing | default: 32 }}px;
-    }
-    
-    .section-{{section.id}} .video-banner__section-title {
-        margin: 0;
-        font-weight: 600;
-        line-height: 1.2;
-    }
 
     @media {% render 'media-queries', screen: 'md' %} {
         .section-{{ section.id }}{
@@ -58,7 +48,7 @@
     >
       {% if options.section_title != blank %}
         <div class='video-banner__section-header' style='text-align: {{ options.section_title_alignment | default: "center" }}; margin-bottom: {{ options.section_title_spacing | default: 32 }}px;'>
-          <h2 class='video-banner__section-title {{ options.section_title_size | default: "h2" }}'>{{ options.section_title }}</h2>
+          <h2 class='video-banner__section-title' style='font-size: {{ options.section_title_size | default: 36 }}px; margin-bottom: 16px; font-weight: 600;'>{{ options.section_title }}</h2>
         </div>
       {% endif %}
       <div class='video-banner__inner-container' data-video-banner-container>
@@ -365,29 +355,19 @@
       "info": "Add a title above the video (always visible)"
     },
     {
-      "type": "select",
+      "type": "range",
       "id": "section_title_size",
-      "label": "Section Title Size",
-      "options": [
-        {
-          "value": "h1",
-          "label": "Large (H1)"
-        },
-        {
-          "value": "h2",
-          "label": "Medium (H2)"
-        },
-        {
-          "value": "h3",
-          "label": "Small (H3)"
-        }
-      ],
-      "default": "h2"
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size",
+      "default": 36
     },
     {
       "type": "text_alignment",
       "id": "section_title_alignment",
-      "label": "Section Title Alignment",
+      "label": "Text Alignment",
       "default": "center"
     },
     {
