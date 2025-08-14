@@ -59,8 +59,8 @@
         "call_button_phone": "(650) 200-3809",
         "call_button_style": "link",
         "add_side_paddings": true,
-        "section_spacing_top": 30,
-        "section_spacing_bottom": 30
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 40
       }
     },
     "video_banner_diHLEh": {
