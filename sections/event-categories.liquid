@@ -27,38 +27,24 @@
       {%- assign all_categories = '' | split: ',' -%}
       {%- assign category_data = blank -%}
       {%- for product in collection.products -%}
-        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
         {%- if event_handle != blank -%}
-          {%- assign event_metaobject = metaobjects[event_handle] -%}
-          {%- if event_metaobject != blank -%}
-            {%- assign product_categories = event_metaobject.category.value -%}
-            {%- if product_categories != blank -%}
-              {%- for cat in product_categories -%}
-                {%- assign cat_name = blank -%}
-                {%- if cat contains 'gid://shopify/Metaobject/' -%}
-                  {%- comment -%} This is a metaobject reference, resolve it {%- endcomment -%}
-                  {%- assign cat_handle = cat | split: '/' | last -%}
-                  {%- assign category_metaobject = metaobjects[cat_handle] -%}
-                  {%- if category_metaobject != blank -%}
-                    {%- assign cat_name = category_metaobject.name -%}
-                  {%- endif -%}
-                {%- elsif cat.name -%}
-                  {%- assign cat_name = cat.name -%}
-                {%- else -%}
-                  {%- assign cat_name = cat -%}
-                {%- endif -%}
-                
-                {%- if cat_name != blank -%}
-                  {%- unless all_categories contains cat_name -%}
-                    {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
-                    {%- comment -%} Try to get category image and description if available {%- endcomment -%}
-                    {%- if category_metaobject != blank and category_metaobject.image -%}
-                      {%- assign category_data = category_data | append: cat_name | append: '::' | append: category_metaobject.image | append: '::' | append: category_metaobject.description | append: '||' -%}
-                    {%- endif -%}
-                  {%- endunless -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
+          {%- assign event = shop.metaobjects.event[event_handle] -%}
+          {%- if event != blank and event.category != blank -%}
+            {%- for cat in event.category -%}
+              {%- assign cat_name = blank -%}
+              {%- if cat.name -%}
+                {%- assign cat_name = cat.name -%}
+              {%- elsif cat -%}
+                {%- assign cat_name = cat -%}
+              {%- endif -%}
+              
+              {%- if cat_name != blank -%}
+                {%- unless all_categories contains cat_name -%}
+                  {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
@@ -80,33 +66,23 @@
         {%- endfor -%}
         
         {%- for product in collection.products -%}
-          {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+          {%- assign event_handle = product.metafields.custom.event_handle -%}
           {%- if event_handle != blank -%}
-            {%- assign event_metaobject = metaobjects[event_handle] -%}
-            {%- if event_metaobject != blank -%}
-              {%- assign product_categories = event_metaobject.category.value -%}
-              {%- if product_categories != blank -%}
-                {%- for cat in product_categories -%}
-                  {%- assign cat_name = blank -%}
-                  {%- if cat contains 'gid://shopify/Metaobject/' -%}
-                    {%- comment -%} This is a metaobject reference, resolve it {%- endcomment -%}
-                    {%- assign cat_handle = cat | split: '/' | last -%}
-                    {%- assign category_metaobject = metaobjects[cat_handle] -%}
-                    {%- if category_metaobject != blank -%}
-                      {%- assign cat_name = category_metaobject.name -%}
-                    {%- endif -%}
-                  {%- elsif cat.name -%}
-                    {%- assign cat_name = cat.name -%}
-                  {%- else -%}
-                    {%- assign cat_name = cat -%}
-                  {%- endif -%}
-                  
-                  {%- if cat_name == category_name -%}
-                    {%- assign category_products = category_products | concat: product -%}
-                    {%- break -%}
-                  {%- endif -%}
-                {%- endfor -%}
-              {%- endif -%}
+            {%- assign event = shop.metaobjects.event[event_handle] -%}
+            {%- if event != blank and event.category != blank -%}
+              {%- for cat in event.category -%}
+                {%- assign cat_name = blank -%}
+                {%- if cat.name -%}
+                  {%- assign cat_name = cat.name -%}
+                {%- elsif cat -%}
+                  {%- assign cat_name = cat -%}
+                {%- endif -%}
+                
+                {%- if cat_name == category_name -%}
+                  {%- assign category_products = category_products | concat: product -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
@@ -141,16 +117,16 @@
                   </div>
                   <div class="event-content">
                     <h4 class="event-title">{{ product.title }}</h4>
-                    {% if section.settings.show_short_description and event_metaobject.short_description != blank %}
-                      <p class="event-description">{{ event_metaobject.short_description | truncatewords: 15 }}</p>
+                    {% if section.settings.show_short_description and event.short_description != blank %}
+                      <p class="event-description">{{ event.short_description | truncatewords: 15 }}</p>
                     {% endif %}
                     <div class="event-price">{{ product.price | money_without_trailing_zeros }}</div>
                     
                     <!-- Simple Debug Info -->
                     <div style="font-size: 11px; color: #999; margin-top: 8px; padding: 4px; background: #f5f5f5; border-radius: 3px;">
                       <strong>Debug:</strong><br>
-                      Handle: {{ product.metafields.custom.event_handle.value | default: 'none' }}<br>
-                      Category: {{ event_metaobject.category.value | json | default: 'none' }}
+                      Handle: {{ product.metafields.custom.event_handle | default: 'none' }}<br>
+                      Category: {{ event.category | json | default: 'none' }}
                     </div>
                   </div>
                 </a>

@@ -37,13 +37,13 @@
       </div>
       
       <div class="workshop-content">
-        <!-- Category from Event Metafields -->
-        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+        <!-- Category from Event Metafields - Using Dynamic Booking Form Pattern -->
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
         {%- if event_handle != blank -%}
-          {%- assign event_obj = metaobjects[event_handle] -%}
-          {%- if event_obj != blank and event_obj.category != blank -%}
+          {%- assign event = shop.metaobjects.event[event_handle] -%}
+          {%- if event != blank and event.category != blank -%}
             <p class="workshop-category">
-              {%- for cat in event_obj.category.value -%}
+              {%- for cat in event.category -%}
                 {%- if cat.name -%}
                   {{ cat.name }}{% unless forloop.last %} • {% endunless %}
                 {%- else -%}
@@ -58,15 +58,19 @@
           <p class="workshop-category">Event</p>
         {%- endif -%}
         
+        <!-- Debug Info -->
+        <div style="font-size: 10px; color: #999; background: #f5f5f5; padding: 4px; margin: 4px 0; border-radius: 3px;">
+          Handle: {{ event_handle | default: 'none' }}<br>
+          Category: {{ event.category | json | default: 'none' }}
+        </div>
+        
         <!-- Title -->
         <h3 class="workshop-title">{{ product.title }}</h3>
         
         <!-- Description from Event Metafields -->
-        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
-        {%- if event_handle != blank -%}
-          {%- assign event_obj = metaobjects[event_handle] -%}
-          {%- assign short_desc = event_obj.short_description -%}
-          {%- assign event_description = event_obj.event_description -%}
+        {%- if event != blank -%}
+          {%- assign short_desc = event.short_description -%}
+          {%- assign event_description = event.event_description -%}
         {%- else -%}
           {%- assign short_desc = blank -%}
           {%- assign event_description = blank -%}
