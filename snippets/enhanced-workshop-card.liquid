@@ -44,9 +44,12 @@
           {%- if event != blank and event.category != blank -%}
             <p class="workshop-category">
               {%- for cat_ref in event.category -%}
-                {%- comment -%} Resolve category reference {%- endcomment -%}
+                {%- comment -%} Resolve category reference - try multiple approaches {%- endcomment -%}
                 {%- assign cat_handle = cat_ref | split: '/' | last -%}
                 {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+                {%- unless category_obj -%}
+                  {%- assign category_obj = metaobjects[cat_handle] -%}
+                {%- endunless -%}
                 {%- if category_obj != blank and category_obj.name != blank -%}
                   {{ category_obj.name }}{% unless forloop.last %} • {% endunless %}
                 {%- endif -%}
@@ -64,12 +67,17 @@
           Handle: {{ event_handle | default: 'none' }}<br>
           Category Raw: {{ event.category }}<br>
           {%- if event.category != blank -%}
-            Resolved Categories: 
+            Category Processing:<br>
             {%- for cat_ref in event.category -%}
+              - Raw Ref: {{ cat_ref }}<br>
               {%- assign cat_handle = cat_ref | split: '/' | last -%}
+              - Extracted Handle: {{ cat_handle }}<br>
               {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+              - Category Object: {{ category_obj | json }}<br>
               {%- if category_obj != blank -%}
-                {{ category_obj.name }}{% unless forloop.last %}, {% endunless %}
+                - Category Name: {{ category_obj.name }}<br>
+              {%- else -%}
+                - Category Object: BLANK<br>
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
