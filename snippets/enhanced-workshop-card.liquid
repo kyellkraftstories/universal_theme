@@ -43,11 +43,12 @@
           {%- assign event = shop.metaobjects.event[event_handle] -%}
           {%- if event != blank and event.category != blank -%}
             <p class="workshop-category">
-              {%- for cat in event.category -%}
-                {%- if cat.name -%}
-                  {{ cat.name }}{% unless forloop.last %} • {% endunless %}
-                {%- else -%}
-                  {{ cat }}{% unless forloop.last %} • {% endunless %}
+              {%- for cat_ref in event.category -%}
+                {%- comment -%} Resolve category reference {%- endcomment -%}
+                {%- assign cat_handle = cat_ref | split: '/' | last -%}
+                {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+                {%- if category_obj != blank and category_obj.name != blank -%}
+                  {{ category_obj.name }}{% unless forloop.last %} • {% endunless %}
                 {%- endif -%}
               {%- endfor -%}
             </p>
@@ -61,12 +62,15 @@
         <!-- Debug Info -->
         <div style="font-size: 10px; color: #999; background: #f5f5f5; padding: 4px; margin: 4px 0; border-radius: 3px;">
           Handle: {{ event_handle | default: 'none' }}<br>
-          Category Count: {{ event.category.size | default: '0' }}<br>
           Category Raw: {{ event.category }}<br>
           {%- if event.category != blank -%}
-            Categories: 
-            {%- for cat in event.category -%}
-              {{ cat }}{% unless forloop.last %}, {% endunless %}
+            Resolved Categories: 
+            {%- for cat_ref in event.category -%}
+              {%- assign cat_handle = cat_ref | split: '/' | last -%}
+              {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+              {%- if category_obj != blank -%}
+                {{ category_obj.name }}{% unless forloop.last %}, {% endunless %}
+              {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         </div>

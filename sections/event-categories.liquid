@@ -31,15 +31,12 @@
         {%- if event_handle != blank -%}
           {%- assign event = shop.metaobjects.event[event_handle] -%}
           {%- if event != blank and event.category != blank -%}
-            {%- for cat in event.category -%}
-              {%- assign cat_name = blank -%}
-              {%- if cat.name -%}
-                {%- assign cat_name = cat.name -%}
-              {%- elsif cat -%}
-                {%- assign cat_name = cat -%}
-              {%- endif -%}
-              
-              {%- if cat_name != blank -%}
+            {%- for cat_ref in event.category -%}
+              {%- comment -%} Resolve category reference {%- endcomment -%}
+              {%- assign cat_handle = cat_ref | split: '/' | last -%}
+              {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+              {%- if category_obj != blank and category_obj.name != blank -%}
+                {%- assign cat_name = category_obj.name -%}
                 {%- unless all_categories contains cat_name -%}
                   {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
                 {%- endunless -%}
@@ -70,17 +67,16 @@
           {%- if event_handle != blank -%}
             {%- assign event = shop.metaobjects.event[event_handle] -%}
             {%- if event != blank and event.category != blank -%}
-              {%- for cat in event.category -%}
-                {%- assign cat_name = blank -%}
-                {%- if cat.name -%}
-                  {%- assign cat_name = cat.name -%}
-                {%- elsif cat -%}
-                  {%- assign cat_name = cat -%}
-                {%- endif -%}
-                
-                {%- if cat_name == category_name -%}
-                  {%- assign category_products = category_products | concat: product -%}
-                  {%- break -%}
+              {%- for cat_ref in event.category -%}
+                {%- comment -%} Resolve category reference {%- endcomment -%}
+                {%- assign cat_handle = cat_ref | split: '/' | last -%}
+                {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+                {%- if category_obj != blank and category_obj.name != blank -%}
+                  {%- assign cat_name = category_obj.name -%}
+                  {%- if cat_name == category_name -%}
+                    {%- assign category_products = category_products | concat: product -%}
+                    {%- break -%}
+                  {%- endif -%}
                 {%- endif -%}
               {%- endfor -%}
             {%- endif -%}
@@ -126,7 +122,18 @@
                     <div style="font-size: 11px; color: #999; margin-top: 8px; padding: 4px; background: #f5f5f5; border-radius: 3px;">
                       <strong>Debug:</strong><br>
                       Handle: {{ product.metafields.custom.event_handle | default: 'none' }}<br>
-                      Category: {{ event.category | json | default: 'none' }}
+                      Category: 
+                      {%- if event.category != blank -%}
+                        {%- for cat_ref in event.category -%}
+                          {%- assign cat_handle = cat_ref | split: '/' | last -%}
+                          {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
+                          {%- if category_obj != blank -%}
+                            {{ category_obj.name }}{% unless forloop.last %}, {% endunless %}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- else -%}
+                        none
+                      {%- endif -%}
                     </div>
                   </div>
                 </a>
