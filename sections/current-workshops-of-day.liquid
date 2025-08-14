@@ -1,10 +1,14 @@
 {%- liquid
   assign current_date = 'now' | date: '%Y-%m-%d'
-  assign workshops = section.settings.workshops
+  assign current_date_formatted = 'now' | date: '%B %d, %Y'
+  assign current_day = 'now' | date: '%A'
+  assign workshops = section.blocks
   assign layout_style = section.settings.layout_style
   assign background_color = section.settings.background_color
   assign text_color = section.settings.text_color
   assign accent_color = section.settings.accent_color
+  assign show_date = section.settings.show_date
+  assign show_time = section.settings.show_time
 -%}
 
 <div class="current-workshops-section section-{{ section.id }}" style="background-color: {{ background_color }}; color: {{ text_color }};">
@@ -15,74 +19,105 @@
         {%- if section.settings.subtitle != blank -%}
           <p class="section-subtitle" style="color: {{ text_color }}; opacity: 0.8;">{{ section.settings.subtitle }}</p>
         {%- endif -%}
+        
+        {%- if show_date -%}
+          <div class="date-display" style="color: {{ text_color }}; opacity: 0.9;">
+            <div class="current-day">{{ current_day }}</div>
+            <div class="current-date">{{ current_date_formatted }}</div>
+          </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
     {%- if workshops != blank -%}
       <div class="workshops-grid layout-{{ layout_style }}">
         {%- for workshop in workshops -%}
-          {%- if workshop != blank -%}
-            <div class="workshop-card">
-              {%- if workshop.image != blank -%}
-                <div class="workshop-image">
-                  <img src="{{ workshop.image | img_url: '400x300', crop: 'center' }}" 
-                       alt="{{ workshop.title.value }}" 
-                       loading="lazy"
-                       width="400" 
-                       height="300">
-                  {%- if workshop.status != blank -%}
-                    <span class="workshop-status" style="background-color: {{ accent_color }};">{{ workshop.status.value }}</span>
+          {%- if workshop != blank and workshop.settings.product != blank -%}
+            {%- assign product = all_products[workshop.settings.product] -%}
+            {%- if product != blank -%}
+              <div class="workshop-card">
+                {%- if workshop.settings.image != blank -%}
+                  <div class="workshop-image">
+                    <img src="{{ workshop.settings.image | img_url: '400x300', crop: 'center' }}" 
+                         alt="{{ product.title }}" 
+                         loading="lazy"
+                         width="400" 
+                         height="300">
+                    {%- if workshop.settings.status != blank -%}
+                      <span class="workshop-status" style="background-color: {{ accent_color }};">{{ workshop.settings.status }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- elsif product.featured_image != blank -%}
+                  <div class="workshop-image">
+                    <img src="{{ product.featured_image | img_url: '400x300', crop: 'center' }}" 
+                         alt="{{ product.title }}" 
+                         loading="lazy"
+                         width="400" 
+                         height="300">
+                    {%- if workshop.settings.status != blank -%}
+                      <span class="workshop-status" style="background-color: {{ accent_color }};">{{ workshop.settings.status }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                
+                <div class="workshop-content">
+                  <h3 class="workshop-title">{{ product.title }}</h3>
+                  
+                  {%- if show_time and workshop.settings.time != blank -%}
+                    <div class="workshop-time">
+                      <svg class="time-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12,6 12,12 16,14"></polyline>
+                      </svg>
+                      <span>{{ workshop.settings.time }}</span>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if workshop.settings.duration != blank -%}
+                    <div class="workshop-duration">
+                      <svg class="duration-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <span>{{ workshop.settings.duration }}</span>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if workshop.settings.description != blank -%}
+                    <p class="workshop-description">{{ workshop.settings.description }}</p>
+                  {%- elsif product.description != blank -%}
+                    <p class="workshop-description">{{ product.description | strip_html | truncate: 120 }}</p>
+                  {%- endif -%}
+                  
+                  {%- if product.price != blank -%}
+                    <div class="workshop-price">
+                      <span class="price-amount">{{ product.price | money }}</span>
+                    </div>
+                  {%- elsif workshop.settings.price != blank -%}
+                    <div class="workshop-price">
+                      <span class="price-amount">{{ workshop.settings.price }}</span>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if workshop.settings.cta_text != blank -%}
+                    <a href="{{ product.url | default: workshop.settings.cta_url }}" 
+                       class="workshop-cta" 
+                       style="background-color: {{ accent_color }}; color: {{ text_color }};"
+                       {% if workshop.settings.open_in_new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                      {{ workshop.settings.cta_text }}
+                    </a>
+                  {%- else -%}
+                    <a href="{{ product.url }}" 
+                       class="workshop-cta" 
+                       style="background-color: {{ accent_color }}; color: {{ text_color }};">
+                      Book Now
+                    </a>
                   {%- endif -%}
                 </div>
-              {%- endif -%}
-              
-              <div class="workshop-content">
-                {%- if workshop.title != blank -%}
-                  <h3 class="workshop-title">{{ workshop.title.value }}</h3>
-                {%- endif -%}
-                
-                {%- if workshop.time != blank -%}
-                  <div class="workshop-time">
-                    <svg class="time-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <polyline points="12,6 12,12 16,14"></polyline>
-                    </svg>
-                    <span>{{ workshop.time.value }}</span>
-                  </div>
-                {%- endif -%}
-                
-                {%- if workshop.duration != blank -%}
-                  <div class="workshop-duration">
-                    <svg class="duration-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    <span>{{ workshop.duration.value }}</span>
-                  </div>
-                {%- endif -%}
-                
-                {%- if workshop.description != blank -%}
-                  <p class="workshop-description">{{ workshop.description.value }}</p>
-                {%- endif -%}
-                
-                {%- if workshop.price != blank -%}
-                  <div class="workshop-price">
-                    <span class="price-amount">{{ workshop.price.value }}</span>
-                  </div>
-                {%- endif -%}
-                
-                {%- if workshop.cta_text != blank and workshop.cta_url != blank -%}
-                  <a href="{{ workshop.cta_url.value }}" 
-                     class="workshop-cta" 
-                     style="background-color: {{ accent_color }}; color: {{ text_color }};"
-                     {% if workshop.open_in_new_tab.value == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                    {{ workshop.cta_text.value }}
-                  </a>
-                {%- endif -%}
               </div>
-            </div>
+            {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -98,6 +133,28 @@
 .section-{{ section.id }} {
   padding: 60px 0;
   width: 100%;
+}
+
+.section-{{ section.id }} .date-display {
+  text-align: center;
+  margin: 20px 0 30px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.section-{{ section.id }} .current-day {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-{{ section.id }} .current-date {
+  font-size: 1.1em;
+  opacity: 0.9;
 }
 
 .section-{{ section.id }} .container {
@@ -379,6 +436,20 @@
       "id": "no_workshops_text",
       "label": "No Workshops Message",
       "default": "No workshops available for today. Check back soon!"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show Today's Date",
+      "default": true,
+      "info": "Automatically display today's date and day of the week"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_time",
+      "label": "Show Workshop Time",
+      "default": true,
+      "info": "Display the custom time set for each workshop"
     }
   ],
   "blocks": [
@@ -387,44 +458,105 @@
       "name": "Workshop",
       "settings": [
         {
-          "type": "text",
-          "id": "title",
-          "label": "Workshop Title"
+          "type": "product",
+          "id": "product",
+          "label": "Select Workshop Product",
+          "info": "Choose the workshop product to display"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Workshop Image"
+          "label": "Custom Workshop Image",
+          "info": "Optional: Override the product's featured image"
         },
         {
           "type": "text",
           "id": "time",
           "label": "Workshop Time",
-          "placeholder": "2:00 PM - 4:00 PM"
+          "placeholder": "2:00 PM - 4:00 PM",
+          "info": "Set the specific time for this workshop today"
         },
         {
-          "type": "text",
+          "type": "select",
           "id": "duration",
           "label": "Duration",
-          "placeholder": "2 hours"
+          "options": [
+            {
+              "value": "1 hour",
+              "label": "1 hour"
+            },
+            {
+              "value": "1.5 hours",
+              "label": "1.5 hours"
+            },
+            {
+              "value": "2 hours",
+              "label": "2 hours"
+            },
+            {
+              "value": "2.5 hours",
+              "label": "2.5 hours"
+            },
+            {
+              "value": "3 hours",
+              "label": "3 hours"
+            },
+            {
+              "value": "Half day",
+              "label": "Half day"
+            },
+            {
+              "value": "Full day",
+              "label": "Full day"
+            }
+          ],
+          "default": "2 hours"
         },
         {
           "type": "textarea",
           "id": "description",
-          "label": "Description",
-          "placeholder": "Learn the art of terrarium making..."
+          "label": "Custom Description",
+          "placeholder": "Optional: Override the product description",
+          "info": "Leave blank to use the product's default description"
         },
         {
           "type": "text",
           "id": "price",
-          "label": "Price",
-          "placeholder": "$45"
+          "label": "Custom Price",
+          "placeholder": "Optional: Override product price",
+          "info": "Leave blank to use the product's default price"
         },
         {
-          "type": "text",
+          "type": "select",
           "id": "status",
           "label": "Status Badge",
-          "placeholder": "Limited Spots"
+          "options": [
+            {
+              "value": "",
+              "label": "No badge"
+            },
+            {
+              "value": "Limited Spots",
+              "label": "Limited Spots"
+            },
+            {
+              "value": "Almost Full",
+              "label": "Almost Full"
+            },
+            {
+              "value": "New",
+              "label": "New"
+            },
+            {
+              "value": "Popular",
+              "label": "Popular"
+            },
+            {
+              "value": "Special Offer",
+              "label": "Special Offer"
+            }
+          ],
+          "default": "Limited Spots"
         },
         {
           "type": "text",
@@ -435,7 +567,8 @@
         {
           "type": "url",
           "id": "cta_url",
-          "label": "Button Link"
+          "label": "Custom Button Link",
+          "info": "Optional: Override the product URL"
         },
         {
           "type": "checkbox",
