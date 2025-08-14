@@ -59,19 +59,19 @@
         "call_button_phone": "(650) 200-3809",
         "call_button_style": "link",
         "add_side_paddings": true,
-        "section_spacing_top": 30,
-        "section_spacing_bottom": 30
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 40
       }
     },
     "video_banner_diHLEh": {
       "type": "video-banner",
       "name": "t:sections.video_banner.name",
       "settings": {
-        "color_scheme": "white",
+        "color_scheme": "primary",
         "enable_background_around_container": false,
         "container_size": "medium",
         "desktop_ratio": 0.4,
-        "mobile_ratio": 0.5,
+        "mobile_ratio": 0.6,
         "shopify_video": "shopify://files/videos/07.31 Web 2.35-_1.mp4",
         "youtube_or_vimeo_video": "",
         "video_alt_text": "Honolulu arts and craft classes",
@@ -79,10 +79,10 @@
         "enable_controls": true,
         "enable_looping": true,
         "mute_video": true,
-        "desktop_overlay_opacity": 20,
-        "mobile_overlay_opacity": 20,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
         "section_title": "See the Magic Happen",
-        "section_title_size": "h2",
+        "title_font_size": 36,
         "section_title_alignment": "center",
         "section_title_spacing": 32,
         "subheading": "VIDEO BANNER",
@@ -97,8 +97,8 @@
         "mobile_content_position": "center",
         "mobile_content_align": "center",
         "add_side_paddings": true,
-        "section_spacing_top": 30,
-        "section_spacing_bottom": 20
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
       }
     },
     "main_events": {
@@ -124,6 +124,7 @@
     },
     "category_events_Vm6ThF": {
       "type": "category-events",
+      "disabled": true,
       "name": "Category Events",
       "settings": {
         "collection": "honolulu",
