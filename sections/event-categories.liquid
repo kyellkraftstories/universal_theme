@@ -23,88 +23,78 @@
     {% endif %}
 
     {%- if collection != blank -%}
-      {%- comment -%} Group events by category {%- endcomment -%}
-      {%- assign categorized_events = collection.products | group_by: 'metafields.custom.event.value.category.value' -%}
+      {%- comment -%} First, collect all unique categories and their products {%- endcomment -%}
+      {%- assign category_groups = '' | split: ',' -%}
+      {%- assign category_products = '' | split: ',' -%}
       
-      {%- comment -%} Get all unique categories and their data {%- endcomment -%}
-      {%- assign all_categories = '' | split: ',' -%}
-      {%- assign category_data = blank -%}
       {%- for product in collection.products -%}
         {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
         {%- if product_categories != blank -%}
           {%- for cat in product_categories -%}
+            {%- comment -%} Handle both metaobject references and text {%- endcomment -%}
+            {%- assign cat_name = blank -%}
             {%- if cat.name -%}
               {%- assign cat_name = cat.name -%}
             {%- else -%}
               {%- assign cat_name = cat -%}
             {%- endif -%}
-            {%- unless all_categories contains cat_name -%}
-              {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
-              {%- if cat.image or cat.description -%}
-                {%- assign category_data = category_data | append: cat_name | append: '::' | append: cat.image | append: '::' | append: cat.description | append: '||' -%}
-              {%- endif -%}
-            {%- endunless -%}
+            
+            {%- if cat_name != blank -%}
+              {%- unless category_groups contains cat_name -%}
+                {%- assign category_groups = category_groups | push: cat_name -%}
+                {%- assign category_products = category_products | push: product -%}
+              {%- else -%}
+                {%- comment -%} Find the index of existing category and add product to it {%- endcomment -%}
+                {%- for i in (0..category_groups.size) -%}
+                  {%- if category_groups[i] == cat_name -%}
+                    {%- assign category_products = category_products | push: product -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endunless -%}
+            {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
       {%- endfor -%}
 
-      {%- for category_name in all_categories -%}
-        {%- assign category_products = '' | split: ',' -%}
-        {%- assign category_image = blank -%}
-        {%- assign category_description = blank -%}
+      {%- comment -%} Now display each category with its products {%- endfor -%}
+      {%- for category_name in category_groups -%}
+        {%- assign category_products_list = '' | split: ',' -%}
         
-        {%- comment -%} Extract category image and description from stored data {%- endcomment -%}
-        {%- assign category_entries = category_data | split: '||' -%}
-        {%- for entry in category_entries -%}
-          {%- assign entry_parts = entry | split: '::' -%}
-          {%- if entry_parts[0] == category_name -%}
-            {%- assign category_image = entry_parts[1] -%}
-            {%- assign category_description = entry_parts[2] -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        
+        {%- comment -%} Collect all products for this category {%- endfor -%}
         {%- for product in collection.products -%}
           {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
           {%- if product_categories != blank -%}
             {%- for cat in product_categories -%}
+              {%- assign cat_name = blank -%}
               {%- if cat.name -%}
                 {%- assign cat_name = cat.name -%}
               {%- else -%}
                 {%- assign cat_name = cat -%}
               {%- endif -%}
+              
               {%- if cat_name == category_name -%}
-                {%- assign category_products = category_products | concat: product -%}
+                {%- assign category_products_list = category_products_list | push: product -%}
                 {%- break -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         {%- endfor -%}
 
-        {%- if category_products.size > 0 -%}
+        {%- if category_products_list.size > 0 -%}
           <div class="category-row" data-category="{{ category_name | handle }}">
             <div class="category-header">
-              {%- if category_image != blank -%}
-                <div class="category-header-with-image">
-                  <img src="{{ category_image | img_url: '60x60' }}" alt="{{ category_name }} category" class="category-header-image">
-                  <h3 class="category-title">{{ category_name }}</h3>
-                </div>
-              {%- else -%}
-                <h3 class="category-title">{{ category_name }}</h3>
-              {%- endif -%}
+              <h3 class="category-title">{{ category_name }}</h3>
               <a href="{{ routes.collections_url }}/{{ collection.handle }}?filter.p.m.custom.event.category={{ category_name | url_encode }}" class="view-all-link">
-                View All ({{ category_products.size }})
+                View All ({{ category_products_list.size }})
                 <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
-            {%- if category_description != blank -%}
-              <p class="category-description">{{ category_description }}</p>
-            {%- endif -%}
             
             <div class="category-events" style="--events-per-row: {{ events_per_row }};">
-              {%- for product in category_products limit: events_per_row -%}
+              {%- for product in category_products_list limit: events_per_row -%}
                 <a href="{{ product.url }}" class="event-card">
                   <div class="event-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title | escape }}" class="event-image">
@@ -162,20 +152,6 @@
   border-bottom: 2px solid #f0f0f0;
 }
 
-.section-{{ section.id }} .category-header-with-image {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.section-{{ section.id }} .category-header-image {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 2px solid #f0f0f0;
-}
-
 .section-{{ section.id }} .category-title {
   font-size: 1.8rem;
   font-weight: 600;
@@ -183,14 +159,6 @@
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-}
-
-.section-{{ section.id }} .category-description {
-  font-size: 1rem;
-  color: #666;
-  margin-bottom: 16px;
-  line-height: 1.5;
-  font-style: italic;
 }
 
 .section-{{ section.id }} .view-all-link {
