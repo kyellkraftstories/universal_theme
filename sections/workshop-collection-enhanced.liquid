@@ -41,7 +41,23 @@
       Collection Object: {{ collection | json }}<br>
       Collection Title: {{ collection.title }}<br>
       Products Count: {{ collection.products.size }}<br>
-      Collection Products: {{ collection.products | map: 'title' | json }}
+      Collection Products: {{ collection.products | map: 'title' | json }}<br><br>
+      
+      <strong>Event Metaobject Debug:</strong><br>
+      {%- for product in collection.products limit: 3 -%}
+        <strong>{{ product.title }}:</strong><br>
+        - Event Handle: {{ product.metafields.custom.event_handle }}<br>
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          - Event Object: {{ event_obj | json }}<br>
+          - Event Category: {{ event_obj.category | json }}<br>
+          - Event Category Type: {{ event_obj.category.type }}<br>
+        {%- else -%}
+          - No event_handle metafield found<br>
+        {%- endif -%}
+        <br>
+      {%- endfor -%}
     </div>
     
     {%- if collection != blank and collection.products.size > 0 -%}
@@ -49,11 +65,14 @@
       {%- if show_categories and category_layout == 'grouped' -%}
         <!-- Category Grouped Layout using Event Metafields -->
         {%- assign categories = '' | split: '' -%}
+        {%- assign has_categories = false -%}
+        
         {%- for product in collection.products -%}
           {%- assign event_handle = product.metafields.custom.event_handle -%}
           {%- if event_handle != blank -%}
             {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
             {%- if event_obj != blank and event_obj.category != blank -%}
+              {%- assign has_categories = true -%}
               {%- for cat in event_obj.category -%}
                 {%- assign cat_name = cat.name | strip -%}
                 {%- unless categories contains cat_name -%}
@@ -64,34 +83,43 @@
           {%- endif -%}
         {%- endfor -%}
 
-        {%- for category in categories -%}
-          {%- assign category_products = '' | split: '' -%}
-          {%- for product in collection.products -%}
-            {%- assign event_handle = product.metafields.custom.event_handle -%}
-            {%- if event_handle != blank -%}
-              {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
-              {%- if event_obj != blank and event_obj.category != blank -%}
-                {%- for cat in event_obj.category -%}
-                  {%- if cat.name == category -%}
-                    {%- assign category_products = category_products | push: product -%}
-                    {%- break -%}
-                  {%- endif -%}
-                {%- endfor -%}
+        {%- if has_categories and categories.size > 0 -%}
+          {%- for category in categories -%}
+            {%- assign category_products = '' | split: '' -%}
+            {%- for product in collection.products -%}
+              {%- assign event_handle = product.metafields.custom.event_handle -%}
+              {%- if event_handle != blank -%}
+                {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+                {%- if event_obj != blank and event_obj.category != blank -%}
+                  {%- for cat in event_obj.category -%}
+                    {%- if cat.name == category -%}
+                      {%- assign category_products = category_products | push: product -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
               {%- endif -%}
+            {%- endfor -%}
+            
+            {%- if category_products.size > 0 -%}
+              <div class="category-group">
+                <h3 class="category-title">{{ category }}</h3>
+                <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+                  {%- for product in category_products -%}
+                    {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+                  {%- endfor -%}
+                </div>
+              </div>
             {%- endif -%}
           {%- endfor -%}
-          
-          {%- if category_products.size > 0 -%}
-            <div class="category-group">
-              <h3 class="category-title">{{ category }}</h3>
-              <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-                {%- for product in category_products -%}
-                  {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
-                {%- endfor -%}
-              </div>
-            </div>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- else -%}
+          <!-- Fallback to standard grid if no categories found -->
+          <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+            {%- for product in collection.products -%}
+              {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
 
       {%- else -%}
         <!-- Standard Grid Layout -->
