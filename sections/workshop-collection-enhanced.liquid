@@ -65,9 +65,11 @@
                 - Category GID: {{ cat }}<br>
                 {%- assign cat_handle = cat | split: '/' | last -%}
                 - Extracted Handle: {{ cat_handle }}<br>
+                - All Available Category Metaobjects: {{ shop.metaobjects.category | map: 'handle' | json }}<br>
                 {%- assign cat_obj = shop.metaobjects.category[cat_handle] -%}
                 - Resolved Category Object: {{ cat_obj | json }}<br>
                 - Resolved Category Name: {{ cat_obj.name }}<br>
+                - Direct Access Test: {{ shop.metaobjects.category['127883444413'] | json }}<br>
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
