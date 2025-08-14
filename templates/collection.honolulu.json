@@ -96,7 +96,6 @@
         "section_spacing_bottom": 20
       }
     },
-
     "main_events": {
       "type": "event-collection",
       "name": "Workshop Collection",
@@ -111,12 +110,31 @@
         "add_side_paddings": true,
         "use_short_description": true
       }
+    },
+    "workshop_collection_enhanced_dfQkg8": {
+      "type": "workshop-collection-enhanced",
+      "name": "Enhanced Workshops",
+      "settings": {
+        "collection": "honolulu",
+        "main_title": "Available Workshops",
+        "main_subtitle": "Book your spot in our upcoming workshops",
+        "show_categories": true,
+        "category_layout": "grouped",
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "background-1",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true
+      }
     }
   },
   "order": [
     "sub_nav",
     "collection_banner",
     "video_banner_diHLEh",
-    "main_events"
+    "main_events",
+    "workshop_collection_enhanced_dfQkg8"
   ]
 }
