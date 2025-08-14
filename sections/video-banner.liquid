@@ -48,7 +48,7 @@
     >
       {% if options.section_title != blank %}
         <div class='video-banner__section-header' style='text-align: {{ options.section_title_alignment | default: "center" }}; margin-bottom: {{ options.section_title_spacing | default: 32 }}px;'>
-          <h2 class='video-banner__section-title' style='font-size: {{ options.section_title_size | default: 36 }}px; margin-bottom: 16px; font-weight: 600;'>{{ options.section_title }}</h2>
+          <h2 class='video-banner__section-title' style='font-size: {{ options.title_font_size | default: 36 }}px; margin-bottom: 16px; font-weight: 600;'>{{ options.section_title }}</h2>
         </div>
       {% endif %}
       <div class='video-banner__inner-container' data-video-banner-container>
@@ -356,7 +356,7 @@
     },
     {
       "type": "range",
-      "id": "section_title_size",
+      "id": "title_font_size",
       "min": 24,
       "max": 48,
       "step": 2,
