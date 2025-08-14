@@ -22,45 +22,6 @@
       </div>
     {% endif %}
 
-    <!-- DEBUG INFO -->
-    <div style="background: #f0f0f0; padding: 20px; margin: 20px 0; border: 2px solid #ff0000;">
-      <h3 style="color: #ff0000;">DEBUG INFO</h3>
-      <p><strong>Collection:</strong> {{ collection.title }} ({{ collection.handle }})</p>
-      <p><strong>Total Products:</strong> {{ collection.products.size }}</p>
-      
-      <h4>Product Metafield Analysis:</h4>
-      {%- for product in collection.products limit: 5 -%}
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
-          <p><strong>Product:</strong> {{ product.title }}</p>
-          <p><strong>Event Handle Metafield:</strong> {{ product.metafields.custom.event_handle.value | json }}</p>
-          <p><strong>Event Handle Type:</strong> {{ product.metafields.custom.event_handle.value | type }}</p>
-          
-          {%- assign event_handle = product.metafields.custom.event_handle.value -%}
-          {%- if event_handle != blank -%}
-            <p><strong>Event Handle Value:</strong> {{ event_handle }}</p>
-            <p><strong>Metaobject Resolved:</strong> {{ metaobjects[event_handle] | json }}</p>
-            
-            {%- assign event_metaobject = metaobjects[event_handle] -%}
-            {%- if event_metaobject != blank -%}
-              <p><strong>Event Metaobject Type:</strong> {{ event_metaobject | type }}</p>
-              <p><strong>Event Metaobject Keys:</strong> {{ event_metaobject | keys | json }}</p>
-              <p><strong>Category Field:</strong> {{ event_metaobject.category | json }}</p>
-              <p><strong>Category Value:</strong> {{ event_metaobject.category.value | json }}</p>
-              <p><strong>Category Type:</strong> {{ event_metaobject.category.value | type }}</p>
-            {%- else -%}
-              <p><strong>Metaobject Resolution Failed!</strong></p>
-            {%- endif -%}
-          {%- else -%}
-            <p><strong>No Event Handle Found!</strong></p>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-      
-      <h4>Available Metaobjects:</h4>
-      <p><strong>Metaobjects Count:</strong> {{ metaobjects | size }}</p>
-      <p><strong>Metaobjects Keys:</strong> {{ metaobjects | keys | json }}</p>
-    </div>
-
     {%- if collection != blank -%}
       {%- comment -%} Get all unique categories and their data {%- endcomment -%}
       {%- assign all_categories = '' | split: ',' -%}
@@ -89,13 +50,6 @@
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
-
-      <!-- DEBUG: Show found categories -->
-      <div style="background: #e0ffe0; padding: 20px; margin: 20px 0; border: 2px solid #00ff00;">
-        <h4 style="color: #00ff00;">DEBUG: Found Categories</h4>
-        <p><strong>All Categories:</strong> {{ all_categories | json }}</p>
-        <p><strong>Category Count:</strong> {{ all_categories.size }}</p>
-      </div>
 
       {%- for category_name in all_categories -%}
         {%- assign category_products = '' | split: ',' -%}
@@ -170,6 +124,13 @@
                       <p class="event-description">{{ event_metaobject.short_description | truncatewords: 15 }}</p>
                     {% endif %}
                     <div class="event-price">{{ product.price | money_without_trailing_zeros }}</div>
+                    
+                    <!-- Simple Debug Info -->
+                    <div style="font-size: 11px; color: #999; margin-top: 8px; padding: 4px; background: #f5f5f5; border-radius: 3px;">
+                      <strong>Debug:</strong><br>
+                      Handle: {{ product.metafields.custom.event_handle.value | default: 'none' }}<br>
+                      Category: {{ event_metaobject.category.value | json | default: 'none' }}
+                    </div>
                   </div>
                 </a>
               {%- endfor -%}
