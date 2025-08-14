@@ -104,15 +104,25 @@
                     </div>
                   {%- endif -%}
                   
-                  <button class="workshop-cta-large add-to-cart-btn" 
-                          data-product-id="{{ product.id }}"
-                          data-product-title="{{ product.title | escape }}">
-                    {%- if workshop.settings.cta_text != blank -%}
-                      {{ workshop.settings.cta_text }}
-                    {%- else -%}
-                      Book Now
+                  <div class="workshop-buttons">
+                    <button class="btn btn--solid workshop-cta-large add-to-cart-btn" 
+                            data-product-id="{{ product.id }}"
+                            data-product-title="{{ product.title | escape }}">
+                      {%- if workshop.settings.cta_text != blank -%}
+                        {{ workshop.settings.cta_text }}
+                      {%- else -%}
+                        Book Now
+                      {%- endif -%}
+                    </button>
+                    
+                    {%- if workshop.settings.secondary_button_text != blank -%}
+                      <a href="{{ workshop.settings.secondary_button_url | default: product.url }}" 
+                         class="btn btn--outline workshop-secondary-btn"
+                         {% if workshop.settings.secondary_button_open_new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                        {{ workshop.settings.secondary_button_text }}
+                      </a>
                     {%- endif -%}
-                  </button>
+                  </div>
                 </div>
               </div>
             {%- endif -%}
@@ -191,15 +201,25 @@
                       </div>
                     {%- endif -%}
                     
-                    <button class="workshop-cta add-to-cart-btn" 
-                            data-product-id="{{ product.id }}"
-                            data-product-title="{{ product.title | escape }}">
-                      {%- if workshop.settings.cta_text != blank -%}
-                        {{ workshop.settings.cta_text }}
-                      {%- else -%}
-                        Book Now
+                    <div class="workshop-buttons">
+                      <button class="btn btn--solid workshop-cta add-to-cart-btn" 
+                              data-product-id="{{ product.id }}"
+                              data-product-title="{{ product.title | escape }}">
+                        {%- if workshop.settings.cta_text != blank -%}
+                          {{ workshop.settings.cta_text }}
+                        {%- else -%}
+                          Book Now
+                        {%- endif -%}
+                      </button>
+                      
+                      {%- if workshop.settings.secondary_button_text != blank -%}
+                        <a href="{{ workshop.settings.secondary_button_url | default: product.url }}" 
+                           class="btn btn--outline workshop-secondary-btn"
+                           {% if workshop.settings.secondary_button_open_new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                          {{ workshop.settings.secondary_button_text }}
+                        </a>
                       {%- endif -%}
-                    </button>
+                    </div>
                   </div>
                 </div>
               {%- endif -%}
@@ -645,76 +665,101 @@
 
 
 
-/* Add to Cart Button Styling */
-.section-{{ section.id }} .add-to-cart-btn {
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  background: #46897b;
-  color: #fffdf5;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-size: 1em;
-}
-
-.section-{{ section.id }} .add-to-cart-btn:hover {
-  background: #3a7266;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(70, 137, 123, 0.3);
-}
-
-.section-{{ section.id }} .add-to-cart-btn:active {
-  transform: translateY(0);
-}
-
+/* Add to Cart Button States */
 .section-{{ section.id }} .add-to-cart-btn.loading {
   opacity: 0.7;
   cursor: not-allowed;
+  background: #6c757d;
 }
 
-/* Workshop CTA Large Button */
-.section-{{ section.id }} .workshop-cta-large {
-  background: #46897b !important;
-  color: #fffdf5 !important;
-  padding: 18px 36px;
-  font-size: 1.1em;
-  font-weight: 600;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.section-{{ section.id }} .add-to-cart-btn.success {
+  background: #28a745;
+  border-color: #28a745;
 }
 
-.section-{{ section.id }} .workshop-cta-large:hover {
-  background: #3a7266 !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(70, 137, 123, 0.3);
+.section-{{ section.id }} .add-to-cart-btn.error {
+  background: #dc3545;
+  border-color: #dc3545;
 }
 
-/* Workshop CTA Regular Button */
-.section-{{ section.id }} .workshop-cta {
-  background: #46897b !important;
-  color: #fffdf5 !important;
+.section-{{ section.id }} .add-to-cart-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Workshop Buttons Container */
+.section-{{ section.id }} .workshop-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* Theme Button Styles */
+.section-{{ section.id }} .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px 24px;
-  font-size: 0.95em;
-  font-weight: 600;
-  border: none;
   border-radius: 8px;
-  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
   transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 0.95em;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  min-height: 44px;
 }
 
-.section-{{ section.id }} .workshop-cta:hover {
-  background: #3a7266 !important;
+/* Solid Button (Primary) */
+.section-{{ section.id }} .btn--solid {
+  background: #46897b;
+  color: #fffdf5;
+  border-color: #46897b;
+}
+
+.section-{{ section.id }} .btn--solid:hover {
+  background: #3a7266;
+  border-color: #3a7266;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(70, 137, 123, 0.3);
+}
+
+/* Outline Button (Secondary) */
+.section-{{ section.id }} .btn--outline {
+  background: transparent;
+  color: #46897b;
+  border-color: #46897b;
+}
+
+.section-{{ section.id }} .btn--outline:hover {
+  background: #46897b;
+  color: #fffdf5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(70, 137, 123, 0.3);
+}
+
+/* Large Button Variant */
+.section-{{ section.id }} .workshop-cta-large {
+  padding: 18px 36px;
+  font-size: 1.1em;
+  min-height: 52px;
+}
+
+/* Responsive Button Layout */
+@media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .section-{{ section.id }} .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
 
@@ -738,6 +783,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const originalText = this.innerHTML;
       this.innerHTML = 'Adding...';
       this.classList.add('loading');
+      this.disabled = true;
       
       try {
         // Add to cart using Shopify's AJAX API
@@ -757,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function() {
           
           // Show success message
           this.innerHTML = 'Added!';
-          this.style.backgroundColor = '#4CAF50';
+          this.classList.add('success');
           
           // Update cart count if cart drawer exists
           if (typeof window.updateCartCount === 'function') {
@@ -772,8 +818,8 @@ document.addEventListener('DOMContentLoaded', function() {
           // Reset button after 2 seconds
           setTimeout(() => {
             this.innerHTML = originalText;
-            this.classList.remove('loading');
-            this.style.backgroundColor = '';
+            this.classList.remove('loading', 'success');
+            this.disabled = false;
           }, 2000);
           
         } else {
@@ -785,13 +831,13 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Show error message
         this.innerHTML = 'Error!';
-        this.style.backgroundColor = '#f44336';
+        this.classList.add('error');
         
         // Reset button after 2 seconds
         setTimeout(() => {
           this.innerHTML = originalText;
-          this.classList.remove('loading');
-          this.style.backgroundColor = '';
+          this.classList.remove('loading', 'error');
+          this.disabled = false;
         }, 2000);
       }
     });
@@ -979,6 +1025,29 @@ document.addEventListener('DOMContentLoaded', function() {
           "type": "checkbox",
           "id": "open_in_new_tab",
           "label": "Open in New Tab"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Button"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button_text",
+          "label": "Secondary Button Text",
+          "placeholder": "Learn More",
+          "info": "Optional: Add a secondary button (e.g., Learn More, View Details)"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_url",
+          "label": "Secondary Button Link",
+          "info": "Optional: Custom URL for secondary button. Leave blank to use product page."
+        },
+        {
+          "type": "checkbox",
+          "id": "secondary_button_open_new_tab",
+          "label": "Open Secondary Button in New Tab",
+          "default": false
         }
       ]
     }
