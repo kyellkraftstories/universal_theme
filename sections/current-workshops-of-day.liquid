@@ -29,7 +29,7 @@
       </div>
     {%- endif -%}
 
-    {%- if workshops != blank -%}
+        {%- if workshops != blank -%}
       {%- assign workshop_count = 0 -%}
       {%- for workshop in workshops -%}
         {%- if workshop != blank and workshop.settings.product != blank -%}
@@ -38,98 +38,85 @@
       {%- endfor -%}
       
       {%- if workshop_count == 1 -%}
-        <!-- Single Workshop - Full Width Layout -->
+        <!-- Single Workshop - Product Purchase Bar Layout -->
         {%- for workshop in workshops -%}
           {%- if workshop != blank and workshop.settings.product != blank -%}
             {%- assign product = all_products[workshop.settings.product] -%}
             {%- if product != blank -%}
-              <div class="single-workshop-full-width">
-                <div class="workshop-image-large">
-                  {%- if workshop.settings.image != blank -%}
-                    <img src="{{ workshop.settings.image | img_url: '600x400', crop: 'center' }}" 
-                         alt="{{ product.title }}" 
-                         loading="lazy"
-                         width="600" 
-                         height="400">
-                  {%- elsif product.featured_image != blank -%}
-                    <img src="{{ product.featured_image | img_url: '600x400', crop: 'center' }}" 
-                         alt="{{ product.title }}" 
-                         loading="lazy"
-                         width="600" 
-                         height="400">
-                  {%- endif -%}
+              <div class="product-purchase-bar" style="grid-column:1/-1;">
+                <div class="title-with-tag-column">
+                  <!-- Event Tag on Top -->
                   {%- if workshop.settings.status != blank -%}
-                    <span class="workshop-status-large" style="background-color: {{ accent_color }};">{{ workshop.settings.status }}</span>
-                  {%- endif -%}
-                </div>
-                
-                <div class="workshop-content-large">
-                  <h3 class="workshop-title-large">{{ product.title }}</h3>
-                  
-                  {%- if show_time and workshop.settings.time != blank -%}
-                    <div class="workshop-time-large">
-                      <svg class="time-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12,6 12,12 16,14"></polyline>
-                      </svg>
-                      <span>{{ workshop.settings.time }}</span>
+                    <div class="event-tag-top">
+                      <div class="event-type" style="background: linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5, #00D4FF);">
+                        <span>{{ workshop.settings.status }}</span>
+                      </div>
                     </div>
                   {%- endif -%}
                   
-                  {%- if workshop.settings.duration != blank -%}
-                    <div class="workshop-duration-large">
-                      <svg class="duration-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                      </svg>
-                      <span>{{ workshop.settings.duration }}</span>
-                    </div>
-                  {%- endif -%}
-                  
-                  {%- if workshop.settings.description != blank -%}
-                    <p class="workshop-description-large">{{ workshop.settings.description }}</p>
-                  {%- elsif product.description != blank -%}
-                    <p class="workshop-description-large">{{ product.description | strip_html | truncate: 200 }}</p>
-                  {%- endif -%}
-                  
-                  {%- if product.price != blank -%}
-                    <div class="workshop-price-large">
-                      <span class="price-amount-large">{{ product.price | money }}</span>
-                    </div>
-                  {%- elsif workshop.settings.price != blank -%}
-                    <div class="workshop-price-large">
-                      <span class="price-amount-large">{{ workshop.settings.price }}</span>
-                    </div>
-                  {%- endif -%}
-                  
-                  <div class="workshop-buttons">
-                    <button class="btn btn--solid workshop-cta-large add-to-cart-btn" 
-                            data-product-id="{{ product.id }}"
-                            data-product-title="{{ product.title | escape }}">
-                      {%- if workshop.settings.cta_text != blank -%}
-                        {{ workshop.settings.cta_text }}
-                      {%- else -%}
-                        Book Now
-                      {%- endif -%}
-                    </button>
+                  <!-- Title and Rating Row -->
+                  <div class="title-rating-row">
+                    <h1 class="product-title">{{ product.title }}</h1>
                     
-                    {%- if workshop.settings.secondary_button_text != blank -%}
-                      <a href="{{ workshop.settings.secondary_button_url | default: product.url }}" 
-                         class="btn btn--outline workshop-secondary-btn"
-                         {% if workshop.settings.secondary_button_open_new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                        {{ workshop.settings.secondary_button_text }}
-                      </a>
-                    {%- endif -%}
+                    <!-- Review Stars and Rating -->
+                    {%- liquid
+                      assign reviews_app = settings.product_card_reviews_app
+                      assign rating_count = 0
+                      assign rating_value = 0
+                      
+                      if reviews_app == 'loox'
+                        assign rating_value = product.metafields.loox.avg_rating | plus: 0
+                        assign rating_count = product.metafields.loox.num_reviews | plus: 0
+                      endif
+                    -%}
+                    
+                    {% if rating_count > 0 %}
+                      <div class="product-rating-summary" onclick="scrollToReviews()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700" stroke="#FFD700" stroke-width="1">
+                          <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                        </svg>
+                        <span class="rating-text">{{ rating_value | round: 1 }} ({{ rating_count }})</span>
+                        <svg class="rating-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                          <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                      </div>
+                    {% else %}
+                      <div class="new-badge">
+                        NEW
+                      </div>
+                    {% endif %}
                   </div>
                 </div>
+                
+                {%- form 'product', product, id: 'product-form-' | append: product.id | append: '-' | append: section.id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-product-form-variant>
+                  
+                  {% if section.settings.show_quantity_selector != false %}
+                    <div class="quantity-selector">
+                      <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1)">-</button>
+                      <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input">
+                      <button type="button" class="quantity-btn plus" onclick="updateQuantity(1)">+</button>
+                    </div>
+                  {% endif %}
+                  
+                  <button
+                    type="submit"
+                    name="add"
+                    class="add-to-cart-btn"
+                    {% if product.available == false %}disabled{% endif %}
+                  >
+                    <span data-button-text>
+                      {%- if product.available -%}Book Now | {{ product.price | money }}{%- else -%}Sold Out{%- endif -%}
+                    </span>
+                    <div class="loading-spinner"></div>
+                  </button>
+                {%- endform -%}
               </div>
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
-                <!-- Multiple Workshops - Card Grid Layout -->
+        <!-- Multiple Workshops - Card Grid Layout -->
         <div class="workshops-grid" style="--columns: {{ workshop_count }}; --gap: 32px;">
           {%- for workshop in workshops -%}
             {%- if workshop != blank and workshop.settings.product != blank -%}
@@ -263,80 +250,206 @@
   opacity: 0.9;
 }
 
-/* Single Workshop Full Width Layout */
-.section-{{ section.id }} .single-workshop-full-width {
+/* Product Purchase Bar Styles - Exact Copy from Dynamic Booking Form */
+.product-purchase-bar {
   display: flex;
-  gap: 40px;
+  justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  backdrop-filter: blur(10px);
+  padding: 15px 25px;
+  background-color: transparent;
+  border-radius: 120px;
+  border: 1px solid #f0f0f0;
+  margin-bottom: 10px;
+  width: auto;
+  grid-column: 1 / -1; /* Span across all columns */
 }
 
-.section-{{ section.id }} .workshop-image-large {
-  flex: 0 0 600px;
-  position: relative;
+.product-purchase-bar .title-with-tag {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-grow: 1;
 }
 
-.section-{{ section.id }} .workshop-image-large img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-.section-{{ section.id }} .workshop-status-large {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.9em;
+.product-purchase-bar .product-title {
+  font-size: 2.6rem;
   font-weight: 600;
-  color: white;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.section-{{ section.id }} .workshop-content-large {
-  flex: 1;
-  padding: 20px 0;
-}
-
-.section-{{ section.id }} .workshop-title-large {
-  font-size: 2.2em;
-  font-weight: 700;
-  margin: 0 0 20px 0;
+  margin: 0;
+  color: #212529;
   line-height: 1.2;
 }
 
-.section-{{ section.id }} .workshop-time-large,
-.section-{{ section.id }} .workshop-duration-large {
+.product-purchase-bar .event-type {
+  display: inline-flex;
+  align-items: center;
+  background-color: #4caf50;
+  color: white;
+  font-size: 0.875em;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  height: fit-content;
+  line-height: 1;
+  gap: 6px;
+}
+
+.product-purchase-bar .custom-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+.product-purchase-bar .product-form {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: max-content;
+}
+
+.product-purchase-bar .quantity-selector {
+  display: flex;
+  align-items: center;
+  background-color: rgb(255, 255, 255);
+  border-radius: 60px;
+  overflow: hidden;
+  min-width: fit-content;
+  border: 1px solid #4A5568;
+}
+
+.product-purchase-bar .quantity-input {
+  width: 45px;
+  text-align: center;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #212529;
+  background-color: transparent;
+  padding: 10px 0;
+  -moz-appearance: textfield;
+}
+
+.product-purchase-bar .quantity-input::-webkit-outer-spin-button,
+.product-purchase-bar .quantity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.product-purchase-bar .quantity-btn {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #495057;
+  transition: color 0.2s ease;
+}
+
+.product-purchase-bar .quantity-btn:hover {
+  color: #000;
+}
+
+.product-purchase-bar .add-to-cart-btn {
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  background-color: #fcc12b;
+  color: #212529;
+  width: max-content;
+  margin-left: 15px;
+}
+
+.product-purchase-bar .add-to-cart-btn:hover {
+  background-color: #fbc747;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-purchase-bar .add-to-cart-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Tilting animation for Book Now button */
+@keyframes tilt {
+  0%, 100% { transform: translateY(-2px) rotate(0deg); }
+  15% { transform: translateY(-2px) rotate(-8deg); }
+  30% { transform: translateY(-2px) rotate(8deg); }
+  45% { transform: translateY(-2px) rotate(-8deg); }
+  60% { transform: translateY(-2px) rotate(8deg); }
+  75% { transform: translateY(-2px) rotate(0deg); }
+}
+
+.product-purchase-bar .add-to-cart-btn:not(:disabled) {
+  animation: tilt 2s ease-in-out 3s 1;
+}
+
+/* Title with Tag Column Layout - Tag on Top */
+.title-with-tag-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.event-tag-top {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.title-rating-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 16px 0;
-  font-size: 1.1em;
+  flex-wrap: wrap;
+  justify-content: normal;
+  width: 100%;
 }
 
-.section-{{ section.id }} .workshop-description-large {
-  font-size: 1.1em;
-  line-height: 1.6;
-  margin: 20px 0;
-  opacity: 0.9;
+.title-rating-row .product-title {
+  margin: 0;
+  min-width: 0;
+  word-break: break-word;
+  hyphens: auto;
 }
 
-.section-{{ section.id }} .workshop-price-large {
-  margin: 24px 0;
+.title-rating-row .product-rating-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
 }
 
-.section-{{ section.id }} .price-amount-large {
-  font-size: 1.8em;
-  font-weight: 700;
-  color: #46897b;
+.rating-text {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rating-arrow {
+  margin-left: 4px;
+}
+
+.new-badge {
+  display: inline-block;
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .section-{{ section.id }} .workshop-cta-large {
@@ -761,9 +874,94 @@
     justify-content: center;
   }
 }
+
+/* Product Purchase Bar Responsive Design */
+@media (max-width: 768px) {
+  .product-purchase-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    border-radius: 30px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 12px 15px;
+  }
+
+  .product-purchase-bar .title-with-tag {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .product-purchase-bar .product-title {
+    text-align: center;
+    font-size: 2.3rem;
+  }
+
+  .product-purchase-bar .quantity-selector {
+    flex: 0 0 auto;
+  }
+
+  .product-purchase-bar .add-to-cart-btn {
+    min-width: 0;
+    width: 100%;
+    margin-left: 20px;
+  }
+
+  .title-with-tag-column {
+    gap: 12px;
+  }
+
+  .title-rating-row {
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .title-rating-row .product-rating-summary {
+    flex: 0 0 auto;
+  }
+
+  .title-rating-row .product-title {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .product-purchase-bar .product-title {
+    font-size: 2.2rem !important;
+    line-height: 1.4;
+    text-align: left;
+  }
+}
 </style>
 
 <script>
+// Quantity update function for product purchase bar
+function updateQuantity(change) {
+  const quantityInput = document.querySelector('.product-purchase-bar .quantity-input');
+  if (quantityInput) {
+    let currentValue = parseInt(quantityInput.value) || 1;
+    let newValue = currentValue + change;
+    
+    // Ensure quantity is at least 1
+    if (newValue < 1) newValue = 1;
+    
+    quantityInput.value = newValue;
+    
+    // Update button text with new quantity and price
+    const button = document.querySelector('.product-purchase-bar .add-to-cart-btn');
+    if (button) {
+      const buttonText = button.querySelector('[data-button-text]');
+      if (buttonText) {
+        const baseText = buttonText.textContent.split('|')[0].trim();
+        const priceText = buttonText.textContent.split('|')[1]?.trim() || '';
+        if (priceText) {
+          buttonText.textContent = `${baseText} | ${priceText}`;
+        }
+      }
+    }
+  }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
   const addToCartButtons = document.querySelectorAll('.section-{{ section.id }} .add-to-cart-btn');
   
@@ -901,6 +1099,13 @@ document.addEventListener('DOMContentLoaded', function() {
       "label": "Show Workshop Time",
       "default": true,
       "info": "Display the custom time set for each workshop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "label": "Show Quantity Selector",
+      "default": true,
+      "info": "Show quantity selector in single workshop layout"
     }
   ],
   "blocks": [
