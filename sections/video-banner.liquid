@@ -18,6 +18,16 @@
         --gsc-video-banner-content-alignment: {{ options.mobile_content_align }};
         --gsc-video-banner-poster-overlay-opacity: {{ options.mobile_overlay_opacity | times: 0.01 }};
     }
+    
+    .section-{{section.id}} .video-banner__section-header {
+        margin-bottom: {{ options.section_title_spacing | default: 32 }}px;
+    }
+    
+    .section-{{section.id}} .video-banner__section-title {
+        margin: 0;
+        font-weight: 600;
+        line-height: 1.2;
+    }
 
     @media {% render 'media-queries', screen: 'md' %} {
         .section-{{ section.id }}{
@@ -46,6 +56,11 @@
     <div
       class='container container--{{ options.container_size }} {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'
     >
+      {% if options.section_title != blank %}
+        <div class='video-banner__section-header' style='text-align: {{ options.section_title_alignment | default: "center" }}; margin-bottom: {{ options.section_title_spacing | default: 32 }}px;'>
+          <h2 class='video-banner__section-title {{ options.section_title_size | default: "h2" }}'>{{ options.section_title }}</h2>
+        </div>
+      {% endif %}
       <div class='video-banner__inner-container' data-video-banner-container>
         {% render 'video-with-alt',
           class: 'video-banner__media',
@@ -338,6 +353,52 @@
       "default": 20,
       "unit": "t:sections.video_banner.mobile_overlay_opacity.unit",
       "label": "t:sections.video_banner.mobile_overlay_opacity.label"
+    },
+    {
+      "type": "header",
+      "content": "Section Title Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "info": "Add a title above the video (always visible)"
+    },
+    {
+      "type": "select",
+      "id": "section_title_size",
+      "label": "Section Title Size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Large (H1)"
+        },
+        {
+          "value": "h2",
+          "label": "Medium (H2)"
+        },
+        {
+          "value": "h3",
+          "label": "Small (H3)"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text_alignment",
+      "id": "section_title_alignment",
+      "label": "Section Title Alignment",
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "section_title_spacing",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Space Below Title"
     },
     {
       "type": "header",
