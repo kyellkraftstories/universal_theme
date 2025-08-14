@@ -2098,35 +2098,39 @@ h3.section-title {
       
       {% endif %}
       
-      <!-- Floating Google Reviews Widget -->
-      <script 
-        type="text/javascript" 
-        src="https://cdn.grw.reputon.com/assets/widget.js?shop=611249-3.myshopify.com" 
-        defer>
-      </script>
-      <div class="reputon-google-reviews-widget"
-           data-content-index="2"
-           data-theme="light"
-           data-type="basic"
-           data-minimize="false"
-           data-sticky="true"
-           data-position-vertical="bottom"
-           data-position-horizontal="right">
-      </div>
+      <!-- Floating Google Reviews Widget (Only show if not NYC location to avoid conflicts) -->
+      {% unless event_location == 'nyc' %}
+        <script 
+          type="text/javascript" 
+          src="https://cdn.grw.reputon.com/assets/widget.js?shop=611249-3.myshopify.com" 
+          defer>
+        </script>
+        <div class="reputon-google-reviews-widget"
+             data-content-index="2"
+             data-theme="light"
+             data-type="basic"
+             data-minimize="false"
+             data-sticky="true"
+             data-position-vertical="bottom"
+             data-position-horizontal="right">
+        </div>
+      {% endunless %}
       
-      <script>
-        // Auto-minimize Google Reviews widget on mobile
-        function setMobileMinimize() {
-          const widget = document.querySelector('.reputon-google-reviews-widget');
-          if (widget && window.innerWidth <= 768) {
-            widget.setAttribute('data-minimize', 'true');
+      {% unless event_location == 'nyc' %}
+        <script>
+          // Auto-minimize Google Reviews widget on mobile
+          function setMobileMinimize() {
+            const widget = document.querySelector('.reputon-google-reviews-widget');
+            if (widget && window.innerWidth <= 768) {
+              widget.setAttribute('data-minimize', 'true');
+            }
           }
-        }
-        
-        // Set on load and resize
-        document.addEventListener('DOMContentLoaded', setMobileMinimize);
-        window.addEventListener('resize', setMobileMinimize);
-      </script>
+          
+          // Set on load and resize
+          document.addEventListener('DOMContentLoaded', setMobileMinimize);
+          window.addEventListener('resize', setMobileMinimize);
+        </script>
+      {% endunless %}
       
       <!-- Custom Booking Code Area -->
       {% if section.settings.custom_booking_code != blank %}
