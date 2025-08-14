@@ -12420,7 +12420,6 @@ input[type='number']::-webkit-inner-spin-button {
 
 .header__grid {
   backdrop-filter: blur(10px);
-    background: #fffdf5d4;
   min-height: 6.8rem;
   padding-inline: 2.4rem;
   padding-top: 0.8rem;
