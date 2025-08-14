@@ -74,14 +74,8 @@
             {%- if event_obj != blank and event_obj.category != blank -%}
               {%- assign has_categories = true -%}
               {%- for cat in event_obj.category -%}
-                {%- if cat.name != blank -%}
-                  {%- assign cat_name = cat.name | strip -%}
-                {%- elsif cat.title != blank -%}
+                {%- if cat.title != blank -%}
                   {%- assign cat_name = cat.title | strip -%}
-                {%- elsif cat != blank -%}
-                  {%- assign cat_name = cat | strip -%}
-                {%- endif -%}
-                {%- if cat_name != blank and cat_name != 'null' -%}
                   {%- unless categories contains cat_name -%}
                     {%- assign categories = categories | push: cat_name -%}
                   {%- endunless -%}
@@ -91,26 +85,6 @@
           {%- endif -%}
         {%- endfor -%}
 
-        {%- if has_categories and categories.size > 0 -%}
-          <!-- Using Event Categories -->
-        {%- elsif collection.products.size > 0 -%}
-          <!-- Fallback: Group by Event Type if no categories -->
-          {%- assign categories = '' | split: '' -%}
-          {%- for product in collection.products -%}
-            {%- assign event_handle = product.metafields.custom.event_handle -%}
-            {%- if event_handle != blank -%}
-              {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
-              {%- if event_obj != blank and event_obj.event_type != blank -%}
-                {%- assign event_type = event_obj.event_type | strip -%}
-                {%- unless categories contains event_type -%}
-                  {%- assign categories = categories | push: event_type -%}
-                {%- endunless -%}
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-          {%- assign has_categories = true -%}
-        {%- endif -%}
-        
         {%- if has_categories and categories.size > 0 -%}
           {%- for category in categories -%}
             {%- assign category_products = '' | split: '' -%}
@@ -123,29 +97,18 @@
                 <!-- Try to match by category first -->
                 {%- if event_obj != blank and event_obj.category != blank -%}
                   {%- for cat in event_obj.category -%}
-                    {%- assign cat_name = '' -%}
-                    {%- if cat.name != blank -%}
-                      {%- assign cat_name = cat.name | strip -%}
-                    {%- elsif cat.title != blank -%}
+                    {%- if cat.title != blank -%}
                       {%- assign cat_name = cat.title | strip -%}
-                    {%- elsif cat != blank -%}
-                      {%- assign cat_name = cat | strip -%}
-                    {%- endif -%}
-                    {%- if cat_name == category -%}
-                      {%- assign category_products = category_products | push: product -%}
-                      {%- assign product_matched = true -%}
-                      {%- break -%}
+                      {%- if cat_name == category -%}
+                        {%- assign category_products = category_products | push: product -%}
+                        {%- assign product_matched = true -%}
+                        {%- break -%}
+                      {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
                 {%- endif -%}
                 
-                <!-- Fallback: match by event_type if category didn't work -->
-                {%- if product_matched == false and event_obj != blank and event_obj.event_type != blank -%}
-                  {%- assign event_type = event_obj.event_type | strip -%}
-                  {%- if event_type == category -%}
-                    {%- assign category_products = category_products | push: product -%}
-                  {%- endif -%}
-                {%- endif -%}
+
               {%- endif -%}
             {%- endfor -%}
             
