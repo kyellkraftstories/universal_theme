@@ -97,8 +97,8 @@
         "mobile_content_position": "center",
         "mobile_content_align": "center",
         "add_side_paddings": true,
-        "section_spacing_top": 30,
-        "section_spacing_bottom": 20
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
       }
     },
     "main_events": {
