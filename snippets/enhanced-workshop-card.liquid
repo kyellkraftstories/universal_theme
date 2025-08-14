@@ -38,27 +38,33 @@
       
       <div class="workshop-content">
         <!-- Category from Event Metafields -->
-        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
         {%- if event_handle != blank -%}
-          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          {%- assign event_obj = metaobjects[event_handle] -%}
           {%- if event_obj != blank and event_obj.category != blank -%}
             <p class="workshop-category">
-              {%- for cat in event_obj.category -%}
-                {{ cat.name }}{% unless forloop.last %} • {% endunless %}
+              {%- for cat in event_obj.category.value -%}
+                {%- if cat.name -%}
+                  {{ cat.name }}{% unless forloop.last %} • {% endunless %}
+                {%- else -%}
+                  {{ cat }}{% unless forloop.last %} • {% endunless %}
+                {%- endif -%}
               {%- endfor -%}
             </p>
+          {%- else -%}
+            <p class="workshop-category">Event</p>
           {%- endif -%}
-        {%- elsif product.type != blank -%}
-          <p class="workshop-category">{{ product.type }}</p>
+        {%- else -%}
+          <p class="workshop-category">Event</p>
         {%- endif -%}
         
         <!-- Title -->
         <h3 class="workshop-title">{{ product.title }}</h3>
         
         <!-- Description from Event Metafields -->
-        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
         {%- if event_handle != blank -%}
-          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
+          {%- assign event_obj = metaobjects[event_handle] -%}
           {%- assign short_desc = event_obj.short_description -%}
           {%- assign event_description = event_obj.event_description -%}
         {%- else -%}
