@@ -124,6 +124,7 @@
     },
     "category_events_Vm6ThF": {
       "type": "category-events",
+      "disabled": true,
       "name": "Category Events",
       "settings": {
         "collection": "honolulu",
