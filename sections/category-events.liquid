@@ -21,30 +21,30 @@
       {%- assign category_description = blank -%}
       
       {%- for product in collection.products -%}
-        {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
-        {%- if product_categories != blank -%}
-          {%- for cat in product_categories -%}
-            {%- comment -%} Check if category is a metaobject reference or just text {%- endcomment -%}
-            {%- if cat.name -%}
-              {%- assign cat_name = cat.name -%}
-            {%- else -%}
-              {%- assign cat_name = cat -%}
-            {%- endif -%}
-            
-            {%- if cat_name == selected_category -%}
-              {%- assign matching_count = matching_count | plus: 1 -%}
-              
-              {%- comment -%} Try to get category image and description if it's a metaobject {%- endcomment -%}
-              {%- if cat.image and category_image == blank -%}
-                {%- assign category_image = cat.image -%}
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event = shop.metaobjects.event[event_handle] -%}
+          {%- if event != blank and event.category.value != blank -%}
+            {%- for category_ref in event.category.value -%}
+              {%- if category_ref.name != blank -%}
+                {%- assign cat_name = category_ref.name -%}
+                
+                {%- if cat_name == selected_category -%}
+                  {%- assign matching_count = matching_count | plus: 1 -%}
+                  
+                  {%- comment -%} Get category image and description from the category metaobject {%- endcomment -%}
+                  {%- if category_ref.category_image and category_image == blank -%}
+                    {%- assign category_image = category_ref.category_image -%}
+                  {%- endif -%}
+                  {%- if category_ref.description and category_description == blank -%}
+                    {%- assign category_description = category_ref.description -%}
+                  {%- endif -%}
+                  
+                  {%- break -%}
+                {%- endif -%}
               {%- endif -%}
-              {%- if cat.description and category_description == blank -%}
-                {%- assign category_description = cat.description -%}
-              {%- endif -%}
-              
-              {%- break -%}
-            {%- endif -%}
-          {%- endfor -%}
+            {%- endfor -%}
+          {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
 
@@ -83,22 +83,22 @@
             {%- if rendered_count >= section.settings.max_events -%}
               {%- break -%}
             {%- endif -%}
-            {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+            {%- assign event_handle = product.metafields.custom.event_handle -%}
             {%- assign should_render = false -%}
-            {%- if product_categories != blank -%}
-              {%- for cat in product_categories -%}
-                {%- comment -%} Handle both metaobject references and text {%- endcomment -%}
-                {%- if cat.name -%}
-                  {%- assign cat_name = cat.name -%}
-                {%- else -%}
-                  {%- assign cat_name = cat -%}
-                {%- endif -%}
-                
-                {%- if cat_name == selected_category -%}
-                  {%- assign should_render = true -%}
-                  {%- break -%}
-                {%- endif -%}
-              {%- endfor -%}
+            {%- if event_handle != blank -%}
+              {%- assign event = shop.metaobjects.event[event_handle] -%}
+              {%- if event != blank and event.category.value != blank -%}
+                {%- for category_ref in event.category.value -%}
+                  {%- if category_ref.name != blank -%}
+                    {%- assign cat_name = category_ref.name -%}
+                    
+                    {%- if cat_name == selected_category -%}
+                      {%- assign should_render = true -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
             {%- endif -%}
             {%- if should_render -%}
               {%- assign rendered_count = rendered_count | plus: 1 -%}
@@ -115,8 +115,8 @@
                   <h3 class="event-title">{{ product.title }}</h3>
                   
                   <!-- Short Description (for collection display) -->
-                  {% if section.settings.use_short_description and product.metafields.custom.event.value.short_description != blank %}
-                    <p class="workshop-description">{{ product.metafields.custom.event.value.short_description }}</p>
+                  {% if section.settings.use_short_description and event.short_description != blank %}
+                    <p class="workshop-description">{{ event.short_description }}</p>
                   {% else %}
                     <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
                   {% endif %}
