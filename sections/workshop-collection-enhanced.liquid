@@ -1,0 +1,441 @@
+{% comment %}
+  Enhanced Workshop Collection Section
+  Features:
+  - Bordered workshop cards
+  - Book Now buttons instead of See Workshop
+  - Price display with discount support
+  - Main title and subtitle
+  - Category grouping system
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign color_scheme = options.color_scheme
+  
+  assign main_title = section.settings.main_title | default: collection.title
+  assign main_subtitle = section.settings.main_subtitle
+  assign show_categories = section.settings.show_categories
+  assign category_layout = section.settings.category_layout
+-%}
+
+<div class="enhanced-workshop-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="enhanced-workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    <!-- Main Title and Subtitle -->
+    {%- if main_title != blank or main_subtitle != blank -%}
+      <div class="section-header text-center">
+        {%- if main_title != blank -%}
+          <h2 class="section-title">{{ main_title }}</h2>
+        {%- endif -%}
+        {%- if main_subtitle != blank -%}
+          <p class="section-subtitle">{{ main_subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if collection != blank and collection.products.size > 0 -%}
+      
+      {%- if show_categories and category_layout == 'grouped' -%}
+        <!-- Category Grouped Layout -->
+        {%- assign categories = '' | split: '' -%}
+        {%- for product in collection.products -%}
+          {%- assign product_categories = product.type | split: ',' -%}
+          {%- for cat in product_categories -%}
+            {%- assign cat_trimmed = cat | strip -%}
+            {%- unless categories contains cat_trimmed -%}
+              {%- assign categories = categories | push: cat_trimmed -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endfor -%}
+
+        {%- for category in categories -%}
+          {%- assign category_products = collection.products | where: 'type', category -%}
+          {%- if category_products.size > 0 -%}
+            <div class="category-group">
+              <h3 class="category-title">{{ category }}</h3>
+              <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+                {%- for product in category_products -%}
+                  {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        <!-- Standard Grid Layout -->
+        <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+          {%- for product in collection.products -%}
+            {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    {%- else -%}
+      <!-- Empty State -->
+      <div class="empty-state text-center">
+        <p>{{ 'No workshops found in this collection.' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.enhanced-workshop-section {
+  background-color: var(--color-background);
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.category-group {
+  margin-bottom: 3rem;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 0.5rem;
+}
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--gap);
+}
+
+.workshop-card {
+  background: var(--color-background);
+  border: 2px solid var(--color-border, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.workshop-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.workshop-thumbnail {
+  position: relative;
+  overflow: hidden;
+}
+
+.workshop-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.workshop-card:hover .workshop-image {
+  transform: scale(1.05);
+}
+
+.workshop-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-accent);
+  color: var(--color-background);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.workshop-content {
+  padding: 1.5rem;
+}
+
+.workshop-category {
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.workshop-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.workshop-description {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.workshop-price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.price-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.original-price {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  text-decoration: line-through;
+}
+
+.current-price {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.discount-badge {
+  background: #dc2626;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.book-now-btn {
+  background: var(--color-accent);
+  color: var(--color-background);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.book-now-btn:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.book-now-btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.empty-state {
+  padding: 3rem;
+  color: var(--color-text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .workshop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .workshop-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .workshop-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .workshop-price-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Enhanced Workshop Collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Workshop Collection",
+      "info": "Select the collection containing your workshops"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Main Title",
+      "default": "Available Workshops",
+      "info": "Leave blank to use collection title"
+    },
+    {
+      "type": "text",
+      "id": "main_subtitle",
+      "label": "Main Subtitle",
+      "default": "Book your spot in our upcoming workshops",
+      "info": "Optional subtitle below the main title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_categories",
+      "label": "Show Categories",
+      "default": true,
+      "info": "Group workshops by their categories"
+    },
+    {
+      "type": "select",
+      "id": "category_layout",
+      "label": "Category Layout",
+      "options": [
+        {
+          "value": "grouped",
+          "label": "Grouped by Category"
+        },
+        {
+          "value": "mixed",
+          "label": "Mixed Grid"
+        }
+      ],
+      "default": "grouped"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns per row"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 16,
+      "max": 48,
+      "step": 8,
+      "default": 32,
+      "label": "Grid gap (px)"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        {
+          "value": "background-1",
+          "label": "Background 1"
+        },
+        {
+          "value": "background-2",
+          "label": "Background 2"
+        },
+        {
+          "value": "inverse",
+          "label": "Inverse"
+        }
+      ],
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36,
+      "unit": "px",
+      "label": "Top padding"
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36,
+      "unit": "px",
+      "label": "Bottom padding"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Enhanced Workshop Collection",
+      "settings": {
+        "columns": 3,
+        "grid_gap": 32,
+        "top_padding": 36,
+        "bottom_padding": 36
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,111 @@
+{% comment %}
+  Enhanced Workshop Card Snippet
+  Features:
+  - Bordered design
+  - Price display with discount support
+  - Book Now button
+  - Category display
+  - Responsive design
+{% endcomment %}
+
+{%- liquid
+  assign show_price = show_price | default: false
+  assign product = product | default: blank
+-%}
+
+{%- if product != blank -%}
+  <div class="workshop-card">
+    <a href="{{ product.url }}" class="workshop-link" style="text-decoration: none; color: inherit;">
+      <div class="workshop-thumbnail">
+        {%- if product.featured_image != blank -%}
+          <img src="{{ product.featured_image | img_url: '400x300', crop: 'center' }}" 
+               alt="{{ product.title | escape }}" 
+               class="workshop-image"
+               loading="lazy"
+               width="400" 
+               height="300">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
+        {%- endif -%}
+        
+        <!-- Workshop Badge/Status -->
+        {%- if product.available == false -%}
+          <div class="workshop-badge">Sold Out</div>
+        {%- elsif product.compare_at_price > product.price -%}
+          <div class="workshop-badge">Sale</div>
+        {%- endif -%}
+      </div>
+      
+      <div class="workshop-content">
+        <!-- Category -->
+        {%- if product.type != blank -%}
+          <p class="workshop-category">{{ product.type }}</p>
+        {%- endif -%}
+        
+        <!-- Title -->
+        <h3 class="workshop-title">{{ product.title }}</h3>
+        
+        <!-- Description -->
+        {%- if product.description != blank -%}
+          <p class="workshop-description">{{ product.description | strip_html | truncatewords: 15 }}</p>
+        {%- endif -%}
+        
+        <!-- Price Section -->
+        {%- if show_price -%}
+          <div class="workshop-price-section">
+            <div class="price-display">
+              {%- if product.compare_at_price > product.price -%}
+                <!-- Discounted Price -->
+                <span class="original-price">{{ product.compare_at_price | money }}</span>
+                <span class="current-price">{{ product.price | money }}</span>
+                {%- assign discount_percentage = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                <span class="discount-badge">{{ discount_percentage }}% OFF</span>
+              {%- else -%}
+                <!-- Regular Price -->
+                <span class="current-price">{{ product.price | money }}</span>
+              {%- endif -%}
+            </div>
+            
+            <!-- Book Now Button -->
+            <button class="book-now-btn" type="button">
+              Book Now
+              <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        {%- else -%}
+          <!-- Just the Book Now Button -->
+          <div class="workshop-price-section">
+            <button class="book-now-btn" type="button">
+              Book Now
+              <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </a>
+  </div>
+{%- else -%}
+  <!-- Placeholder Card -->
+  <div class="workshop-card">
+    <div class="workshop-thumbnail">
+      {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
+    </div>
+    <div class="workshop-content">
+      <p class="workshop-category">Workshop</p>
+      <h3 class="workshop-title">Workshop Title</h3>
+      <p class="workshop-description">Workshop description placeholder text.</p>
+      <div class="workshop-price-section">
+        <button class="book-now-btn" type="button">
+          Book Now
+          <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
