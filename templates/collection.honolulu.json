@@ -67,7 +67,7 @@
       "type": "video-banner",
       "name": "t:sections.video_banner.name",
       "settings": {
-        "color_scheme": "white",
+        "color_scheme": "primary",
         "enable_background_around_container": false,
         "container_size": "medium",
         "desktop_ratio": 0.4,
@@ -82,7 +82,7 @@
         "desktop_overlay_opacity": 20,
         "mobile_overlay_opacity": 20,
         "section_title": "See the Magic Happen",
-        "section_title_size": "h2",
+        "title_font_size": 36,
         "section_title_alignment": "center",
         "section_title_spacing": 32,
         "subheading": "VIDEO BANNER",
