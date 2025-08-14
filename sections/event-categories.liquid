@@ -34,17 +34,29 @@
             {%- assign product_categories = event_metaobject.category.value -%}
             {%- if product_categories != blank -%}
               {%- for cat in product_categories -%}
-                {%- if cat.name -%}
+                {%- assign cat_name = blank -%}
+                {%- if cat contains 'gid://shopify/Metaobject/' -%}
+                  {%- comment -%} This is a metaobject reference, resolve it {%- endcomment -%}
+                  {%- assign cat_handle = cat | split: '/' | last -%}
+                  {%- assign category_metaobject = metaobjects[cat_handle] -%}
+                  {%- if category_metaobject != blank -%}
+                    {%- assign cat_name = category_metaobject.name -%}
+                  {%- endif -%}
+                {%- elsif cat.name -%}
                   {%- assign cat_name = cat.name -%}
                 {%- else -%}
                   {%- assign cat_name = cat -%}
                 {%- endif -%}
-                {%- unless all_categories contains cat_name -%}
-                  {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
-                  {%- if cat.image or cat.description -%}
-                    {%- assign category_data = category_data | append: cat_name | append: '::' | append: cat.image | append: '::' | append: cat.description | append: '||' -%}
-                  {%- endif -%}
-                {%- endunless -%}
+                
+                {%- if cat_name != blank -%}
+                  {%- unless all_categories contains cat_name -%}
+                    {%- assign all_categories = all_categories | append: cat_name | split: ',' -%}
+                    {%- comment -%} Try to get category image and description if available {%- endcomment -%}
+                    {%- if category_metaobject != blank and category_metaobject.image -%}
+                      {%- assign category_data = category_data | append: cat_name | append: '::' | append: category_metaobject.image | append: '::' | append: category_metaobject.description | append: '||' -%}
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endif -%}
               {%- endfor -%}
             {%- endif -%}
           {%- endif -%}
@@ -75,11 +87,20 @@
               {%- assign product_categories = event_metaobject.category.value -%}
               {%- if product_categories != blank -%}
                 {%- for cat in product_categories -%}
-                  {%- if cat.name -%}
+                  {%- assign cat_name = blank -%}
+                  {%- if cat contains 'gid://shopify/Metaobject/' -%}
+                    {%- comment -%} This is a metaobject reference, resolve it {%- endcomment -%}
+                    {%- assign cat_handle = cat | split: '/' | last -%}
+                    {%- assign category_metaobject = metaobjects[cat_handle] -%}
+                    {%- if category_metaobject != blank -%}
+                      {%- assign cat_name = category_metaobject.name -%}
+                    {%- endif -%}
+                  {%- elsif cat.name -%}
                     {%- assign cat_name = cat.name -%}
                   {%- else -%}
                     {%- assign cat_name = cat -%}
                   {%- endif -%}
+                  
                   {%- if cat_name == category_name -%}
                     {%- assign category_products = category_products | concat: product -%}
                     {%- break -%}

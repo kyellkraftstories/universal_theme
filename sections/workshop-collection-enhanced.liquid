@@ -34,80 +34,6 @@
       </div>
     {%- endif -%}
 
-    <!-- Debug Info -->
-    <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; font-family: monospace; font-size: 12px;">
-      <strong>Debug Info:</strong><br>
-      Collection Handle: {{ options.collection }}<br>
-      Collection Object: {{ collection | json }}<br>
-      Collection Title: {{ collection.title }}<br>
-      Products Count: {{ collection.products.size }}<br>
-      Collection Products: {{ collection.products | map: 'title' | json }}<br><br>
-      
-      <strong>Event Metaobject Debug:</strong><br>
-      {%- for product in collection.products limit: 3 -%}
-        <strong>{{ product.title }}:</strong><br>
-        - Event Handle: {{ product.metafields.custom.event_handle }}<br>
-        {%- assign event_handle = product.metafields.custom.event_handle -%}
-        {%- if event_handle != blank -%}
-          {%- assign event_obj = shop.metaobjects.event[event_handle] -%}
-          - Event Object: {{ event_obj | json }}<br>
-          - Event Category: {{ event_obj.category | json }}<br>
-          - Event Category Type: {{ event_obj.category.type }}<br>
-          - Event Category Size: {{ event_obj.category.size }}<br>
-          {%- if event_obj.category != blank -%}
-            {%- for cat in event_obj.category -%}
-              - Category Item: {{ cat | json }}<br>
-              - Category Item Type: {{ cat.type }}<br>
-              - Category Title: {{ cat.title }}<br>
-              - Category Name: {{ cat.name }}<br>
-              - Category Handle: {{ cat.handle }}<br>
-              {%- if cat contains 'gid://shopify/Metaobject/' -%}
-                - Category GID: {{ cat }}<br>
-                {%- assign cat_handle = cat | split: '/' | last -%}
-                - Extracted Handle: {{ cat_handle }}<br>
-                - All Available Category Metaobjects: {{ shop.metaobjects.category | map: 'handle' | json }}<br>
-                {%- assign cat_obj = shop.metaobjects.category[cat_handle] -%}
-                - Resolved Category Object: {{ cat_obj | json }}<br>
-                - Resolved Category Name: {{ cat_obj.name }}<br>
-                - Direct Access Test: {{ shop.metaobjects.category['127883444413'] | json }}<br>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        {%- else -%}
-          - No event_handle metafield found<br>
-        {%- endif -%}
-        <br>
-      {%- endfor -%}
-      
-      <strong>Category Processing Debug:</strong><br>
-      {%- assign debug_categories = '' | split: '' -%}
-      {%- for product in collection.products -%}
-        {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
-        {%- if product_categories != blank -%}
-          {%- for cat in product_categories -%}
-            {%- if cat != blank -%}
-              {%- assign cat_name = '' -%}
-              {%- if cat.name != blank -%}
-                {%- assign cat_name = cat.name | strip -%}
-              {%- elsif cat.title != blank -%}
-                {%- assign cat_name = cat.title | strip -%}
-              {%- elsif cat != blank -%}
-                {%- assign cat_name = cat | strip -%}
-              {%- endif -%}
-              {%- if cat_name != blank and cat_name != 'null' -%}
-                {%- unless debug_categories contains cat_name -%}
-                  {%- assign debug_categories = debug_categories | push: cat_name -%}
-                  - Found Category: "{{ cat_name }}"<br>
-                {%- endunless -%}
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-      {%- endfor -%}
-      - Total Categories Found: {{ debug_categories.size }}<br>
-      - Categories Array: {{ debug_categories | json }}<br>
-    </div>
-    
     {%- if collection != blank and collection.products.size > 0 -%}
       
       {%- if show_categories and category_layout == 'grouped' -%}
@@ -116,35 +42,13 @@
         {%- assign has_categories = false -%}
         
         {%- for product in collection.products -%}
-          {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
-          {%- if product_categories != blank -%}
-            {%- assign has_categories = true -%}
-            {%- for cat in product_categories -%}
-              {%- if cat != blank -%}
-                {%- assign cat_name = '' -%}
-                {%- if cat.name != blank -%}
-                  {%- assign cat_name = cat.name | strip -%}
-                {%- elsif cat.title != blank -%}
-                  {%- assign cat_name = cat.title | strip -%}
-                {%- elsif cat != blank -%}
-                  {%- assign cat_name = cat | strip -%}
-                {%- endif -%}
-                {%- if cat_name != blank and cat_name != 'null' -%}
-                  {%- unless categories contains cat_name -%}
-                    {%- assign categories = categories | push: cat_name -%}
-                  {%- endunless -%}
-                {%- endif -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        {%- endfor -%}
-
-        {%- if has_categories and categories.size > 0 -%}
-          {%- for category in categories -%}
-            {%- assign category_products = '' | split: '' -%}
-            {%- for product in collection.products -%}
-              {%- assign product_categories = product.metafields.custom.event.value.category.value -%}
+          {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+          {%- if event_handle != blank -%}
+            {%- assign event_obj = metaobjects[event_handle] -%}
+            {%- if event_obj != blank and event_obj.category != blank -%}
+              {%- assign product_categories = event_obj.category.value -%}
               {%- if product_categories != blank -%}
+                {%- assign has_categories = true -%}
                 {%- for cat in product_categories -%}
                   {%- if cat != blank -%}
                     {%- assign cat_name = '' -%}
@@ -155,12 +59,46 @@
                     {%- elsif cat != blank -%}
                       {%- assign cat_name = cat | strip -%}
                     {%- endif -%}
-                    {%- if cat_name != blank and cat_name == category -%}
-                      {%- assign category_products = category_products | push: product -%}
-                      {%- break -%}
+                    {%- if cat_name != blank and cat_name != 'null' -%}
+                      {%- unless categories contains cat_name -%}
+                        {%- assign categories = categories | push: cat_name -%}
+                      {%- endunless -%}
                     {%- endif -%}
                   {%- endif -%}
                 {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_categories and categories.size > 0 -%}
+          {%- for category in categories -%}
+            {%- assign category_products = '' | split: '' -%}
+            {%- for product in collection.products -%}
+              {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+              {%- if event_handle != blank -%}
+                {%- assign event_obj = metaobjects[event_handle] -%}
+                {%- if event_obj != blank and event_obj.category != blank -%}
+                  {%- assign product_categories = event_obj.category.value -%}
+                  {%- if product_categories != blank -%}
+                    {%- for cat in product_categories -%}
+                      {%- if cat != blank -%}
+                        {%- assign cat_name = '' -%}
+                        {%- if cat.name != blank -%}
+                          {%- assign cat_name = cat.name | strip -%}
+                        {%- elsif cat.title != blank -%}
+                          {%- assign cat_name = cat.title | strip -%}
+                        {%- elsif cat != blank -%}
+                          {%- assign cat_name = cat | strip -%}
+                        {%- endif -%}
+                        {%- if cat_name != blank and cat_name == category -%}
+                          {%- assign category_products = category_products | push: product -%}
+                          {%- break -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                {%- endif -%}
               {%- endif -%}
             {%- endfor -%}
             
