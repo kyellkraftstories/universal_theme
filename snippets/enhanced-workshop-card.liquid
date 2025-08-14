@@ -61,7 +61,14 @@
         <!-- Debug Info -->
         <div style="font-size: 10px; color: #999; background: #f5f5f5; padding: 4px; margin: 4px 0; border-radius: 3px;">
           Handle: {{ event_handle | default: 'none' }}<br>
-          Category: {{ event.category | json | default: 'none' }}
+          Category Count: {{ event.category.size | default: '0' }}<br>
+          Category Raw: {{ event.category }}<br>
+          {%- if event.category != blank -%}
+            Categories: 
+            {%- for cat in event.category -%}
+              {{ cat }}{% unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          {%- endif -%}
         </div>
         
         <!-- Title -->
