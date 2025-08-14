@@ -90,7 +90,11 @@
               {%- assign cat_handle = cat_ref | split: '/' | last -%}
               - Handle: {{ cat_handle }}<br>
               {%- assign category_obj = shop.metaobjects.category[cat_handle] -%}
-              - Cat Obj: {{ category_obj != blank }}<br>
+              {%- if category_obj != blank -%}
+                - Cat Obj: FOUND<br>
+              {%- else -%}
+                - Cat Obj: BLANK<br>
+              {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         </div>
