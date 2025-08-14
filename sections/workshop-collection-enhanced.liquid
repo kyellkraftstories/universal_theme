@@ -113,24 +113,6 @@
       {%- endfor -%}
       - Total Categories Found: {{ debug_categories.size }}<br>
       - Categories Array: {{ debug_categories | json }}<br>
-      
-      <strong>DIRECT TEST - Let's see what's actually available:</strong><br>
-      - All Event Metaobjects: {{ shop.metaobjects.event | map: 'handle' | json }}<br>
-      - All Category Metaobjects: {{ shop.metaobjects.category | map: 'handle' | json }}<br>
-      - Category Names: {{ shop.metaobjects.category | map: 'name' | json }}<br>
-      - Direct Category Access: {{ shop.metaobjects.category['127883444413'] | json }}<br>
-      - Direct Category Name: {{ shop.metaobjects.category['127883444413'].name }}<br>
-      
-      <strong>WORKSHOP BY WORKSHOP TEST:</strong><br>
-      {%- for product in collection.products limit: 3 -%}
-        <strong>{{ product.title }}:</strong><br>
-        - Event Handle: {{ product.metafields.custom.event_handle }}<br>
-        - Event Object Exists: {{ shop.metaobjects.event[product.metafields.custom.event_handle] != blank }}<br>
-        - Event Category Field: {{ shop.metaobjects.event[product.metafields.custom.event_handle].category | json }}<br>
-        - Event Category Type: {{ shop.metaobjects.event[product.metafields.custom.event_handle].category.type }}<br>
-        - Event Category Size: {{ shop.metaobjects.event[product.metafields.custom.event_handle].category.size }}<br>
-        <br>
-      {%- endfor -%}
     </div>
     
     {%- if collection != blank and collection.products.size > 0 -%}

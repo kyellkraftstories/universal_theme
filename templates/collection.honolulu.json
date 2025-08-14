@@ -128,6 +128,25 @@
         "container_size": "medium",
         "add_side_paddings": true
       }
+    },
+    "category_events_Vm6ThF": {
+      "type": "category-events",
+      "name": "Category Events",
+      "settings": {
+        "collection": "honolulu",
+        "selected_category": "Social & Fun",
+        "subheading": "",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": true,
+        "color_scheme": "default",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true
+      }
     }
   },
   "order": [
@@ -135,6 +154,7 @@
     "collection_banner",
     "video_banner_diHLEh",
     "main_events",
-    "workshop_collection_enhanced_dfQkg8"
+    "workshop_collection_enhanced_dfQkg8",
+    "category_events_Vm6ThF"
   ]
 }
