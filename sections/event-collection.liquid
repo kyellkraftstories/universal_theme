@@ -24,16 +24,14 @@
               </div>
             </div>
             <div class="workshop-content">
-              {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+              {%- assign event_handle = product.metafields.custom.event_handle -%}
               {%- if event_handle != blank -%}
-                {%- assign event_obj = metaobjects[event_handle] -%}
-                {%- if event_obj != blank and event_obj.category != blank -%}
+                {%- assign event = shop.metaobjects.event[event_handle] -%}
+                {%- if event != blank and event.category.value != blank -%}
                   <p class="workshop-category">
-                    {%- for cat in event_obj.category.value -%}
-                      {%- if cat.name -%}
-                        {{ cat.name }}{% unless forloop.last %} • {% endunless %}
-                      {%- else -%}
-                        {{ cat }}{% unless forloop.last %} • {% endunless %}
+                    {%- for category_ref in event.category.value -%}
+                      {%- if category_ref.name != blank -%}
+                        {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
                       {%- endif -%}
                     {%- endfor -%}
                   </p>
@@ -64,11 +62,9 @@
               {% endif %}
               
               <!-- Short Description (for collection display) -->
-              {%- assign event_handle = product.metafields.custom.event_handle.value -%}
-              {%- if event_handle != blank -%}
-                {%- assign event_obj = metaobjects[event_handle] -%}
-                {%- assign short_desc = event_obj.short_description -%}
-                {%- assign event_description = event_obj.event_description -%}
+              {%- if event != blank -%}
+                {%- assign short_desc = event.short_description -%}
+                {%- assign event_description = event.event_description -%}
               {%- else -%}
                 {%- assign short_desc = blank -%}
                 {%- assign event_description = blank -%}
