@@ -106,11 +106,18 @@
             {%- if event_obj != blank and event_obj.category != blank -%}
               {%- assign has_categories = true -%}
               {%- for cat in event_obj.category -%}
-                {%- if cat.title != blank -%}
-                  {%- assign cat_name = cat.title | strip -%}
-                  {%- unless categories contains cat_name -%}
-                    {%- assign categories = categories | push: cat_name -%}
-                  {%- endunless -%}
+                {%- if cat != blank -%}
+                  {%- assign cat_name = '' -%}
+                  {%- if cat.name != blank -%}
+                    {%- assign cat_name = cat.name | strip -%}
+                  {%- elsif cat.title != blank -%}
+                    {%- assign cat_name = cat.title | strip -%}
+                  {%- endif -%}
+                  {%- if cat_name != blank and cat_name != 'null' -%}
+                    {%- unless categories contains cat_name -%}
+                      {%- assign categories = categories | push: cat_name -%}
+                    {%- endunless -%}
+                  {%- endif -%}
                 {%- endif -%}
               {%- endfor -%}
             {%- endif -%}
@@ -129,9 +136,14 @@
                 <!-- Try to match by category first -->
                 {%- if event_obj != blank and event_obj.category != blank -%}
                   {%- for cat in event_obj.category -%}
-                    {%- if cat.title != blank -%}
-                      {%- assign cat_name = cat.title | strip -%}
-                      {%- if cat_name == category -%}
+                    {%- if cat != blank -%}
+                      {%- assign cat_name = '' -%}
+                      {%- if cat.name != blank -%}
+                        {%- assign cat_name = cat.name | strip -%}
+                      {%- elsif cat.title != blank -%}
+                        {%- assign cat_name = cat.title | strip -%}
+                      {%- endif -%}
+                      {%- if cat_name != blank and cat_name == category -%}
                         {%- assign category_products = category_products | push: product -%}
                         {%- assign product_matched = true -%}
                         {%- break -%}
