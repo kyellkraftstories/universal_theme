@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sub_nav": {
+      "type": "Sub-nav",
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "nyc"
+      }
+    },
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_NYC_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Turkish-mosaic-lamp-workshop-new-york-city.jpg"
+          }
+        },
+        "image_NYC_2": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/kraftstories_nyc_studio_interior.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NYC_1",
+        "image_NYC_2"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Creative Workshop & Team Building Events in NYC",
+        "heading_size": "h1",
+        "body": "<p><strong>KraftStories NYC - Where creativity meets the city that never sleeps 🗽</strong><br/><br/>Professional team building workshops in the heart of Manhattan<br/>Corporate events, private groups, and individual classes<br/>Perfect for companies, tourists, locals & creative professionals<br/>🏢 Corporate bookings | 🎨 Walk-ins welcome | 📅 Private events available</p><p>Bring your team together through hands-on creativity in America's cultural capital!</p><p>📍 <strong>Find us in Manhattan:</strong><br/><a href=\"https://maps.app.goo.gl/nycaddress\" target=\"_blank\" title=\"KraftStories NYC Location\">Get Directions to Our NYC Studio</a></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 560,
+        "first_button_text": "Book Corporate Event",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "link",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 40
+      }
+    },
+    "video_banner_NYC": {
+      "type": "video-banner",
+      "name": "NYC Workshop Video",
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 0.6,
+        "shopify_video": "shopify://files/videos/nyc-workshop-highlights.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "New York City craft workshops and team building events",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "section_title": "Experience NYC Creativity",
+        "title_font_size": 36,
+        "section_title_alignment": "center",
+        "section_title_spacing": 32,
+        "subheading": "TEAM BUILDING",
+        "heading": "Corporate Events in Manhattan",
+        "heading_size": "h2",
+        "text": "<p>See how top NYC companies use our workshops for team building, client entertainment, and employee engagement.</p>",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "main_events": {
+      "type": "event-collection",
+      "name": "NYC Workshop Collection",
+      "settings": {
+        "collection": "nyc",
+        "heading": "Team Building Workshops in Manhattan",
+        "subheading": "Book engaging corporate events and creative workshops in the heart of NYC. Perfect for team building, client entertainment, and employee appreciation.",
+        "text_alignment": "center",
+        "title_size": 36,
+        "subtitle_size": 18,
+        "header_spacing": 40,
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "category_events_corporate": {
+      "type": "category-events",
+      "disabled": true,
+      "name": "Corporate Events",
+      "settings": {
+        "collection": "nyc",
+        "selected_category": "Corporate & Team Building",
+        "subheading": "Popular with NYC companies",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": false,
+        "color_scheme": "default",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true
+      }
+    }
+  },
+  "order": [
+    "sub_nav",
+    "collection_banner",
+    "video_banner_NYC",
+    "main_events",
+    "category_events_corporate"
+  ]
+}
