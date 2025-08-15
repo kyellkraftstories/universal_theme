@@ -235,9 +235,17 @@
 <!-- Google Events Schema for Workshop Discovery -->
 {%- if collection != blank and collection.products.size > 0 -%}
   {%- assign collection_handle = collection.handle -%}
-  {%- assign is_honolulu = collection_handle == 'honolulu' -%}
-  {%- assign is_nyc = collection_handle == 'nyc' or collection_handle == 'new-york' -%}
-  {%- assign is_irvine = collection_handle == 'irvine' -%}
+  {%- assign is_honolulu = false -%}
+  {%- assign is_nyc = false -%}
+  {%- assign is_irvine = false -%}
+  
+  {%- if collection_handle == 'honolulu' -%}
+    {%- assign is_honolulu = true -%}
+  {%- elsif collection_handle == 'nyc' or collection_handle == 'new-york' -%}
+    {%- assign is_nyc = true -%}
+  {%- elsif collection_handle == 'irvine' -%}
+    {%- assign is_irvine = true -%}
+  {%- endif -%}
   
   {%- if is_honolulu -%}
     {%- assign location_name = "KraftStories Honolulu Studio" -%}
