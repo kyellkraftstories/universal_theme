@@ -149,7 +149,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
     {% render 'css-variables' %}
-    {{ 'bundle.js' | asset_url | preload_tag: as: 'script' }}
     {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
     {% render 'fonts' %}
     
