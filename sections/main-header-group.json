@@ -60,17 +60,17 @@
           "settings": {
             "mega_nav_item_name": "Locations",
             "block_visibility": "desktop_and_mobile",
-            "block_layout": "grid",
+            "block_layout": "carousel",
             "collection_list": [
               "honolulu",
               "irvine",
               "new-york"
             ],
             "img_ratio": "default",
-            "text_style": "under-image",
+            "text_style": "on-image-bottom",
             "collection_card_content_align": "left",
-            "heading_size": "caption1",
-            "show_product_count": "none",
+            "heading_size": "h2",
+            "show_product_count": "caption",
             "columns": 3,
             "desktop_space_between_cards": 12,
             "header_block_paddings_desktop": 20,
