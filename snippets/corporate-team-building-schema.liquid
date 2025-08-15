@@ -19,15 +19,8 @@
     "Employee Engagement Events"
   ],
   "description": "Professional team building workshops and corporate events featuring hands-on creative activities. Boost team morale, improve communication, and strengthen workplace relationships.",
-  "serviceType": [
-    "Corporate Team Building",
-    "Employee Engagement Activities", 
-    "Leadership Development Workshops",
-    "Creative Team Building Events",
-    "Corporate Retreat Activities",
-    "Office Team Building",
-    "Remote Team Building"
-  ],
+  "category": "Corporate Team Building Services",
+  "additionalType": "https://schema.org/Service",
   {% if location == 'honolulu' %}
   "address": {
     "@type": "PostalAddress",
@@ -161,7 +154,6 @@
   "url": "https://kraftstories.com/collections/{{ location }}",
   "priceRange": "$$-$$$",
   "paymentAccepted": "Credit Card, Corporate Purchase Orders",
-  "availableLanguage": "English",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Corporate Team Building Services",
@@ -225,11 +217,7 @@
       }
     ]
   },
-  "audience": {
-    "@type": "BusinessAudience",
-    "audienceType": "Corporate Teams, HR Departments, Event Planners"
-  },
-  "provider": {
+  "brand": {
     "@type": "Organization",
     "name": "KraftStories"
   }
@@ -471,17 +459,18 @@
   "@type": "EducationalOrganization", 
   "name": "KraftStories Corporate Training",
   "description": "Professional development through creative team building workshops and corporate training programs",
-  "educationalCredentialAwarded": "Team Building Completion Certificate",
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "Professional Development"
   },
-  "offers": [
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Corporate Training Courses",
+    "itemListElement": [
     {
       "@type": "Course",
       "name": "Leadership Through Creativity",
       "description": "Executive leadership development through hands-on creative challenges",
-      "courseMode": "onsite",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "onsite",
@@ -496,7 +485,6 @@
       "@type": "Course", 
       "name": "Team Communication Workshop",
       "description": "Improve team communication and collaboration through creative problem-solving",
-      "courseMode": "onsite",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "onsite", 
@@ -507,10 +495,7 @@
         }
       }
     }
-  ],
-  "audience": {
-    "@type": "BusinessAudience",
-    "audienceType": "Corporate Teams, HR Professionals, Team Leaders"
+    ]
   }
 }
 </script>
