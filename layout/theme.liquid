@@ -9,7 +9,7 @@
     <!-- CRITICAL SEO TAGS - LOAD FIRST FOR GOOGLE -->
     <title>
       {%- if template.name == 'index' -%}
-        KraftStories | Premium Craft Kits & Creative Workshops for Adults
+        KraftStories | Creative Workshop & Team Building Event Booking Platform
       {%- else -%}
         {{ page_title }}
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -18,7 +18,7 @@
     </title>
 
     {%- if template.name == 'index' -%}
-      <meta name='description' content='Discover premium craft kits and creative workshops for adults. Terrarium kits, Turkish mosaic lamps, and team building activities. Worldwide shipping. Join 7000+ happy crafters!'>
+      <meta name='description' content='Book engaging team building workshops and creative events for your company. Virtual & in-person terrarium, mosaic lamp, and craft workshops. Trusted by Google, Disney, Airtable. Schedule your event today!'>
     {%- elsif page_description -%}
       <meta name='description' content='{{ page_description | escape }}'>
     {%- endif -%}
