@@ -232,6 +232,178 @@
 }
 </style>
 
+<!-- Google Events Schema for Workshop Discovery -->
+{%- if collection != blank and collection.products.size > 0 -%}
+  {%- assign collection_handle = collection.handle -%}
+  {%- assign is_honolulu = collection_handle == 'honolulu' -%}
+  {%- assign is_nyc = collection_handle == 'nyc' or collection_handle == 'new-york' -%}
+  {%- assign is_irvine = collection_handle == 'irvine' -%}
+  
+  {%- if is_honolulu -%}
+    {%- assign location_name = "KraftStories Honolulu Studio" -%}
+    {%- assign location_address = "15 N Pauahi St, Honolulu, HI 96817" -%}
+    {%- assign location_city = "Honolulu" -%}
+    {%- assign location_state = "HI" -%}
+    {%- assign location_zip = "96817" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "Pacific/Honolulu" -%}
+  {%- elsif is_nyc -%}
+    {%- assign location_name = "KraftStories NYC Studio" -%}
+    {%- assign location_address = "Manhattan, New York, NY" -%}
+    {%- assign location_city = "New York" -%}
+    {%- assign location_state = "NY" -%}
+    {%- assign location_zip = "10001" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/New_York" -%}
+  {%- elsif is_irvine -%}
+    {%- assign location_name = "KraftStories Irvine Studio" -%}
+    {%- assign location_address = "2126 Spectrum, Irvine, CA 92618" -%}
+    {%- assign location_city = "Irvine" -%}
+    {%- assign location_state = "CA" -%}
+    {%- assign location_zip = "92618" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- else -%}
+    {%- assign location_name = "KraftStories Studio" -%}
+    {%- assign location_address = "Various Locations" -%}
+    {%- assign location_city = "Multiple Cities" -%}
+    {%- assign location_state = "Multiple States" -%}
+    {%- assign location_zip = "" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- endif -%}
+
+  <!-- Generate Events for "What to do tomorrow" Discovery -->
+  {%- assign today = 'now' | date: '%s' -%}
+  {%- assign days_ahead = 14 -%}
+  
+  <script type="application/ld+json">
+  [
+    {%- assign event_count = 0 -%}
+    {%- for product in collection.products limit: 8 -%}
+      {%- comment %} Generate time slots for each workshop over the next 2 weeks {%- endcomment -%}
+      {%- for day_offset in (1..days_ahead) -%}
+        {%- assign event_date_timestamp = today | plus: day_offset | times: 86400 -%}
+        {%- assign event_date = event_date_timestamp | date: '%Y-%m-%d' -%}
+        {%- assign day_of_week = event_date_timestamp | date: '%w' -%}
+        
+        {%- comment %} Skip Mondays (day 1) for Honolulu {%- endcomment -%}
+        {%- unless is_honolulu and day_of_week == '1' -%}
+          {%- assign time_slots = '10:00,14:00,18:00' | split: ',' -%}
+          {%- for time_slot in time_slots -%}
+            {%- assign event_count = event_count | plus: 1 -%}
+            {%- if event_count > 50 -%}{%- break -%}{%- endif -%}
+            
+            {%- assign start_time = event_date | append: 'T' | append: time_slot | append: ':00' -%}
+            {%- assign end_time_hour = time_slot | split: ':' | first | plus: 2 -%}
+            {%- if end_time_hour < 10 -%}
+              {%- assign end_time = event_date | append: 'T0' | append: end_time_hour | append: ':00:00' -%}
+            {%- else -%}
+              {%- assign end_time = event_date | append: 'T' | append: end_time_hour | append: ':00:00' -%}
+            {%- endif -%}
+            
+            {%- comment %} Add timezone offset {%- endcomment -%}
+            {%- if is_honolulu -%}
+              {%- assign start_datetime = start_time | append: '-10:00' -%}
+              {%- assign end_datetime = end_time | append: '-10:00' -%}
+            {%- elsif is_nyc -%}
+              {%- assign start_datetime = start_time | append: '-05:00' -%}
+              {%- assign end_datetime = end_time | append: '-05:00' -%}
+            {%- else -%}
+              {%- assign start_datetime = start_time | append: '-08:00' -%}
+              {%- assign end_datetime = end_time | append: '-08:00' -%}
+            {%- endif -%}
+            
+            {
+              "@context": "https://schema.org",
+              "@type": "Event",
+              "name": "{{ product.title | escape }} Workshop",
+              "description": "{{ product.description | strip_html | truncatewords: 25 | escape }}",
+              "startDate": "{{ start_datetime }}",
+              "endDate": "{{ end_datetime }}",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "image": "{{ product.featured_image | img_url: '1200x630' }}",
+              "url": "{{ shop.url }}{{ product.url }}",
+              "location": {
+                "@type": "Place",
+                "name": "{{ location_name }}",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "{{ location_address }}",
+                  "addressLocality": "{{ location_city }}",
+                  "addressRegion": "{{ location_state }}",
+                  "postalCode": "{{ location_zip }}",
+                  "addressCountry": "{{ location_country }}"
+                },
+                {%- if is_honolulu -%}
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 21.3099,
+                  "longitude": -157.8581
+                }
+                {%- elsif is_nyc -%}
+                "geo": {
+                  "@type": "GeoCoordinates", 
+                  "latitude": 40.7589,
+                  "longitude": -73.9851
+                }
+                {%- elsif is_irvine -%}
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 33.6846,
+                  "longitude": -117.8265
+                }
+                {%- endif -%}
+              },
+              "organizer": {
+                "@type": "Organization",
+                "name": "KraftStories",
+                "url": "https://kraftstories.com",
+                "telephone": "+1-201-989-5382",
+                "email": "hello@kraftstories.com"
+              },
+              "offers": {
+                "@type": "Offer",
+                "name": "Workshop Registration",
+                "price": "{{ product.price | divided_by: 100.0 }}",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ shop.url }}{{ product.url }}",
+                "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}"
+              },
+              "performer": {
+                "@type": "Organization",
+                "name": "KraftStories Creative Team"
+              },
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "Adults, Families, Tourists, Teams"
+              },
+              "keywords": [
+                "{{ location_city | downcase }} activities",
+                "things to do in {{ location_city | downcase }}", 
+                "craft workshop", 
+                "creative workshop",
+                "team building",
+                "{{ location_city | downcase }} events",
+                "workshop {{ location_city | downcase }}",
+                "art class {{ location_city | downcase }}"
+              ],
+              "category": "Workshop",
+              "duration": "PT2H",
+              "isAccessibleForFree": false
+            }{% unless event_count >= 50 or forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if event_count >= 50 -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if event_count >= 50 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  ]
+  </script>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Event Collection",
