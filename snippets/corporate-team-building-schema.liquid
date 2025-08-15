@@ -1,0 +1,574 @@
+{% comment %}
+  Corporate Team Building & "Workshop Near Me" Schema Package
+  Usage: {% render 'corporate-team-building-schema', location: 'honolulu', service_area_miles: 25 %}
+{% endcomment %}
+
+{%- assign location = location | default: 'general' -%}
+{%- assign service_area_miles = service_area_miles | default: 25 -%}
+
+<!-- 1. Corporate Team Building Service Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "KraftStories Corporate Team Building",
+  "alternateName": [
+    "Corporate Workshop Events",
+    "Team Building Activities",
+    "Creative Team Building Workshops",
+    "Employee Engagement Events"
+  ],
+  "description": "Professional team building workshops and corporate events featuring hands-on creative activities. Boost team morale, improve communication, and strengthen workplace relationships.",
+  "serviceType": [
+    "Corporate Team Building",
+    "Employee Engagement Activities", 
+    "Leadership Development Workshops",
+    "Creative Team Building Events",
+    "Corporate Retreat Activities",
+    "Office Team Building",
+    "Remote Team Building"
+  ],
+  {% if location == 'honolulu' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15 N Pauahi St",
+    "addressLocality": "Honolulu",
+    "addressRegion": "HI", 
+    "postalCode": "96817",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.3099,
+    "longitude": -157.8581
+  },
+  "areaServed": [
+    {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 21.3099,
+        "longitude": -157.8581
+      },
+      "geoRadius": "{{ service_area_miles }} mi"
+    },
+    {
+      "@type": "State",
+      "name": "Hawaii"
+    },
+    {
+      "@type": "City", 
+      "name": "Honolulu"
+    },
+    {
+      "@type": "City",
+      "name": "Pearl City"
+    },
+    {
+      "@type": "City",
+      "name": "Kailua"
+    }
+  ],
+  {% elsif location == 'nyc' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Manhattan",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10001", 
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7589,
+    "longitude": -73.9851
+  },
+  "areaServed": [
+    {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.7589,
+        "longitude": -73.9851
+      },
+      "geoRadius": "{{ service_area_miles }} mi"
+    },
+    {
+      "@type": "City",
+      "name": "New York"
+    },
+    {
+      "@type": "City",
+      "name": "Brooklyn"
+    },
+    {
+      "@type": "City", 
+      "name": "Queens"
+    },
+    {
+      "@type": "City",
+      "name": "Jersey City"
+    }
+  ],
+  {% elsif location == 'irvine' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2126 Spectrum",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA",
+    "postalCode": "92618",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6846,
+    "longitude": -117.8265
+  },
+  "areaServed": [
+    {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.6846,
+        "longitude": -117.8265
+      },
+      "geoRadius": "{{ service_area_miles }} mi"
+    },
+    {
+      "@type": "City",
+      "name": "Irvine"
+    },
+    {
+      "@type": "City",
+      "name": "Newport Beach"
+    },
+    {
+      "@type": "City",
+      "name": "Costa Mesa"
+    },
+    {
+      "@type": "City",
+      "name": "Tustin"
+    },
+    {
+      "@type": "City",
+      "name": "Orange"
+    }
+  ],
+  {% endif %}
+  "telephone": "+1-201-989-5382",
+  "email": "hello@kraftstories.com",
+  "url": "https://kraftstories.com/collections/{{ location }}",
+  "priceRange": "$$-$$$",
+  "paymentAccepted": "Credit Card, Corporate Purchase Orders",
+  "availableLanguage": "English",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Corporate Team Building Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Half-Day Team Building Workshop",
+          "description": "3-4 hour creative workshop perfect for team bonding and skill building"
+        },
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "75-125",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 8,
+            "maxValue": 50,
+            "unitText": "participants"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service", 
+          "name": "Full-Day Corporate Retreat",
+          "description": "Complete day of team building activities with lunch and multiple workshops"
+        },
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "150-250",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 10,
+            "maxValue": 100,
+            "unitText": "participants"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Executive Leadership Workshop",
+          "description": "Premium workshop designed for leadership teams and executives"
+        },
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "200-350",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 5,
+            "maxValue": 20,
+            "unitText": "participants"
+          }
+        }
+      }
+    ]
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Corporate Teams, HR Departments, Event Planners"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  }
+}
+</script>
+
+<!-- 2. "Workshop Near Me" LocalBusiness Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "KraftStories Workshop Studio",
+  "alternateName": [
+    "Creative Workshop Studio",
+    "Art Workshop Classes",
+    "Craft Workshop Center",
+    "Team Building Workshop Venue"
+  ],
+  "description": "Local workshop studio offering creative classes, team building events, and hands-on learning experiences for individuals and groups.",
+  {% if location == 'honolulu' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15 N Pauahi St",
+    "addressLocality": "Honolulu",
+    "addressRegion": "HI",
+    "postalCode": "96817",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.3099,
+    "longitude": -157.8581
+  },
+  {% elsif location == 'nyc' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Manhattan",
+    "addressLocality": "New York", 
+    "addressRegion": "NY",
+    "postalCode": "10001",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7589,
+    "longitude": -73.9851
+  },
+  {% elsif location == 'irvine' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2126 Spectrum",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA",
+    "postalCode": "92618",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6846,
+    "longitude": -117.8265
+  },
+  {% endif %}
+  "telephone": "+1-201-989-5382",
+  "email": "hello@kraftstories.com",
+  "url": "https://kraftstories.com",
+  "priceRange": "$$",
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Credit Card, Debit Card, Corporate PO",
+  {% if location == 'honolulu' %}
+  "openingHours": [
+    "Tu-Su 10:00-20:00"
+  ],
+  {% else %}
+  "openingHours": [
+    "Mo-Su 10:00-20:00"
+  ],
+  {% endif %}
+  "hasMap": "https://maps.google.com/",
+  "isAccessibleForFree": false,
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "All materials provided",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Professional instruction",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Group bookings",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Corporate events",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Private workshops",
+      "value": true
+    }
+  ],
+  "knowsAbout": [
+    "Team Building Activities",
+    "Creative Workshops", 
+    "Craft Classes",
+    "Corporate Events",
+    "Art Instruction",
+    "Group Activities"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Drop-in Workshop Classes",
+        "serviceType": "Creative Workshop"
+      },
+      "availabilityStarts": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+      "price": "45-85",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Team Building Events",
+        "serviceType": "Corporate Workshop"
+      },
+      "availabilityStarts": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+      "price": "75-250",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+
+<!-- 3. Service Area Business Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mobile Team Building Workshop Services",
+  "description": "We bring creative team building workshops directly to your office, conference center, or preferred venue",
+  "serviceType": "Mobile Workshop Services",
+  "provider": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  },
+  {% if location == 'honolulu' %}
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": 21.3099,
+      "longitude": -157.8581
+    },
+    "geoRadius": "{{ service_area_miles }} mi"
+  },
+  {% elsif location == 'nyc' %}
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.7589,
+      "longitude": -73.9851
+    },
+    "geoRadius": "{{ service_area_miles }} mi"
+  },
+  {% elsif location == 'irvine' %}
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.6846,
+      "longitude": -117.8265
+    },
+    "geoRadius": "{{ service_area_miles }} mi"
+  },
+  {% endif %}
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Mobile Workshop Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "On-site Corporate Workshop",
+          "description": "Full workshop setup at your location with all materials and instruction"
+        },
+        "eligibleRegion": {
+          "@type": "GeoCircle",
+          {% if location == 'honolulu' %}
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.3099,
+            "longitude": -157.8581
+          },
+          {% elsif location == 'nyc' %}
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 40.7589,
+            "longitude": -73.9851
+          },
+          {% elsif location == 'irvine' %}
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 33.6846,
+            "longitude": -117.8265
+          },
+          {% endif %}
+          "geoRadius": "{{ service_area_miles }}"
+        },
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "100-300",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 10,
+            "unitText": "participants"
+          }
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<!-- 4. Corporate Training Provider Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization", 
+  "name": "KraftStories Corporate Training",
+  "description": "Professional development through creative team building workshops and corporate training programs",
+  "educationalCredentialAwarded": "Team Building Completion Certificate",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "Professional Development"
+  },
+  "offers": [
+    {
+      "@type": "Course",
+      "name": "Leadership Through Creativity",
+      "description": "Executive leadership development through hands-on creative challenges",
+      "courseMode": "onsite",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "onsite",
+        "duration": "PT4H",
+        "instructor": {
+          "@type": "Person",
+          "name": "KraftStories Professional Instructors"
+        }
+      }
+    },
+    {
+      "@type": "Course", 
+      "name": "Team Communication Workshop",
+      "description": "Improve team communication and collaboration through creative problem-solving",
+      "courseMode": "onsite",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "onsite", 
+        "duration": "PT3H",
+        "instructor": {
+          "@type": "Person",
+          "name": "KraftStories Professional Instructors"
+        }
+      }
+    }
+  ],
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Corporate Teams, HR Professionals, Team Leaders"
+  }
+}
+</script>
+
+<!-- 5. Proximity-based Activity Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Place",
+  "name": "KraftStories Workshop Activities",
+  "description": "Creative workshop activities and team building events near you",
+  {% if location == 'honolulu' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.3099,
+    "longitude": -157.8581
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Honolulu",
+    "addressRegion": "HI"
+  },
+  {% elsif location == 'nyc' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7589,
+    "longitude": -73.9851
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New York",
+    "addressRegion": "NY"
+  },
+  {% elsif location == 'irvine' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6846,
+    "longitude": -117.8265
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA"
+  },
+  {% endif %}
+  "containsPlace": [
+    {
+      "@type": "LocalBusiness",
+      "name": "Workshop Studio Space",
+      "description": "Professional workshop space for creative activities"
+    }
+  ],
+  "nearbyAttraction": [
+    {
+      "@type": "TouristAttraction",
+      "name": "Creative Workshop Experience",
+      "description": "Hands-on workshops perfect for locals and visitors"
+    }
+  ]
+}
+</script>
