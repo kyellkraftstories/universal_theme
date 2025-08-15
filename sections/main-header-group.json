@@ -62,9 +62,9 @@
             "block_visibility": "desktop_and_mobile",
             "block_layout": "carousel",
             "collection_list": [
+              "new-york",
               "honolulu",
-              "irvine",
-              "new-york"
+              "irvine"
             ],
             "img_ratio": "square",
             "text_style": "on-image-bottom",
