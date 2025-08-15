@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sub_nav": {
+      "type": "Sub-nav",
+      "settings": {
+        "navigation_group": "classes-top-menu",
+        "active_item_id": "irvine"
+      }
+    },
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_XY4JNx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/MossWallArtWorkshop-03.jpg"
+          }
+        },
+        "image_iPpkcQ": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Kraftstories_irvine_craft_studio_interior.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_XY4JNx",
+        "image_iPpkcQ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Fun and Creative Craft Classes in Irvine",
+        "heading_size": "h1",
+        "body": "<p><strong>KraftStories is a boutique craft studio in Irvine 🎨</strong><br/><br/>Hands-on classes for creative minds<br/>Make your own unique piece – paint, glue, or build<br/>Perfect for locals, families & creative enthusiasts<br/>🚶 Walk-ins welcome | 📅 Private bookings available</p><p>Come as you are and leave with something beautiful you made yourself!</p><p>Get Directions <a href=\"https://maps.app.goo.gl/irvineaddress\" target=\"_blank\" title=\"KraftStories Irvine Location\">Irvine, CA</a></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 560,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "link",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 40
+      }
+    },
+    "video_banner_diHLEh": {
+      "type": "video-banner",
+      "name": "t:sections.video_banner.name",
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 0.6,
+        "shopify_video": "shopify://files/videos/07.31 Web 2.35-_1.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "Irvine arts and craft classes",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "section_title": "See the Magic Happen",
+        "title_font_size": 36,
+        "section_title_alignment": "center",
+        "section_title_spacing": 32,
+        "subheading": "VIDEO BANNER",
+        "heading": "Video with text",
+        "heading_size": "h2",
+        "text": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "main_events": {
+      "type": "event-collection",
+      "name": "Workshop Collection",
+      "settings": {
+        "collection": "irvine",
+        "heading": "Creative Workshops for Everyone",
+        "subheading": "Join our hands-on workshops and create something uniquely yours. We have workshops available throughout the week.",
+        "text_alignment": "center",
+        "title_size": 36,
+        "subtitle_size": 18,
+        "header_spacing": 40,
+        "columns": 3,
+        "grid_gap": 32,
+        "color_scheme": "",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "use_short_description": true
+      }
+    },
+    "category_events_Vm6ThF": {
+      "type": "category-events",
+      "disabled": true,
+      "name": "Category Events",
+      "settings": {
+        "collection": "irvine",
+        "selected_category": "Social & Fun",
+        "subheading": "",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": false,
+        "color_scheme": "default",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true
+      }
+    }
+  },
+  "order": [
+    "sub_nav",
+    "collection_banner",
+    "video_banner_diHLEh",
+    "main_events",
+    "category_events_Vm6ThF"
+  ]
+}
