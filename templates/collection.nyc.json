@@ -13,7 +13,7 @@
       "type": "Sub-nav",
       "settings": {
         "navigation_group": "classes-top-menu",
-        "active_item_id": "nyc"
+        "active_item_id": "new-york"
       }
     },
     "collection_banner": {
@@ -22,15 +22,13 @@
         "image_NYC_1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Turkish-mosaic-lamp-workshop-new-york-city.jpg"
+            "image": "shopify://shop_images/turkish_mosaic_lamp_workshop_virtual.jpg"
           }
         },
         "image_NYC_2": {
           "type": "image",
           "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/kraftstories_nyc_studio_interior.jpg"
-          }
+          "settings": {}
         }
       },
       "block_order": [
@@ -46,13 +44,13 @@
         "rotate_images": false,
         "icon": "none",
         "subheading": "",
-        "heading": "Creative Workshop & Team Building Events in NYC",
+        "heading": "Craft Workshops & Team Events in NYC",
         "heading_size": "h1",
-        "body": "<p><strong>KraftStories NYC - Where creativity meets the city that never sleeps 🗽</strong><br/><br/>Professional team building workshops in the heart of Manhattan<br/>Corporate events, private groups, and individual classes<br/>Perfect for companies, tourists, locals & creative professionals<br/>🏢 Corporate bookings | 🎨 Walk-ins welcome | 📅 Private events available</p><p>Bring your team together through hands-on creativity in America's cultural capital!</p><p>📍 <strong>Find us in Manhattan:</strong><br/><a href=\"https://maps.app.goo.gl/nycaddress\" target=\"_blank\" title=\"KraftStories NYC Location\">Get Directions to Our NYC Studio</a></p>",
+        "body": "<p><strong>KraftStories NYC - Where creativity meets the city that never sleeps 🗽</strong><br/><br/>Professional team building workshops in the heart of Manhattan<br/>Corporate events, private groups, and individual classes<br/>Perfect for companies, tourists, locals & creative professionals<br/>🏢 Corporate bookings | 📅 Private events available</p><p>Bring your team together through hands-on creativity in America's cultural capital!</p><p>📍 <strong>Find us in Manhattan:</strong><br/><a href=\"https://share.google/16xb21tgZ0KJPwotA\" target=\"_blank\" title=\"https://share.google/16xb21tgZ0KJPwotA\">Get Directions to Our NYC Studio</a></p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 560,
-        "first_button_text": "Book Corporate Event",
+        "first_button_text": "Contact Us",
         "first_button_link": "/pages/contact",
         "first_button_style": "outline",
         "call_button_text": "Call us",
@@ -105,7 +103,7 @@
       "type": "event-collection",
       "name": "NYC Workshop Collection",
       "settings": {
-        "collection": "nyc",
+        "collection": "new-york",
         "heading": "Team Building Workshops in Manhattan",
         "subheading": "Book engaging corporate events and creative workshops in the heart of NYC. Perfect for team building, client entertainment, and employee appreciation.",
         "text_alignment": "center",
