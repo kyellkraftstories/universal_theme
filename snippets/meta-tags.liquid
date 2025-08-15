@@ -35,7 +35,6 @@
   <meta property='og:price:amount' content='{{ product.price | money_without_currency | strip_html }}'>
   <meta property='og:price:currency' content='{{ cart.currency.iso_code }}'>
 {%- endif -%}
-<script src="//cdn.shopify.com/s/files/1/0574/1140/3910/files/option_selection.js" defer></script><script src="//cdn.shopify.com/s/files/1/0574/1140/3910/files/function.js" type="text/javascript" defer></script><script src="//cdn.shopify.com/s/files/1/0574/1140/3910/files/pre-loader.js" type="text/javascript" defer></script><script src="//cdn.shopify.com/s/files/1/0574/1140/3910/files/bootstrap-1.0.js?v=1715713965" defer></script><script src="//cdn.shopify.com/s/files/1/0574/1140/3910/files/alpha-5.0.88.js" type="text/javascript" defer></script>
 {%- if settings.social_twitter_link != blank -%}
   <meta name='twitter:site' content='{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}'>
 {%- endif -%}
@@ -123,7 +122,9 @@
 {%- endif -%}
 {{ og_image_tags }}
 
+{%- if settings.social_twitter_link != blank -%}
 <meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
+{%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title }}">
 <meta name="twitter:description" content="{{ og_description }}">
