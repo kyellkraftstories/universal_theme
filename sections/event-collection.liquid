@@ -402,6 +402,67 @@
     {%- endfor -%}
   ]
   </script>
+
+  <!-- Educational Course Schema for Learning-focused Searches -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "{{ location_name }}",
+    "description": "Hands-on creative workshops and educational experiences in {{ location_city }}",
+    "url": "{{ shop.url }}/collections/{{ collection_handle }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ location_address }}",
+      "addressLocality": "{{ location_city }}",
+      "addressRegion": "{{ location_state }}",
+      "postalCode": "{{ location_zip }}",
+      "addressCountry": "{{ location_country }}"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Creative Workshop Courses",
+      "itemListElement": [
+        {%- for product in collection.products limit: 10 -%}
+        {
+          "@type": "Course",
+          "name": "{{ product.title | escape }}",
+          "description": "{{ product.description | strip_html | truncatewords: 30 | escape }}",
+          "provider": {
+            "@type": "Organization", 
+            "name": "KraftStories"
+          },
+          "courseMode": "hands-on",
+          "educationalLevel": "Beginner to Advanced",
+          "teaches": "Creative Arts, Craft Techniques, Team Building",
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "Adult Learner"
+          },
+          "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "OnSite",
+            "duration": "PT2H",
+            "location": {
+              "@type": "Place",
+              "name": "{{ location_name }}",
+              "address": "{{ location_address }}"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "{{ product.price | divided_by: 100.0 }}",
+              "priceCurrency": "USD"
+            }
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  }
+  </script>
+
+  <!-- Additional High-Impact SEO Schemas -->
+  {% render 'seo-enhancement-schemas', page_type: 'workshop', location: collection_handle %}
 {%- endif -%}
 
 {% schema %}

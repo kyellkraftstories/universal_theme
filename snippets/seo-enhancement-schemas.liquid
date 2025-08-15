@@ -1,0 +1,313 @@
+{% comment %}
+  High-Impact SEO Schemas for Maximum Traffic Generation
+  Usage: {% render 'seo-enhancement-schemas', page_type: 'workshop', location: 'honolulu' %}
+{% endcomment %}
+
+{%- assign page_type = page_type | default: 'general' -%}
+{%- assign location = location | default: 'general' -%}
+
+<!-- 1. Special Offer/Promotion Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SpecialOffer", 
+  "name": "Workshop Early Bird Special",
+  "description": "Book any workshop 24 hours in advance and save 15%",
+  "category": "Creative Workshop Discount",
+  "priceSpecification": {
+    "@type": "PriceSpecification",
+    "price": "0.85",
+    "priceCurrency": "USD",
+    "valueAddedTaxIncluded": false
+  },
+  "eligibleRegion": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      {% if location == 'honolulu' %}
+      "latitude": 21.3099,
+      "longitude": -157.8581
+      {% elsif location == 'nyc' %}
+      "latitude": 40.7589,
+      "longitude": -73.9851
+      {% elsif location == 'irvine' %}
+      "latitude": 33.6846,
+      "longitude": -117.8265
+      {% else %}
+      "latitude": 33.6846,
+      "longitude": -117.8265
+      {% endif %}
+    },
+    "geoRadius": "50"
+  },
+  "availabilityStarts": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+  "availabilityEnds": "{{ 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+  "seller": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  }
+}
+</script>
+
+<!-- 2. Tourism Activity Schema -->
+{% if location != 'general' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "name": "KraftStories Creative Workshop Experience - {{ location | capitalize }}",
+  "description": "Immersive hands-on craft workshops perfect for tourists, locals, and team building. Create lasting memories and beautiful art pieces.",
+  {% if location == 'honolulu' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.3099,
+    "longitude": -157.8581
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15 N Pauahi St",
+    "addressLocality": "Honolulu",
+    "addressRegion": "HI",
+    "postalCode": "96817",
+    "addressCountry": "US"
+  },
+  {% elsif location == 'nyc' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7589,
+    "longitude": -73.9851
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Manhattan",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10001",
+    "addressCountry": "US"
+  },
+  {% elsif location == 'irvine' %}
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6846,
+    "longitude": -117.8265
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2126 Spectrum",
+    "addressLocality": "Irvine", 
+    "addressRegion": "CA",
+    "postalCode": "92618",
+    "addressCountry": "US"
+  },
+  {% endif %}
+  "touristType": [
+    "Cultural Tourist",
+    "Educational Tourist", 
+    "Experience Seeker",
+    "Team Building Groups"
+  ],
+  "availableLanguage": "English",
+  "isAccessibleForFree": false,
+  "publicAccess": true,
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "All materials included",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification", 
+      "name": "Professional instruction",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Group bookings welcome", 
+      "value": true
+    }
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "{{ shop.url }}/collections/{{ location }}"
+  }
+}
+</script>
+{% endif %}
+
+<!-- 3. Entertainment Business Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "KraftStories Workshop Studio",
+  "description": "Creative workshop entertainment venue offering hands-on experiences for individuals, groups, and corporate teams",
+  {% if location == 'honolulu' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15 N Pauahi St",
+    "addressLocality": "Honolulu", 
+    "addressRegion": "HI",
+    "postalCode": "96817",
+    "addressCountry": "US"
+  },
+  {% elsif location == 'nyc' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Manhattan",
+    "addressLocality": "New York",
+    "addressRegion": "NY", 
+    "postalCode": "10001",
+    "addressCountry": "US"
+  },
+  {% elsif location == 'irvine' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2126 Spectrum",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA",
+    "postalCode": "92618", 
+    "addressCountry": "US"
+  },
+  {% endif %}
+  "telephone": "+1-201-989-5382",
+  "email": "hello@kraftstories.com",
+  "url": "https://kraftstories.com",
+  "priceRange": "$$",
+  "paymentAccepted": "Credit Card, Debit Card",
+  "currenciesAccepted": "USD",
+  "hasMap": "https://maps.google.com/",
+  "isAccessibleForFree": false,
+  "smokingAllowed": false,
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Workshop Entertainment Options",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Individual Workshop Sessions",
+          "serviceType": "Creative Workshop"
+        },
+        "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+      },
+      {
+        "@type": "Offer", 
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Team Building Events",
+          "serviceType": "Corporate Entertainment"
+        },
+        "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service", 
+          "name": "Private Group Workshops",
+          "serviceType": "Group Entertainment"
+        },
+        "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+      }
+    ]
+  }
+}
+</script>
+
+<!-- 4. Date-specific Activity Schema for "This Weekend" searches -->
+{%- assign weekend_timestamp = 'now' | date: '%s' | plus: 432000 -%}
+{%- assign weekend_date = weekend_timestamp | date: '%Y-%m-%d' -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Weekend Creative Workshop Activities",
+  "startDate": "{{ weekend_date }}T10:00:00-{% if location == 'honolulu' %}10:00{% elsif location == 'nyc' %}05:00{% else %}08:00{% endif %}",
+  "endDate": "{{ weekend_date }}T18:00:00-{% if location == 'honolulu' %}10:00{% elsif location == 'nyc' %}05:00{% else %}08:00{% endif %}",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "description": "Join us for weekend workshop sessions - perfect weekend activity for couples, families, and friends",
+  {% if location == 'honolulu' %}
+  "location": {
+    "@type": "Place",
+    "name": "KraftStories Honolulu Studio",
+    "address": "15 N Pauahi St, Honolulu, HI 96817"
+  },
+  {% elsif location == 'nyc' %}
+  "location": {
+    "@type": "Place", 
+    "name": "KraftStories NYC Studio",
+    "address": "Manhattan, New York, NY"
+  },
+  {% elsif location == 'irvine' %}
+  "location": {
+    "@type": "Place",
+    "name": "KraftStories Irvine Studio", 
+    "address": "2126 Spectrum, Irvine, CA 92618"
+  },
+  {% endif %}
+  "organizer": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  },
+  "keywords": [
+    "weekend activities {{ location }}",
+    "things to do this weekend {{ location }}",
+    "{{ location }} weekend events",
+    "couples activities {{ location }}",
+    "family activities {{ location }}"
+  ]
+}
+</script>
+
+<!-- 5. Creative Business Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "KraftStories Creative Services",
+  "description": "Professional creative workshop services for corporate teams, events, and individual learning",
+  "serviceType": "Creative Workshop Services",
+  "provider": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  },
+  "areaServed": {
+    "@type": "State",
+    {% if location == 'honolulu' %}
+    "name": "Hawaii"
+    {% elsif location == 'nyc' %}
+    "name": "New York" 
+    {% elsif location == 'irvine' %}
+    "name": "California"
+    {% else %}
+    "name": "United States"
+    {% endif %}
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Professional Creative Services",
+    "itemListElement": [
+      {
+        "@type": "Service",
+        "name": "Corporate Team Building Workshops",
+        "description": "Customized creative workshops designed for corporate team building and employee engagement"
+      },
+      {
+        "@type": "Service", 
+        "name": "Private Event Workshops",
+        "description": "Bespoke workshop experiences for private celebrations, parties, and special events"
+      },
+      {
+        "@type": "Service",
+        "name": "Educational Art Classes",
+        "description": "Structured learning experiences in various craft and art techniques"
+      }
+    ]
+  },
+  "priceRange": "$$",
+  "telephone": "+1-201-989-5382",
+  "email": "hello@kraftstories.com"
+}
+</script>

@@ -101,8 +101,19 @@
         "section_spacing_bottom": 50
       }
     },
+    "seo_schemas": {
+      "type": "apps",
+      "blocks": {
+        "seo_enhancement": {
+          "type": "shopify://apps/seo-schemas/blocks/enhancement/custom",
+          "settings": {}
+        }
+      },
+      "block_order": ["seo_enhancement"],
+      "settings": {}
+    },
     "main_events": {
-      "type": "event-collection",
+      "type": "event-collection", 
       "name": "Workshop Collection",
       "settings": {
         "collection": "honolulu",
