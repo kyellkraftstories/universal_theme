@@ -66,7 +66,7 @@
               "irvine",
               "new-york"
             ],
-            "img_ratio": "default",
+            "img_ratio": "square",
             "text_style": "on-image-bottom",
             "collection_card_content_align": "left",
             "heading_size": "h2",
