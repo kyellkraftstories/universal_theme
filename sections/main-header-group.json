@@ -55,10 +55,38 @@
     "header": {
       "type": "header",
       "blocks": {
+        "83080f15-bfa2-4fe6-a15c-86e118ea2ddd": {
+          "type": "menu-3",
+          "settings": {
+            "mega_nav_item_name": "Locations",
+            "block_visibility": "desktop_and_mobile",
+            "block_layout": "grid",
+            "collection_list": [
+              "honolulu",
+              "irvine",
+              "new-york"
+            ],
+            "img_ratio": "default",
+            "text_style": "under-image",
+            "collection_card_content_align": "left",
+            "heading_size": "caption1",
+            "show_product_count": "none",
+            "columns": 3,
+            "desktop_space_between_cards": 12,
+            "header_block_paddings_desktop": 20,
+            "mobile_space_between_cards": 12,
+            "header_block_paddings_mobile": 20,
+            "collection_card_overlay_opacity": 56,
+            "collection_card_overlay_color": "#000000",
+            "collection_card_title_color": "#ffffff",
+            "autoplay_mode": "disabled",
+            "autoplay_interval": 3
+          }
+        },
         "ad5b492f-e107-4508-9613-245a05308a86": {
           "type": "menu-1",
           "settings": {
-            "mega_nav_item_name": "Home",
+            "mega_nav_item_name": "Locations",
             "block_visibility": "desktop_and_mobile",
             "color_scheme": "white",
             "desktop_img_ratio": 0.5,
@@ -131,34 +159,6 @@
             "item_9_btn_style": "solid"
           }
         },
-        "83080f15-bfa2-4fe6-a15c-86e118ea2ddd": {
-          "type": "menu-3",
-          "settings": {
-            "mega_nav_item_name": "Gift2",
-            "block_visibility": "desktop_and_mobile",
-            "block_layout": "grid",
-            "collection_list": [
-              "plant-lover-gifts",
-              "corporate-branded-gifts",
-              "employee-appreciation-gifts"
-            ],
-            "img_ratio": "default",
-            "text_style": "under-image",
-            "collection_card_content_align": "left",
-            "heading_size": "caption1",
-            "show_product_count": "none",
-            "columns": 3,
-            "desktop_space_between_cards": 12,
-            "header_block_paddings_desktop": 20,
-            "mobile_space_between_cards": 12,
-            "header_block_paddings_mobile": 20,
-            "collection_card_overlay_opacity": 56,
-            "collection_card_overlay_color": "#000000",
-            "collection_card_title_color": "#ffffff",
-            "autoplay_mode": "disabled",
-            "autoplay_interval": 3
-          }
-        },
         "bb6437d8-87b2-49a9-972f-9fb5b94cc5b6": {
           "type": "menu-2",
           "settings": {
@@ -179,8 +179,8 @@
         }
       },
       "block_order": [
-        "ad5b492f-e107-4508-9613-245a05308a86",
         "83080f15-bfa2-4fe6-a15c-86e118ea2ddd",
+        "ad5b492f-e107-4508-9613-245a05308a86",
         "bb6437d8-87b2-49a9-972f-9fb5b94cc5b6"
       ],
       "custom_css": [],
@@ -192,7 +192,7 @@
         "enable_border": false,
         "enable_transparent": false,
         "menu": "main-menu-1",
-        "menu_type": "dropdown",
+        "menu_type": "mega",
         "grid": "1",
         "menu_trigger": "hover",
         "color_menu_items": "Item 1:#E32417, Item 2:#F1C232",
