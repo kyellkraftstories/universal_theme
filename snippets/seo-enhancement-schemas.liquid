@@ -6,17 +6,17 @@
 {%- assign page_type = page_type | default: 'general' -%}
 {%- assign location = location | default: 'general' -%}
 
-<!-- 1. Special Offer/Promotion Schema -->
+<!-- 1. Early Bird Promotion Offer Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SpecialOffer", 
+  "@type": "Offer", 
   "name": "Workshop Early Bird Special",
   "description": "Book any workshop 24 hours in advance and save 15%",
   "category": "Creative Workshop Discount",
   "priceSpecification": {
     "@type": "PriceSpecification",
-    "price": "0.85",
+    "price": "85",
     "priceCurrency": "USD",
     "valueAddedTaxIncluded": false
   },
@@ -40,8 +40,8 @@
     },
     "geoRadius": "50"
   },
-  "availabilityStarts": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
-  "availabilityEnds": "{{ 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+  "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
+  "validThrough": "{{ 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%dT%H:%M:%S-00:00' }}",
   "seller": {
     "@type": "Organization",
     "name": "KraftStories"
