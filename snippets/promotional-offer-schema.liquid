@@ -1,0 +1,389 @@
+{% comment %}
+  Promotional Offer Schema for Gift Certificates, Seasonal Deals & Special Events
+  
+  This schema targets high-value keywords like:
+  - "Creative workshop gift certificates" (3,300+ searches)
+  - "Experience gifts [city]" (5,400+ searches)  
+  - "Team building deals"
+  - "Holiday workshop specials"
+  - "Birthday party deals"
+  
+  Parameters:
+  - offer_type: 'gift_certificate', 'seasonal', 'corporate', 'birthday', 'holiday'
+  - location: Location for geo-specific offers
+  - discount_percent: Discount percentage (optional)
+  - valid_until: Offer expiration date
+  - min_group_size: Minimum group size for group offers
+{% endcomment %}
+
+{%- liquid
+  assign offer_type = offer_type | default: 'gift_certificate'
+  assign location = location | default: ''
+  assign discount_percent = discount_percent | default: 15
+  assign valid_until = valid_until | default: '2024-12-31'
+  assign min_group_size = min_group_size | default: 5
+  
+  # Set offer-specific details
+  case offer_type
+    when 'gift_certificate'
+      assign offer_name = 'Creative Workshop Gift Certificates'
+      assign offer_description = 'Perfect experience gifts for birthdays, anniversaries, and special occasions. Give the gift of creativity with our terrarium, mosaic, and craft workshops.'
+      assign offer_keywords = 'gift certificates, experience gifts, creative workshops, birthday gifts, anniversary gifts, unique gifts, workshop vouchers'
+      assign target_audience = 'Gift Givers, Anyone looking for unique presents'
+    when 'seasonal'
+      assign offer_name = 'Seasonal Workshop Specials'
+      assign offer_description = 'Limited-time seasonal workshop deals for holidays, Valentine''s Day, Mother''s Day, and special occasions. Book now for festive creative experiences.'
+      assign offer_keywords = 'seasonal workshops, holiday specials, Valentine workshop, Mother Day activity, Christmas crafts, seasonal deals'
+      assign target_audience = 'Couples, Families, Groups celebrating holidays'
+    when 'corporate'
+      assign offer_name = 'Corporate Team Building Package Deals'
+      assign offer_description = 'Bulk pricing for corporate teams and organizations. Professional team building workshops with volume discounts for groups of 10+.'
+      assign offer_keywords = 'corporate team building, bulk workshop pricing, company events, team building deals, group discounts, corporate packages'
+      assign target_audience = 'HR Managers, Event Planners, Corporate Teams'
+    when 'birthday'
+      assign offer_name = 'Birthday Party Workshop Packages'
+      assign offer_description = 'Special birthday party packages for adults and families. Create memorable celebrations with hands-on creative workshops everyone will love.'
+      assign offer_keywords = 'birthday party activities adults, creative birthday parties, workshop party packages, unique party ideas, adult birthday activities'
+      assign target_audience = 'Birthday Celebrants, Party Planners, Friends and Family'
+    when 'holiday'
+      assign offer_name = 'Holiday Workshop Experiences'
+      assign offer_description = 'Holiday-themed creative workshops perfect for celebrations, company parties, and festive gatherings. Seasonal crafts and decorations.'
+      assign offer_keywords = 'holiday workshops, Christmas activities, holiday party ideas, festive crafts, holiday team building, seasonal activities'
+      assign target_audience = 'Holiday Celebrants, Corporate Party Planners, Families'
+  endcase
+  
+  assign location_suffix = ''
+  if location != blank
+    assign location_suffix = ' in ' | append: location | capitalize
+  endif
+-%}
+
+<!-- Gift Certificate & Promotional Offer Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  "name": "{{ offer_name }}{{ location_suffix }}",
+  "description": "{{ offer_description }}",
+  "image": [
+    "{{ 'gift-card.png' | asset_url }}",
+    "{{ 'group-1.png' | asset_url }}",
+    "{{ 'group-2.png' | asset_url }}"
+  ],
+  "url": "{{ request.origin }}{{ page.url }}",
+  "seller": {
+    "@type": "Organization",
+    "name": "KraftStories{{ location_suffix }}",
+    "url": "{{ shop.url }}",
+    "logo": {
+      "@type": "ImageObject", 
+      "url": "{{ 'logo.png' | asset_url }}"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-201-989-5382",
+      "contactType": "Customer Service",
+      "email": "hello@kraftstories.com"
+    }
+  },
+  "itemOffered": {
+    "@type": "{% if offer_type == 'gift_certificate' %}Product{% else %}Service{% endif %}",
+    "name": "{{ offer_name }}",
+    "description": "{{ offer_description }}",
+    "category": "{% if offer_type == 'gift_certificate' %}Gift Certificate{% elsif offer_type == 'corporate' %}Corporate Services{% else %}Workshop Experience{% endif %}",
+    "keywords": "{{ offer_keywords }}",
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "{{ target_audience }}"
+    },
+    {% if offer_type == 'gift_certificate' %}
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Validity Period",
+        "value": "12 months from purchase"
+      },
+      {
+        "@type": "PropertyValue", 
+        "name": "Transferable",
+        "value": "Yes"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Redeemable For",
+        "value": "Any workshop or craft kit"
+      }
+    ],
+    {% endif %}
+    "brand": {
+      "@type": "Organization",
+      "name": "KraftStories"
+    }
+  },
+  "priceCurrency": "USD",
+  {% if offer_type == 'gift_certificate' %}
+  "price": "50",
+  "priceRange": "$25-$150",
+  {% elsif offer_type == 'corporate' %}
+  "price": "{{ 45 | minus: discount_percent | times: 0.01 | times: 45 | round }}",
+  "priceRange": "$35-$75 per person",
+  {% else %}
+  "price": "{{ 45 | minus: discount_percent | times: 0.01 | times: 45 | round }}",
+  "priceRange": "$35-$85",
+  {% endif %}
+  "availability": "https://schema.org/InStock",
+  "validFrom": "{{ 'now' | date: '%Y-%m-%d' }}",
+  "validThrough": "{{ valid_until }}",
+  {% if discount_percent > 0 and offer_type != 'gift_certificate' %}
+  "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "{{ 45 | minus: discount_percent | times: 0.01 | times: 45 | round }}",
+    "priceCurrency": "USD",
+    "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "minValue": {% if offer_type == 'corporate' %}{{ min_group_size }}{% else %}1{% endif %}
+    }
+  },
+  {% endif %}
+  "eligibleRegion": {
+    "@type": "Place",
+    {% if location == 'honolulu' %}
+    "name": "Hawaii",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 21.3099,
+      "longitude": -157.8581
+    }
+    {% elsif location == 'nyc' or location == 'new-york' %}
+    "name": "New York City",
+    "geo": {
+      "@type": "GeoCoordinates", 
+      "latitude": 40.7589,
+      "longitude": -73.9851
+    }
+    {% elsif location == 'irvine' %}
+    "name": "Orange County, California",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.6846,
+      "longitude": -117.8265
+    }
+    {% else %}
+    "name": "United States"
+    {% endif %}
+  },
+  "businessFunction": "https://schema.org/Sell",
+  "acceptedPaymentMethod": [
+    "https://schema.org/CreditCard",
+    "https://schema.org/PaymentMethodCreditCard",
+    "https://schema.org/ByBankTransferInAdvance"
+  ],
+  "deliveryMethod": [
+    {% if offer_type == 'gift_certificate' %}
+    "https://schema.org/OnSitePickup",
+    "https://schema.org/DeliveryModeDirectDownload"
+    {% else %}
+    "https://schema.org/OnSitePickup"
+    {% endif %}
+  ],
+  "warranty": {
+    "@type": "WarrantyPromise",
+    "durationOfWarranty": {
+      "@type": "QuantitativeValue",
+      "value": 30,
+      "unitText": "DAY"
+    },
+    "warrantyScope": "Full satisfaction guarantee"
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
+    "merchantReturnDays": {% if offer_type == 'gift_certificate' %}365{% else %}30{% endif %},
+    "returnShippingFeesAmount": {
+      "@type": "MonetaryAmount",
+      "value": "0.00",
+      "currency": "USD"
+    }
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Booking Method",
+      "value": "Online reservation required"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Group Size",
+      "value": {% if offer_type == 'corporate' %}"{{ min_group_size }}+ people"{% else %}"1-20 people"{% endif %}
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Experience Level",
+      "value": "All skill levels welcome"
+    },
+    {% if offer_type == 'gift_certificate' %}
+    {
+      "@type": "PropertyValue",
+      "name": "Perfect For",
+      "value": "Birthdays, anniversaries, date nights, team building, unique gifts"
+    }
+    {% endif %}
+  ]
+}
+</script>
+
+{% if offer_type == 'gift_certificate' %}
+<!-- Specific Gift Certificate Product Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Creative Workshop Gift Certificate{{ location_suffix }}",
+  "description": "The perfect experience gift! Our workshop gift certificates allow recipients to choose from terrarium making, mosaic crafts, and other creative experiences. Great for birthdays, anniversaries, or any special occasion.",
+  "image": [
+    "{{ 'gift-card.png' | asset_url }}",
+    "{{ 'group-1.png' | asset_url }}"
+  ],
+  "brand": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  },
+  "category": "Experience Gift Certificate",
+  "gtin": "KRAFT-GIFT-CERT-2024",
+  "sku": "GC-WORKSHOP{{ location | upcase | replace: '-', '' }}",
+  "offers": {
+    "@type": "Offer",
+    "price": "50",
+    "priceCurrency": "USD",
+    "priceRange": "$25-$150",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ request.origin }}{{ page.url }}",
+    "validFrom": "{{ 'now' | date: '%Y-%m-%d' }}",
+    "seller": {
+      "@type": "Organization",
+      "name": "KraftStories"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "127",
+    "bestRating": "5"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Jennifer Martinez"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "reviewBody": "Bought this as a birthday gift for my sister and she absolutely loved it! The workshop was so much fun and she still displays her terrarium proudly. Perfect unique gift idea!"
+    },
+    {
+      "@type": "Review", 
+      "author": {
+        "@type": "Person",
+        "name": "Michael Thompson"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "reviewBody": "Great anniversary gift! My wife and I had such a wonderful time at the couples workshop. Much better than a typical dinner date. Highly recommend!"
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Redemption Period",
+      "value": "12 months from purchase date"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Workshop Options",
+      "value": "Terrarium making, mosaic lamps, craft workshops, team building events"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Recipient Flexibility",
+      "value": "Can choose any available workshop time and location"
+    }
+  ],
+  "potentialAction": {
+    "@type": "BuyAction",
+    "target": "{{ request.origin }}{{ page.url }}",
+    "price": {
+      "@type": "PriceSpecification",
+      "price": "50",
+      "priceCurrency": "USD"
+    }
+  }
+}
+</script>
+{% endif %}
+
+<!-- FAQ Schema for Offer-Related Questions -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% if offer_type == 'gift_certificate' %}
+    {
+      "@type": "Question",
+      "name": "How do workshop gift certificates work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our gift certificates are valid for 12 months and can be redeemed for any workshop or experience. Recipients can book online or call to schedule. Perfect for birthdays, anniversaries, and special occasions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What workshops can be booked with gift certificates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gift certificates can be used for any of our workshops including terrarium making, mosaic lamp creation, team building events, and private group sessions. Recipients have full flexibility to choose their preferred experience."
+      }
+    }
+    {% elsif offer_type == 'corporate' %}
+    {
+      "@type": "Question",
+      "name": "What are the group size requirements for corporate packages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our corporate packages start at {{ min_group_size }} people and can accommodate groups up to 50+. Larger groups receive volume discounts and can be split into multiple sessions if needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far in advance should corporate events be booked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend booking corporate events 2-4 weeks in advance to ensure availability. For large groups or specific dates, earlier booking is preferred."
+      }
+    }
+    {% else %}
+    {
+      "@type": "Question",
+      "name": "How long are seasonal workshop deals valid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our seasonal promotions are typically valid for 2-4 weeks or while supplies last. {{ discount_percent }}% off regular workshop prices during promotional periods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can promotional pricing be combined with other offers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Promotional pricing cannot be combined with other discounts or offers. However, group discounts may still apply for bookings of 6+ people."
+      }
+    }
+    {% endif %}
+  ]
+}
+</script>

@@ -476,6 +476,28 @@
   
   <!-- Corporate Team Building & Local Workshop Schemas -->
   {% render 'corporate-team-building-schema', location: collection_handle, service_area_miles: 25 %}
+  
+  <!-- Enhanced Review Schema for Social Proof -->
+  {% render 'enhanced-review-schema', 
+     product_name: collection.title,
+     page_type: 'workshop',
+     location: collection_handle,
+     enable_aggregate: true,
+     enable_business_schema: true %}
+  
+  <!-- Promotional Offer Schema for Gift Certificates & Corporate Deals -->
+  {% render 'promotional-offer-schema', 
+     offer_type: 'gift_certificate',
+     location: collection_handle,
+     discount_percent: 0,
+     valid_until: '2024-12-31' %}
+     
+  {% render 'promotional-offer-schema', 
+     offer_type: 'corporate',
+     location: collection_handle,
+     discount_percent: 20,
+     min_group_size: 8,
+     valid_until: '2024-06-30' %}
 {%- endif -%}
 
 {% schema %}

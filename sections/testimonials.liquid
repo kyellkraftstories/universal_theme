@@ -1058,7 +1058,11 @@
 
 
 
-<script type="application/ld+json">
-{{ json_ld | strip }}
-</script>
+<!-- Include Enhanced Review Schema for SEO Boost -->
+{% render 'enhanced-review-schema', 
+   reviews: section.blocks,
+   product_name: section.settings.title,
+   page_type: 'workshop',
+   enable_aggregate: true,
+   enable_business_schema: true %}
 
