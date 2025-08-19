@@ -86,7 +86,7 @@
         "ad5b492f-e107-4508-9613-245a05308a86": {
           "type": "menu-1",
           "settings": {
-            "mega_nav_item_name": "Locations",
+            "mega_nav_item_name": "",
             "block_visibility": "desktop_and_mobile",
             "color_scheme": "white",
             "desktop_img_ratio": 0.5,
