@@ -52,13 +52,17 @@ The tags will appear as colored badges above the workshop title:
 - **Blue badge** for "Certificate Provided" when applicable
 - **Italic text** below for travel notes
 
-## Where Tags Appear
+## Where Travel Information Appears
 
-These travel tags will automatically display on:
+### **Simple Tags** (Visual badges only)
+These appear on workshop cards and collection pages:
 1. **Workshop collection pages** (e.g., `/collections/workshops`)
 2. **Category event pages** (e.g., `/collections/social-fun`)
 3. **Individual workshop cards** throughout the site
 4. **Enhanced workshop cards** in various sections
+
+### **Detailed Information** (Full details with notes)
+This appears in the **Dynamic Booking Form** within the "Travel & Requirements" section, located in the same container as Duration and Group Size.
 
 ## Benefits for Customers
 

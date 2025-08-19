@@ -56,6 +56,19 @@ This guide explains how to add travel-friendly tags to your Event metaobjects in
 ## Step 3: Update Existing Events
 After adding the fields, go through your existing Event metaobjects and set the appropriate values for each workshop type.
 
+## How It Works
+
+### **Two Display Locations:**
+
+1. **Workshop Cards & Collections** - Simple visual tags only
+   - Shows just the travel-friendly status (Yes/No)
+   - Clean, minimal design for quick scanning
+
+2. **Dynamic Booking Form** - Detailed information
+   - Full travel details including certificates and notes
+   - Located in the "Travel & Requirements" section
+   - Same container as Duration and Group Size
+
 ## Benefits
 ✅ **Customer Clarity**: Customers know which workshops can travel
 ✅ **Booking Confidence**: Reduces confusion about travel restrictions

@@ -578,6 +578,42 @@ document.addEventListener('DOMContentLoaded', function() {
   color: #000;
 }
 
+/* Travel Information Styles */
+.travel-info-box .detail-value {
+  line-height: 1.4;
+}
+
+.travel-status {
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.travel-status.travel-friendly {
+  color: #2d5a2d;
+}
+
+.travel-status.travel-restricted {
+  color: #8b2a2a;
+}
+
+.certificate-status {
+  display: inline-block;
+  color: #1e4a6b;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.travel-notes {
+  display: block;
+  color: #666;
+  font-size: 0.9em;
+  font-weight: normal;
+  font-style: italic;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+
 @media (max-width: 767px) {
   .detail-label {
     font-size: 0.75em;
@@ -1756,6 +1792,28 @@ h3.section-title {
             <div class="detail-box">
               <div class="detail-label">Group Size</div>
               <div class="detail-value">{{ event.group_size.value }}</div>
+            </div>
+          {% endif %}
+          
+          <!-- Travel Information -->
+          {% if event.travel_friendly != blank or event.certificate_required != blank or event.travel_notes != blank %}
+            <div class="detail-box travel-info-box">
+              <div class="detail-label">Travel & Requirements</div>
+              <div class="detail-value">
+                {% if event.travel_friendly == 'Yes' %}
+                  <span class="travel-status travel-friendly">✓ Air Travel Friendly</span>
+                {% elsif event.travel_friendly == 'No' %}
+                  <span class="travel-status travel-restricted">✗ Not Air Travel Friendly</span>
+                {% endif %}
+                
+                {% if event.certificate_required == 'Yes' %}
+                  <br><span class="certificate-status">📄 Certificate Provided</span>
+                {% endif %}
+                
+                {% if event.travel_notes != blank %}
+                  <br><span class="travel-notes">{{ event.travel_notes }}</span>
+                {% endif %}
+              </div>
             </div>
           {% endif %}
           {% if event.lead_time.value != blank %}
