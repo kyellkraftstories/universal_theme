@@ -150,6 +150,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     {% render 'css-variables' %}
     {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'travel-tags-styles' %}
     
     <!-- Advanced SEO Schemas for Homepage and General Pages -->
     {% if template.name == 'index' %}
