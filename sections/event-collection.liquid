@@ -42,8 +42,14 @@
             </div>
             <div class="workshop-content">
               {%- assign event_handle = product.metafields.custom.event_handle -%}
+              <!-- Debug: Event Handle: "{{ event_handle }}" -->
               {%- if event_handle != blank -%}
                 {%- assign event = shop.metaobjects.event[event_handle] -%}
+                <!-- Debug: Event Found: {{ event != blank }} -->
+                <!-- Debug: Event Object: {{ event | json }} -->
+              {%- else -%}
+                <!-- Debug: No Event Handle Found -->
+              {%- endif -%}
                 {%- if event != blank and event.category.value != blank -%}
                   <p class="workshop-category">
                     {%- for category_ref in event.category.value -%}
@@ -86,6 +92,13 @@
                 <!-- Debug: Travel Info -->
                 <!-- Event: {{ event | json }} -->
                 <!-- Travel Friendly Value: "{{ event.travel_friendly }}" (Type: {{ event.travel_friendly.class }}) -->
+                <!-- Travel Friendly Raw: {{ event.travel_friendly | json }} -->
+                <!-- Travel Friendly Length: {{ event.travel_friendly | size }} -->
+                <!-- Travel Friendly == false: {{ event.travel_friendly == false }} -->
+                <!-- Travel Friendly == 'false': {{ event.travel_friendly == 'false' }} -->
+                <!-- Travel Friendly == 'False': {{ event.travel_friendly == 'False' }} -->
+                <!-- Travel Friendly != blank: {{ event.travel_friendly != blank }} -->
+                <!-- Event != blank: {{ event != blank }} -->
                 
                 <!-- Travel-Friendly Tags - Show regardless of reviews -->
                 {%- if event != blank and event.travel_friendly != blank -%}
