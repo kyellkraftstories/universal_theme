@@ -141,4 +141,38 @@ a[href*="products"]:active {
   background: none !important;
   transform: none !important;
 }
+
+/* Override any inherited underline styles from bundle.css */
+.workshop-item,
+.workshop-link,
+a.workshop-item,
+a.workshop-link {
+  text-decoration: none !important;
+}
+
+.workshop-item:hover,
+.workshop-link:hover,
+a.workshop-item:hover,
+a.workshop-link:hover {
+  text-decoration: none !important;
+}
+
+/* Force remove any underline from workshop content */
+.workshop-content a,
+.workshop-content a:hover,
+.workshop-content a:focus,
+.workshop-content a:active {
+  text-decoration: none !important;
+}
+
+/* Override any global link styles that might affect workshops */
+a.workshop-item,
+a.workshop-link,
+.workshop-item a,
+.workshop-link a {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  text-decoration-style: none !important;
+  text-decoration-color: none !important;
+}
 </style>
