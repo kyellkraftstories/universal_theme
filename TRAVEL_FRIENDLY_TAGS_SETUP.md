@@ -10,23 +10,23 @@ This guide explains how to add travel-friendly tags to your Event metaobjects in
 ### Add These New Fields:
 
 #### 1. Travel Friendly (Optional)
-- **Field Type**: `Single line text`
+- **Field Type**: `Single line text` OR `Boolean`
 - **Field Name**: `travel_friendly`
 - **Field ID**: `travel_friendly`
 - **Validation**: Optional
 - **Options**: 
-  - `Yes` (for air travel-friendly workshops)
-  - `No` (for workshops that cannot travel by air)
+  - `Yes` or `true` (for air travel-friendly workshops)
+  - `No` or `false` (for workshops that cannot travel by air)
   - Leave blank if not applicable
 
 #### 2. Certificate Required (Optional)
-- **Field Type**: `Single line text`
+- **Field Type**: `Single line text` OR `Boolean`
 - **Field Name**: `certificate_required`
 - **Field ID**: `certificate_required`
 - **Validation**: Optional
 - **Options**: 
-  - `Yes` (if workshop requires special certificates)
-  - `No` (if no special certificates needed)
+  - `Yes` or `true` (if workshop requires special certificates)
+  - `No` or `false` (if no special certificates needed)
   - Leave blank if not applicable
 
 #### 3. Travel Notes (Optional)

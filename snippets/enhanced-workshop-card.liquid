@@ -91,17 +91,22 @@
           {%- endif -%}
         </div>
         
+        <!-- Debug: Travel Info -->
+        {%- if event != blank -%}
+          <!-- Debug: Travel Friendly Value = "{{ event.travel_friendly }}" (Type: {{ event.travel_friendly.class }}) -->
+        {%- endif -%}
+        
         <!-- Travel-Friendly Tags -->
         {%- if event != blank and event.travel_friendly != blank -%}
           <div class="travel-tags">
-            {%- if event.travel_friendly == 'Yes' -%}
+            {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true -%}
               <span class="travel-tag travel-friendly">
                 <svg class="travel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
                 </svg>
                 Air Travel Friendly
               </span>
-            {%- elsif event.travel_friendly == 'No' -%}
+            {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false -%}
               <span class="travel-tag travel-restricted">
                 <svg class="travel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>

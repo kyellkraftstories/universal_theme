@@ -1800,13 +1800,13 @@ h3.section-title {
             <div class="detail-box travel-info-box">
               <div class="detail-label">Travel & Requirements</div>
               <div class="detail-value">
-                {% if event.travel_friendly == 'Yes' %}
+                {% if event.travel_friendly == 'Yes' or event.travel_friendly == true %}
                   <span class="travel-status travel-friendly">✓ Air Travel Friendly</span>
-                {% elsif event.travel_friendly == 'No' %}
+                {% elsif event.travel_friendly == 'No' or event.travel_friendly == false %}
                   <span class="travel-status travel-restricted">✗ Not Air Travel Friendly</span>
                 {% endif %}
                 
-                {% if event.certificate_required == 'Yes' %}
+                {% if event.certificate_required == 'Yes' or event.certificate_required == true %}
                   <br><span class="certificate-status">📄 Certificate Provided</span>
                 {% endif %}
                 
