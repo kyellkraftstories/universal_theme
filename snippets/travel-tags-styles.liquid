@@ -10,26 +10,28 @@
 .travel-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 16px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
   white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
 }
 
 .travel-tag.travel-friendly {
-  background-color: #e3f2fd;
-  color: #1565c0;
-  border: 1px solid #bbdefb;
+  background: linear-gradient(135deg, #e8f5e8, #c8e6c8);
+  color: #2d5a2d;
+  border: 1px solid #a8d8a8;
 }
 
 .travel-tag.travel-restricted {
-  background-color: #ffebee;
-  color: #c62828;
-  border: 1px solid #ffcdd2;
+  background: linear-gradient(135deg, #ffeaea, #ffd6d6);
+  color: #8b2a2a;
+  border: 1px solid #ffb3b3;
 }
 
 .travel-icon {
@@ -48,11 +50,22 @@
 @media (max-width: 768px) {
   .travel-tag {
     font-size: 0.8rem;
-    padding: 3px 6px;
+    padding: 5px 10px;
   }
   
   .travel-notes {
     font-size: 1.1rem;
   }
+}
+
+/* Remove hover effects on event titles */
+.event-title:hover,
+.workshop-title:hover,
+h3.event-title:hover,
+h3.workshop-title:hover {
+  transform: none !important;
+  transition: none !important;
+  color: inherit !important;
+  text-decoration: none !important;
 }
 </style>
