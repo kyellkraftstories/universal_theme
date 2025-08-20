@@ -83,23 +83,36 @@
                   {%- endif -%}
                 {%- endif -%}
                 
+                <!-- Debug: Travel Info -->
+                <!-- Event: {{ event | json }} -->
+                <!-- Travel Friendly Value: "{{ event.travel_friendly }}" (Type: {{ event.travel_friendly.class }}) -->
+                
                 <!-- Travel-Friendly Tags - Show regardless of reviews -->
                 {%- if event != blank and event.travel_friendly != blank -%}
+                  <!-- Debug: Travel friendly is not blank -->
                   {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true -%}
+                    <!-- Debug: Showing Air Travel Friendly -->
                     <span class="travel-tag travel-friendly">
                       <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/>
                       </svg>
                       Air Travel Friendly
                     </span>
-                  {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false -%}
+                  {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false or event.travel_friendly == 'False' -%}
+                    <!-- Debug: Showing Stay-Local Project -->
                     <span class="travel-tag travel-restricted">
                       <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
                       </svg>
                       Stay-Local Project
                     </span>
+                  {%- else -%}
+                    <!-- Debug: No matching condition. Value: "{{ event.travel_friendly }}" -->
                   {%- endif -%}
+                {%- else -%}
+                  <!-- Debug: Event is blank or travel_friendly is blank -->
+                  <!-- Event blank: {{ event == blank }} -->
+                  <!-- Travel friendly blank: {{ event.travel_friendly == blank }} -->
                 {%- endif -%}
               </div>
               
