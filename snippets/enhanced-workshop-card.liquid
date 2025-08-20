@@ -94,6 +94,16 @@
         <!-- Title -->
         <h3 class="workshop-title">{{ product.title }}</h3>
         
+        <!-- SNIPPET DEBUG: Show event info -->
+        <div style="background: #00ff00; color: black; padding: 10px; margin: 10px 0; font-size: 14px; font-weight: bold; border: 2px solid red;">
+          🔍 SNIPPET DEBUG INFO:<br>
+          Event Handle: "{{ event_handle }}"<br>
+          Event Found: {{ event != blank }}<br>
+          Travel Friendly: "{{ event.travel_friendly }}"<br>
+          Travel Friendly Type: {{ event.travel_friendly.class }}<br>
+          Event Object: {{ event | json | truncate: 100 }}
+        </div>
+        
         <!-- Rating and Travel Tags Row - Always Active -->
         {%- assign rating_count = product.metafields.loox.rating -%}
         {%- assign rating_reviews_count = product.metafields.loox.reviews_count -%}

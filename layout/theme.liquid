@@ -149,8 +149,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
     {% render 'css-variables' %}
-    {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
-    {% render 'travel-tags-styles' %}
+      {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
+  {% render 'travel-tags-styles' %}
+  
+  <!-- UNIVERSAL DEBUG - THIS SHOULD ALWAYS SHOW -->
+  <div style="position: fixed; top: 0; left: 0; background: #ff00ff; color: white; padding: 10px; z-index: 9999; font-size: 16px; font-weight: bold;">
+    🚨 DEBUG: Template {{ template.name }} - Collection {{ collection.handle }} - Changes are LIVE!
+  </div>
     
     <!-- Advanced SEO Schemas for Homepage and General Pages -->
     {% if template.name == 'index' %}
