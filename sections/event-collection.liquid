@@ -90,7 +90,7 @@
                 <!-- Travel-Friendly Tags - Show regardless of reviews -->
                 {%- if event != blank and event.travel_friendly != blank -%}
                   <!-- Debug: Travel friendly is not blank -->
-                  {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true -%}
+                  {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true or event.travel_friendly == 'true' -%}
                     <!-- Debug: Showing Air Travel Friendly -->
                     <span class="travel-tag travel-friendly">
                       <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -98,7 +98,7 @@
                       </svg>
                       Air Travel Friendly
                     </span>
-                  {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false or event.travel_friendly == 'False' -%}
+                  {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false or event.travel_friendly == 'False' or event.travel_friendly == 'false' -%}
                     <!-- Debug: Showing Stay-Local Project -->
                     <span class="travel-tag travel-restricted">
                       <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -108,6 +108,15 @@
                     </span>
                   {%- else -%}
                     <!-- Debug: No matching condition. Value: "{{ event.travel_friendly }}" -->
+                    <!-- Fallback: Show Stay-Local Project for any non-true value -->
+                    {%- unless event.travel_friendly == 'Yes' or event.travel_friendly == true or event.travel_friendly == 'true' -%}
+                      <span class="travel-tag travel-restricted">
+                        <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                        </svg>
+                        Stay-Local Project (Fallback)
+                      </span>
+                    {%- endunless -%}
                   {%- endif -%}
                 {%- else -%}
                   <!-- Debug: Event is blank or travel_friendly is blank -->
