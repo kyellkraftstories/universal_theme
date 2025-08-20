@@ -78,25 +78,6 @@
                 </div>
               {% endif %}
               
-              <!-- Short Description (for collection display) -->
-              {%- if event != blank -%}
-                {%- assign short_desc = event.short_description -%}
-                {%- assign event_description = event.event_description -%}
-              {%- else -%}
-                {%- assign short_desc = blank -%}
-                {%- assign event_description = blank -%}
-              {%- endif -%}
-              
-              {% if section.settings.use_short_description and short_desc != blank %}
-                <p class="workshop-description">{{ short_desc | truncatewords: 12 }}</p>
-              {% elsif event_description != blank %}
-                <p class="workshop-description">{{ event_description | strip_html | truncatewords: 12 }}</p>
-              {% elsif product.description != blank %}
-                <p class="workshop-description">{{ product.description | strip_html | truncatewords: 12 }}</p>
-              {% else %}
-                <p class="workshop-description">No description available for this workshop.</p>
-              {% endif %}
-              
               <!-- Travel-Friendly Tags -->
               {%- if event != blank and event.travel_friendly != blank -%}
                 <div class="travel-tags">
@@ -117,6 +98,25 @@
                   {%- endif -%}
                 </div>
               {%- endif -%}
+              
+              <!-- Short Description (for collection display) -->
+              {%- if event != blank -%}
+                {%- assign short_desc = event.short_description -%}
+                {%- assign event_description = event.event_description -%}
+              {%- else -%}
+                {%- assign short_desc = blank -%}
+                {%- assign event_description = blank -%}
+              {%- endif -%}
+              
+              {% if section.settings.use_short_description and short_desc != blank %}
+                <p class="workshop-description">{{ short_desc | truncatewords: 20 }}</p>
+              {% elsif event_description != blank %}
+                <p class="workshop-description">{{ event_description | strip_html | truncatewords: 20 }}</p>
+              {% elsif product.description != blank %}
+                <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+              {% else %}
+                <p class="workshop-description">No description available for this workshop.</p>
+              {% endif %}
               
               <div class="workshop-price-section">
                 <button class="book-now-btn">
@@ -180,8 +180,8 @@
 .section-{{ section.id }} .workshop-description {
   margin-top: 12px;
   margin-bottom: 16px;
-  font-size: 1.9rem;
-  line-height: 1.5;
+  font-size: 1.6rem;
+  line-height: 1.4;
   color: #555;
   font-style: italic;
 }

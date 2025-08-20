@@ -104,11 +104,11 @@
         {%- endif -%}
         
         {%- if short_desc != blank -%}
-          <p class="workshop-description">{{ short_desc | truncatewords: 15 }}</p>
+          <p class="workshop-description">{{ short_desc | truncatewords: 25 }}</p>
         {%- elsif event_description != blank -%}
-          <p class="workshop-description">{{ event_description | strip_html | truncatewords: 15 }}</p>
+          <p class="workshop-description">{{ event_description | strip_html | truncatewords: 25 }}</p>
         {%- elsif product.description != blank -%}
-          <p class="workshop-description">{{ product.description | strip_html | truncatewords: 15 }}</p>
+          <p class="workshop-description">{{ product.description | strip_html | truncatewords: 25 }}</p>
         {%- endif -%}
         
         <!-- Travel-Friendly Tags -->
