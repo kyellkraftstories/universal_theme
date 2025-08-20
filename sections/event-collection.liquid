@@ -98,12 +98,14 @@
                 <!-- Travel Friendly != blank: {{ event.travel_friendly != blank }} -->
                 <!-- Event != blank: {{ event != blank }} -->
                 
-                <!-- SIMPLE TEST: Show event info -->
-                <div style="background: #f0f0f0; padding: 5px; margin: 5px 0; font-size: 12px; color: #666;">
-                  Event Handle: {{ event_handle }}<br>
+                <!-- VISIBLE DEBUG: Show event info -->
+                <div style="background: #ff0000; color: white; padding: 10px; margin: 10px 0; font-size: 14px; font-weight: bold; border: 2px solid black;">
+                  🔍 DEBUG INFO:<br>
+                  Event Handle: "{{ event_handle }}"<br>
                   Event Found: {{ event != blank }}<br>
-                  Travel Friendly: {{ event.travel_friendly }}<br>
-                  Travel Friendly Type: {{ event.travel_friendly.class }}
+                  Travel Friendly: "{{ event.travel_friendly }}"<br>
+                  Travel Friendly Type: {{ event.travel_friendly.class }}<br>
+                  Event Object: {{ event | json | truncate: 100 }}
                 </div>
                 
                 <!-- Travel-Friendly Tags - Show regardless of reviews -->
