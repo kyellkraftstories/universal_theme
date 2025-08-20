@@ -65,27 +65,50 @@ h3.workshop-title:hover,
 .workshop-card:hover,
 .workshop-item:hover,
 .workshop-content:hover,
-.workshop-link:hover {
+.workshop-link:hover,
+h3:hover,
+h3.event-title:hover,
+h3.workshop-title:hover {
   transform: none !important;
   transition: none !important;
   color: inherit !important;
   text-decoration: none !important;
   background: none !important;
   box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
 }
 
 /* Remove any card hover animations */
 .workshop-card,
 .workshop-item,
-.workshop-content {
+.workshop-content,
+.event-title,
+.workshop-title,
+h3.event-title,
+h3.workshop-title {
   transition: none !important;
+  transform: none !important;
 }
 
 .workshop-card:hover,
 .workshop-item:hover,
-.workshop-content:hover {
+.workshop-content:hover,
+.event-title:hover,
+.workshop-title:hover,
+h3.event-title:hover,
+h3.workshop-title:hover {
   transform: none !important;
   box-shadow: none !important;
   background: none !important;
+  color: inherit !important;
+}
+
+/* Force remove any inherited hover effects */
+*[class*="event-title"]:hover,
+*[class*="workshop-title"]:hover {
+  transform: none !important;
+  transition: none !important;
+  color: inherit !important;
 }
 </style>
