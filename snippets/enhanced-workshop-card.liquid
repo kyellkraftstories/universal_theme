@@ -94,6 +94,41 @@
         <!-- Title -->
         <h3 class="workshop-title">{{ product.title }}</h3>
         
+        <!-- Rating and Travel Tag on same line -->
+        {%- assign rating_count = product.metafields.loox.rating -%}
+        {%- assign rating_reviews_count = product.metafields.loox.reviews_count -%}
+        
+        {% if rating_count > 0 %}
+          <div class="event-rating">
+            <div class="loox-rating" 
+                 data-id="{{ product.id }}" 
+                 data-rating="{{ rating_count }}" 
+                 data-raters="{{ rating_reviews_count }}"
+                 data-fetch="true"
+                 data-show-text="true"></div>
+            
+            <!-- Travel-Friendly Tag on same line -->
+            {%- if event != blank and event.travel_friendly != blank -%}
+              <span class="rating-separator">•</span>
+              {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true -%}
+                <span class="travel-tag travel-friendly">
+                  <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/>
+                  </svg>
+                  Air Travel Friendly
+                </span>
+              {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false -%}
+                <span class="travel-tag travel-friendly">
+                  <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                  </svg>
+                  Not Air Travel Friendly
+                </span>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        
         <!-- Description from Event Metafields -->
         {%- if event != blank -%}
           {%- assign short_desc = event.short_description -%}
@@ -111,26 +146,7 @@
           <p class="workshop-description">{{ product.description | strip_html | truncatewords: 25 }}</p>
         {%- endif -%}
         
-        <!-- Travel-Friendly Tags -->
-        {%- if event != blank and event.travel_friendly != blank -%}
-          <div class="travel-tags">
-                              {%- if event.travel_friendly == 'Yes' or event.travel_friendly == true -%}
-                    <span class="travel-tag travel-friendly">
-                      <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/>
-                      </svg>
-                      Air Travel Friendly
-                    </span>
-            {%- elsif event.travel_friendly == 'No' or event.travel_friendly == false -%}
-              <span class="travel-tag travel-restricted">
-                <svg class="travel-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
-                </svg>
-                Not Air Travel Friendly
-              </span>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
+
         
         <!-- Price Section -->
         {%- if show_price -%}
