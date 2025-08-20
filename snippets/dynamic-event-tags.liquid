@@ -1,0 +1,54 @@
+{%- comment -%}
+  Dynamic Event Tags Snippet
+  
+  Parameters:
+  - event: The event metaobject
+  - show_separator: Whether to show a separator before tags (default: false)
+  
+  Usage:
+  {% render 'dynamic-event-tags', event: event %}
+  {% render 'dynamic-event-tags', event: event, show_separator: true %}
+{%- endcomment -%}
+
+{%- if event != blank and event.tags != blank -%}
+  {%- if show_separator -%}
+    <span class="rating-separator">•</span>
+  {%- endif -%}
+  
+  {%- for tag in event.tags -%}
+    {%- if tag != blank -%}
+      <span class="event-tag" 
+            style="background-color: {{ tag.background_color | default: '#f9fafb' }}; 
+                   color: {{ tag.text_color | default: '#6b7280' }}; 
+                   border-color: {{ tag.border_color | default: '#d1d5db' }};">
+        
+        {%- if tag.icon != blank -%}
+          {%- case tag.icon -%}
+            {%- when 'airplane' -%}
+              <svg class="tag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/>
+              </svg>
+            {%- when 'home' -%}
+              <svg class="tag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+              </svg>
+            {%- when 'star' -%}
+              <svg class="tag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
+              </svg>
+            {%- when 'clock' -%}
+              <svg class="tag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 6L12 12.5 7.5 8l1.41-1.41L12 9.67l3.09-3.09L16.5 8z" fill="currentColor"/>
+              </svg>
+            {%- else -%}
+              <svg class="tag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
+              </svg>
+          {%- endcase -%}
+        {%- endif -%}
+        
+        {{ tag.name }}
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
