@@ -111,4 +111,34 @@ h3.workshop-title:hover {
   transition: none !important;
   color: inherit !important;
 }
+
+/* Remove hover effects from the entire workshop link */
+a.workshop-item:hover,
+a.workshop-item:focus,
+a.workshop-item:active {
+  text-decoration: none !important;
+  color: inherit !important;
+  background: none !important;
+  transform: none !important;
+  transition: none !important;
+  outline: none !important;
+}
+
+/* Remove any inherited link hover effects */
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+/* Specifically target workshop links */
+a[href*="products"]:hover,
+a[href*="products"]:focus,
+a[href*="products"]:active {
+  text-decoration: none !important;
+  color: inherit !important;
+  background: none !important;
+  transform: none !important;
+}
 </style>
