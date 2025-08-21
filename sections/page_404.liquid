@@ -171,6 +171,103 @@
                 {% endif %}
               </div>
             {% endif %}
+
+            <!-- Enhanced Navigation Section -->
+            <div class="page-404__enhanced-nav" style="margin-top: 40px; max-width: 600px;">
+              
+              <!-- Search Bar -->
+              <div class="enhanced-nav__search" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #333;">Looking for something specific?</h3>
+                <form action="/search" method="get" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <input 
+                    type="search" 
+                    name="q" 
+                    placeholder="Search workshops, kits, or supplies..." 
+                    style="flex: 1; min-width: 250px; padding: 12px 16px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; outline: none; transition: border-color 0.3s;" 
+                    onfocus="this.style.borderColor='#007cba'"
+                    onblur="this.style.borderColor='#ddd'"
+                  />
+                  <button 
+                    type="submit" 
+                    style="padding: 12px 24px; background: #007cba; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: background 0.3s;"
+                    onmouseover="this.style.background='#005a8b'"
+                    onmouseout="this.style.background='#007cba'"
+                  >
+                    Search
+                  </button>
+                </form>
+              </div>
+
+              <!-- Popular Workshops -->
+              <div class="enhanced-nav__workshops" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #333;">Popular Workshops</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                  <a href="/products/moss-wall-art-workshop-in-honolulu" style="text-decoration: none; padding: 12px 16px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; color: #495057; transition: all 0.3s; display: block;">
+                    <strong>Moss Wall Art</strong><br>
+                    <small style="color: #6c757d;">Honolulu Workshop</small>
+                  </a>
+                  <a href="/products/turkish-mosaic-lamp-workshop-honolulu" style="text-decoration: none; padding: 12px 16px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; color: #495057; transition: all 0.3s; display: block;">
+                    <strong>Turkish Mosaic Lamp</strong><br>
+                    <small style="color: #6c757d;">Honolulu Workshop</small>
+                  </a>
+                  <a href="/collections/craft-kit-for-adults" style="text-decoration: none; padding: 12px 16px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; color: #495057; transition: all 0.3s; display: block;">
+                    <strong>DIY Craft Kits</strong><br>
+                    <small style="color: #6c757d;">Take Home Kits</small>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Location Links -->
+              <div class="enhanced-nav__locations" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #333;">Browse by Location</h3>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                  <a href="/collections/nyc" style="text-decoration: none; padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 25px; font-weight: 500; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    📍 New York
+                  </a>
+                  <a href="/collections/honolulu" style="text-decoration: none; padding: 10px 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 25px; font-weight: 500; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    🌺 Honolulu
+                  </a>
+                  <a href="/collections/irvine" style="text-decoration: none; padding: 10px 20px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 25px; font-weight: 500; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    ☀️ Irvine
+                  </a>
+                </div>
+              </div>
+
+              <!-- Quick Categories -->
+              <div class="enhanced-nav__categories" style="margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #333;">Browse Categories</h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                  <a href="/collections/terrarium-containers" style="text-decoration: none; padding: 8px 16px; background: #e8f5e8; color: #2d5a2d; border-radius: 20px; font-size: 14px; border: 1px solid #c3e6c3; transition: all 0.3s;" onmouseover="this.style.background='#d4f4d4'" onmouseout="this.style.background='#e8f5e8'">
+                    🌱 Terrariums
+                  </a>
+                  <a href="/collections/mosaic-tiles" style="text-decoration: none; padding: 8px 16px; background: #fff3e0; color: #e65100; border-radius: 20px; font-size: 14px; border: 1px solid #ffcc80; transition: all 0.3s;" onmouseover="this.style.background='#ffe0b2'" onmouseout="this.style.background='#fff3e0'">
+                    🎨 Mosaic Art
+                  </a>
+                  <a href="/collections/craft-supplies" style="text-decoration: none; padding: 8px 16px; background: #f3e5f5; color: #6a1b9a; border-radius: 20px; font-size: 14px; border: 1px solid #ce93d8; transition: all 0.3s;" onmouseover="this.style.background='#e1bee7'" onmouseout="this.style.background='#f3e5f5'">
+                    ✂️ Supplies
+                  </a>
+                  <a href="/collections/corporate-branded-gifts" style="text-decoration: none; padding: 8px 16px; background: #e3f2fd; color: #0277bd; border-radius: 20px; font-size: 14px; border: 1px solid #81d4fa; transition: all 0.3s;" onmouseover="this.style.background='#bbdefb'" onmouseout="this.style.background='#e3f2fd'">
+                    🏢 Corporate
+                  </a>
+                </div>
+              </div>
+
+              <!-- Help Links -->
+              <div class="enhanced-nav__help" style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <p style="margin-bottom: 15px; color: #666; font-size: 14px;">Still need help? We're here for you!</p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                  <a href="/pages/contact" style="text-decoration: none; color: #007cba; font-weight: 500; display: flex; align-items: center; gap: 5px;">
+                    📧 Contact Us
+                  </a>
+                  <a href="/pages/faq" style="text-decoration: none; color: #007cba; font-weight: 500; display: flex; align-items: center; gap: 5px;">
+                    ❓ FAQ
+                  </a>
+                  <a href="tel:(650) 200-3809" style="text-decoration: none; color: #007cba; font-weight: 500; display: flex; align-items: center; gap: 5px;">
+                    📞 Call Us
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       {% endif %}
