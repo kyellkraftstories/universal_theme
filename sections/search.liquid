@@ -1,368 +1,294 @@
 {%- liquid
   assign options = section.settings
-
-  assign desktop_columns = options.desktop_columns
-  assign laptop_columns = desktop_columns | minus: 1
-  assign tablet_columns = desktop_columns | minus: 2
-  assign desktop_carousel_percent_width = 100.0
-  assign laptop_carousel_percent_width = 100.0
-  assign tablet_carousel_percent_width = 100.0
-
   assign color_scheme = options.color_scheme
-  assign add_side_paddings = options.add_side_paddings
+  assign container_size = options.container_size
   assign section_spacing_top = options.section_spacing_top
   assign section_spacing_bottom = options.section_spacing_bottom
-  assign title = options.title
+  assign img_ratio = options.img_ratio
+  assign desktop_columns = options.desktop_columns
   assign desktop_space_between_cards = options.desktop_space_between_cards
   assign mobile_space_between_cards = options.mobile_space_between_cards
-  assign img_ratio = options.img_ratio
-  assign text_style = options.text_style
-  assign alignment = options.alignment
 
-  assign placeholder_count = desktop_columns | times: 2
-  assign collection_list = options.collection_list | default: (1..placeholder_count)
-
-  assign collection_card_content_align = options.collection_card_content_align
-  assign show_product_count = options.show_product_count
-  assign show_navigation_on_hover = options.show_navigation_on_hover
-  assign container_size = options.container_size
-  assign collection_card_heading_size = options.collection_card_heading_size
-  assign heading_size = options.heading_size
-
-  assign autoplay_mode = options.autoplay_mode
-  assign autoplay_interval = options.autoplay_interval
-
-  assign section_layout = options.desktop_layout
-  assign mobile_layout = options.mobile_layout
-
-  if section_layout == 'carousel-overflow'
-    assign half_desktop_slide_width = desktop_carousel_percent_width | divided_by: desktop_columns | times: 0.33
-    assign half_laptop_slide_width = laptop_carousel_percent_width | divided_by: laptop_columns | times: 0.33
-    assign half_tablet_slide_width = tablet_carousel_percent_width | divided_by: tablet_columns | times: 0.33
-
-    assign desktop_carousel_percent_width = desktop_carousel_percent_width | minus: half_desktop_slide_width
-    assign laptop_carousel_percent_width = laptop_carousel_percent_width | minus: half_laptop_slide_width
-    assign tablet_carousel_percent_width = tablet_carousel_percent_width | minus: half_tablet_slide_width
+  # Get search query and results count
+  assign search_query = search.terms | escape
+  assign results_count = search.results_count
+  assign has_results = false
+  if results_count > 0
+    assign has_results = true
   endif
 -%}
 
-<!-- Add search tracking -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const searchQuery = new URLSearchParams(window.location.search).get('q');
-    if (searchQuery && typeof window.trackSearch === 'function') {
-      // Count the number of product results
-      const resultCount = document.querySelectorAll('.collection-list__card-grid .collection-card').length;
-      window.trackSearch({
-        term: searchQuery,
-        results: resultCount
-      });
-    }
-  });
-</script>
-
-{% capture css %}
-  {% style %}
-    .section-{{ section.id }} {
-        --gsc-space-between-cards: {{ mobile_space_between_cards }}px;
-        --gsc-slide-width: {{ desktop_carousel_percent_width | times: 1.00 | divided_by: desktop_columns }}%;
-        --gsc-columns: 1;
-        --gsc-section-spacing-top: {{ section_spacing_top }}px;
-        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
-
-        --gsc-collection-card-overlay-opacity: {{ section.settings.collection_card_overlay_opacity }}%;
-        --gsc-overlay-opacity: {{ section.settings.collection_card_overlay_opacity }}%;
-        --gsc-collection-card-overlay-color: {{ section.settings.collection_card_overlay_color.rgb | replace: ' ', ', '  }};
-        --gsc-collection-card-title-color: {{ section.settings.collection_card_title_color.rgb | replace: ' ', ', ' }};
-    }
-
-    @media {% render 'media-queries', screen: 'md' %} {
-        .section-{{ section.id }} {
-            --gsc-space-between-cards: {{ desktop_space_between_cards }}px;
-            --gsc-columns: {{ desktop_columns }};
-        }
-    }
-
-    {% if desktop_columns == 3 %}
-      @media screen and (min-width: 768px) and (max-width: 1016px) {
-        .section-{{ section.id }} {
-          --gsc-slide-width: {{ laptop_carousel_percent_width | times: 1.00 | divided_by: laptop_columns }}%;
-        }
-      }
-    {% endif %}
-
-    {% if desktop_columns > 3 %}
-      @media screen and (min-width: 880px) and (max-width: 1016px) {
-        .section-{{ section.id }} {
-          --gsc-slide-width: {{ laptop_carousel_percent_width | times: 1.00 | divided_by: laptop_columns }}%;
-        }
-      }
-      @media screen and (min-width: 768px) and (max-width: 880px) {
-        .section-{{ section.id }} {
-          --gsc-slide-width: {{ tablet_carousel_percent_width | times: 1.00 | divided_by: tablet_columns }}%;
-        }
-      }
-    {% endif %}
-
-    {% if section_layout == 'grid' and desktop_columns > 5 %}
-      @media screen and (min-width: 768px) and (max-width: 1200px) {
-        .section-{{ section.id }} {
-          --gsc-columns: {{ desktop_columns | minus: 1 }};
-        }
-      }
-    {% endif %}
-  {% endstyle %}
-{% endcapture %}
-
-{% render 'inline-css-minifier', css: css %}
-
-<div class='collection-list__desktop-content'>
-  <div class='collection-list section collection-list--section section-{{ section.id }} color-{{ color_scheme }}'>
-    <div class='collection-list__container container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
-      {%- if title != blank -%}
-        <div class='container__header collection-list__header {% if alignment == 'center' %}collection-list__header--center{% endif %} {% if alignment == 'right' %}collection-list__header--right{% endif %}'>
-          <h2 class='{{ heading_size }}'>{{ title }}</h2>
+<!-- Search Results Section -->
+<div class="search-page section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="container container--{{ container_size }} section-spacing">
+    
+    <!-- Search Header -->
+    <div class="search-page__header">
+      {% if search_query != blank %}
+        <div class="search-page__query-info">
+          <h1 class="h2">
+            {% if has_results %}
+              {{ 'search_page.store_front.results_count' | t: count: results_count }}
+              {% if search_query != blank %}
+                for "{{ search_query }}"
+              {% endif %}
+            {% else %}
+              {{ 'search_page.store_front.text_for_no_results' | t: search_query: search_query }}
+            {% endif %}
+          </h1>
         </div>
-      {%- endif -%}
-
-      {% if section_layout contains 'carousel' %}
-        <carousel-component
-          class='card-carousel collection-list__card-carousel {% if show_navigation_on_hover %}card-carousel--navigation-on-hover{% endif %} {% if section_layout == 'carousel-overflow' %} card-carousel--with-half-next-slide{% endif %} {% if section_layout == 'carousel-overflow' and show_navigation_on_hover %} card-carousel--with-half-next-slide-and-hover-navigation{% endif %}'
-          data-section-id='{{ section.id }}'
-          {% if autoplay_mode == 'one_at_time' %}
-            data-autoplay-mode='one_at_time'
-            data-autoplay-interval='{{autoplay_interval}}'
-          {% endif %}
-          {% if autoplay_mode == 'seamless' %}
-            data-loop
-            data-drag-free
-            data-autoplay-mode='seamless'
-            data-autoplay-interval='{{autoplay_interval}}'
-          {% endif %}
-          data-contain-scroll='trimSnaps'
-          with-hover-pause
-          data-draggable
-          data-align='start'
-          data-axis='x'
-        >
-          <div class='card-carousel__position-btn-wrap card-carousel__position-btn-wrap--prev {% if img_ratio == 'nature' %} card-carousel__position-btn-wrap--nature-img-ratio {% endif %}'>
-            <div class='shape shape--{{ img_ratio }}'>
-              <carousel-button
-                class='carousel-btn card-carousel__carousel-btn card-carousel__carousel-btn--prev'
-                data-direction='prev'
-                tabindex='0'
-              >
-                {%- render 'icon', icon_name: 'chevron', class: 'carousel-btn__icon x-flip' -%}
-              </carousel-button>
-            </div>
-          </div>
-          <div
-            class='embla card-carousel__viewport {% if section_layout == 'carousel-overflow' %} card-carousel__viewport--overflow{% endif %}'
-            data-carousel-viewport
-          >
-            <div class='card-carousel__container' data-carousel-container>
-              {%- for collection in collection_list -%}
-                <div class='card-carousel__slide'>
-                  {% render 'collection-card',
-                    title: collection.title,
-                    img: collection.image,
-                    heading_size: collection_card_heading_size,
-                    content_align: collection_card_content_align,
-                    img_ratio: img_ratio,
-                    collection: collection,
-                    text_style: text_style,
-                    show_product_count: show_product_count,
-                    add_side_paddings: add_side_paddings
-                  %}
-                </div>
-              {%- endfor -%}
-            </div>
-          </div>
-          <div class='card-carousel__position-btn-wrap card-carousel__position-btn-wrap--next {% if img_ratio == 'nature' %} card-carousel__position-btn-wrap--nature-img-ratio {% endif %}'>
-            <div class='shape shape--{{ img_ratio }}'>
-              <carousel-button
-                class='carousel-btn card-carousel__carousel-btn card-carousel__carousel-btn--next'
-                data-direction='next'
-                tabindex='0'
-              >
-                {%- render 'icon', icon_name: 'chevron', class: 'carousel-btn__icon' -%}
-              </carousel-button>
-            </div>
-          </div>
-          {%- if section_layout == 'carousel-overflow' -%}
-            <carousel-progress
-              class='progress-bar progress-bar--with-background card-carousel__progress-bar'
-              data-target='scroll'
-            >
-              <div class='progress-bar__indicator' data-carousel-progress-indicator></div>
-            </carousel-progress>
-          {%- endif -%}
-        </carousel-component>
       {% else %}
-        <div class='card-grid collection-list__card-grid'>
-          {%- for collection in collection_list -%}
-            {% render 'collection-card',
-              title: collection.title,
-              img: collection.image,
-              heading_size: collection_card_heading_size,
-              content_align: collection_card_content_align,
-              img_ratio: img_ratio,
-              collection: collection,
-              text_style: text_style,
-              show_product_count: show_product_count,
-              with_bottom_spacing: true,
-              add_side_paddings: add_side_paddings
-            %}
-          {%- endfor -%}
+        <h1 class="h2">{{ 'search_page.store_front.placeholder_for_search_input' | t }}</h1>
+      {% endif %}
+
+      <!-- Search Form -->
+      <div class="search-page__form-wrapper">
+        <form class="search-page__form" action="{{ routes.search_url }}" method="get" role="search">
+          <div class="search-field">
+            <label class="visually-hidden" for="search-page-input">
+              {{ 'search_page.screen_reader.label_for_search_input' | t }}
+            </label>
+            <input
+              class="search-field__input"
+              type="text"
+              name="q"
+              id="search-page-input"
+              value="{{ search_query }}"
+              placeholder="{{ 'search_page.store_front.placeholder_for_search_input' | t }}"
+            >
+            <div class="search-field__controls">
+              <button
+                type="submit"
+                class="search-field__submit-btn"
+                aria-label="{{ 'search_page.screen_reader.label_for_search_button' | t }}"
+              >
+                {% render 'icon', icon_name: 'main-search', class: 'search-field__controls-item-icon' %}
+              </button>
+            </div>
+          </div>
+          <input name="options[prefix]" type="hidden" value="last">
+          <input type="hidden" name="options[unavailable_products]" value="show">
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Results -->
+    {% if has_results %}
+      <div class="search-page__results">
+        
+        <!-- Products Results -->
+        {% if search.results.size > 0 %}
+          <div class="search-results-section">
+            <div class="search-results-section__header">
+              <h2 class="h4">
+                {{ 'search_page.store_front.products_tab' | t: count: search.results.size }}
+              </h2>
+            </div>
+            
+            <div class="card-grid search-results__card-grid">
+              {% for item in search.results %}
+                <div class="card-grid__item">
+                  {% case item.object_type %}
+                    {% when 'product' %}
+                      {% render 'product-card',
+                        product: item,
+                        img_ratio: img_ratio,
+                        with_bottom_spacing: true,
+                        show_vendor: false,
+                        show_rating: true,
+                        show_price: true,
+                        show_badges: true
+                      %}
+                    {% when 'article' %}
+                      {% render 'article-card',
+                        article: item,
+                        img_ratio: img_ratio,
+                        with_bottom_spacing: true
+                      %}
+                    {% when 'page' %}
+                      {% render 'page-card',
+                        page: item,
+                        img_ratio: img_ratio,
+                        with_bottom_spacing: true
+                      %}
+                    {% when 'collection' %}
+                      {% render 'collection-card',
+                        collection: item,
+                        img_ratio: img_ratio,
+                        with_bottom_spacing: true,
+                        show_product_count: true
+                      %}
+                  {% endcase %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Pagination -->
+      {% if paginate.pages > 1 %}
+        <div class="search-page__pagination">
+          {% render 'classic-pagination', paginate: paginate %}
         </div>
       {% endif %}
-    </div>
+
+    {% elsif search_query != blank %}
+      <!-- No Results -->
+      <div class="search-page__no-results">
+        <div class="search-page__no-results-content">
+          <h2 class="h4">{{ 'search_page.store_front.text_for_no_results_found_in_stub' | t }}</h2>
+          <p>{{ 'search_page.store_front.text_for_change_query' | t }}</p>
+          
+          <!-- Suggested Collections -->
+          <div class="search-page__suggestions">
+            <h3 class="h5">Browse Our Popular Collections:</h3>
+            <div class="search-suggestions">
+              <a href="/collections/craft-kit-for-adults" class="btn btn--outlined">DIY Craft Kits</a>
+              <a href="/collections/closed-terrarium-kits" class="btn btn--outlined">Terrarium Kits</a>
+              <a href="/collections/mosaic-tiles" class="btn btn--outlined">Mosaic Supplies</a>
+              <a href="/collections/all" class="btn btn--outlined">View All Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
   </div>
 </div>
 
-<div class='collection-list__mobile-content'>
-  <div class='collection-list section collection-list--section section-{{ section.id }} color-{{ color_scheme }}'>
-    <div class='collection-list__container container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
-      {%- if title != blank -%}
-        <div class='container__header collection-list__header {% if alignment == 'center' %}collection-list__header--center{% endif %} {% if alignment == 'right' %}collection-list__header--right{% endif %}'>
-          <h2 class='{{ heading_size }}'>{{ title }}</h2>
-        </div>
-      {%- endif -%}
+<!-- Search Results Styles -->
+<style>
+  .search-page {
+    --search-section-spacing-top: {{ section_spacing_top }}px;
+    --search-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    --search-desktop-columns: {{ desktop_columns }};
+    --search-desktop-gap: {{ desktop_space_between_cards }}px;
+    --search-mobile-gap: {{ mobile_space_between_cards }}px;
+  }
+  
+  .search-page .section-spacing {
+    padding-top: var(--search-section-spacing-top);
+    padding-bottom: var(--search-section-spacing-bottom);
+  }
+  
+  .search-page__header {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .search-page__query-info {
+    margin-bottom: 1.5rem;
+  }
+  
+  .search-page__form-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .search-page__form .search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-page__form .search-field__input {
+    flex: 1;
+    padding: 12px 50px 12px 16px;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  
+  .search-page__form .search-field__input:focus {
+    border-color: #333;
+  }
+  
+  .search-page__form .search-field__controls {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .search-page__form .search-field__submit-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: color 0.2s ease;
+  }
+  
+  .search-page__form .search-field__submit-btn:hover {
+    color: #333;
+  }
+  
+  .search-results-section {
+    margin-bottom: 3rem;
+  }
+  
+  .search-results-section__header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .search-results__card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--search-mobile-gap);
+  }
+  
+  @media (min-width: 768px) {
+    .search-results__card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--search-desktop-gap);
+    }
+  }
+  
+  @media (min-width: 990px) {
+    .search-results__card-grid {
+      grid-template-columns: repeat(var(--search-desktop-columns), 1fr);
+    }
+  }
+  
+  .search-page__no-results {
+    text-align: center;
+    padding: 3rem 0;
+  }
+  
+  .search-page__suggestions {
+    margin-top: 2rem;
+  }
+  
+  .search-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  
+  .search-page__pagination {
+    margin-top: 3rem;
+  }
+</style>
 
-      {% if mobile_layout contains 'column' %}
-        <div class='card-grid collection-list__card-grid {% if mobile_layout == 'two-column' %}collection-list__card-grid--two-column{% endif %}'>
-          {%- for collection in collection_list -%}
-            {% render 'collection-card',
-              title: collection.title,
-              img: collection.image,
-              heading_size: collection_card_heading_size,
-              content_align: collection_card_content_align,
-              img_ratio: img_ratio,
-              collection: collection,
-              text_style: text_style,
-              show_product_count: show_product_count,
-              with_bottom_spacing: true,
-              add_side_paddings: add_side_paddings
-            %}
-          {%- endfor -%}
-        </div>
-      {% elsif mobile_layout == 'carousel' %}
-        <carousel-component
-          class='card-carousel collection-list__card-carousel'
-          data-section-id='{{ section.id }}'
-          data-breakpoints='
-            {
-              "(max-width: 768px)": { "dragFree": true },
-              "(min-width: 768px)": { "dragFree": false }
-            }
-          '
-          {% if autoplay_mode == 'one_at_time' %}
-            data-autoplay-mode='one_at_time'
-            data-autoplay-interval='{{autoplay_interval}}'
-          {% endif %}
-          {% if autoplay_mode == 'seamless' %}
-            data-loop
-            data-drag-free
-            data-autoplay-mode='seamless'
-            data-autoplay-interval='{{autoplay_interval}}'
-          {% endif %}
-          data-contain-scroll='trimSnaps'
-          with-hover-pause
-          data-draggable
-          data-align='start'
-          data-axis='x'
-        >
-          <div
-            class='embla card-carousel__viewport'
-            data-carousel-viewport
-          >
-            <div class='card-carousel__container' data-carousel-container>
-              {%- for collection in collection_list -%}
-                <div class='card-carousel__slide'>
-                  {% render 'collection-card',
-                    title: collection.title,
-                    img: collection.image,
-                    heading_size: collection_card_heading_size,
-                    content_align: collection_card_content_align,
-                    img_ratio: img_ratio,
-                    collection: collection,
-                    text_style: text_style,
-                    show_product_count: show_product_count,
-                    add_side_paddings: add_side_paddings
-                  %}
-                </div>
-              {%- endfor -%}
-            </div>
-          </div>
-        </carousel-component>
-      {% elsif mobile_layout == 'slideshow' %}
-        <carousel-component
-          class='card-carousel collection-list__card-carousel'
-          data-section-id='{{ section.id }}'
-          {% if autoplay_mode == 'one_at_time' %}
-            data-autoplay-mode='one_at_time'
-            data-autoplay-interval='{{autoplay_interval}}'
-          {% endif %}
-          data-contain-scroll='trimSnaps'
-          with-hover-pause
-          data-draggable
-          data-align='start'
-          data-axis='x'
-        >
-          <div
-            class='embla card-carousel__viewport collection-list-carousel__viewport--slideshow'
-            data-carousel-viewport
-          >
-            <div class='card-carousel__container' data-carousel-container>
-              {%- for collection in collection_list -%}
-                <div class='card-carousel__slide collection-list__slide--slideshow'>
-                  {% render 'collection-card',
-                    title: collection.title,
-                    img: collection.image,
-                    heading_size: collection_card_heading_size,
-                    content_align: collection_card_content_align,
-                    img_ratio: img_ratio,
-                    collection: collection,
-                    text_style: text_style,
-                    show_product_count: show_product_count,
-                    add_side_paddings: add_side_paddings
-                  %}
-                </div>
-              {%- endfor -%}
-            </div>
-          </div>
-
-          <carousel-dots
-            class='solid-dots-carousel collection-list__dots-container'
-            data-contain-scroll='keepSnaps'
-            data-align='center'
-          >
-            <div class='solid-dots-carousel__viewport embla' data-carousel-viewport>
-              <div class='solid-dots-carousel__container' data-carousel-container>
-                {%- for collection in collection_list -%}
-                  <div
-                    class='solid-dots-carousel__solid-dot {% if forloop.index == 1 %}is-primary{% endif %}'
-                    tabindex='0'
-                    data-carousel-dot
-                    data-dot-index='{{ forloop.index0 }}'
-                  >
-                    <div class='solid-dots-carousel__solid-dot-circle'></div>
-                  </div>
-                {%- endfor -%}
-              </div>
-            </div>
-          </carousel-dots>
-        </carousel-component>
-      {% endif %}
-    </div>
-  </div>
-</div>
+<!-- Pagination for search results -->
+{% paginate search.results by 24 %}
+  <!-- Pagination content is handled above -->
+{% endpaginate %}
 
 {% render 'save-section-data-in-global-scope', section: section %}
 
 {% schema %}
 {
-  "name": "t:sections.collection_list.name",
+  "name": "Search Results",
   "tag": "section",
   "settings": [
     {
@@ -371,44 +297,27 @@
       "options": [
         {
           "value": "default",
-          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+          "label": "Default"
         },
         {
           "value": "primary",
-          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+          "label": "Primary"
         },
         {
           "value": "secondary",
-          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
-        },
-        {
-          "value": "custom-1",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
-        },
-        {
-          "value": "custom-2",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
-        },
-        {
-          "value": "custom-3",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+          "label": "Secondary"
         },
         {
           "value": "white",
-          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+          "label": "White"
         },
         {
           "value": "black",
-          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
-        },
-        {
-          "value": "custom-5",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
+          "label": "Black"
         }
       ],
       "default": "default",
-      "label": "t:sections.general_section_settings.color_scheme_label",
-      "info": "t:sections.general_section_settings.color_scheme_tip"
+      "label": "Color scheme"
     },
     {
       "type": "select",
@@ -416,144 +325,19 @@
       "options": [
         {
           "value": "page-width",
-          "label": "t:sections.general_section_settings.container_size.page_width_option"
+          "label": "Page width"
         },
         {
           "value": "large",
-          "label": "t:sections.general_section_settings.container_size.large_width_option"
+          "label": "Large"
         },
         {
           "value": "medium",
-          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+          "label": "Medium"
         }
       ],
       "default": "page-width",
-      "label": "t:sections.general_section_settings.container_size.label"
-    },
-    {
-      "type": "select",
-      "id": "desktop_layout",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:sections.general_section_settings.desktop_layout.options.option_1"
-        },
-        {
-          "value": "carousel",
-          "label": "t:sections.general_section_settings.desktop_layout.options.option_2"
-        },
-        {
-          "value": "carousel-overflow",
-          "label": "t:sections.general_section_settings.desktop_layout.options.option_3"
-        }
-      ],
-      "default": "carousel",
-      "label": "t:sections.general_section_settings.desktop_layout.label"
-    },
-    {
-      "type": "select",
-      "id": "mobile_layout",
-      "options": [
-        {
-          "value": "carousel",
-          "label": "t:sections.general_section_settings.mobile_layout.options.option_1"
-        },
-        {
-          "value": "slideshow",
-          "label": "t:sections.general_section_settings.mobile_layout.options.option_2"
-        },
-        {
-          "value": "one-column",
-          "label": "t:sections.general_section_settings.mobile_layout.options.option_3"
-        },
-        {
-          "value": "two-column",
-          "label": "t:sections.general_section_settings.mobile_layout.options.option_4"
-        }
-      ],
-      "default": "carousel",
-      "label": "t:sections.general_section_settings.mobile_layout.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.collection_list.collection_settings_header"
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "default": "Collection list",
-      "label": "t:sections.collection_list.title_label"
-    },
-    {
-      "type": "select",
-      "id": "heading_size",
-      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
-      "options": [
-        {
-          "value": "display1",
-          "label": "t:sections.general_section_settings.display_size_1_option"
-        },
-        {
-          "value": "display2",
-          "label": "t:sections.general_section_settings.display_size_2_option"
-        },
-        {
-          "value": "display3",
-          "label": "t:sections.general_section_settings.display_size_3_option"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.general_section_settings.heading_size_1_option"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.general_section_settings.heading_size_2_option"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.general_section_settings.heading_size_3_option"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.general_section_settings.heading_size_4_option"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.general_section_settings.heading_size_5_option"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.general_section_settings.heading_size_6_option"
-        },
-        {
-          "value": "caption1",
-          "label": "t:sections.general_section_settings.caption_size_1_option"
-        },
-        {
-          "value": "caption2",
-          "label": "t:sections.general_section_settings.caption_size_2_option"
-        },
-        {
-          "value": "caption3",
-          "label": "t:sections.general_section_settings.caption_size_3_option"
-        }
-      ],
-      "default": "h5"
-    },
-    {
-      "type": "text_alignment",
-      "id": "alignment",
-      "label": "t:sections.general_section_settings.heading_alignment_label",
-      "default": "center"
-    },
-    {
-      "type": "collection_list",
-      "id": "collection_list",
-      "label": "t:sections.collection_list.collection_list_label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.collection_list.cards_settings_header"
+      "label": "Container size"
     },
     {
       "type": "select",
@@ -561,150 +345,32 @@
       "options": [
         {
           "value": "default",
-          "label": "t:sections.general_section_settings.img_ratio_option_default_label"
+          "label": "Default"
         },
         {
           "value": "square",
-          "label": "t:sections.general_section_settings.img_ratio_option_fill_square_label"
+          "label": "Square"
         },
         {
           "value": "portrait",
-          "label": "t:sections.general_section_settings.img_ratio_option_fill_portrait_label"
-        },
-        {
-          "value": "portrait-xl",
-          "label": "t:sections.general_section_settings.img_ratio_option_fill_portrait_xl_label"
+          "label": "Portrait"
         },
         {
           "value": "landscape",
-          "label": "t:sections.general_section_settings.img_ratio_option_fill_landscape_label"
+          "label": "Landscape"
         }
       ],
-      "default": "default",
-      "label": "t:sections.general_section_settings.img_ratio_label"
-    },
-    {
-      "type": "select",
-      "id": "text_style",
-      "options": [
-        {
-          "value": "on-image-top",
-          "label": "t:sections.collection_list.text_style.options.option_1"
-        },
-        {
-          "value": "on-image-center",
-          "label": "t:sections.collection_list.text_style.options.option_2"
-        },
-        {
-          "value": "on-image-bottom",
-          "label": "t:sections.collection_list.text_style.options.option_3"
-        },
-        {
-          "value": "on-image-bottom-vertical",
-          "label": "t:sections.collection_list.text_style.options.option_4"
-        },
-        {
-          "value": "under-image",
-          "label": "t:sections.collection_list.text_style.options.option_5"
-        },
-        {
-          "value": "under-image-with-background",
-          "label": "t:sections.collection_list.text_style.options.option_6"
-        }
-      ],
-      "default": "on-image-bottom",
-      "label": "t:sections.collection_list.text_style.label"
-    },
-    {
-      "type": "text_alignment",
-      "id": "collection_card_content_align",
-      "label": "t:sections.general_section_settings.content_alignment_label",
-      "default": "center"
-    },
-    {
-      "type": "select",
-      "id": "collection_card_heading_size",
-      "label": "t:sections.general_section_settings.label_for_collection_name_size_setting",
-      "options": [
-        {
-          "value": "display1",
-          "label": "t:sections.general_section_settings.display_size_1_option"
-        },
-        {
-          "value": "display2",
-          "label": "t:sections.general_section_settings.display_size_2_option"
-        },
-        {
-          "value": "display3",
-          "label": "t:sections.general_section_settings.display_size_3_option"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.general_section_settings.heading_size_1_option"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.general_section_settings.heading_size_2_option"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.general_section_settings.heading_size_3_option"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.general_section_settings.heading_size_4_option"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.general_section_settings.heading_size_5_option"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.general_section_settings.heading_size_6_option"
-        },
-        {
-          "value": "caption1",
-          "label": "t:sections.general_section_settings.caption_size_1_option"
-        },
-        {
-          "value": "caption2",
-          "label": "t:sections.general_section_settings.caption_size_2_option"
-        },
-        {
-          "value": "caption3",
-          "label": "t:sections.general_section_settings.caption_size_3_option"
-        }
-      ],
-      "default": "h6"
-    },
-    {
-      "type": "select",
-      "id": "show_product_count",
-      "label": "t:sections.collection_list.show_product_count.label",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:sections.collection_list.show_product_count.options.option_1"
-        },
-        {
-          "value": "caption",
-          "label": "t:sections.collection_list.show_product_count.options.option_2"
-        },
-        {
-          "value": "superscript",
-          "label": "t:sections.collection_list.show_product_count.options.option_3"
-        }
-      ],
-      "default": "caption"
+      "default": "portrait",
+      "label": "Image ratio"
     },
     {
       "type": "range",
       "id": "desktop_columns",
-      "min": 1,
+      "min": 2,
       "max": 6,
       "step": 1,
       "default": 4,
-      "label": "t:sections.collection_list.desktop_columns_label"
+      "label": "Desktop columns"
     },
     {
       "type": "range",
@@ -712,9 +378,9 @@
       "min": 0,
       "max": 32,
       "step": 1,
-      "default": 16,
-      "unit": "t:sections.collection_list.desktop_space_between_cards_unit",
-      "label": "t:sections.collection_list.desktop_space_between_cards_label"
+      "default": 12,
+      "unit": "px",
+      "label": "Desktop spacing"
     },
     {
       "type": "range",
@@ -722,89 +388,9 @@
       "min": 0,
       "max": 32,
       "step": 1,
-      "default": 16,
-      "unit": "t:sections.collection_list.mobile_space_between_cards_unit",
-      "label": "t:sections.collection_list.mobile_space_between_cards_label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_navigation_on_hover",
-      "default": true,
-      "label": "t:sections.general_section_settings.carousel-settings.show_arrows_on_hover.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.collection_list.overlay.label"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:sections.collection_list.overlay.info"
-    },
-    {
-      "type": "range",
-      "id": "collection_card_overlay_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 10,
-      "unit": "t:sections.collection_list.overlay.collection_card_overlay_opacity.unit",
-      "label": "t:sections.collection_list.overlay.collection_card_overlay_opacity.label"
-    },
-    {
-      "type": "color",
-      "id": "collection_card_overlay_color",
-      "default": "#000",
-      "label": "t:sections.collection_list.overlay.overlay_color_picker_label"
-    },
-    {
-      "type": "color",
-      "id": "collection_card_title_color",
-      "default": "#fff",
-      "label": "t:sections.collection_list.overlay.title_color_picker_label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.general_section_settings.carousel-settings.label"
-    },
-    {
-      "type": "select",
-      "id": "autoplay_mode",
-      "options": [
-        {
-          "value": "disabled",
-          "label": "t:sections.general_section_settings.carousel-settings.autoplay_mode.options.option_1"
-        },
-        {
-          "value": "one_at_time",
-          "label": "t:sections.general_section_settings.carousel-settings.autoplay_mode.options.option_3"
-        },
-        {
-          "value": "seamless",
-          "label": "t:sections.general_section_settings.carousel-settings.autoplay_mode.options.option_2"
-        }
-      ],
-      "default": "disabled",
-      "label": "t:sections.general_section_settings.carousel-settings.autoplay_mode.label"
-    },
-    {
-      "type": "range",
-      "id": "autoplay_interval",
-      "min": 1,
-      "max": 10,
-      "step": 1,
-      "default": 3,
-      "unit": "t:sections.general_section_settings.carousel-settings.autoplay_interval.unit",
-      "label": "t:sections.general_section_settings.carousel-settings.autoplay_interval.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.general_section_settings.paddings.header_title"
-    },
-    {
-      "type": "checkbox",
-      "id": "add_side_paddings",
-      "default": true,
-      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+      "default": 20,
+      "unit": "px",
+      "label": "Mobile spacing"
     },
     {
       "type": "range",
@@ -812,9 +398,9 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 48,
-      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
-      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+      "default": 64,
+      "unit": "px",
+      "label": "Top spacing"
     },
     {
       "type": "range",
@@ -822,14 +408,14 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 48,
-      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
-      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+      "default": 64,
+      "unit": "px",
+      "label": "Bottom spacing"
     }
   ],
   "presets": [
     {
-      "name": "t:sections.collection_list.name"
+      "name": "Search Results"
     }
   ]
 }
