@@ -19,8 +19,8 @@
 -%}
 
 <!-- Search Results Section -->
-<div class="search-page section-{{ section.id }} color-{{ color_scheme }}">
-  <div class="container container--{{ container_size }} section-spacing">
+<div class="search-page section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="search__container container container--{{ container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section_spacing_top }}px; padding-bottom: {{ section_spacing_bottom }}px;">
     
     <!-- Search Header -->
     <div class="search-page__header">
@@ -28,17 +28,21 @@
         <div class="search-page__query-info">
           <h1 class="h2">
             {% if has_results %}
-              {{ 'search_page.store_front.results_count' | t: count: results_count }}
+              {% assign result_text = 'Result' %}
+              {% if results_count > 1 %}
+                {% assign result_text = 'Results' %}
+              {% endif %}
+              {{ results_count }} {{ result_text }}
               {% if search_query != blank %}
                 for "{{ search_query }}"
               {% endif %}
             {% else %}
-              {{ 'search_page.store_front.text_for_no_results' | t: search_query: search_query }}
+              No results found for "{{ search_query }}"
             {% endif %}
           </h1>
         </div>
       {% else %}
-        <h1 class="h2">{{ 'search_page.store_front.placeholder_for_search_input' | t }}</h1>
+        <h1 class="h2">What are you looking for?</h1>
       {% endif %}
 
       <!-- Search Form -->
@@ -46,7 +50,7 @@
         <form class="search-page__form" action="{{ routes.search_url }}" method="get" role="search">
           <div class="search-field">
             <label class="visually-hidden" for="search-page-input">
-              {{ 'search_page.screen_reader.label_for_search_input' | t }}
+              Search
             </label>
             <input
               class="search-field__input"
@@ -54,13 +58,13 @@
               name="q"
               id="search-page-input"
               value="{{ search_query }}"
-              placeholder="{{ 'search_page.store_front.placeholder_for_search_input' | t }}"
+              placeholder="What are you looking for?"
             >
             <div class="search-field__controls">
               <button
                 type="submit"
                 class="search-field__submit-btn"
-                aria-label="{{ 'search_page.screen_reader.label_for_search_button' | t }}"
+                aria-label="Search"
               >
                 {% render 'icon', icon_name: 'main-search', class: 'search-field__controls-item-icon' %}
               </button>
@@ -81,7 +85,19 @@
           <div class="search-results-section">
             <div class="search-results-section__header">
               <h2 class="h4">
-                {{ 'search_page.store_front.products_tab' | t: count: search.results.size }}
+                {% assign products_count = 0 %}
+                {% for item in search.results %}
+                  {% if item.object_type == 'product' %}
+                    {% assign products_count = products_count | plus: 1 %}
+                  {% endif %}
+                {% endfor %}
+                {% if products_count > 0 %}
+                  {% assign product_text = 'Product' %}
+                  {% if products_count > 1 %}
+                    {% assign product_text = 'Products' %}
+                  {% endif %}
+                  {{ product_text }} ({{ products_count }})
+                {% endif %}
               </h2>
             </div>
             
@@ -137,8 +153,8 @@
       <!-- No Results -->
       <div class="search-page__no-results">
         <div class="search-page__no-results-content">
-          <h2 class="h4">{{ 'search_page.store_front.text_for_no_results_found_in_stub' | t }}</h2>
-          <p>{{ 'search_page.store_front.text_for_change_query' | t }}</p>
+          <h2 class="h4">No results found.</h2>
+          <p>Sorry, there are no results for this search query. Try checking the spelling or using different keywords.</p>
           
           <!-- Suggested Collections -->
           <div class="search-page__suggestions">
@@ -157,127 +173,142 @@
 </div>
 
 <!-- Search Results Styles -->
-<style>
-  .search-page {
-    --search-section-spacing-top: {{ section_spacing_top }}px;
-    --search-section-spacing-bottom: {{ section_spacing_bottom }}px;
-    --search-desktop-columns: {{ desktop_columns }};
-    --search-desktop-gap: {{ desktop_space_between_cards }}px;
-    --search-mobile-gap: {{ mobile_space_between_cards }}px;
-  }
-  
-  .search-page .section-spacing {
-    padding-top: var(--search-section-spacing-top);
-    padding-bottom: var(--search-section-spacing-bottom);
-  }
-  
-  .search-page__header {
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-  
-  .search-page__query-info {
-    margin-bottom: 1.5rem;
-  }
-  
-  .search-page__form-wrapper {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-  
-  .search-page__form .search-field {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  
-  .search-page__form .search-field__input {
-    flex: 1;
-    padding: 12px 50px 12px 16px;
-    border: 2px solid #e5e5e5;
-    border-radius: 8px;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-  
-  .search-page__form .search-field__input:focus {
-    border-color: #333;
-  }
-  
-  .search-page__form .search-field__controls {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  
-  .search-page__form .search-field__submit-btn {
-    background: none;
-    border: none;
-    padding: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666;
-    transition: color 0.2s ease;
-  }
-  
-  .search-page__form .search-field__submit-btn:hover {
-    color: #333;
-  }
-  
-  .search-results-section {
-    margin-bottom: 3rem;
-  }
-  
-  .search-results-section__header {
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #e5e5e5;
-  }
-  
-  .search-results__card-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--search-mobile-gap);
-  }
-  
-  @media (min-width: 768px) {
-    .search-results__card-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--search-desktop-gap);
+{% capture css %}
+  {% style %}
+    .section-{{ section.id }} {
+      --search-section-spacing-top: {{ section_spacing_top }}px;
+      --search-section-spacing-bottom: {{ section_spacing_bottom }}px;
+      --search-desktop-columns: {{ desktop_columns }};
+      --search-desktop-gap: {{ desktop_space_between_cards }}px;
+      --search-mobile-gap: {{ mobile_space_between_cards }}px;
     }
-  }
-  
-  @media (min-width: 990px) {
-    .search-results__card-grid {
-      grid-template-columns: repeat(var(--search-desktop-columns), 1fr);
+    
+    .section-{{ section.id }} .search-page__header {
+      margin-bottom: 2rem;
+      text-align: center;
     }
-  }
-  
-  .search-page__no-results {
-    text-align: center;
-    padding: 3rem 0;
-  }
-  
-  .search-page__suggestions {
-    margin-top: 2rem;
-  }
-  
-  .search-suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 1rem;
-  }
-  
-  .search-page__pagination {
-    margin-top: 3rem;
-  }
-</style>
+    
+    .section-{{ section.id }} .search-page__query-info {
+      margin-bottom: 1.5rem;
+    }
+    
+    .section-{{ section.id }} .search-page__form-wrapper {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field__input {
+      flex: 1;
+      padding: 12px 50px 12px 16px;
+      border: 2px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      width: 100%;
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field__input:focus {
+      border-color: #333;
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field__controls {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field__submit-btn {
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+    
+    .section-{{ section.id }} .search-page__form .search-field__submit-btn:hover {
+      color: #333;
+    }
+    
+    .section-{{ section.id }} .search-results-section {
+      margin-bottom: 3rem;
+    }
+    
+    .section-{{ section.id }} .search-results-section__header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .section-{{ section.id }} .search-results__card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--search-mobile-gap);
+    }
+    
+    @media (min-width: 768px) {
+      .section-{{ section.id }} .search-results__card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--search-desktop-gap);
+      }
+    }
+    
+    @media (min-width: 990px) {
+      .section-{{ section.id }} .search-results__card-grid {
+        grid-template-columns: repeat(var(--search-desktop-columns), 1fr);
+      }
+    }
+    
+    .section-{{ section.id }} .search-page__no-results {
+      text-align: center;
+      padding: 3rem 0;
+    }
+    
+    .section-{{ section.id }} .search-page__suggestions {
+      margin-top: 2rem;
+    }
+    
+    .section-{{ section.id }} .search-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    
+    .section-{{ section.id }} .search-suggestions .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      text-decoration: none;
+      border: 1px solid #333;
+      border-radius: 4px;
+      color: #333;
+      transition: all 0.2s ease;
+    }
+    
+    .section-{{ section.id }} .search-suggestions .btn:hover {
+      background: #333;
+      color: #fff;
+    }
+    
+    .section-{{ section.id }} .search-page__pagination {
+      margin-top: 3rem;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
 
 <!-- Pagination for search results -->
 {% paginate search.results by 24 %}
@@ -308,12 +339,28 @@
           "label": "Secondary"
         },
         {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
           "value": "white",
           "label": "White"
         },
         {
           "value": "black",
           "label": "Black"
+        },
+        {
+          "value": "custom-5",
+          "label": "Custom 5"
         }
       ],
       "default": "default",
@@ -338,6 +385,12 @@
       ],
       "default": "page-width",
       "label": "Container size"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
     },
     {
       "type": "select",
