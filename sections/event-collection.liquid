@@ -429,8 +429,8 @@
                 "@type": "Organization",
                 "name": "KraftStories",
                 "url": "https://kraftstories.com",
-                "telephone": "+1-201-989-5382",
-                "email": "hello@kraftstories.com"
+                "telephone": "(650) 200-3809",
+                "email": "info@kraftstories.com"
               },
               "offers": {
                 "@type": "Offer",
@@ -507,22 +507,39 @@
             "@type": "EducationalAudience",
             "educationalRole": "Adult Learner"
           },
+          "offers": {
+            "@type": "Offer",
+            "price": "{{ product.price | divided_by: 100.0 }}",
+            "priceCurrency": "USD",
+            "category": "Workshop Registration",
+            "availability": "https://schema.org/InStock",
+            "url": "{{ shop.url }}{{ product.url }}"
+          },
           "hasCourseInstance": {
             "@type": "CourseInstance",
             "courseMode": "Onsite",
-            "duration": "PT2H",
+            "courseWorkload": "PT2H",
+            "courseSchedule": {
+              "@type": "Schedule",
+              "repeatFrequency": "Weekly",
+              "byDay": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            },
             "location": {
               "@type": "Place",
               "name": "{{ location_name }}",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "{{ location_address }}"
+                "streetAddress": "{{ location_address }}",
+                "addressLocality": "{{ location_city }}",
+                "addressRegion": "{{ location_state }}",
+                "addressCountry": "{{ location_country }}"
               }
             },
             "offers": {
               "@type": "Offer",
               "price": "{{ product.price | divided_by: 100.0 }}",
-              "priceCurrency": "USD"
+              "priceCurrency": "USD",
+              "category": "Workshop Registration"
             }
           }
         }{% unless forloop.last %},{% endunless %}
