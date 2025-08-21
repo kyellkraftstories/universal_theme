@@ -41,7 +41,7 @@
 
 ### **4. Corporate Training Provider Schema**
 - **EducationalOrganization** for professional development
-- **Course offerings**: Leadership Through Creativity, Team Communication
+- **Course offerings**: Turkish Mosaic Lamp Workshop, Terrarium Workshop, Moss Wall Art Workshop
 - **Professional credentials** and completion certificates
 
 ### **5. Proximity-based Activity Schema**
