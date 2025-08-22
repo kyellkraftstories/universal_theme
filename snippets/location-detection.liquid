@@ -234,11 +234,12 @@
         el.classList.add('location-detected');
       });
 
-      // Update page title if it's a generic workshop page (but not the main booking platform)
+      // Update page title if it's a generic workshop page (but not collection pages or main booking platform)
       if (document.title.includes('Workshop') && 
           !document.title.includes(locationConfig.name) && 
           !document.title.includes('Booking Platform') &&
-          !document.title.includes('KraftStories |')) {
+          !document.title.includes('KraftStories |') &&
+          !window.location.pathname.includes('/collections/')) {
         document.title = document.title.replace('Workshop', `${locationConfig.name} Workshop`);
       }
 
