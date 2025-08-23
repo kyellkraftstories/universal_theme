@@ -11,9 +11,11 @@
         .header { background: #667eea; color: white; padding: 30px 20px; text-align: center; margin-bottom: 20px; }
         .header h1 { margin: 0; font-size: 24px; }
         .header p { margin: 10px 0 0 0; font-size: 16px; opacity: 0.9; }
-        .field { margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-left: 3px solid #667eea; }
-        .label { font-weight: bold; color: #2c3e50; margin-bottom: 5px; font-size: 14px; }
-        .value { color: #495057; font-size: 16px; }
+        .event-details { padding: 25px; background: #f8f9fa; border-left: 3px solid #667eea; margin-bottom: 25px; }
+        .event-details h3 { margin-top: 0; margin-bottom: 20px; color: #2c3e50; font-size: 18px; }
+        .detail-line { margin-bottom: 8px; }
+        .detail-label { font-weight: bold; color: #2c3e50; display: inline; }
+        .detail-value { color: #495057; margin-left: 8px; }
         .confirmation-note { background: #f0f8ff; padding: 20px; margin: 25px 0; border-left: 3px solid #28a745; }
         .confirmation-note h3 { margin-top: 0; color: #28a745; }
     </style>
@@ -23,60 +25,65 @@
         <h1>🎉 Private Event Request Confirmation</h1>
         <p>Thank you for your interest in KraftStories!</p>
     </div>
-            <div class="field">
-                <div class="label">Customer Name:</div>
-                <div class="value">{{customer_name}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Email:</div>
-                <div class="value">{{from_email}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Company:</div>
-                <div class="value">{{company}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Phone:</div>
-                <div class="value">{{phone}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Event Type:</div>
-                <div class="value">{{event_type}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Group Size:</div>
-                <div class="value">{{group_size}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Preferred Workshop:</div>
-                <div class="value">{{preferred_workshop}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Preferred Location:</div>
-                <div class="value">{{preferred_location}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Additional Details:</div>
-                <div class="value">{{message}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Submitted From:</div>
-                <div class="value">{{page}}</div>
-            </div>
-            
-            <div class="field">
-                <div class="label">Submission Time:</div>
-                <div class="value">{{timestamp}}</div>
-            </div>
+    
+    <div class="event-details">
+        <h3>📋 Event Request Details</h3>
+        
+        <div class="detail-line">
+            <span class="detail-label">Customer Name:</span>
+            <span class="detail-value">{{customer_name}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{from_email}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Company:</span>
+            <span class="detail-value">{{company}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Phone:</span>
+            <span class="detail-value">{{phone}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Event Type:</span>
+            <span class="detail-value">{{event_type}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Group Size:</span>
+            <span class="detail-value">{{group_size}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Preferred Workshop:</span>
+            <span class="detail-value">{{preferred_workshop}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Preferred Location:</span>
+            <span class="detail-value">{{preferred_location}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Additional Details:</span>
+            <span class="detail-value">{{message}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Submitted From:</span>
+            <span class="detail-value">{{page}}</span>
+        </div>
+        
+        <div class="detail-line">
+            <span class="detail-label">Submission Time:</span>
+            <span class="detail-value">{{timestamp}}</span>
+        </div>
+    </div>
             
             <div class="confirmation-note">
                 <h3>✅ Request Received Successfully!</h3>
