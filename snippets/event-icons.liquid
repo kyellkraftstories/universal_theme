@@ -20,6 +20,8 @@
     assign icon_class = 'icon-nyc'
   elsif event_type_val contains 'honolulu'
     assign icon_class = 'icon-honolulu'
+  elsif event_type_val contains 'irvine'
+    assign icon_class = 'icon-irvine'
   elsif event_type_val contains 'san francisco'
     assign icon_class = 'icon-sf'
   endif
@@ -32,6 +34,8 @@
     <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/NYC.png?v=1747046588" alt="New York icon" class="custom-icon" width="22" height="22">
   {%- when 'icon-honolulu' -%}
     <img src="https://cdn.shopify.com/s/files/1/0642/7741/4077/files/hawaii.png?v=1750641565" alt="Honolulu icon" class="custom-icon" width="22" height="22">
+  {%- when 'icon-irvine' -%}
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-icon"><path d="M12 2L2 7v10c0 5.55 3.84 10 9 9 5.16-1 9-3.45 9-9V7L12 2z"/><path d="M12 22V12"/><path d="M2 12h20"/></svg>
   {%- when 'icon-sf' -%}
     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-icon"><path d="M22 22H2"/><path d="M2 12h20"/><path d="M5 12V7a7 7 0 0 1 14 0v5"/><path d="M5 22V12"/><path d="M19 22V12"/></svg>
 {%- endcase -%} 
