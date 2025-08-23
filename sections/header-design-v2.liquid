@@ -767,41 +767,51 @@
 </style>
 
 <script>
-// Clear any existing timeouts immediately
-if (window.typingTimeout) {
-  clearTimeout(window.typingTimeout);
-  window.typingTimeout = null;
-}
-
+// FORCE STOP ALL ANIMATIONS - COMPLETE OVERRIDE
 document.addEventListener("DOMContentLoaded", () => {
-  // Typing Animation for Headlines
+  // Clear ALL existing timeouts and intervals
+  if (window.typingTimeout) clearTimeout(window.typingTimeout);
+  if (window.animationInterval) clearInterval(window.animationInterval);
+  
+  // Find and force static title immediately
+  const currentText = document.querySelector('.current-text');
+  if (currentText) {
+    // FORCE STATIC TITLE - NO ANIMATION
+    currentText.innerHTML = 'Creative Workshops & Team Building Events';
+    console.log('FORCED STATIC TITLE: Creative Workshops & Team Building Events');
+    
+    // Prevent any future changes to this element
+    Object.defineProperty(currentText, 'innerHTML', {
+      set: function(value) {
+        if (value !== 'Creative Workshops & Team Building Events') {
+          console.log('Blocking attempt to change title to:', value);
+          return; // Block any changes
+        }
+        this._innerHTML = value;
+      },
+      get: function() {
+        return this._innerHTML || 'Creative Workshops & Team Building Events';
+      }
+    });
+    
+    return; // STOP ALL FURTHER EXECUTION
+  }
+  
+  // This code should NEVER run if the above works
+  console.log('WARNING: Static title override failed - running fallback');
+  
   const flipHeadline = document.querySelector('.flip-headline');
   const flipWord = document.querySelector('.flip-headline__word');
-  const currentText = document.querySelector('.current-text');
   
   if (!flipHeadline || !flipWord || !currentText) return;
   
   const duration = parseInt(flipHeadline.getAttribute('data-duration')) || 5;
-  const headingTag = currentText.tagName.toLowerCase();
   
-  // Get all headlines
-  const headlines = [
-    flipWord.getAttribute('data-text-1'),
-    flipWord.getAttribute('data-text-2'),
-    flipWord.getAttribute('data-text-3'),
-    flipWord.getAttribute('data-text-4')
-  ].filter(Boolean);
-  
-  // FORCE STATIC DISPLAY - Multiple checks to ensure no animation
+  // ABSOLUTE CHECK - DISABLE ANIMATION
   if (duration === 0 || duration <= 0) {
-    console.log('Animation disabled - showing static title');
-    currentText.innerHTML = 'Creative Workshops & Team Building Events';
-    // Clear any existing timeouts
-    if (window.typingTimeout) {
-      clearTimeout(window.typingTimeout);
-      window.typingTimeout = null;
-    }
-    return; // Skip all animation logic
+    console.log('Fallback: Animation disabled - showing static title');
+    if (currentText) currentText.innerHTML = 'Creative Workshops & Team Building Events';
+    return;
   }
   
   let currentIndex = 0;
