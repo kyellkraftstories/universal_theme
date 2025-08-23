@@ -1530,6 +1530,18 @@
         "section_spacing_top": 10,
         "section_spacing_bottom": 19
       }
+    },
+    "private_event_form_homepage": {
+      "type": "private-event-request",
+      "settings": {
+        "title": "Plan Your Private Workshop Experience",
+        "subtitle": "Ready to bring your team together? Tell us about your event and we'll create the perfect creative experience for your group.",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
     }
   },
   "order": [
@@ -1541,6 +1553,7 @@
     "craft_moments_hero_nyeJwC",
     "video_showcase_3nJxa7",
     "gift_finder_LCcfDw",
+    "private_event_form_homepage",
     "560e895f-009c-43b9-acef-236cd697c102",
     "17483930946ac91d56",
     "rich_text_D4T6YG",

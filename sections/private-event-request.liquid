@@ -1,0 +1,564 @@
+{%- liquid
+  assign options = section.settings
+  assign title = options.title | default: 'Request a Private Event'
+  assign subtitle = options.subtitle | default: 'Tell us about your event and we\'ll create the perfect experience for your team'
+  assign text = options.text
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+  assign heading_size = options.heading_size
+  assign body_size = options.body_size
+  assign button_text = options.button_text | default: 'Send Request'
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+    
+    .private-event-form-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 20px;
+      padding: 48px 32px;
+      margin: 24px 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .private-event-form__header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .private-event-form__title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .private-event-form__subtitle {
+      font-size: 1.2rem;
+      color: #6c757d;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    .private-event-form__form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-field {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-field.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    .form-field label {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 14px 16px;
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-field textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .event-type-dropdown {
+      position: relative;
+    }
+    
+    .submit-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 20px;
+    }
+    
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .submit-button:active {
+      transform: translateY(0);
+    }
+    
+    .success-message {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 20px;
+      display: none;
+    }
+    
+    .error-message {
+      background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 20px;
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      
+      .private-event-form-section {
+        padding: 32px 20px;
+      }
+      
+      .private-event-form__title {
+        font-size: 2rem;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='private-event-request section section-{{ section.id }} color-{{ color_scheme }}'>
+  <div class='container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    
+    <div class="private-event-form-section">
+      <div class="private-event-form__header">
+        <h2 class="private-event-form__title {{ heading_size }}">{{ title }}</h2>
+        <p class="private-event-form__subtitle {{ body_size }}">{{ subtitle }}</p>
+        {%- if text != blank -%}
+          <div class="private-event-form__text {{ body_size }}">{{ text }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- form 'contact', id: 'PrivateEventForm', class: 'private-event-form__form' -%}
+        
+        {%- if form.posted_successfully? -%}
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              document.getElementById('success-message-{{ section.id }}').style.display = 'block';
+              document.getElementById('PrivateEventForm').style.display = 'none';
+              
+              // Scroll to success message
+              document.getElementById('success-message-{{ section.id }}').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+              });
+            });
+          </script>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              document.getElementById('error-message-{{ section.id }}').style.display = 'block';
+              document.getElementById('error-message-{{ section.id }}').textContent = 'Please check your form and try again.';
+            });
+          </script>
+        {%- endif -%}
+
+        <div class="form-grid">
+          <!-- Name Field -->
+          <div class="form-field">
+            <label for="private-event-name">Full Name *</label>
+            <input
+              type="text"
+              id="private-event-name"
+              name="contact[Name]"
+              value='{% if form.name %}{{ form.name }}{% endif %}'
+              placeholder="Enter your full name"
+              required
+            >
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-field">
+            <label for="private-event-email">Email Address *</label>
+            <input
+              type="email"
+              id="private-event-email"
+              name="contact[Email]"
+              value='{% if form.email %}{{ form.email }}{% endif %}'
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+          <!-- Company/Organization -->
+          <div class="form-field">
+            <label for="private-event-company">Company/Organization</label>
+            <input
+              type="text"
+              id="private-event-company"
+              name="contact[Company]"
+              placeholder="Enter company name"
+            >
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-field">
+            <label for="private-event-phone">Phone Number</label>
+            <input
+              type="tel"
+              id="private-event-phone"
+              name="contact[Phone]"
+              placeholder="Enter phone number"
+            >
+          </div>
+
+          <!-- Event Type Dropdown -->
+          <div class="form-field">
+            <label for="private-event-type">Event Type *</label>
+            <select id="private-event-type" name="contact[Event Type]" required>
+              <option value="">Select event type</option>
+              <option value="Team Building Workshop">Team Building Workshop</option>
+              <option value="Corporate Event">Corporate Event</option>
+              <option value="Private Party">Private Party</option>
+              <option value="Birthday Celebration">Birthday Celebration</option>
+              <option value="Date Night">Date Night</option>
+              <option value="Family Activity">Family Activity</option>
+              <option value="Client Entertainment">Client Entertainment</option>
+              <option value="Holiday Party">Holiday Party</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Group Size -->
+          <div class="form-field">
+            <label for="private-event-size">Group Size *</label>
+            <select id="private-event-size" name="contact[Group Size]" required>
+              <option value="">Select group size</option>
+              <option value="2-5 people">2-5 people</option>
+              <option value="6-10 people">6-10 people</option>
+              <option value="11-20 people">11-20 people</option>
+              <option value="21-30 people">21-30 people</option>
+              <option value="31-50 people">31-50 people</option>
+              <option value="50+ people">50+ people</option>
+            </select>
+          </div>
+
+          <!-- Preferred Workshop -->
+          <div class="form-field full-width">
+            <label for="private-event-workshop">Preferred Workshop *</label>
+            <select id="private-event-workshop" name="contact[Preferred Workshop]" required>
+              <option value="">Select a workshop</option>
+              <option value="Turkish Mosaic Lamp Workshop">Turkish Mosaic Lamp Workshop</option>
+              <option value="Self-Sustaining Terrarium Workshop">Self-Sustaining Terrarium Workshop</option>
+              <option value="Mini Terrarium Workshop">Mini Terrarium Workshop</option>
+              <option value="Moss Wall Art Workshop">Moss Wall Art Workshop</option>
+              <option value="Candle Making Workshop">Candle Making Workshop</option>
+              <option value="Wardian Case Terrarium Workshop">Wardian Case Terrarium Workshop</option>
+              <option value="Multiple Workshops">Multiple Workshops</option>
+              <option value="Let KraftStories Choose">Let KraftStories Choose</option>
+              <option value="Custom Workshop">Custom Workshop</option>
+            </select>
+          </div>
+
+          <!-- Preferred Location -->
+          <div class="form-field full-width">
+            <label for="private-event-location">Preferred Location *</label>
+            <select id="private-event-location" name="contact[Preferred Location]" required>
+              <option value="">Select location preference</option>
+              <option value="Virtual/Online">Virtual/Online</option>
+              <option value="NYC Studio">NYC Studio (Manhattan)</option>
+              <option value="Honolulu Studio">Honolulu Studio</option>
+              <option value="Irvine Studio">Irvine Studio</option>
+              <option value="At Our Office">At Our Office (We Come to You)</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div class="form-field full-width">
+            <label for="private-event-message">Additional Details</label>
+            <textarea
+              id="private-event-message"
+              name="contact[Message]"
+              placeholder="Tell us about your event! Include preferred dates, special requirements, budget considerations, or any other details that would help us create the perfect experience for your group."
+              rows="5"
+            >{{ form.body }}</textarea>
+          </div>
+        </div>
+
+        <!-- Hidden fields for tracking -->
+        <input type="hidden" name="contact[Form Type]" value="Private Event Request">
+        <input type="hidden" name="contact[Page]" value="{{ request.path }}">
+        <input type="hidden" name="contact[Timestamp]" value="{{ 'now' | date: '%Y-%m-%d %H:%M:%S' }}">
+
+        <button type="submit" class="submit-button">
+          {{ button_text }}
+        </button>
+
+      {%- endform -%}
+
+      <!-- Success Message -->
+      <div id="success-message-{{ section.id }}" class="success-message">
+        <h3>🎉 Thank you for your request!</h3>
+        <p>We've received your private event request and will get back to you within 24 hours with a custom proposal. Check your email for a confirmation.</p>
+      </div>
+
+      <!-- Error Message -->
+      <div id="error-message-{{ section.id }}" class="error-message">
+        <h3>⚠️ Something went wrong</h3>
+        <p>Please check all required fields and try again. If the problem persists, contact us directly at hello@kraftstories.com</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Track form interactions
+  const form = document.getElementById('PrivateEventForm');
+  if (form) {
+    // Track when workshop selection changes
+    const workshopSelect = document.getElementById('private-event-workshop');
+    if (workshopSelect) {
+      workshopSelect.addEventListener('change', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'private_event_workshop_selected', {
+            event_category: 'form',
+            event_label: this.value,
+            value: this.value
+          });
+        }
+      });
+    }
+
+    // Track when location selection changes
+    const locationSelect = document.getElementById('private-event-location');
+    if (locationSelect) {
+      locationSelect.addEventListener('change', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'private_event_location_selected', {
+            event_category: 'form',
+            event_label: this.value,
+            value: this.value
+          });
+        }
+      });
+    }
+
+    // Track form submission
+    form.addEventListener('submit', function() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'private_event_form_submit', {
+          event_category: 'form',
+          event_label: 'homepage_private_event_request'
+        });
+      }
+    });
+  }
+});
+</script>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Private Event Request Form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Request a Private Event"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Tell us about your event and we'll create the perfect experience for your team"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Additional Text"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "Body Text Size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "Body 1"
+        },
+        {
+          "value": "body2",
+          "label": "Body 2"
+        },
+        {
+          "value": "body3",
+          "label": "Body 3"
+        }
+      ],
+      "default": "body2"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Send Request"
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add Side Paddings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "label": "Top Spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "label": "Bottom Spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Private Event Request Form",
+      "category": "Forms"
+    }
+  ]
+}
+{% endschema %}
