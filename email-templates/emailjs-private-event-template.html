@@ -1,6 +1,6 @@
-<!-- EmailJS Template for Private Event Requests -->
-<!-- This template should be created in your EmailJS dashboard -->
-<!-- Template ID: Create a new template with the variables below -->
+<!-- EmailJS Template for Private Event Request Confirmation -->
+<!-- Template ID: template_0x9hfg7 -->
+<!-- Single email that serves as both notification to KraftStories and confirmation to customer -->
 
 <!DOCTYPE html>
 <html>
@@ -14,13 +14,14 @@
         .field { margin-bottom: 15px; padding: 10px; background: white; border-radius: 5px; border-left: 4px solid #667eea; }
         .label { font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
         .value { color: #34495e; }
+        .confirmation-note { background: #e8f5e8; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #28a745; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🎨 New Private Event Request</h1>
-            <p>KraftStories - Creative Workshop Request</p>
+            <h1>🎉 Private Event Request Confirmation</h1>
+            <p>Thank you for your interest in KraftStories!</p>
         </div>
         
         <div class="content">
@@ -78,15 +79,29 @@
                 <div class="label">Submission Time:</div>
                 <div class="value">{{timestamp}}</div>
             </div>
+            
+            <div class="confirmation-note">
+                <h3>✅ Request Received Successfully!</h3>
+                <p><strong>Dear {{customer_name}},</strong></p>
+                <p>We've received your private event request and are excited to help create an amazing workshop experience for your group! Our team will review your details and get back to you within 24 hours with a custom proposal.</p>
+                <p><strong>Next Steps:</strong></p>
+                <ul>
+                    <li>📧 You'll receive a detailed proposal via email</li>
+                    <li>📞 We may call you to discuss any special requirements</li>
+                    <li>🎨 We'll customize the perfect workshop for your needs</li>
+                </ul>
+                <p>Questions? Reply to this email or call us at (650) 200-3809</p>
+                <p><strong>Thank you for choosing KraftStories!</strong></p>
+            </div>
         </div>
     </div>
 </body>
 </html>
 
 <!-- 
-EMAILJS SETUP INSTRUCTIONS:
+EMAILJS SETUP INSTRUCTIONS FOR template_0x9hfg7:
 
-1. Create a new template in EmailJS dashboard
+1. Update your existing template_0x9hfg7 in EmailJS dashboard with this HTML
 2. Use these template variables (EXACTLY as shown):
    - {{customer_name}}
    - {{from_email}}
@@ -101,17 +116,18 @@ EMAILJS SETUP INSTRUCTIONS:
    - {{timestamp}}
 
 3. Set the template settings:
-   - To Email: info@kraftstories.com
-   - From Email: {{from_email}}
-   - Subject: New Private Event Request from {{customer_name}}
+   - To Email: info@kraftstories.com, {{from_email}} (both receive same email)
+   - From Email: info@kraftstories.com
+   - Subject: Private Event Request Confirmation - {{customer_name}}
    - Reply To: {{from_email}}
 
-4. The form already uses:
-   - Service ID: service_u73j0v4
-   - Template ID: template_wm8mibh (same as booking forms)
-   - User ID: kvhxqkHwqm4T1227c
+4. This sends ONE email that:
+   - Notifies KraftStories team of new request (all form details)
+   - Confirms receipt to customer (friendly confirmation message)
+   - Both parties get same professional email
 
-5. Customer confirmation template uses:
-   - Template ID: customer_confirmation
-   - Variables: customer_name, event_type, preferred_workshop, preferred_location
+5. Form uses:
+   - Service ID: service_u73j0v4
+   - Template ID: template_0x9hfg7 (YOUR SPECIFIED TEMPLATE)
+   - User ID: kvhxqkHwqm4T1227c
 -->

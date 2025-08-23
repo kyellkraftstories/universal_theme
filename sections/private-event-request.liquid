@@ -368,22 +368,9 @@ function submitPrivateEventForm(event) {
   submitButton.textContent = "Sending...";
   submitButton.disabled = true;
   
-  // Send email using EmailJS
+  // Send single email using EmailJS to both company and customer
   emailjs
-    .send("service_u73j0v4", "template_wm8mibh", templateParams)
-    .then(() => {
-      // Send confirmation email to customer
-      const customerTemplateParams = {
-        to_email: formData.get('email'),
-        from_email: "info@kraftstories.com",
-        customer_name: formData.get('name'),
-        event_type: formData.get('event_type'),
-        preferred_workshop: formData.get('preferred_workshop'),
-        preferred_location: formData.get('preferred_location')
-      };
-      
-      return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
-    })
+    .send("service_u73j0v4", "template_0x9hfg7", templateParams)
     .then(() => {
       // Show success message
       document.getElementById('success-message-{{ section.id }}').style.display = 'block';
