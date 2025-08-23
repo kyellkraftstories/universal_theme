@@ -446,6 +446,65 @@ function validateForm(form) {
   return isValid;
 }
 
+// Real-time validation setup
+function setupRealTimeValidation() {
+  const form = document.getElementById('PrivateEventForm');
+  if (!form) return;
+  
+  // Define validation rules for each field
+  const fieldValidators = {
+    'private-event-name': (value) => value.trim().length > 0,
+    'private-event-email': (value) => {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(value.trim());
+    },
+    'private-event-type': (value) => value.trim() !== '',
+    'private-event-size': (value) => value.trim() !== '',
+    'private-event-workshop': (value) => value.trim() !== '',
+    'private-event-location': (value) => value.trim() !== ''
+  };
+  
+  // Add event listeners to all validated fields
+  Object.keys(fieldValidators).forEach(fieldId => {
+    const field = form.querySelector(`#${fieldId}`);
+    const fieldContainer = field.closest('.form-field');
+    
+    if (field && fieldContainer) {
+      // Use appropriate event based on field type
+      const eventType = field.tagName === 'SELECT' ? 'change' : 'input';
+      
+      field.addEventListener(eventType, function() {
+        const isValid = fieldValidators[fieldId](this.value);
+        
+        if (isValid) {
+          // Remove error state if field is now valid
+          fieldContainer.classList.remove('error');
+        } else {
+          // Add error state if field is invalid (only if it was previously in error state)
+          if (fieldContainer.classList.contains('error')) {
+            fieldContainer.classList.add('error');
+          }
+        }
+      });
+      
+      // Also listen for blur events to validate when user leaves field
+      field.addEventListener('blur', function() {
+        const isValid = fieldValidators[fieldId](this.value);
+        
+        if (!isValid && this.value.trim() !== '') {
+          // Only show error on blur if user has entered something
+          fieldContainer.classList.add('error');
+        }
+      });
+    }
+  });
+}
+
+// Initialize real-time validation when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+  setupRealTimeValidation();
+});
+
 function submitPrivateEventForm(event) {
   event.preventDefault();
   
