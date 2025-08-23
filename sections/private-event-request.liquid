@@ -157,6 +157,31 @@
       font-size: 1.1rem;
     }
     
+    /* Validation Styles */
+    .form-field.error input,
+    .form-field.error select,
+    .form-field.error textarea {
+      border-color: #dc3545;
+      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+    
+    .form-field .error-text {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+    
+    .form-field.error .error-text {
+      display: block;
+    }
+    
+    .form-field label.required::after {
+      content: " *";
+      color: #dc3545;
+      font-weight: bold;
+    }
+    
     @media (max-width: 768px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -205,6 +230,7 @@
               placeholder="Enter your full name"
               required
             >
+            <span class="error-text">Please enter your name</span>
           </div>
 
           <!-- Email Field -->
@@ -217,6 +243,7 @@
               placeholder="Enter your email"
               required
             >
+            <span class="error-text">Please enter a valid email address</span>
           </div>
 
           <!-- Company/Organization -->
@@ -256,6 +283,7 @@
               <option value="Holiday Party">Holiday Party</option>
               <option value="Other">Other</option>
             </select>
+            <span class="error-text">Please select an event type</span>
           </div>
 
           <!-- Group Size -->
@@ -270,6 +298,7 @@
               <option value="31-50 people">31-50 people</option>
               <option value="50+ people">50+ people</option>
             </select>
+            <span class="error-text">Please select a group size</span>
           </div>
 
           <!-- Preferred Workshop -->
@@ -287,6 +316,7 @@
               <option value="Let KraftStories Choose">Let KraftStories Choose</option>
               <option value="Custom Workshop">Custom Workshop</option>
             </select>
+            <span class="error-text">Please select a workshop</span>
           </div>
 
           <!-- Preferred Location -->
@@ -301,6 +331,7 @@
               <option value="At Our Office">At Our Office (We Come to You)</option>
               <option value="Flexible">Flexible</option>
             </select>
+            <span class="error-text">Please select a location preference</span>
           </div>
 
           <!-- Message -->
@@ -348,11 +379,83 @@
 // Initialize EmailJS with your service ID
 emailjs.init("kvhxqkHwqm4T1227c");
 
+// Form validation function
+function validateForm(form) {
+  let isValid = true;
+  
+  // Clear previous error states
+  const errorFields = form.querySelectorAll('.form-field.error');
+  errorFields.forEach(field => field.classList.remove('error'));
+  
+  // Define required fields with their validation rules
+  const requiredFields = [
+    {
+      element: form.querySelector('#private-event-name'),
+      parent: form.querySelector('#private-event-name').closest('.form-field'),
+      validate: (value) => value.trim().length > 0
+    },
+    {
+      element: form.querySelector('#private-event-email'),
+      parent: form.querySelector('#private-event-email').closest('.form-field'),
+      validate: (value) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(value.trim());
+      }
+    },
+    {
+      element: form.querySelector('#private-event-type'),
+      parent: form.querySelector('#private-event-type').closest('.form-field'),
+      validate: (value) => value.trim() !== ''
+    },
+    {
+      element: form.querySelector('#private-event-size'),
+      parent: form.querySelector('#private-event-size').closest('.form-field'),
+      validate: (value) => value.trim() !== ''
+    },
+    {
+      element: form.querySelector('#private-event-workshop'),
+      parent: form.querySelector('#private-event-workshop').closest('.form-field'),
+      validate: (value) => value.trim() !== ''
+    },
+    {
+      element: form.querySelector('#private-event-location'),
+      parent: form.querySelector('#private-event-location').closest('.form-field'),
+      validate: (value) => value.trim() !== ''
+    }
+  ];
+  
+  // Validate each required field
+  requiredFields.forEach(field => {
+    if (!field.validate(field.element.value)) {
+      field.parent.classList.add('error');
+      isValid = false;
+    }
+  });
+  
+  // Scroll to first error if validation fails
+  if (!isValid) {
+    const firstError = form.querySelector('.form-field.error');
+    if (firstError) {
+      firstError.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+    }
+  }
+  
+  return isValid;
+}
+
 function submitPrivateEventForm(event) {
   event.preventDefault();
   
   const form = document.getElementById('PrivateEventForm');
   const submitButton = form.querySelector('.submit-button');
+  
+  // Validate form before submission
+  if (!validateForm(form)) {
+    return; // Stop submission if validation fails
+  }
   
   // Get form data
   const formData = new FormData(form);
