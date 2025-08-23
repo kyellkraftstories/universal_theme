@@ -767,11 +767,20 @@
 </style>
 
 <script>
+// Clear any existing timeouts immediately
+if (window.typingTimeout) {
+  clearTimeout(window.typingTimeout);
+  window.typingTimeout = null;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Typing Animation for Headlines
   const flipHeadline = document.querySelector('.flip-headline');
   const flipWord = document.querySelector('.flip-headline__word');
   const currentText = document.querySelector('.current-text');
+  
+  if (!flipHeadline || !flipWord || !currentText) return;
+  
   const duration = parseInt(flipHeadline.getAttribute('data-duration')) || 5;
   const headingTag = currentText.tagName.toLowerCase();
   
@@ -783,9 +792,15 @@ document.addEventListener("DOMContentLoaded", () => {
     flipWord.getAttribute('data-text-4')
   ].filter(Boolean);
   
-  // If duration is 0, disable animation and show first headline statically
-  if (duration === 0) {
-    currentText.innerHTML = headlines[0] || 'Creative Workshops & Team Building Events';
+  // FORCE STATIC DISPLAY - Multiple checks to ensure no animation
+  if (duration === 0 || duration <= 0) {
+    console.log('Animation disabled - showing static title');
+    currentText.innerHTML = 'Creative Workshops & Team Building Events';
+    // Clear any existing timeouts
+    if (window.typingTimeout) {
+      clearTimeout(window.typingTimeout);
+      window.typingTimeout = null;
+    }
     return; // Skip all animation logic
   }
   
@@ -794,7 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let deletingSpeed = 40; // Speed for deleting characters
   let isDeleting = false;
   let charIndex = 0;
-  let typingTimeout;
+  window.typingTimeout = null; // Make it global so we can clear it
   let pauseTime = 1200; // Time to pause at the end of typing before deleting
   let sequenceComplete = false;
 
@@ -809,7 +824,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentHeadline = headlines[currentIndex];
     
     // Clear timeout to prevent multiple instances
-    if (typingTimeout) clearTimeout(typingTimeout);
+    if (window.typingTimeout) clearTimeout(window.typingTimeout);
     
     if (!isDeleting) {
       // Typing forward
@@ -851,7 +866,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const typingDelay = isDeleting ? deletingSpeed : typingSpeed;
     
     // Continue typing/deleting
-    typingTimeout = setTimeout(typeText, typingDelay);
+    window.typingTimeout = setTimeout(typeText, typingDelay);
   }
   
   // Start the typing animation
