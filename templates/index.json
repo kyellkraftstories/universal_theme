@@ -133,11 +133,11 @@
         "slider_height": 480,
         "headline_color": "#333333",
         "heading_tag": "h1",
-        "headline_1": "Shop Craft Kits & Book Workshops",
-        "headline_2": "Crafting for a Better World",
-        "headline_3": "Creativity in Every Box",
-        "headline_4": "Handmade Joy, Delivered",
-        "subtitle": "Craft your best experiences with eco-conscious magic of DIY kits. Ideal for personal creativity or team collaborations.",
+        "headline_1": "Creative Workshops & Team Building Events",
+        "headline_2": "Creative Workshops & Team Building Events", 
+        "headline_3": "Creative Workshops & Team Building Events",
+        "headline_4": "Creative Workshops & Team Building Events",
+        "subtitle": "Join hands-on workshops in Virtual, NYC, Honolulu, and Irvine. Perfect for corporate team building, private events, and group activities.",
         "primary_button_text": "Request Private Event",
         "primary_button_link": "#private-event-form",
         "primary_button_icon": "shopping-bag",
@@ -145,7 +145,7 @@
         "secondary_button_link": "/pages/virtual-team-building-events",
         "secondary_button_icon": "calendar",
         "slider_background": "light-gray",
-        "slide_duration": 5
+        "slide_duration": 0
       }
     },
     "featured_collection_cDBXYR": {
