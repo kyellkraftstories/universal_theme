@@ -141,6 +141,18 @@
         "container_size": "large",
         "add_side_paddings": true
       }
+    },
+    "private_event_honolulu": {
+      "type": "private-event-request",
+      "settings": {
+        "title": "Book Your Honolulu Private Workshop",
+        "subtitle": "Planning a creative event in beautiful Hawaii? Tell us about your group and we will create an amazing Honolulu studio experience.",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
     }
   },
   "order": [
@@ -148,6 +160,7 @@
     "collection_banner",
     "video_banner_diHLEh",
     "main_events",
-    "category_events_Vm6ThF"
+    "category_events_Vm6ThF",
+    "private_event_honolulu"
   ]
 }

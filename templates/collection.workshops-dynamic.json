@@ -382,6 +382,18 @@
         "section_spacing_top": 96,
         "section_spacing_bottom": 96
       }
+    },
+    "private_event_virtual": {
+      "type": "private-event-request",
+      "settings": {
+        "title": "Plan Your Virtual Private Workshop",
+        "subtitle": "Want to book a virtual team building event? Tell us about your group and we will create an engaging online workshop experience for your team.",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
     }
   },
   "order": [
@@ -396,6 +408,7 @@
     "customer_reviews",
     "additional_info",
     "related_blog_posts",
+    "private_event_virtual",
     "contact_form"
   ]
 } 

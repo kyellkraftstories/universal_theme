@@ -139,6 +139,18 @@
         "container_size": "large",
         "add_side_paddings": true
       }
+    },
+    "private_event_irvine": {
+      "type": "private-event-request",
+      "settings": {
+        "title": "Plan Your Irvine Private Workshop",
+        "subtitle": "Looking for a creative team event in Orange County? Tell us about your group and we will design the perfect Irvine studio experience.",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
     }
   },
   "order": [
@@ -146,6 +158,7 @@
     "collection_banner",
     "video_banner_diHLEh",
     "main_events",
-    "category_events_Vm6ThF"
+    "category_events_Vm6ThF",
+    "private_event_irvine"
   ]
 }
