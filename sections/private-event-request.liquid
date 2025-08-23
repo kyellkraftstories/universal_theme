@@ -21,11 +21,10 @@
     }
     
     .private-event-form-section {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-      border-radius: 20px;
-      padding: 48px 32px;
-      margin: 24px 0;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      padding: 60px 40px;
+      margin: 32px 0;
     }
     
     .private-event-form__header {
@@ -34,20 +33,16 @@
     }
     
     .private-event-form__title {
-      font-size: 2.5rem;
+      font-size: 3rem;
       font-weight: 700;
       color: #2c3e50;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      margin-bottom: 20px;
     }
     
     .private-event-form__subtitle {
-      font-size: 1.2rem;
-      color: #6c757d;
-      max-width: 600px;
+      font-size: 1.4rem;
+      color: #495057;
+      max-width: 700px;
       margin: 0 auto;
       line-height: 1.6;
     }
@@ -75,20 +70,22 @@
     
     .form-field label {
       font-weight: 600;
-      color: #495057;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+      color: #343a40;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      display: block;
     }
     
     .form-field input,
     .form-field select,
     .form-field textarea {
-      padding: 14px 16px;
-      border: 2px solid #e9ecef;
-      border-radius: 12px;
-      font-size: 1rem;
-      transition: all 0.3s ease;
+      padding: 18px 20px;
+      border: 2px solid #dee2e6;
+      font-size: 1.1rem;
+      transition: border-color 0.2s ease;
       background: white;
+      width: 100%;
+      box-sizing: border-box;
     }
     
     .form-field input:focus,
@@ -96,7 +93,6 @@
     .form-field textarea:focus {
       outline: none;
       border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
     
     .form-field textarea {
@@ -109,62 +105,67 @@
     }
     
     .submit-button {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #667eea;
       color: white;
       border: none;
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-size: 1.1rem;
+      padding: 20px 40px;
+      font-size: 1.2rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease;
       width: 100%;
-      margin-top: 20px;
+      margin-top: 30px;
     }
     
     .submit-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      background: #5a6fd8;
     }
     
-    .submit-button:active {
-      transform: translateY(0);
+    .submit-button:disabled {
+      background: #adb5bd;
+      cursor: not-allowed;
     }
     
     .success-message {
-      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-      color: white;
-      padding: 20px;
-      border-radius: 12px;
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      padding: 25px;
       text-align: center;
       font-weight: 600;
-      margin-top: 20px;
+      margin-top: 30px;
       display: none;
+      font-size: 1.1rem;
     }
     
     .error-message {
-      background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
-      color: white;
-      padding: 20px;
-      border-radius: 12px;
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      padding: 25px;
       text-align: center;
       font-weight: 600;
-      margin-top: 20px;
+      margin-top: 30px;
       display: none;
+      font-size: 1.1rem;
     }
     
     @media (max-width: 768px) {
       .form-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 20px;
       }
       
       .private-event-form-section {
-        padding: 32px 20px;
+        padding: 40px 24px;
       }
       
       .private-event-form__title {
-        font-size: 2rem;
+        font-size: 2.4rem;
+      }
+      
+      .private-event-form__subtitle {
+        font-size: 1.2rem;
       }
     }
   {% endstyle %}
