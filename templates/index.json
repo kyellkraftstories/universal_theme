@@ -1535,7 +1535,7 @@
       "type": "private-event-request",
       "settings": {
         "title": "Plan Your Private Workshop Experience",
-        "subtitle": "Ready to bring your team together? Tell us about your event and we'll create the perfect creative experience for your group.",
+        "subtitle": "Ready to bring your team together? Tell us about your event and we will create the perfect creative experience for your group.",
         "color_scheme": "default",
         "container_size": "medium",
         "add_side_paddings": true,
