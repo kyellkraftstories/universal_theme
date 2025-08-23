@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Event Request - KraftStories</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .email-container {
+            background: white;
+            margin: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .message-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin-top: 10px;
+        }
+        
+        .message-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .timestamp {
+            background: #e9ecef;
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .content, .header, .footer {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎨 New Private Event Request</h1>
+            <p>Someone wants to book a custom workshop experience!</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Contact Information -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">👤</span>
+                    Contact Information
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">{{name}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">{{email}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Company</div>
+                        <div class="info-value">{{company}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">{{phone}}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Details -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🎉</span>
+                    Event Details
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Event Type</div>
+                        <div class="info-value">{{event_type}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Group Size</div>
+                        <div class="info-value">{{group_size}}</div>
+                    </div>
+                    <div class="info-item full-width">
+                        <div class="info-label">Preferred Workshop</div>
+                        <div class="info-value">{{preferred_workshop}}</div>
+                    </div>
+                    <div class="info-item full-width">
+                        <div class="info-label">Preferred Location</div>
+                        <div class="info-value">{{preferred_location}}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">💬</span>
+                    Additional Details
+                </div>
+                <div class="message-box">
+                    <p class="message-text">{{message}}</p>
+                </div>
+            </div>
+            
+            <!-- Tracking Information -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">📊</span>
+                    Request Details
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Form Type</div>
+                        <div class="info-value">{{form_type}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Page</div>
+                        <div class="info-value">{{page}}</div>
+                    </div>
+                    <div class="info-item full-width">
+                        <div class="info-label">Submitted On</div>
+                        <div class="info-value">{{timestamp}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>KraftStories</strong> - Creative Workshops & Team Building Events</p>
+            <p>Reply to this email to start planning their perfect workshop experience!</p>
+        </div>
+        
+        <!-- Timestamp -->
+        <div class="timestamp">
+            This request was submitted automatically via the KraftStories website
+        </div>
+    </div>
+</body>
+</html>

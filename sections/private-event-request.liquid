@@ -184,31 +184,7 @@
         {%- endif -%}
       </div>
 
-      {%- form 'contact', id: 'PrivateEventForm', class: 'private-event-form__form' -%}
-        
-        {%- if form.posted_successfully? -%}
-          <script>
-            document.addEventListener('DOMContentLoaded', function() {
-              document.getElementById('success-message-{{ section.id }}').style.display = 'block';
-              document.getElementById('PrivateEventForm').style.display = 'none';
-              
-              // Scroll to success message
-              document.getElementById('success-message-{{ section.id }}').scrollIntoView({ 
-                behavior: 'smooth', 
-                block: 'center' 
-              });
-            });
-          </script>
-        {%- endif -%}
-
-        {%- if form.errors -%}
-          <script>
-            document.addEventListener('DOMContentLoaded', function() {
-              document.getElementById('error-message-{{ section.id }}').style.display = 'block';
-              document.getElementById('error-message-{{ section.id }}').textContent = 'Please check your form and try again.';
-            });
-          </script>
-        {%- endif -%}
+      <form id='PrivateEventForm' class='private-event-form__form'>
 
         <div class="form-grid">
           <!-- Name Field -->
@@ -217,8 +193,7 @@
             <input
               type="text"
               id="private-event-name"
-              name="contact[Name]"
-              value='{% if form.name %}{{ form.name }}{% endif %}'
+              name="name"
               placeholder="Enter your full name"
               required
             >
@@ -230,8 +205,7 @@
             <input
               type="email"
               id="private-event-email"
-              name="contact[Email]"
-              value='{% if form.email %}{{ form.email }}{% endif %}'
+              name="email"
               placeholder="Enter your email"
               required
             >
@@ -243,7 +217,7 @@
             <input
               type="text"
               id="private-event-company"
-              name="contact[Company]"
+              name="company"
               placeholder="Enter company name"
             >
           </div>
@@ -254,7 +228,7 @@
             <input
               type="tel"
               id="private-event-phone"
-              name="contact[Phone]"
+              name="phone"
               placeholder="Enter phone number"
             >
           </div>
@@ -262,7 +236,7 @@
           <!-- Event Type Dropdown -->
           <div class="form-field">
             <label for="private-event-type">Event Type *</label>
-            <select id="private-event-type" name="contact[Event Type]" required>
+            <select id="private-event-type" name="event_type" required>
               <option value="">Select event type</option>
               <option value="Team Building Workshop">Team Building Workshop</option>
               <option value="Corporate Event">Corporate Event</option>
@@ -279,7 +253,7 @@
           <!-- Group Size -->
           <div class="form-field">
             <label for="private-event-size">Group Size *</label>
-            <select id="private-event-size" name="contact[Group Size]" required>
+            <select id="private-event-size" name="group_size" required>
               <option value="">Select group size</option>
               <option value="2-5 people">2-5 people</option>
               <option value="6-10 people">6-10 people</option>
@@ -293,7 +267,7 @@
           <!-- Preferred Workshop -->
           <div class="form-field full-width">
             <label for="private-event-workshop">Preferred Workshop *</label>
-            <select id="private-event-workshop" name="contact[Preferred Workshop]" required>
+            <select id="private-event-workshop" name="preferred_workshop" required>
               <option value="">Select a workshop</option>
               <option value="Turkish Mosaic Lamp Workshop">Turkish Mosaic Lamp Workshop</option>
               <option value="Self-Sustaining Terrarium Workshop">Self-Sustaining Terrarium Workshop</option>
@@ -310,7 +284,7 @@
           <!-- Preferred Location -->
           <div class="form-field full-width">
             <label for="private-event-location">Preferred Location *</label>
-            <select id="private-event-location" name="contact[Preferred Location]" required>
+            <select id="private-event-location" name="preferred_location" required>
               <option value="">Select location preference</option>
               <option value="Virtual/Online">Virtual/Online</option>
               <option value="NYC Studio">NYC Studio (Manhattan)</option>
@@ -326,23 +300,23 @@
             <label for="private-event-message">Additional Details</label>
             <textarea
               id="private-event-message"
-              name="contact[Message]"
+              name="message"
               placeholder="Tell us about your event! Include preferred dates, special requirements, budget considerations, or any other details that would help us create the perfect experience for your group."
               rows="5"
-            >{{ form.body }}</textarea>
+            ></textarea>
           </div>
         </div>
 
         <!-- Hidden fields for tracking -->
-        <input type="hidden" name="contact[Form Type]" value="Private Event Request">
-        <input type="hidden" name="contact[Page]" value="{{ request.path }}">
-        <input type="hidden" name="contact[Timestamp]" value="{{ 'now' | date: '%Y-%m-%d %H:%M:%S' }}">
+        <input type="hidden" name="form_type" value="Private Event Request">
+        <input type="hidden" name="page" value="{{ request.path }}">
+        <input type="hidden" name="timestamp" value="{{ 'now' | date: '%Y-%m-%d %H:%M:%S' }}">
 
-        <button type="submit" class="submit-button">
+        <button type="submit" class="submit-button" onclick="submitPrivateEventForm(event)">
           {{ button_text }}
         </button>
 
-      {%- endform -%}
+      </form>
 
       <!-- Success Message -->
       <div id="success-message-{{ section.id }}" class="success-message">
@@ -360,7 +334,87 @@
   </div>
 </div>
 
+<!-- EmailJS Integration -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@latest/dist/email.min.js"></script>
 <script>
+// Initialize EmailJS with your service ID
+emailjs.init("kvhxqkHwqm4T1227c");
+
+function submitPrivateEventForm(event) {
+  event.preventDefault();
+  
+  const form = document.getElementById('PrivateEventForm');
+  const submitButton = form.querySelector('.submit-button');
+  
+  // Get form data
+  const formData = new FormData(form);
+  const templateParams = {
+    to_email: "info@kraftstories.com",
+    from_email: formData.get('email'),
+    customer_name: formData.get('name'),
+    company: formData.get('company') || 'Not provided',
+    phone: formData.get('phone') || 'Not provided',
+    event_type: formData.get('event_type'),
+    group_size: formData.get('group_size'),
+    preferred_workshop: formData.get('preferred_workshop'),
+    preferred_location: formData.get('preferred_location'),
+    message: formData.get('message') || 'No additional details provided',
+    form_type: formData.get('form_type'),
+    page: formData.get('page'),
+    timestamp: formData.get('timestamp')
+  };
+  
+  // Update button state
+  submitButton.textContent = "Sending...";
+  submitButton.disabled = true;
+  
+  // Send email using EmailJS
+  emailjs
+    .send("service_u73j0v4", "template_wm8mibh", templateParams)
+    .then(() => {
+      // Send confirmation email to customer
+      const customerTemplateParams = {
+        to_email: formData.get('email'),
+        from_email: "info@kraftstories.com",
+        customer_name: formData.get('name'),
+        event_type: formData.get('event_type'),
+        preferred_workshop: formData.get('preferred_workshop'),
+        preferred_location: formData.get('preferred_location')
+      };
+      
+      return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
+    })
+    .then(() => {
+      // Show success message
+      document.getElementById('success-message-{{ section.id }}').style.display = 'block';
+      form.style.display = 'none';
+      
+      // Scroll to success message
+      document.getElementById('success-message-{{ section.id }}').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+      
+      // Track successful submission
+      if (typeof gtag === 'function') {
+        gtag('event', 'private_event_form_submit', {
+          event_category: 'form',
+          event_label: 'homepage_private_event_request',
+          value: 1
+        });
+      }
+    })
+    .catch((error) => {
+      console.error('EmailJS error:', error);
+      document.getElementById('error-message-{{ section.id }}').style.display = 'block';
+      document.getElementById('error-message-{{ section.id }}').textContent = 'Failed to send request. Please try again or contact us directly at info@kraftstories.com';
+    })
+    .finally(() => {
+      submitButton.textContent = "{{ button_text | default: 'Send Request' }}";
+      submitButton.disabled = false;
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
   // Track form interactions
   const form = document.getElementById('PrivateEventForm');
@@ -392,16 +446,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
     }
-
-    // Track form submission
-    form.addEventListener('submit', function() {
-      if (typeof gtag === 'function') {
-        gtag('event', 'private_event_form_submit', {
-          event_category: 'form',
-          event_label: 'homepage_private_event_request'
-        });
-      }
-    });
   }
 });
 </script>
