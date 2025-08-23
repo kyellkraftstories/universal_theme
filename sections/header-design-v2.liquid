@@ -181,11 +181,12 @@
     {
       "type": "range",
       "id": "slide_duration",
-      "min": 3,
+      "min": 0,
       "max": 10,
       "step": 1,
       "unit": "s",
       "label": "Slide Duration",
+      "info": "Set to 0 to disable animation",
       "default": 5
     }
   ],
@@ -781,6 +782,12 @@ document.addEventListener("DOMContentLoaded", () => {
     flipWord.getAttribute('data-text-3'),
     flipWord.getAttribute('data-text-4')
   ].filter(Boolean);
+  
+  // If duration is 0, disable animation and show first headline statically
+  if (duration === 0) {
+    currentText.innerHTML = headlines[0] || 'Creative Workshops & Team Building Events';
+    return; // Skip all animation logic
+  }
   
   let currentIndex = 0;
   let typingSpeed = 80; // Speed in milliseconds between each character
