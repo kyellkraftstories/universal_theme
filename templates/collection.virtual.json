@@ -60,7 +60,7 @@
           "settings": {
             "custom_icon": "shopify://shop_images/Group_1.png",
             "title": "Global Kit Delivery",
-            "text": "Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered."
+            "text": "<p>Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered.</p>"
           }
         },
         "feature_virtual_2": {
@@ -68,7 +68,7 @@
           "settings": {
             "custom_icon": "shopify://shop_images/Group_2.png",
             "title": "Multi-Timezone Coordination",
-            "text": "From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location."
+            "text": "<p>From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location.</p>"
           }
         },
         "feature_virtual_3": {
@@ -76,7 +76,7 @@
           "settings": {
             "custom_icon": "shopify://shop_images/Group_3.png",
             "title": "Flexible Shipping Options",
-            "text": "Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size."
+            "text": "<p>Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size.</p>"
           }
         },
         "feature_virtual_4": {
@@ -84,7 +84,7 @@
           "settings": {
             "custom_icon": "shopify://shop_images/Group_4.png",
             "title": "Expert Virtual Instruction",
-            "text": "Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams."
+            "text": "<p>Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams.</p>"
           }
         }
       },
@@ -104,7 +104,7 @@
         "heading": "Virtual Workshops That Bring Teams Together",
         "heading_size": "h2",
         "heading_alignment": "center",
-        "text": "Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.",
+        "text": "<p>Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.</p>",
         "text_size": "body3",
         "text_alignment": "center",
         "button_text": "Get Free Estimate",
