@@ -25,6 +25,8 @@
       ],
       collectionUrl: '/collections/honolulu',
       emoji: '🌺',
+      color: '#FF6B35',
+      secondaryColor: '#F7931E',
       welcomeMessage: 'Aloha from Hawaii!'
     },
     newyork: {
@@ -40,6 +42,8 @@
       ],
       collectionUrl: '/collections/nyc',
       emoji: '🗽',
+      color: '#4A90E2',
+      secondaryColor: '#667eea',
       welcomeMessage: 'Welcome from New York!'
     },
     irvine: {
@@ -55,6 +59,8 @@
       ],
       collectionUrl: '/collections/irvine',
       emoji: '🌴',
+      color: '#10B981',
+      secondaryColor: '#34D399',
       welcomeMessage: 'Welcome from Orange County!'
     }
   };
@@ -269,6 +275,9 @@
                                     currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                     currentUrl.includes('/pages/new-york-workshops');
       
+      // Check if on virtual collection page for enhanced location features
+      const isVirtualPage = currentUrl.includes('/collections/virtual');
+      
       // Check if on generic workshop pages or the main craft classes page (not location-specific)
       const isGenericWorkshopPage = (currentUrl.includes('/collections/') && 
                                    !isLocationSpecificPage &&
@@ -366,6 +375,55 @@
           });
         }
       }
+      
+      // Show location suggestions on Virtual collection page (no redirects)
+      if (isVirtualPage && this.localLocation && locationConfig) {
+        console.log('Showing location suggestion on virtual page for:', this.localLocation);
+        
+        // Create location suggestion banner for virtual page
+        const virtualSuggestion = document.createElement('div');
+        virtualSuggestion.className = 'virtual-location-suggestion';
+        virtualSuggestion.innerHTML = `
+          <div style="background: linear-gradient(135deg, ${locationConfig.color || '#4A90E2'}, ${locationConfig.secondaryColor || '#667eea'}); color: white; padding: 20px; text-align: center; border-radius: 12px; margin: 20px auto; box-shadow: 0 4px 20px rgba(74, 144, 226, 0.25); border: 1px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden; max-width: 700px; width: 90%;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1;">
+              <div style="background: rgba(255,255,255,0.2); border-radius: 50%; padding: 12px; backdrop-filter: blur(10px);">
+                <span style="font-size: 32px;">${locationConfig.emoji || '📍'}</span>
+              </div>
+              <div style="flex: 1; min-width: 250px; text-align: left;">
+                <h3 style="margin: 0 0 10px 0; font-size: 1.3em; font-weight: 700; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">We detected you're in ${locationConfig.name}!</h3>
+                <p style="margin: 0 0 15px 0; font-size: 1rem; color: white; opacity: 0.95; line-height: 1.5;">While you're browsing virtual workshops, did you know we also have an amazing in-person studio in ${locationConfig.name}? Experience the same creative workshops with hands-on local instruction!</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a href="${locationConfig.collectionUrl}" style="display: inline-block; background: rgba(255,255,255,0.9); color: ${locationConfig.color || '#4A90E2'}; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 0.95rem;">View ${locationConfig.name} In-Person Classes →</a>
+                  <button onclick="this.parentElement.parentElement.parentElement.parentElement.style.display='none'" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">Stay Virtual</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Insert after the hero section on virtual page
+        const heroSection = document.querySelector('.images-with-text, .hero-section, .section:first-of-type');
+        if (heroSection) {
+          heroSection.parentNode.insertBefore(virtualSuggestion, heroSection.nextSibling);
+        } else {
+          // Fallback: insert at the beginning of main content
+          const mainContent = document.querySelector('main, .main-content, .page-content');
+          if (mainContent) {
+            mainContent.insertBefore(virtualSuggestion, mainContent.firstChild);
+          }
+        }
+        
+        // Track the suggestion
+        if (typeof gtag === 'function') {
+          gtag('event', 'virtual_location_suggestion_shown', {
+            event_category: 'engagement',
+            event_label: `${this.localLocation}_virtual_page_suggestion`,
+            page_location: window.location.href,
+            suggested_location: locationConfig.collectionUrl
+          });
+        }
+      }
+      
       // Show persistent banner for Hawaii visitors who have already been redirected
       else if (isGenericWorkshopPage && !isLocationSpecificPage && this.localLocation === 'hawaii' && hasBeenRedirected) {
         // Create persistent recommendation banner
