@@ -53,42 +53,38 @@
       }
     },
     "hero_virtual_features": {
-      "type": "images-with-text-v3",
+      "type": "multicolumn",
       "blocks": {
         "feature_virtual_1": {
-          "type": "text",
+          "type": "column_with_icon",
           "settings": {
-            "icon": "custom",
             "custom_icon": "shopify://shop_images/Group_1.png",
             "title": "Global Kit Delivery",
-            "description": "Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered."
+            "text": "<p>Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered.</p>"
           }
         },
         "feature_virtual_2": {
-          "type": "text",
+          "type": "column_with_icon",
           "settings": {
-            "icon": "custom",
             "custom_icon": "shopify://shop_images/Group_2.png",
             "title": "Multi-Timezone Coordination",
-            "description": "From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location."
+            "text": "<p>From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location.</p>"
           }
         },
         "feature_virtual_3": {
-          "type": "text",
+          "type": "column_with_icon",
           "settings": {
-            "icon": "custom",
             "custom_icon": "shopify://shop_images/Group_3.png",
             "title": "Flexible Shipping Options",
-            "description": "Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size."
+            "text": "<p>Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size.</p>"
           }
         },
         "feature_virtual_4": {
-          "type": "text",
+          "type": "column_with_icon",
           "settings": {
-            "icon": "custom",
             "custom_icon": "shopify://shop_images/Group_4.png",
             "title": "Expert Virtual Instruction",
-            "description": "Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams."
+            "text": "<p>Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams.</p>"
           }
         }
       },
@@ -102,22 +98,18 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "content_layout": "left",
-        "image_layout": "single",
-        "desktop_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
-        "mobile_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
-        "img_ratio": "1.2",
-        "icon": "none",
-        "subheading": "VIRTUAL TEAM BUILDING",
+        "desktop_columns": 2,
+        "mobile_columns": 1,
+        "column_alignment": "left",
         "heading": "Virtual Workshops That Bring Teams Together",
         "heading_size": "h2",
-        "body": "<p>Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.</p>",
-        "body_size": "body3",
-        "content_alignment": "left",
-        "desktop_content_width": 560,
-        "first_button_text": "Get Free Estimate",
-        "first_button_link": "#private_event_virtual",
-        "first_button_style": "solid",
+        "heading_alignment": "center",
+        "text": "<p>Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.</p>",
+        "text_size": "body3",
+        "text_alignment": "center",
+        "button_text": "Get Free Estimate",
+        "button_link": "#private_event_virtual",
+        "button_style": "solid",
         "second_button_text": "Call us (650) 200-3809",
         "second_button_link": "tel:+16502003809",
         "second_button_style": "outline",
