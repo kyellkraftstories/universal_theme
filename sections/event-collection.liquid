@@ -496,7 +496,7 @@
         {
           "@type": "Course",
           "name": "{{ product.title | escape }}",
-          "description": "{{ product.description | strip_html | truncatewords: 30 | escape }}",
+          "description": "{% if product.description != blank %}{{ product.description | strip_html | truncatewords: 30 | escape }}{% else %}Hands-on creative workshop experience focusing on {{ product.title | strip | downcase | split: ' ' | first }} techniques. Perfect for team building, individual learning, and artistic expression in a supportive group environment.{% endif %}",
           "provider": {
             "@type": "Organization", 
             "name": "KraftStories"
@@ -534,12 +534,6 @@
                 "addressRegion": "{{ location_state }}",
                 "addressCountry": "{{ location_country }}"
               }
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "{{ product.price | divided_by: 100.0 }}",
-              "priceCurrency": "USD",
-              "category": "Workshop Registration"
             }
           }
         }{% unless forloop.last %},{% endunless %}
