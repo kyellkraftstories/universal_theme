@@ -52,40 +52,79 @@
         "section_spacing_bottom": 0
       }
     },
-    "video_banner_virtual": {
-      "type": "video-banner",
+    "dynamic_craft_section_virtual": {
+      "type": "dynamic-craft-section",
+      "blocks": {
+        "feature_virtual_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_1.png",
+            "text": "Kits shipped to 50+ countries with customs-ready packaging",
+            "description": "Whether you're coordinating a global team event or sending a surprise gift across borders, we've got logistics covered. Our beautifully packaged DIY kits are shipped directly to each participant's door, wherever they are in the world.",
+            "link_text": "Check our international shipping rates",
+            "link_url": ""
+          }
+        },
+        "feature_virtual_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_2.png",
+            "text": "Coordinated scheduling across 10+ time zones",
+            "description": "From small team meetings to large corporate events, we tailor the virtual experience to fit your schedule. Expert coordination ensures everyone can participate regardless of their location.",
+            "link_text": "Schedule consultation",
+            "link_url": ""
+          }
+        },
+        "feature_virtual_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_3.png",
+            "text": "Bulk or individual shipping with tracking",
+            "description": "From small group celebrations to large-scale team-building events, we handle all logistics. Individual shipping to team members or bulk delivery to your office - whatever works best for your virtual event.",
+            "link_text": "Learn about shipping options",
+            "link_url": ""
+          }
+        },
+        "feature_virtual_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Group_4.png",
+            "text": "Expert instruction in clear English",
+            "description": "Our experienced instructors guide your team through each step with clear, engaging instruction. Perfect for building connections and creating shared experiences across remote teams.",
+            "link_text": "Meet our instructors",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_virtual_1",
+        "feature_virtual_2",
+        "feature_virtual_3",
+        "feature_virtual_4"
+      ],
+      "name": "Virtual Workshop Features",
       "settings": {
         "color_scheme": "default",
-        "enable_background_around_container": false,
-        "container_size": "full-screen",
-        "desktop_ratio": 0.6,
-        "mobile_ratio": 1.2,
-        "desktop_img": "shopify://shop_images/virtual-team-building-workshop-mosaic-lamp.jpg",
-        "mobile_img": "shopify://shop_images/virtual-team-building-workshop-mosaic-lamp.jpg",
-        "desktop_overlay_opacity": 35,
-        "mobile_overlay_opacity": 40,
-        "caption": "Connect, Create, Celebrate",
-        "title": "Virtual Team Building That Actually Brings People Together",
+        "container_size": "large",
+        "main_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
+        "heading": "Virtual Workshops That Bring Teams Together",
         "heading_size": "h2",
-        "text": "<p>Transform your next team meeting into an unforgettable creative experience. Our virtual workshops combine expert instruction, premium craft kits, and meaningful connection.</p>",
-        "body_size": "body2",
-        "desktop_content_position": "align-items:center;justify-content:center;",
-        "desktop_content_align": "center",
-        "content_max_width": 700,
-        "content_spacing": 120,
-        "mobile_content_position": "align-items:center;justify-content:center;",
-        "mobile_content_align": "center",
-        "desktop_content_background": "none",
-        "mobile_content_background": "none",
-        "btn_text": "View All Virtual Workshops",
-        "btn_url": "#main_events",
-        "btn_style": "solid",
-        "extra_btn_text": "Request Private Event",
-        "extra_btn_url": "#private_event_virtual",
-        "extra_btn_style": "outline",
+        "description": "Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "button_primary_color": "#739e98",
+        "button_size": "medium",
+        "button1_label": "Get Free Estimate",
+        "button1_link": "#private_event_virtual",
+        "button1_style": "outline",
+        "button2_label": "Call us (650) 200-3809",
+        "button2_link": "tel:+16502003809",
+        "button2_style": "outline",
+        "button2_show_icon": true,
+        "button2_icon_type": "phone-volume",
         "add_side_paddings": true,
-        "section_spacing_top": 0,
-        "section_spacing_bottom": 0
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "main_events": {
@@ -101,20 +140,6 @@
         "container_size": "medium",
         "add_side_paddings": true,
         "use_short_description": true
-      }
-    },
-    "category_events_virtual": {
-      "type": "category-events",
-      "name": "Featured Virtual Categories",
-      "settings": {
-        "collection": "virtual",
-        "categories": "team-building,creative-workshops,corporate-events",
-        "show_view_all": false,
-        "color_scheme": "default",
-        "top_padding": 36,
-        "bottom_padding": 36,
-        "container_size": "large",
-        "add_side_paddings": true
       }
     },
     "private_event_virtual": {
@@ -133,9 +158,8 @@
   "order": [
     "sub_nav",
     "collection_banner",
-    "video_banner_virtual",
+    "dynamic_craft_section_virtual",
     "main_events",
-    "category_events_virtual",
     "private_event_virtual"
   ]
 }
