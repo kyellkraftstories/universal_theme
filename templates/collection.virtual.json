@@ -86,8 +86,125 @@
         "use_short_description": true
       }
     },
+    "company_logos_virtual": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_apple": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 27,
+            "link": ""
+          }
+        },
+        "logo_google": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_microsoft": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-logo.png",
+            "image_width": 67,
+            "link": ""
+          }
+        },
+        "logo_spotify": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 72,
+            "link": ""
+          }
+        },
+        "logo_figma": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.svg",
+            "image_width": 68,
+            "link": ""
+          }
+        },
+        "logo_paypal": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 70,
+            "link": ""
+          }
+        },
+        "logo_crunchbase": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/crunchbase.webp",
+            "image_width": 44,
+            "link": ""
+          }
+        },
+        "logo_wayfair": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/wayfair-logo.png",
+            "image_width": 91,
+            "link": ""
+          }
+        },
+        "logo_cisco": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/cisco-logo.png",
+            "image_width": 59,
+            "link": ""
+          }
+        },
+        "logo_booking": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/booking-logo.png",
+            "image_width": 86,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_apple",
+        "logo_google",
+        "logo_microsoft",
+        "logo_spotify",
+        "logo_figma",
+        "logo_paypal",
+        "logo_crunchbase",
+        "logo_wayfair",
+        "logo_cisco",
+        "logo_booking"
+      ],
+      "name": "Company Logos",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Some of our Happy Customers",
+        "heading_size": "h5",
+        "alignment": "center",
+        "desktop_columns": 8,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
     "related_pages_virtual": {
       "type": "info-cards",
+      "disabled": true,
       "blocks": {
         "global_teams_card": {
           "type": "card",
@@ -179,6 +296,7 @@
     "sub_nav",
     "images_with_text_virtual",
     "main_events",
+    "company_logos_virtual",
     "related_pages_virtual",
     "private_event_virtual"
   ]
