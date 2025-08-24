@@ -90,12 +90,14 @@
     "@type": "{% if offer_type == 'gift_certificate' %}Product{% else %}Service{% endif %}",
     "name": "{{ offer_name }}",
     "description": "{{ offer_description }}",
+    "image": [
+      "{{ 'gift-card.png' | asset_url }}",
+      "{{ 'group-1.png' | asset_url }}",
+      "{{ 'group-2.png' | asset_url }}"
+    ],
     "category": "{% if offer_type == 'gift_certificate' %}Gift Certificate{% elsif offer_type == 'corporate' %}Corporate Services{% else %}Workshop Experience{% endif %}",
     "keywords": "{{ offer_keywords }}",
-    "audience": {
-      "@type": "Audience",
-      "audienceType": "{{ target_audience }}"
-    },
+    "audience": "{{ target_audience }}",
     {% if offer_type == 'gift_certificate' %}
     "additionalProperty": [
       {
@@ -115,10 +117,7 @@
       }
     ],
     {% endif %}
-    "brand": {
-      "@type": "Organization",
-      "name": "KraftStories"
-    },
+    "brand": "KraftStories",
     {% if offer_type == 'gift_certificate' %}
     "offers": {
       "@type": "Offer",
@@ -260,10 +259,7 @@
     "{{ 'gift-card.png' | asset_url }}",
     "{{ 'group-1.png' | asset_url }}"
   ],
-  "brand": {
-    "@type": "Organization",
-    "name": "KraftStories"
-  },
+  "brand": "KraftStories",
   "category": "Experience Gift Certificate",
   "gtin": "KRAFT-GIFT-CERT-2024",
   "sku": "GC-WORKSHOP{{ location | upcase | replace: '-', '' }}",
