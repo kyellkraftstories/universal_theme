@@ -86,6 +86,82 @@
         "use_short_description": true
       }
     },
+    "related_pages_virtual": {
+      "type": "info-cards",
+      "blocks": {
+        "global_teams_card": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
+            "card_title": "🌍 For Global Teams",
+            "card_description": "Virtual Team Building Events for Global Teams | Fun & Engaging Activities. Highlights remote/global aspect, includes both events and activities for SEO breadth.",
+            "card_link": "/pages/virtual-team-building-global-teams",
+            "card_button_text": "Explore Global Events",
+            "button_style": "primary"
+          }
+        },
+        "small_groups_card": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/team-events.png",
+            "card_title": "👥 For Small Groups",
+            "card_description": "Small Group Team Building Activities | Personalized Workshops & Events. Captures intimacy/personalization — good for startups, small departments, and private bookings.",
+            "card_link": "/pages/small-group-team-building",
+            "card_button_text": "View Small Group Options",
+            "button_style": "primary"
+          }
+        },
+        "large_groups_card": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Virtual-terrarium-workshop.jpg",
+            "card_title": "👨‍👩‍👧‍👦 For Large Groups",
+            "card_description": "Large Group Team Building Events | Engaging Activities for 50+ Participants. Addresses scale directly — keyword large group + 50+ participants improves CTR for event planners.",
+            "card_link": "/pages/large-group-team-building",
+            "card_button_text": "Large Group Solutions",
+            "button_style": "primary"
+          }
+        },
+        "corporate_card": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg",
+            "card_title": "🏢 Corporate/General",
+            "card_description": "Corporate Team Building Workshops | Creative & Interactive Experiences. Covers the broader audience searching for corporate events.",
+            "card_link": "/pages/corporate-team-building-workshops",
+            "card_button_text": "Corporate Workshops",
+            "button_style": "primary"
+          }
+        },
+        "creative_unique_card": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/self-sustaining-terrarium-kit.jpg",
+            "card_title": "🎨 Creative & Unique Angle",
+            "card_description": "Unique Team Building Ideas | Creative Experiences for Any Group Size. Positioning for people searching for unique or creative activities.",
+            "card_link": "/pages/unique-creative-team-building",
+            "card_button_text": "Creative Ideas",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "global_teams_card",
+        "small_groups_card",
+        "large_groups_card",
+        "corporate_card",
+        "creative_unique_card"
+      ],
+      "name": "Related Virtual Team Building Pages",
+      "settings": {
+        "cards_per_row": 3,
+        "gap_between_cards": 20,
+        "container_size": "large",
+        "add_side_paddings": true,
+        "top_padding": 60,
+        "bottom_padding": 60
+      }
+    },
     "private_event_virtual": {
       "type": "private-event-request",
       "settings": {
@@ -103,6 +179,7 @@
     "sub_nav",
     "images_with_text_virtual",
     "main_events",
+    "related_pages_virtual",
     "private_event_virtual"
   ]
 }
