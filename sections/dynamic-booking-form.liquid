@@ -38,10 +38,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check if on generic workshop pages or the main craft classes page (not location-specific)
     const isGenericWorkshopPage = (currentUrl.includes('/collections/') && 
                                  !isLocationSpecificPage &&
-                                 !currentUrl.includes('/collections/virtual'));
-    
-    // Check if on virtual team building events page (show suggestions, no auto-redirect)
-    const isVirtualTeamBuildingPage = currentUrl.includes('/pages/virtual-team-building-events');
+                                 !currentUrl.includes('/collections/virtual')) ||
+                                 currentUrl.includes('/pages/virtual-team-building-events');
     
     // Debug logging
     console.log('Location Detection Debug:', {
@@ -77,10 +75,8 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div style="flex: 1; min-width: 200px;">
               <h3 style="margin: 0 0 8px 0; font-size: 1.2em; font-weight: 700; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">Aloha from Hawaii!</h3>
-              <p style="margin: 0 0 12px 0; font-size: 0.95em; color: white; opacity: 0.95; line-height: 1.4;">We detected you're in Hawaii. Redirecting you to our Honolulu studio events in <span id="countdown" style="font-weight: bold; color: #FFE5D9;">2</span> seconds...</p>
-              <div style="background: rgba(255,255,255,0.2); height: 3px; border-radius: 2px; overflow: hidden;">
-                <div id="progress-bar" style="background: white; height: 100%; width: 100%; animation: progress 2s linear forwards;"></div>
-              </div>
+              <p style="margin: 0 0 12px 0; font-size: 0.95em; color: white; opacity: 0.95; line-height: 1.4;">We detected you're in Hawaii! Check out our in-person Honolulu studio workshops happening near you.</p>
+              <a href="${locationConfig.collectionUrl}" style="display: inline-block; background: rgba(255,255,255,0.9); color: #FF6B35; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 8px; transition: all 0.2s ease;">View Honolulu Workshops →</a>
             </div>
           </div>
         </div>
@@ -108,17 +104,16 @@ document.addEventListener('DOMContentLoaded', function() {
         bookingForm.parentNode.insertBefore(redirectMessage, bookingForm);
       }
       
-      // Redirect after 2 seconds
-      setTimeout(() => {
-        window.location.href = locationConfig.collectionUrl;
-      }, 2000);
+      // REMOVED: Automatic redirect (Google policy violation)
+      // Now showing suggestion banner only - no automatic redirects
+      console.log('Showing Hawaii location suggestion for:', locationConfig.collectionUrl);
       
       if (typeof gtag === 'function') {
-        gtag('event', 'location_redirect', {
+        gtag('event', 'location_suggestion_shown', {
           event_category: 'engagement',
-          event_label: 'hawaii_to_honolulu',
+          event_label: 'hawaii_suggestion',
           page_location: window.location.href,
-          redirect_to: locationConfig.collectionUrl
+          suggested_location: locationConfig.collectionUrl
         });
       }
     }
@@ -194,55 +189,6 @@ document.addEventListener('DOMContentLoaded', function() {
         gtag('event', 'local_visitor_recommendation', {
           event_category: 'engagement',
           event_label: `${locationConfig.name}_events`,
-          page_location: window.location.href
-        });
-      }
-    }
-    
-    // Show optional location suggestions on virtual team building page (NO AUTO-REDIRECT)
-    if (isVirtualTeamBuildingPage && locationConfig) {
-      const suggestionBanner = document.createElement('div');
-      suggestionBanner.className = 'location-suggestion-banner';
-      suggestionBanner.innerHTML = `
-        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; margin: 20px auto; max-width: 600px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.2);">
-          <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 15px;">
-            <span style="font-size: 24px;">${locationConfig.icon}</span>
-            <div>
-              <h3 style="margin: 0; font-size: 18px; font-weight: 600;">Local ${locationConfig.name} Events Available!</h3>
-              <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;">In-person workshops in your area</p>
-            </div>
-          </div>
-          <p style="margin: 0 0 15px 0; font-size: 15px; line-height: 1.4;">
-            We noticed you're in ${locationConfig.name}! While you're here exploring virtual options, 
-            you might also be interested in our hands-on ${locationConfig.name} workshops.
-          </p>
-          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <a href="${locationConfig.collectionUrl}" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 20px; text-decoration: none; border-radius: 25px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease; backdrop-filter: blur(10px);" 
-               onmouseover="this.style.background='rgba(255,255,255,0.3)'; this.style.transform='translateY(-2px)'"
-               onmouseout="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(0)'">
-              🌟 View ${locationConfig.name} Events
-            </a>
-            <button onclick="this.parentElement.parentElement.parentElement.style.display='none'" 
-                    style="background: transparent; color: white; padding: 12px 20px; border: 1px solid rgba(255,255,255,0.4); border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;"
-                    onmouseover="this.style.background='rgba(255,255,255,0.1)'"
-                    onmouseout="this.style.background='transparent'">
-              ✕ Stay on Virtual
-            </button>
-          </div>
-        </div>
-      `;
-      
-      // Insert at top of page
-      const firstSection = document.querySelector('.section, main > div:first-child, h1');
-      if (firstSection) {
-        firstSection.parentNode.insertBefore(suggestionBanner, firstSection);
-      }
-      
-      // Track banner view (no redirect tracking)
-      if (typeof gtag === 'function') {
-        gtag('event', 'location_suggestion_view', {
-          event_category: 'engagement',
-          event_label: `${locationConfig.name}_virtual_page_suggestion`,
           page_location: window.location.href
         });
       }
