@@ -99,22 +99,32 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "{{ shop.url }}"
+      "item": {
+        "@type": "Thing",
+        "@id": "{{ shop.url }}",
+        "name": "{{ shop.name }}"
+      }
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "{{ breadcrumb_title }}",
-      "item": "{{ shop.url }}{{ breadcrumb_url }}"
-    }
-    {%- if block.settings.show_breadcrumbs_product_title == true or section.settings.show_breadcrumbs_product_title == true -%}
-    ,{
+      "item": {
+        "@type": "Thing",
+        "@id": "{{ shop.url }}{{ breadcrumb_url }}",
+        "name": "{{ breadcrumb_title }}"
+      }
+    },
+    {
       "@type": "ListItem",
       "position": 3,
       "name": "{{ product.title | escape }}",
-      "item": "{{ shop.url }}{{ product.url }}"
+      "item": {
+        "@type": "Thing",
+        "@id": "{{ shop.url }}{{ product.url }}",
+        "name": "{{ product.title | escape }}"
+      }
     }
-    {%- endif -%}
   ]
 }
 </script>
