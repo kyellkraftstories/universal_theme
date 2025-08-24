@@ -47,9 +47,6 @@
                 {%- assign event = shop.metaobjects.event[event_handle] -%}
                 <!-- Debug: Event Found: {% if event != blank %}true{% else %}false{% endif %} -->
                 <!-- Debug: Event Object: {{ event | json }} -->
-              {%- else -%}
-                <!-- Debug: No Event Handle Found -->
-              {%- endif -%}
                 {%- if event != blank and event.category.value != blank -%}
                   <p class="workshop-category">
                     {%- for category_ref in event.category.value -%}
@@ -61,6 +58,9 @@
                 {%- else -%}
                   <p class="workshop-category">Event</p>
                 {%- endif -%}
+              {%- else -%}
+                <!-- Debug: No Event Handle Found -->
+                <p class="workshop-category">Event</p>
               {%- endif -%}
               
               <h3 class="event-title">{{ product.title }}</h3>
