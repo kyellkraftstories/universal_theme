@@ -9,13 +9,75 @@
 
   <span class='product-breadcrumbs-block__divider'> / </span>
 
+  {%- liquid
+    # Smart collection detection for breadcrumbs
+    assign breadcrumb_collection = null
+    assign breadcrumb_url = '/collections/all'
+    assign breadcrumb_title = 'Products'
+    
+    # Check if product has event handle for smart collection mapping
+    if product.metafields.custom.event_handle != blank
+      assign event_handle = product.metafields.custom.event_handle.value
+      assign event = shop.metaobjects.event[event_handle]
+      
+      if event and event.event_type.value != blank
+        assign event_type_val = event.event_type.value | downcase
+        if event_type_val contains 'virtual'
+          assign breadcrumb_collection = collections['virtual']
+          assign breadcrumb_url = '/collections/virtual'
+          assign breadcrumb_title = 'Virtual Workshops'
+        elsif event_type_val contains 'honolulu'
+          assign breadcrumb_collection = collections['honolulu']
+          assign breadcrumb_url = '/collections/honolulu'
+          assign breadcrumb_title = 'Honolulu Workshops'
+        elsif event_type_val contains 'new york' or event_type_val contains 'nyc'
+          assign breadcrumb_collection = collections['nyc']
+          assign breadcrumb_url = '/collections/nyc'
+          assign breadcrumb_title = 'NYC Workshops'
+        elsif event_type_val contains 'irvine'
+          assign breadcrumb_collection = collections['irvine']
+          assign breadcrumb_url = '/collections/irvine'
+          assign breadcrumb_title = 'Irvine Workshops'
+        endif
+      endif
+    endif
+    
+    # Fallback: Check if product is in any of our main collections
+    unless breadcrumb_collection
+      for collection in product.collections
+        case collection.handle
+          when 'virtual'
+            assign breadcrumb_collection = collection
+            assign breadcrumb_url = collection.url
+            assign breadcrumb_title = 'Virtual Workshops'
+            break
+          when 'honolulu'
+            assign breadcrumb_collection = collection
+            assign breadcrumb_url = collection.url
+            assign breadcrumb_title = 'Honolulu Workshops'
+            break
+          when 'nyc'
+            assign breadcrumb_collection = collection
+            assign breadcrumb_url = collection.url
+            assign breadcrumb_title = 'NYC Workshops'
+            break
+          when 'irvine'
+            assign breadcrumb_collection = collection
+            assign breadcrumb_url = collection.url
+            assign breadcrumb_title = 'Irvine Workshops'
+            break
+        endcase
+      endfor
+    endunless
+  -%}
+
   <a
     class='unstyled-link product-breadcrumbs-block__link'
-    href='/collections/all'
-    aria-label='Products'
+    href='{{ breadcrumb_url }}'
+    aria-label='{{ breadcrumb_title }}'
     data-collection-link
   >
-    Products
+    {{ breadcrumb_title }}
   </a>
 
   {% if block.settings.show_breadcrumbs_product_title == true
@@ -26,3 +88,33 @@
     <span class='product-breadcrumbs-block__product-title'>{{ product.title }}</span>
   {% endif %}
 </product-breadcrumbs>
+
+{%- comment -%} Structured Data for SEO Breadcrumbs {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ shop.url }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ breadcrumb_title }}",
+      "item": "{{ shop.url }}{{ breadcrumb_url }}"
+    }
+    {%- if block.settings.show_breadcrumbs_product_title == true or section.settings.show_breadcrumbs_product_title == true -%}
+    ,{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ product.title | escape }}",
+      "item": "{{ shop.url }}{{ product.url }}"
+    }
+    {%- endif -%}
+  ]
+}
+</script>

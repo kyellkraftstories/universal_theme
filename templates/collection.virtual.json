@@ -53,17 +53,17 @@
         "img_ratio": "fit",
         "rotate_images": false,
         "icon": "none",
-        "subheading": "Remote Team Building Activities | Corporate Virtual Events",
-        "heading": "Virtual Team Building Workshops | Online Craft Classes & Corporate Events",
+        "subheading": "",
+        "heading": "Virtual Arts & Craft Classes",
         "heading_size": "h1",
-        "body": "<p><strong>Book virtual team building workshops</strong> that actually engage your remote team! Our hands-on craft classes include terrarium making, mosaic workshops, and creative activities perfect for corporate events, team meetings, and employee engagement. <strong>Kits shipped globally</strong> with expert live instruction. <em>Trusted by Fortune 500 companies</em> for memorable virtual experiences.</p>",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops. Our unique experiences, led by local artists, foster connection and culture, making it easy to unite remote teams or loved ones. </p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
-        "first_button_text": "Book Virtual Team Building Workshop",
+        "first_button_text": "Request Private Event",
         "first_button_link": "#private-event-form",
         "first_button_style": "outline",
-        "call_button_text": "Call (650) 200-3809 | Free Consultation",
+        "call_button_text": "Call us",
         "call_button_phone": "(650) 200-3809",
         "call_button_style": "solid",
         "add_side_paddings": true,
@@ -84,6 +84,70 @@
         "container_size": "medium",
         "add_side_paddings": true,
         "use_short_description": true
+      }
+    },
+    "smart_recommendations_virtual": {
+      "type": "multicolumn",
+      "blocks": {
+        "rec_large_groups": {
+          "type": "column",
+          "settings": {
+            "title": "Large Team Events (20+ People)",
+            "text": "<p>Perfect for company-wide celebrations, department meetings, and all-hands events. <strong>Most popular with Fortune 500 companies.</strong></p>",
+            "link_text": "View Large Group Options",
+            "link_url": "/collections/virtual?team-size=large"
+          }
+        },
+        "rec_small_groups": {
+          "type": "column",
+          "settings": {
+            "title": "Intimate Team Building (5-15 People)",
+            "text": "<p>Ideal for close-knit teams, startups, and executive leadership groups. <strong>Higher engagement rates for smaller groups.</strong></p>",
+            "link_text": "Explore Small Group Events",
+            "link_url": "/collections/virtual?team-size=small"
+          }
+        },
+        "rec_quick_sessions": {
+          "type": "column",
+          "settings": {
+            "title": "Quick 60-Minute Sessions",
+            "text": "<p>Perfect for lunch breaks, happy hours, or busy schedules. <strong>Our most requested duration.</strong></p>",
+            "link_text": "See Quick Sessions",
+            "link_url": "/collections/virtual?duration=60-minutes"
+          }
+        },
+        "rec_extended": {
+          "type": "column",
+          "settings": {
+            "title": "Extended 2-Hour Experiences",
+            "text": "<p>Deep-dive workshops for comprehensive team building. <strong>Highest satisfaction ratings.</strong></p>",
+            "link_text": "View Extended Sessions",
+            "link_url": "/collections/virtual?duration=2-hours"
+          }
+        }
+      },
+      "block_order": [
+        "rec_large_groups",
+        "rec_small_groups",
+        "rec_quick_sessions",
+        "rec_extended"
+      ],
+      "name": "Smart Recommendations",
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "desktop_columns": 2,
+        "mobile_columns": 1,
+        "column_alignment": "left",
+        "heading": "Popular Virtual Workshop Categories",
+        "heading_size": "h3",
+        "heading_alignment": "center",
+        "text": "Based on booking data and customer feedback, these are our most requested virtual team building options:",
+        "text_size": "body3",
+        "text_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 40
       }
     },
     "company_logos_virtual": {
@@ -296,6 +360,7 @@
     "sub_nav",
     "images_with_text_virtual",
     "main_events",
+    "smart_recommendations_virtual",
     "company_logos_virtual",
     "related_pages_virtual",
     "private_event_virtual"
