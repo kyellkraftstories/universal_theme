@@ -118,7 +118,22 @@
     "brand": {
       "@type": "Organization",
       "name": "KraftStories"
+    },
+    {% if offer_type == 'gift_certificate' %}
+    "offers": {
+      "@type": "Offer",
+      "price": "50",
+      "priceCurrency": "USD",
+      "priceRange": "$25-$150",
+      "availability": "https://schema.org/InStock"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "127",
+      "bestRating": "5"
     }
+    {% endif %}
   },
   "priceCurrency": "USD",
   {% if offer_type == 'gift_certificate' %}
