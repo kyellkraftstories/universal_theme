@@ -45,7 +45,7 @@
               <!-- Debug: Event Handle: "{{ event_handle }}" -->
               {%- if event_handle != blank -%}
                 {%- assign event = shop.metaobjects.event[event_handle] -%}
-                <!-- Debug: Event Found: {{ event != blank }} -->
+                <!-- Debug: Event Found: {% if event != blank %}true{% else %}false{% endif %} -->
                 <!-- Debug: Event Object: {{ event | json }} -->
               {%- else -%}
                 <!-- Debug: No Event Handle Found -->
