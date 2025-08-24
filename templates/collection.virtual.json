@@ -52,47 +52,43 @@
         "section_spacing_bottom": 0
       }
     },
-    "dynamic_craft_section_virtual": {
-      "type": "dynamic-craft-section",
+    "hero_virtual_features": {
+      "type": "images-with-text-v3",
       "blocks": {
         "feature_virtual_1": {
-          "type": "feature",
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/Group_1.png",
-            "text": "Kits shipped to 50+ countries with customs-ready packaging",
-            "description": "Whether you're coordinating a global team event or sending a surprise gift across borders, we've got logistics covered. Our beautifully packaged DIY kits are shipped directly to each participant's door, wherever they are in the world.",
-            "link_text": "Check our international shipping rates",
-            "link_url": ""
+            "icon": "custom",
+            "custom_icon": "shopify://shop_images/Group_1.png",
+            "title": "Global Kit Delivery",
+            "description": "Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered."
           }
         },
         "feature_virtual_2": {
-          "type": "feature",
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/Group_2.png",
-            "text": "Coordinated scheduling across 10+ time zones",
-            "description": "From small team meetings to large corporate events, we tailor the virtual experience to fit your schedule. Expert coordination ensures everyone can participate regardless of their location.",
-            "link_text": "Schedule consultation",
-            "link_url": ""
+            "icon": "custom",
+            "custom_icon": "shopify://shop_images/Group_2.png",
+            "title": "Multi-Timezone Coordination",
+            "description": "From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location."
           }
         },
         "feature_virtual_3": {
-          "type": "feature",
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/Group_3.png",
-            "text": "Bulk or individual shipping with tracking",
-            "description": "From small group celebrations to large-scale team-building events, we handle all logistics. Individual shipping to team members or bulk delivery to your office - whatever works best for your virtual event.",
-            "link_text": "Learn about shipping options",
-            "link_url": ""
+            "icon": "custom",
+            "custom_icon": "shopify://shop_images/Group_3.png",
+            "title": "Flexible Shipping Options",
+            "description": "Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size."
           }
         },
         "feature_virtual_4": {
-          "type": "feature",
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/Group_4.png",
-            "text": "Expert instruction in clear English",
-            "description": "Our experienced instructors guide your team through each step with clear, engaging instruction. Perfect for building connections and creating shared experiences across remote teams.",
-            "link_text": "Meet our instructors",
-            "link_url": ""
+            "icon": "custom",
+            "custom_icon": "shopify://shop_images/Group_4.png",
+            "title": "Expert Virtual Instruction",
+            "description": "Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams."
           }
         }
       },
@@ -106,22 +102,25 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "main_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
+        "content_layout": "left",
+        "image_layout": "single",
+        "desktop_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
+        "mobile_image": "shopify://shop_images/virtual-terrarium-workshop-for-teams-terrarium-glass-jar.jpg",
+        "img_ratio": "1.2",
+        "icon": "none",
+        "subheading": "VIRTUAL TEAM BUILDING",
         "heading": "Virtual Workshops That Bring Teams Together",
         "heading_size": "h2",
-        "description": "Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.",
+        "body": "<p>Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.</p>",
         "body_size": "body3",
         "content_alignment": "left",
-        "button_primary_color": "#739e98",
-        "button_size": "medium",
-        "button1_label": "Get Free Estimate",
-        "button1_link": "#private_event_virtual",
-        "button1_style": "outline",
-        "button2_label": "Call us (650) 200-3809",
-        "button2_link": "tel:+16502003809",
-        "button2_style": "outline",
-        "button2_show_icon": true,
-        "button2_icon_type": "phone-volume",
+        "desktop_content_width": 560,
+        "first_button_text": "Get Free Estimate",
+        "first_button_link": "#private_event_virtual",
+        "first_button_style": "solid",
+        "second_button_text": "Call us (650) 200-3809",
+        "second_button_link": "tel:+16502003809",
+        "second_button_style": "outline",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -158,7 +157,7 @@
   "order": [
     "sub_nav",
     "collection_banner",
-    "dynamic_craft_section_virtual",
+    "hero_virtual_features",
     "main_events",
     "private_event_virtual"
   ]
