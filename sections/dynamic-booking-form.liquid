@@ -35,28 +35,9 @@ document.addEventListener('DOMContentLoaded', function() {
                                   currentUrl.includes('/pages/craft-classes-in-honolulu') ||
                                   currentUrl.includes('/pages/new-york-workshops');
     
-    // Check if on generic workshop pages or the main craft classes page (not location-specific)
-    const isGenericWorkshopPage = (currentUrl.includes('/collections/') && 
-                                 !isLocationSpecificPage &&
-                                 !currentUrl.includes('/collections/virtual')) ||
-                                 currentUrl.includes('/pages/virtual-team-building-events');
-    
-    // Debug logging
-    console.log('Location Detection Debug:', {
-      currentUrl: currentUrl,
-      locationConfig: locationConfig,
-      isLocationSpecificPage: isLocationSpecificPage,
-      isGenericWorkshopPage: isGenericWorkshopPage,
-      shouldRedirect: isGenericWorkshopPage && !isLocationSpecificPage,
-              honoluluCheck: currentUrl.includes('/collections/honolulu'),
-        nycCheck: currentUrl.includes('/collections/nyc'),
-        honoluluPageCheck: currentUrl.includes('/pages/craft-classes-in-honolulu'),
-        nycPageCheck: currentUrl.includes('/pages/new-york-workshops'),
-        virtualTeamBuildingPage: currentUrl.includes('/pages/virtual-team-building-events')
-    });
-    
-    // Check if user has already been redirected (one-time redirect)
-    const hasBeenRedirected = sessionStorage.getItem('kraftstories_hawaii_redirected');
+        // REMOVED: Automatic redirect logic (Google policy violation)
+    // Now showing suggestion banner only - no automatic redirects
+    console.log('Showing location suggestion for:', locationConfig.collectionUrl);
     
     // Redirect Hawaii visitors to Honolulu collection on generic workshop pages (only once)
     if (isGenericWorkshopPage && !isLocationSpecificPage && locationConfig.name === 'Hawaii' && !hasBeenRedirected) {

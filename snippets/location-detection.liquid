@@ -352,12 +352,9 @@
           firstSection.parentNode.insertBefore(redirectMessage, firstSection);
         }
         
-        // Redirect after 2 seconds
-        console.log('Setting up redirect to:', locationConfig.collectionUrl);
-        setTimeout(() => {
-          console.log('Executing redirect to:', locationConfig.collectionUrl);
-          window.location.href = locationConfig.collectionUrl;
-        }, 2000);
+        // REMOVED: Automatic redirect (Google policy violation)
+        // Now showing suggestion banner only - no automatic redirects
+        console.log('Showing location suggestion for:', locationConfig.collectionUrl);
         
         // Track the redirect
         if (typeof gtag === 'function') {
