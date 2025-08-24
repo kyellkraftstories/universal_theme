@@ -272,8 +272,7 @@
       // Check if on generic workshop pages or the main craft classes page (not location-specific)
       const isGenericWorkshopPage = (currentUrl.includes('/collections/') && 
                                    !isLocationSpecificPage &&
-                                   !currentUrl.includes('/collections/virtual')) ||
-                                   currentUrl.includes('/pages/virtual-team-building-events');
+                                   !currentUrl.includes('/collections/virtual'));
       
       // Debug logging
       console.log('Location Detection Snippet Debug:', {
