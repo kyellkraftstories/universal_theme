@@ -56,7 +56,7 @@
             assign breadcrumb_url = collection.url
             assign breadcrumb_title = 'Honolulu Workshops'
             break
-          when 'nyc'
+          when 'nyc', 'new-york', 'new-york-city'
             assign breadcrumb_collection = collection
             assign breadcrumb_url = collection.url
             assign breadcrumb_title = 'NYC Workshops'
@@ -66,8 +66,33 @@
             assign breadcrumb_url = collection.url
             assign breadcrumb_title = 'Irvine Workshops'
             break
+          when 'workshops-dynamic'
+            assign breadcrumb_collection = collection
+            assign breadcrumb_url = collection.url
+            assign breadcrumb_title = 'All Workshops'
+            break
         endcase
       endfor
+    endunless
+    
+    # Additional fallback: Check product title/handle for location keywords
+    unless breadcrumb_collection
+      assign product_title_lower = product.title | downcase
+      assign product_handle_lower = product.handle | downcase
+      
+      if product_title_lower contains 'nyc' or product_title_lower contains 'new york' or product_handle_lower contains 'nyc'
+        assign breadcrumb_url = '/collections/nyc'
+        assign breadcrumb_title = 'NYC Workshops'
+      elsif product_title_lower contains 'virtual' or product_handle_lower contains 'virtual'
+        assign breadcrumb_url = '/collections/virtual'
+        assign breadcrumb_title = 'Virtual Workshops'
+      elsif product_title_lower contains 'honolulu' or product_handle_lower contains 'honolulu'
+        assign breadcrumb_url = '/collections/honolulu'
+        assign breadcrumb_title = 'Honolulu Workshops'
+      elsif product_title_lower contains 'irvine' or product_handle_lower contains 'irvine'
+        assign breadcrumb_url = '/collections/irvine'
+        assign breadcrumb_title = 'Irvine Workshops'
+      endif
     endunless
   -%}
 
