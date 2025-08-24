@@ -52,70 +52,67 @@
         "section_spacing_bottom": 0
       }
     },
-    "hero_virtual_features": {
-      "type": "multicolumn",
+    "images_with_text_virtual": {
+      "type": "images-with-text",
       "blocks": {
-        "feature_virtual_1": {
-          "type": "column_with_icon",
+        "image_virtual_1": {
+          "type": "image",
           "settings": {
-            "custom_icon": "shopify://shop_images/Group_1.png",
-            "title": "Global Kit Delivery",
-            "text": "<p>Kits shipped to 50+ countries with customs-ready packaging. Whether you're coordinating a global team event or sending surprise gifts across borders, we've got logistics covered.</p>"
+            "image": "shopify://shop_images/team-events.png"
           }
         },
-        "feature_virtual_2": {
-          "type": "column_with_icon",
+        "image_virtual_2": {
+          "type": "image",
+          "disabled": true,
           "settings": {
-            "custom_icon": "shopify://shop_images/Group_2.png",
-            "title": "Multi-Timezone Coordination",
-            "text": "<p>From small team meetings to large corporate events, we coordinate across 10+ time zones to ensure everyone can participate regardless of location.</p>"
+            "image": "shopify://shop_images/il_fullxfull.5927725942_3pr7.jpg"
           }
         },
-        "feature_virtual_3": {
-          "type": "column_with_icon",
+        "image_virtual_3": {
+          "type": "image",
+          "disabled": true,
           "settings": {
-            "custom_icon": "shopify://shop_images/Group_3.png",
-            "title": "Flexible Shipping Options",
-            "text": "<p>Individual shipping to team members or bulk delivery to your office - we handle all logistics for virtual events of any size.</p>"
+            "image": "shopify://shop_images/self-sustaining-terrarium-kit.jpg"
           }
         },
-        "feature_virtual_4": {
-          "type": "column_with_icon",
+        "image_virtual_4": {
+          "type": "image",
+          "disabled": true,
           "settings": {
-            "custom_icon": "shopify://shop_images/Group_4.png",
-            "title": "Expert Virtual Instruction",
-            "text": "<p>Our experienced instructors guide your team through each step with clear, engaging instruction perfect for building connections across remote teams.</p>"
+            "image": "shopify://shop_images/Virtual-terrarium-workshop.jpg"
           }
         }
       },
       "block_order": [
-        "feature_virtual_1",
-        "feature_virtual_2",
-        "feature_virtual_3",
-        "feature_virtual_4"
+        "image_virtual_1",
+        "image_virtual_2",
+        "image_virtual_3",
+        "image_virtual_4"
       ],
-      "name": "Virtual Workshop Features",
       "settings": {
         "color_scheme": "default",
-        "container_size": "large",
-        "desktop_columns": 2,
-        "mobile_columns": 1,
-        "column_alignment": "left",
-        "heading": "Virtual Workshops That Bring Teams Together",
-        "heading_size": "h2",
-        "heading_alignment": "center",
-        "text": "Create meaningful connections and shared experiences with our premium virtual craft workshops. Perfect for remote teams, distributed workforces, and virtual celebrations.",
-        "text_size": "body3",
-        "text_alignment": "center",
-        "button_text": "Get Free Estimate",
-        "button_link": "#private_event_virtual",
-        "button_style": "solid",
-        "second_button_text": "Call us (650) 200-3809",
-        "second_button_link": "tel:+16502003809",
-        "second_button_style": "outline",
+        "container_size": "small",
+        "content_layout": "right",
+        "image_layout": "grid",
+        "img_ratio": "fit",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Virtual Craft Classes for Everyone",
+        "heading_size": "h1",
+        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops. Our unique experiences, led by local artists, foster connection and culture, making it easy to unite remote teams or loved ones. </p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Contact Us",
+        "first_button_link": "#",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "solid",
         "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
       }
     },
     "main_events": {
@@ -149,7 +146,7 @@
   "order": [
     "sub_nav",
     "collection_banner",
-    "hero_virtual_features",
+    "images_with_text_virtual",
     "main_events",
     "private_event_virtual"
   ]
