@@ -86,70 +86,6 @@
         "use_short_description": true
       }
     },
-    "smart_recommendations_virtual": {
-      "type": "multicolumn",
-      "blocks": {
-        "rec_large_groups": {
-          "type": "column",
-          "settings": {
-            "title": "Large Team Events (20+ People)",
-            "text": "<p>Perfect for company-wide celebrations, department meetings, and all-hands events. <strong>Most popular with Fortune 500 companies.</strong></p>",
-            "link_text": "View Large Group Options",
-            "link_url": "/collections/virtual?team-size=large"
-          }
-        },
-        "rec_small_groups": {
-          "type": "column",
-          "settings": {
-            "title": "Intimate Team Building (5-15 People)",
-            "text": "<p>Ideal for close-knit teams, startups, and executive leadership groups. <strong>Higher engagement rates for smaller groups.</strong></p>",
-            "link_text": "Explore Small Group Events",
-            "link_url": "/collections/virtual?team-size=small"
-          }
-        },
-        "rec_quick_sessions": {
-          "type": "column",
-          "settings": {
-            "title": "Quick 60-Minute Sessions",
-            "text": "<p>Perfect for lunch breaks, happy hours, or busy schedules. <strong>Our most requested duration.</strong></p>",
-            "link_text": "See Quick Sessions",
-            "link_url": "/collections/virtual?duration=60-minutes"
-          }
-        },
-        "rec_extended": {
-          "type": "column",
-          "settings": {
-            "title": "Extended 2-Hour Experiences",
-            "text": "<p>Deep-dive workshops for comprehensive team building. <strong>Highest satisfaction ratings.</strong></p>",
-            "link_text": "View Extended Sessions",
-            "link_url": "/collections/virtual?duration=2-hours"
-          }
-        }
-      },
-      "block_order": [
-        "rec_large_groups",
-        "rec_small_groups",
-        "rec_quick_sessions",
-        "rec_extended"
-      ],
-      "name": "Smart Recommendations",
-      "settings": {
-        "color_scheme": "secondary",
-        "container_size": "large",
-        "desktop_columns": 2,
-        "mobile_columns": 1,
-        "column_alignment": "left",
-        "heading": "Popular Virtual Workshop Categories",
-        "heading_size": "h3",
-        "heading_alignment": "center",
-        "text": "Based on booking data and customer feedback, these are our most requested virtual team building options:",
-        "text_size": "body3",
-        "text_alignment": "center",
-        "add_side_paddings": true,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 40
-      }
-    },
     "company_logos_virtual": {
       "type": "logo-list",
       "blocks": {
@@ -360,7 +296,6 @@
     "sub_nav",
     "images_with_text_virtual",
     "main_events",
-    "smart_recommendations_virtual",
     "company_logos_virtual",
     "related_pages_virtual",
     "private_event_virtual"
