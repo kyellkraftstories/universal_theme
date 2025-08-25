@@ -191,8 +191,8 @@
     {%- assign compact_days = compact_days | replace: 'Sunday', 'Sun' -%}
     {%- assign day_list = compact_days | replace: ',', ', ' -%}
     
-    {%- comment -%} Add "Every" prefix for exactly 3 days {%- endcomment -%}
-    {%- if days_count == 3 -%}
+    {%- comment -%} Add "Every" prefix for fewer than 3 days (1-2 days) {%- endcomment -%}
+    {%- if days_count < 3 -%}
       {%- assign display_days = 'Every ' | append: day_list -%}
     {%- else -%}
       {%- assign display_days = day_list -%}
