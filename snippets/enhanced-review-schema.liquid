@@ -231,8 +231,8 @@
 {
   "@context": "https://schema.org",
   "@type": "{% if page_type == 'workshop' %}Course{% elsif page_type == 'service' %}Service{% else %}Product{% endif %}",
-  "name": "{{ product_name | default: 'Creative Workshop Experience' | escape }}",
-  "description": "{% if page_type == 'workshop' %}Hands-on creative workshop experience perfect for team building, date nights, and personal growth{% elsif page_type == 'service' %}Professional creative workshop services for corporate events and private celebrations{% else %}High-quality craft supplies and creative kits{% endif %}",
+  "name": "{% if page_type == 'workshop' and location %}Creative Workshop Experience in {{ location | capitalize }}{% else %}{{ product_name | default: 'Creative Workshop Experience' | escape }}{% endif %}",
+  "description": "{% if page_type == 'workshop' %}{% if location %}Hands-on creative workshop experience in {{ location | capitalize }}. Our studio offers terrarium making, mosaic lamp creation, and botanical art workshops perfect for team building, date nights, and personal growth. Professional instruction with all materials included.{% else %}Hands-on creative workshop experience perfect for team building, date nights, and personal growth{% endif %}{% elsif page_type == 'service' %}Professional creative workshop services for corporate events and private celebrations{% else %}High-quality craft supplies and creative kits{% endif %}",
   "image": [
     "{{ 'group-1.png' | asset_url }}",
     "{{ 'group-2.png' | asset_url }}",
@@ -310,24 +310,64 @@
     {% endfor %}
   ],
   {% endif %}
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock", 
-    "priceCurrency": "USD",
-    "price": "45",
-    "priceRange": "$35-$95",
-    "category": "{% if page_type == 'workshop' %}Workshop Registration{% elsif page_type == 'service' %}Creative Services{% else %}Product Sale{% endif %}",
-    "eligibleRegion": {
-      "@type": "Place",
-      "name": "{% if location %}{{ location | capitalize }}{% else %}United States{% endif %}"
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Individual Workshop Session",
+      "description": "Single workshop experience for individuals or small groups",
+      "availability": "https://schema.org/InStock", 
+      "priceCurrency": "USD",
+      "price": "{% if location == 'honolulu' %}79{% elsif location == 'nyc' %}89{% elsif location == 'irvine' %}75{% else %}79{% endif %}",
+      "priceRange": "$45-$95",
+      "category": "{% if page_type == 'workshop' %}Workshop Registration{% elsif page_type == 'service' %}Creative Services{% else %}Product Sale{% endif %}",
+      "eligibleRegion": {
+        "@type": "Place",
+        "name": "{% if location %}{{ location | capitalize }}{% else %}United States{% endif %}"
+      },
+      "validFrom": "{{ 'now' | date: '%Y-%m-%d' }}",
+      "validThrough": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+      "seller": {
+        "@type": "Organization",
+        "name": "KraftStories"
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
+        "merchantReturnDays": 30
+      }
     },
-    "validFrom": "{{ 'now' | date: '%Y-%m-%d' }}",
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
-      "merchantReturnDays": 30
+    {
+      "@type": "Offer",
+      "name": "Team Building Workshop Package",
+      "description": "Corporate team building workshop for groups of 8+",
+      "availability": "https://schema.org/InStock",
+      "priceCurrency": "USD", 
+      "price": "{% if location == 'honolulu' %}120{% elsif location == 'nyc' %}135{% elsif location == 'irvine' %}115{% else %}125{% endif %}",
+      "priceRange": "$100-$250",
+      "category": "Corporate Workshop Package",
+      "eligibleQuantity": {
+        "@type": "QuantitativeValue",
+        "minValue": 8,
+        "maxValue": 50,
+        "unitText": "participants"
+      },
+      "eligibleRegion": {
+        "@type": "Place",
+        "name": "{% if location %}{{ location | capitalize }}{% else %}United States{% endif %}"
+      },
+      "validFrom": "{{ 'now' | date: '%Y-%m-%d' }}",
+      "validThrough": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+      "seller": {
+        "@type": "Organization", 
+        "name": "KraftStories"
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
+        "merchantReturnDays": 30
+      }
     }
-  }{% if page_type == 'workshop' %},
+  ]{% if page_type == 'workshop' %},
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "Onsite",
