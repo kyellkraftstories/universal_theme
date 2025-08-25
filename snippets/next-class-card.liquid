@@ -54,6 +54,8 @@
 {%- endif -%}
 
 <!-- DEBUG: Final days_text = '{{ days_text }}' -->
+<!-- DEBUG: parsed_days = '{{ parsed_days }}' -->
+<!-- DEBUG: today = {{ today }} ({{ today | date: '%Y-%m-%d %A' }}) -->
 
 {%- comment -%} Show schedule info even if days parsing fails {%- endcomment -%}
 {%- if times_text != blank -%}
@@ -148,35 +150,49 @@
   {%- assign parsed_times = times_text | split: ',' -%}
 {%- endif -%}
 
-{%- comment -%} Find next upcoming class {%- endcomment -%}
-{%- assign today = 'now' | date: '%s' | plus: 0 -%}
+{%- comment -%} Find next upcoming class with all times for that day {%- endcomment -%}
+{%- assign today = 'now' | date: '%s' -%}
 {%- assign next_class_found = false -%}
 {%- assign next_class_date = '' -%}
-{%- assign next_class_time = '' -%}
+{%- assign next_class_times = '' -%}
 {%- assign next_class_day_name = '' -%}
 
-{%- for day_offset in (0..14) -%}
+{%- for day_offset in (0..30) -%}
   {%- if next_class_found -%}
     {%- break -%}
   {%- endif -%}
   
   {%- assign check_date = today | plus: day_offset | times: 86400 -%}
   {%- assign day_of_week = check_date | date: '%w' -%}
+  {%- assign check_date_formatted = check_date | date: '%Y-%m-%d %A' -%}
+  
+  <!-- DEBUG: Checking day_offset {{ day_offset }}: {{ check_date_formatted }} (day_of_week: {{ day_of_week }}) -->
   
   {%- assign day_matches = false -%}
   {%- assign days_array = parsed_days | split: ',' -%}
   {%- for target_day in days_array -%}
     {%- assign target_day_clean = target_day | strip -%}
+    <!-- DEBUG: Comparing day_of_week {{ day_of_week }} with target {{ target_day_clean }} -->
     {%- if day_of_week == target_day_clean -%}
       {%- assign day_matches = true -%}
+      <!-- DEBUG: MATCH FOUND! -->
       {%- break -%}
     {%- endif -%}
   {%- endfor -%}
   
   {%- if day_matches -%}
     {%- assign next_class_date = check_date -%}
-    {%- assign next_class_time = parsed_times[0] | strip -%}
     {%- assign next_class_day_name = check_date | date: '%A' -%}
+    
+    {%- comment -%} Collect all times for this day {%- endcomment -%}
+    {%- assign times_for_day = '' -%}
+    {%- for time in parsed_times -%}
+      {%- assign clean_time = time | strip -%}
+      {%- assign times_for_day = times_for_day | append: clean_time -%}
+      {%- unless forloop.last -%}{%- assign times_for_day = times_for_day | append: ' and ' -%}{%- endunless -%}
+    {%- endfor -%}
+    {%- assign next_class_times = times_for_day -%}
+    
     {%- assign next_class_found = true -%}
   {%- endif -%}
 {%- endfor -%}
@@ -189,12 +205,12 @@
   
   <div class="next-class-info">
     {%- if class_date_formatted == today_date -%}
-      <span class="next-class-text">Today at {{ next_class_time }}</span>
+      <span class="next-class-text">Today at {{ next_class_times }}</span>
     {%- elsif class_date_formatted == tomorrow_date -%}
-      <span class="next-class-text">Tomorrow at {{ next_class_time }}</span>
+      <span class="next-class-text">Tomorrow at {{ next_class_times }}</span>
     {%- else -%}
       {%- assign date_display = next_class_date | date: '%b %d' -%}
-      <span class="next-class-text">{{ date_display }} at {{ next_class_time }}</span>
+      <span class="next-class-text">{{ date_display }} at {{ next_class_times }}</span>
     {%- endif -%}
     
     {%- comment -%} Add language that implies more sessions {%- endcomment -%}
