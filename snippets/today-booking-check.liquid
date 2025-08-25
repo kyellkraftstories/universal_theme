@@ -1,9 +1,14 @@
 {% comment %}
-  Today's Booking Availability Check
-  Shows if workshops can be booked for today (2-hour advance notice required)
+  Immediate Booking Opportunities Check
+  Shows TODAY bookings (2hr advance) and TOMORROW bookings
   
   Usage:
   {% render 'today-booking-check', event_metaobject: event %}
+  
+  Examples:
+  - Sunday 9am: "Today 11:30am" (2.5hrs away - bookable)
+  - Sunday 10am: "Tomorrow 11:30am" (today's 11:30 too close, show tomorrow)
+  - Sunday 10am with 4pm class: "Today 4pm" (6hrs away - bookable)
 {% endcomment %}
 
 {%- assign event = event_metaobject -%}
@@ -27,23 +32,31 @@
   {%- assign days_text = day_names_array -%}
 {%- endif -%}
 
-{%- comment -%} Check if workshop runs today {%- endcomment -%}
+{%- comment -%} Check if workshop runs today and tomorrow {%- endcomment -%}
 {%- assign today_name = 'now' | date: '%A' -%}
+{%- assign tomorrow_name = 'now' | plus: 86400 | date: '%A' -%}
 {%- assign runs_today = false -%}
+{%- assign runs_tomorrow = false -%}
 
 {%- if days_text contains today_name -%}
   {%- assign runs_today = true -%}
 {%- endif -%}
 
-{%- comment -%} Parse times and check if any are still bookable (2+ hours from now) {%- endcomment -%}
-{%- assign bookable_times = '' -%}
+{%- if days_text contains tomorrow_name -%}
+  {%- assign runs_tomorrow = true -%}
+{%- endif -%}
+
+{%- comment -%} Get current time for 2-hour advance calculation {%- endcomment -%}
 {%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
 {%- assign current_minute = 'now' | date: '%M' | plus: 0 -%}
 {%- assign current_total_minutes = current_hour | times: 60 | plus: current_minute -%}
 
-{%- if runs_today and times_text != blank -%}
-  {%- comment -%} Parse times {%- endcomment -%}
-  {%- assign parsed_times = '' -%}
+{%- comment -%} Check TODAY's bookable times (2+ hours from now) {%- endcomment -%}
+{%- assign today_bookable_times = '' -%}
+
+{%- comment -%} Parse times first {%- endcomment -%}
+{%- assign parsed_times = '' -%}
+{%- if times_text != blank -%}
   {%- if times_text contains ' and ' -%}
     {%- assign parsed_times = times_text | split: ' and ' -%}
   {%- elsif times_text contains ', ' -%}
@@ -51,11 +64,14 @@
   {%- else -%}
     {%- assign parsed_times = times_text | split: ',' -%}
   {%- endif -%}
-  
+{%- endif -%}
+
+{%- comment -%} Check TODAY's bookable times {%- endcomment -%}
+{%- if runs_today and parsed_times.size > 0 -%}
   {%- for time in parsed_times -%}
     {%- assign clean_time = time | strip -%}
     
-    {%- comment -%} Convert time to 24-hour format for comparison {%- endcomment -%}
+    {%- comment -%} Convert time to 24-hour format {%- endcomment -%}
     {%- assign time_hour = 0 -%}
     {%- assign time_minute = 0 -%}
     
@@ -86,30 +102,59 @@
     {%- assign time_total_minutes = time_hour | times: 60 | plus: time_minute -%}
     {%- assign minutes_until_class = time_total_minutes | minus: current_total_minutes -%}
     
-    {%- comment -%} If class is more than 120 minutes (2 hours) away, it's bookable {%- endcomment -%}
+    {%- comment -%} If class is more than 120 minutes (2 hours) away, it's bookable today {%- endcomment -%}
     {%- if minutes_until_class >= 120 -%}
-      {%- assign bookable_times = bookable_times | append: clean_time -%}
-      {%- unless forloop.last -%}{%- assign bookable_times = bookable_times | append: ' and ' -%}{%- endunless -%}
+      {%- if today_bookable_times != blank -%}
+        {%- assign today_bookable_times = today_bookable_times | append: ' and ' -%}
+      {%- endif -%}
+      {%- assign today_bookable_times = today_bookable_times | append: clean_time -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
 
-{%- comment -%} Display results {%- endcomment -%}
-{%- if runs_today -%}
-  {%- if bookable_times != blank -%}
-    {%- comment -%} Show available times for today {%- endcomment -%}
-    <div class="today-booking-available">
-      <div class="today-badge">Today</div>
-      <span class="today-times">{{ bookable_times }}</span>
-      <span class="booking-notice">Book 2hrs ahead</span>
+{%- comment -%} Prepare tomorrow's times (if tomorrow has classes) {%- endcomment -%}
+{%- assign tomorrow_times = '' -%}
+{%- if runs_tomorrow and parsed_times.size > 0 -%}
+  {%- for time in parsed_times -%}
+    {%- assign clean_time = time | strip -%}
+    {%- if tomorrow_times != blank -%}
+      {%- assign tomorrow_times = tomorrow_times | append: ' and ' -%}
+    {%- endif -%}
+    {%- assign tomorrow_times = tomorrow_times | append: clean_time -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Display immediate booking opportunities {%- endcomment -%}
+{%- if today_bookable_times != blank -%}
+  {%- comment -%} Priority: Show TODAY's bookable times {%- endcomment -%}
+  <div class="today-booking-available">
+    <div class="today-badge">Today</div>
+    <span class="today-times">{{ today_bookable_times }}</span>
+    <span class="booking-notice">Book now</span>
+  </div>
+
+{%- elsif runs_tomorrow and tomorrow_times != blank -%}
+  {%- comment -%} Fallback: Show TOMORROW's times when today is too late {%- endcomment -%}
+  <div class="tomorrow-booking-available">
+    <div class="tomorrow-badge">Tomorrow</div>
+    <span class="tomorrow-times">{{ tomorrow_times }}</span>
+    <span class="booking-notice">Next available</span>
+  </div>
+
+{%- elsif runs_today -%}
+  {%- comment -%} Today has classes but all too soon - mention tomorrow if available {%- endcomment -%}
+  {%- if runs_tomorrow -%}
+    <div class="tomorrow-booking-available">
+      <div class="tomorrow-badge">Tomorrow</div>
+      <span class="tomorrow-times">{{ tomorrow_times }}</span>
+      <span class="booking-notice">Next available</span>
     </div>
   {%- else -%}
-    {%- comment -%} Show that today's classes are too soon {%- endcomment -%}
-    <div class="today-booking-unavailable">
-      <div class="today-badge-unavailable">Today</div>
-      <span class="unavailable-text">Classes today need 2hr advance booking</span>
+    <div class="schedule-info">
+      <span class="schedule-text">Next: Check tomorrow's schedule</span>
     </div>
   {%- endif -%}
+
 {%- else -%}
   {%- comment -%} Show general schedule when not running today {%- endcomment -%}
   <div class="schedule-info">
@@ -154,21 +199,21 @@
   font-style: italic;
 }
 
-.today-booking-unavailable {
+.tomorrow-booking-available {
   margin: 8px 0 12px 0;
   padding: 10px 14px;
-  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
   border-radius: 8px;
-  border-left: 4px solid #ffc107;
+  border-left: 4px solid #6c757d;
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 0.9em;
 }
 
-.today-badge-unavailable {
-  background: #ffc107;
-  color: #212529;
+.tomorrow-badge {
+  background: #6c757d;
+  color: white;
   padding: 4px 8px;
   border-radius: 12px;
   font-weight: 600;
@@ -176,9 +221,10 @@
   text-transform: uppercase;
 }
 
-.unavailable-text {
-  color: #856404;
-  font-weight: 500;
+.tomorrow-times {
+  font-weight: 600;
+  color: #495057;
+  flex-grow: 1;
 }
 
 .schedule-info {
@@ -198,13 +244,14 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .today-booking-available,
-  .today-booking-unavailable {
+  .tomorrow-booking-available {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
   }
   
-  .today-times {
+  .today-times,
+  .tomorrow-times {
     text-align: center;
     width: 100%;
   }
