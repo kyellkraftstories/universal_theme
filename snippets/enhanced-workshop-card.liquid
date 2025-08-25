@@ -133,8 +133,8 @@
           <p class="workshop-description">{{ product.description | strip_html | truncatewords: 25 }}</p>
         {%- endif -%}
         
-        <!-- Today's Booking Check (2-hour advance notice) -->
-        {% render 'today-booking-check', event_metaobject: event %}
+        <!-- Next Available Booking -->
+        {% render 'next-available-booking', event_metaobject: event %}
         
         <!-- Price Section -->
         {%- if show_price -%}

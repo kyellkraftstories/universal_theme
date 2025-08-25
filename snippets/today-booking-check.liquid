@@ -32,41 +32,113 @@
   {%- assign days_text = day_names_array -%}
 {%- endif -%}
 
-{%- comment -%} Check if workshop runs today and tomorrow {%- endcomment -%}
-{%- assign today_name = 'now' | date: '%A' -%}
-{%- assign tomorrow_timestamp = 'now' | date: '%s' | plus: 86400 -%}
-{%- assign tomorrow_name = tomorrow_timestamp | date: '%A' -%}
-{%- assign runs_today = false -%}
-{%- assign runs_tomorrow = false -%}
-
-<!-- DEBUG: days_text = "{{ days_text }}" -->
-<!-- DEBUG: today_name = "{{ today_name }}" -->
-<!-- DEBUG: tomorrow_name = "{{ tomorrow_name }}" -->
-<!-- DEBUG: now timestamp = {{ 'now' | date: '%s' }} -->
-<!-- DEBUG: tomorrow timestamp = {{ tomorrow_timestamp }} -->
-<!-- DEBUG: now formatted = {{ 'now' | date: '%Y-%m-%d %A' }} -->
-<!-- DEBUG: tomorrow formatted = {{ tomorrow_timestamp | date: '%Y-%m-%d %A' }} -->
-
-{%- if days_text contains today_name -%}
-  {%- assign runs_today = true -%}
-{%- endif -%}
-
-{%- if days_text contains tomorrow_name -%}
-  {%- assign runs_tomorrow = true -%}
-{%- endif -%}
-
-<!-- DEBUG: runs_today = {{ runs_today }} -->
-<!-- DEBUG: runs_tomorrow = {{ runs_tomorrow }} -->
-
-{%- comment -%} Get current time for 2-hour advance calculation {%- endcomment -%}
+{%- comment -%} Find the nearest available booking date {%- endcomment -%}
+{%- assign today_timestamp = 'now' | date: '%s' -%}
 {%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
 {%- assign current_minute = 'now' | date: '%M' | plus: 0 -%}
 {%- assign current_total_minutes = current_hour | times: 60 | plus: current_minute -%}
 
-{%- comment -%} Check TODAY's bookable times (2+ hours from now) {%- endcomment -%}
-{%- assign today_bookable_times = '' -%}
+{%- assign next_available_date = '' -%}
+{%- assign next_available_times = '' -%}
+{%- assign next_date_label = '' -%}
+{%- assign is_today = false -%}
 
-{%- comment -%} Parse times first {%- endcomment -%}
+<!-- DEBUG: days_text = "{{ days_text }}" -->
+<!-- DEBUG: current time = {{ current_hour }}:{{ current_minute }} ({{ current_total_minutes }} minutes) -->
+
+{%- comment -%} Search for next available booking opportunity within 14 days {%- endcomment -%}
+{%- for day_offset in (0..14) -%}
+  {%- if next_available_date != blank -%}
+    {%- break -%}
+  {%- endif -%}
+  
+  {%- assign check_timestamp = today_timestamp | plus: day_offset | times: 86400 -%}
+  {%- assign check_day_name = check_timestamp | date: '%A' -%}
+  
+  <!-- DEBUG: Day {{ day_offset }}: {{ check_timestamp | date: '%Y-%m-%d %A' }} -->
+  
+  {%- comment -%} Check if this day is in the workshop schedule {%- endcomment -%}
+  {%- if days_text contains check_day_name -%}
+    <!-- DEBUG: Found workshop day: {{ check_day_name }} -->
+    
+    {%- comment -%} Check if any times are bookable on this day {%- endcomment -%}
+    {%- assign bookable_times_for_day = '' -%}
+    
+    {%- for time in parsed_times -%}
+      {%- assign clean_time = time | strip -%}
+      
+      {%- comment -%} For today (day_offset = 0), check 2-hour advance rule {%- endcomment -%}
+      {%- if day_offset == 0 -%}
+        {%- comment -%} Convert time to minutes for comparison {%- endcomment -%}
+        {%- assign time_hour = 0 -%}
+        {%- assign time_minute = 0 -%}
+        
+        {%- if clean_time contains 'pm' -%}
+          {%- assign time_parts = clean_time | replace: 'pm', '' | split: ':' -%}
+          {%- assign hour_part = time_parts[0] | strip | plus: 0 -%}
+          {%- if hour_part != 12 -%}
+            {%- assign time_hour = hour_part | plus: 12 -%}
+          {%- else -%}
+            {%- assign time_hour = 12 -%}
+          {%- endif -%}
+          {%- if time_parts.size > 1 -%}
+            {%- assign time_minute = time_parts[1] | strip | plus: 0 -%}
+          {%- endif -%}
+        {%- elsif clean_time contains 'am' -%}
+          {%- assign time_parts = clean_time | replace: 'am', '' | split: ':' -%}
+          {%- assign hour_part = time_parts[0] | strip | plus: 0 -%}
+          {%- if hour_part == 12 -%}
+            {%- assign time_hour = 0 -%}
+          {%- else -%}
+            {%- assign time_hour = hour_part -%}
+          {%- endif -%}
+          {%- if time_parts.size > 1 -%}
+            {%- assign time_minute = time_parts[1] | strip | plus: 0 -%}
+          {%- endif -%}
+        {%- endif -%}
+        
+        {%- assign time_total_minutes = time_hour | times: 60 | plus: time_minute -%}
+        {%- assign minutes_until_class = time_total_minutes | minus: current_total_minutes -%}
+        
+        <!-- DEBUG: Time {{ clean_time }} = {{ time_total_minutes }} minutes, {{ minutes_until_class }} minutes away -->
+        
+        {%- comment -%} Only include if 2+ hours away {%- endcomment -%}
+        {%- if minutes_until_class >= 120 -%}
+          {%- if bookable_times_for_day != blank -%}
+            {%- assign bookable_times_for_day = bookable_times_for_day | append: ' and ' -%}
+          {%- endif -%}
+          {%- assign bookable_times_for_day = bookable_times_for_day | append: clean_time -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- comment -%} For future days, all times are bookable {%- endcomment -%}
+        {%- if bookable_times_for_day != blank -%}
+          {%- assign bookable_times_for_day = bookable_times_for_day | append: ' and ' -%}
+        {%- endif -%}
+        {%- assign bookable_times_for_day = bookable_times_for_day | append: clean_time -%}
+      {%- endif -%}
+    {%- endfor -%}
+    
+    {%- comment -%} If we found bookable times, this is our next available date {%- endcomment -%}
+    {%- if bookable_times_for_day != blank -%}
+      {%- assign next_available_date = check_timestamp -%}
+      {%- assign next_available_times = bookable_times_for_day -%}
+      
+      {%- comment -%} Set appropriate label and styling flag {%- endcomment -%}
+      {%- if day_offset == 0 -%}
+        {%- assign next_date_label = 'Today' -%}
+        {%- assign is_today = true -%}
+      {%- elsif day_offset == 1 -%}
+        {%- assign next_date_label = 'Tomorrow' -%}
+      {%- else -%}
+        {%- assign next_date_label = check_timestamp | date: '%b %d' -%}
+      {%- endif -%}
+      
+      <!-- DEBUG: Next available: {{ next_date_label }} at {{ next_available_times }} -->
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Parse times for the search loop {%- endcomment -%}
 {%- assign parsed_times = '' -%}
 {%- if times_text != blank -%}
   {%- if times_text contains ' and ' -%}
@@ -78,7 +150,7 @@
   {%- endif -%}
 {%- endif -%}
 
-{%- comment -%} Check TODAY's bookable times {%- endcomment -%}
+{%- comment -%} Display the next available booking opportunity {%- endcomment -%}
 {%- if runs_today and parsed_times.size > 0 -%}
   {%- for time in parsed_times -%}
     {%- assign clean_time = time | strip -%}

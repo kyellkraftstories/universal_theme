@@ -107,8 +107,8 @@
                 <p class="workshop-description">No description available for this workshop.</p>
               {% endif %}
               
-              <!-- Today's Booking Check (2-hour advance notice) -->
-              {% render 'today-booking-check', event_metaobject: event %}
+              <!-- Next Available Booking -->
+              {% render 'next-available-booking', event_metaobject: event %}
               
               <div class="workshop-price-section">
                 <button class="book-now-btn">
