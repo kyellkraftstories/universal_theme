@@ -299,6 +299,7 @@
   {%- assign is_honolulu = false -%}
   {%- assign is_nyc = false -%}
   {%- assign is_irvine = false -%}
+  {%- assign is_virtual = false -%}
   
   {%- if collection_handle == 'honolulu' -%}
     {%- assign is_honolulu = true -%}
@@ -306,6 +307,8 @@
     {%- assign is_nyc = true -%}
   {%- elsif collection_handle == 'irvine' -%}
     {%- assign is_irvine = true -%}
+  {%- elsif collection_handle == 'virtual' -%}
+    {%- assign is_virtual = true -%}
   {%- endif -%}
   
   {%- if is_honolulu -%}
@@ -331,6 +334,14 @@
     {%- assign location_state = "CA" -%}
     {%- assign location_zip = "92618" -%}
     {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- elsif is_virtual -%}
+    {%- assign location_name = "KraftStories Virtual Studio" -%}
+    {%- assign location_address = "Online Workshop Platform" -%}
+    {%- assign location_city = "Virtual" -%}
+    {%- assign location_state = "Online" -%}
+    {%- assign location_zip = "" -%}
+    {%- assign location_country = "Global" -%}
     {%- assign timezone = "America/Los_Angeles" -%}
   {%- else -%}
     {%- assign location_name = "KraftStories Studio" -%}
