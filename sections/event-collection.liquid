@@ -164,17 +164,13 @@
 .section-{{ section.id }} .event-title a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.section-{{ section.id }} .event-title a:hover {
-  color: #007bff;
 }
 
 .section-{{ section.id }} .workshop-grid {
   display: grid;
   grid-template-columns: repeat(var(--columns), 1fr);
   gap: var(--gap);
+  align-items: stretch; /* Make all items in a row the same height */
 }
 
 .section-{{ section.id }} .workshop-item {
@@ -182,30 +178,35 @@
   border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
-  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Take full height of grid cell */
 }
 
 .section-{{ section.id }} .workshop-content {
   padding: 20px;
+  flex-grow: 1; /* Take up remaining space to push button to bottom */
+  display: flex;
+  flex-direction: column;
 }
 
 .section-{{ section.id }} .workshop-thumbnail {
   display: block;
   text-decoration: none;
   color: inherit;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 0;
-  line-height: 1.2;
-  color: #333;
   border-radius: 12px 12px 0 0; /* Rounded top corners, sharp bottom corners */
   overflow: hidden;
+  height: 250px; /* Fixed height for consistency */
+  position: relative;
 }
 
 .section-{{ section.id }} .workshop-image {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover; /* Fill the container while maintaining aspect ratio */
   display: block;
+  transition: none; /* Explicitly remove any transitions */
+  transform: none; /* Explicitly remove any transforms */
 }
 
 .section-{{ section.id }} .event-rating {
@@ -223,7 +224,8 @@
 }
 
 .section-{{ section.id }} .workshop-price-section {
-  margin-top: 10px;
+  margin-top: auto; /* Push to bottom of flex container */
+  padding-top: 10px;
 }
 
 .section-{{ section.id }} .book-now-btn {
@@ -235,21 +237,17 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s ease;
   width: auto;
   display: inline-flex;
   align-items: center;
   text-align: center;
   margin-bottom: 8px;
-  position: relative;
+  text-decoration: none;
 }
 
 .section-{{ section.id }} .book-now-btn .arrow-icon {
   margin-left: 6px;
   margin-right: 6px;
-  position: relative;
-  left: 0;
-  transition: left 0.3s ease;
 }
 
 .section-{{ section.id }} .price-divider {
@@ -265,14 +263,7 @@
   opacity: 0.9;
 }
 
-.section-{{ section.id }} .book-now-btn:hover {
-  border-color: #003b31;
-  color: #003b31;
-}
 
-.section-{{ section.id }} .book-now-btn:hover .arrow-icon {
-  left: 4px;
-}
 
 /* Travel Tags Styles */
 .section-{{ section.id }} .travel-tags {
