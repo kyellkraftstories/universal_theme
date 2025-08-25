@@ -228,28 +228,86 @@
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "description": "Join us for weekend workshop sessions - perfect weekend activity for couples, families, and friends",
-  {% if location == 'honolulu' %}
+  "image": [
+    "{{ 'group-1.png' | asset_url }}",
+    "{{ 'group-2.png' | asset_url }}",
+    "{{ 'group-3.png' | asset_url }}"
+  ],
   "location": {
     "@type": "Place",
+    {% if location == 'honolulu' %}
     "name": "KraftStories Honolulu Studio",
-    "address": "15 N Pauahi St, Honolulu, HI 96817"
-  },
-  {% elsif location == 'nyc' %}
-  "location": {
-    "@type": "Place", 
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "15 N Pauahi St",
+      "addressLocality": "Honolulu",
+      "addressRegion": "HI",
+      "postalCode": "96817",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 21.3099,
+      "longitude": -157.8581
+    }
+    {% elsif location == 'nyc' %}
     "name": "KraftStories NYC Studio",
-    "address": "Manhattan, New York, NY"
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Manhattan",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.7589,
+      "longitude": -73.9851
+    }
+    {% elsif location == 'irvine' %}
+    "name": "KraftStories Irvine Studio",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2126 Spectrum",
+      "addressLocality": "Irvine",
+      "addressRegion": "CA",
+      "postalCode": "92618",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.6846,
+      "longitude": -117.8265
+    }
+    {% else %}
+    "name": "KraftStories Creative Workshops",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Multiple Locations",
+      "addressRegion": "US",
+      "addressCountry": "US"
+    }
+    {% endif %}
   },
-  {% elsif location == 'irvine' %}
-  "location": {
-    "@type": "Place",
-    "name": "KraftStories Irvine Studio", 
-    "address": "2126 Spectrum, Irvine, CA 92618"
-  },
-  {% endif %}
   "organizer": {
     "@type": "Organization",
-    "name": "KraftStories"
+    "name": "KraftStories",
+    "url": "https://kraftstories.com",
+    "telephone": "+1-201-989-5382",
+    "email": "hello@kraftstories.com"
+  },
+  "performer": {
+    "@type": "Organization",
+    "name": "KraftStories Creative Team"
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "Weekend Workshop Session",
+    "price": "{% if location == 'honolulu' %}79{% elsif location == 'nyc' %}89{% elsif location == 'irvine' %}75{% else %}79{% endif %}",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://kraftstories.com{% if location %}/collections/{{ location }}{% endif %}"
   },
   "keywords": [
     "weekend activities {{ location }}",
