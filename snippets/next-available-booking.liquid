@@ -84,18 +84,24 @@
   {%- assign check_timestamp = today_timestamp | plus: day_offset | times: 86400 -%}
   {%- assign check_day_name = check_timestamp | date: '%A' -%}
   
+  <!-- DEBUG: Day offset {{ day_offset }}: {{ check_day_name }} ({{ check_timestamp | date: '%Y-%m-%d' }}) -->
+  
   {%- comment -%} Check if this day is in the workshop schedule - use exact match {%- endcomment -%}
   {%- assign day_matches = false -%}
   {%- assign days_array = days_text | split: ',' -%}
+  <!-- DEBUG: days_array = {{ days_array | join: ' | ' }} -->
   {%- for scheduled_day in days_array -%}
     {%- assign clean_scheduled_day = scheduled_day | strip -%}
+    <!-- DEBUG: Comparing '{{ clean_scheduled_day }}' with '{{ check_day_name }}' -->
     {%- if clean_scheduled_day == check_day_name -%}
       {%- assign day_matches = true -%}
+      <!-- DEBUG: MATCH FOUND for {{ check_day_name }}! -->
       {%- break -%}
     {%- endif -%}
   {%- endfor -%}
   
   {%- if day_matches -%}
+    <!-- DEBUG: Processing times for {{ check_day_name }} -->
     {%- comment -%} Check if any times are bookable on this day {%- endcomment -%}
     {%- assign bookable_times_for_day = '' -%}
     
@@ -135,8 +141,12 @@
         {%- assign time_total_minutes = time_hour | times: 60 | plus: time_minute -%}
         {%- assign minutes_until_class = time_total_minutes | minus: current_total_minutes -%}
         
+        <!-- DEBUG: Time {{ clean_time }} -> {{ time_hour }}:{{ time_minute }} ({{ time_total_minutes }} mins) -->
+        <!-- DEBUG: Current time: {{ current_total_minutes }} mins, Until class: {{ minutes_until_class }} mins -->
+        
         {%- comment -%} Only include if 2+ hours away {%- endcomment -%}
         {%- if minutes_until_class >= 120 -%}
+          <!-- DEBUG: Time {{ clean_time }} is bookable ({{ minutes_until_class }} mins away) -->
           {%- if bookable_times_for_day != blank -%}
             {%- assign bookable_times_for_day = bookable_times_for_day | append: ' and ' -%}
           {%- endif -%}
@@ -152,7 +162,9 @@
     {%- endfor -%}
     
     {%- comment -%} If we found bookable times, this is our next available date {%- endcomment -%}
+    <!-- DEBUG: bookable_times_for_day = '{{ bookable_times_for_day }}' -->
     {%- if bookable_times_for_day != blank -%}
+      <!-- DEBUG: Setting next available date to {{ check_day_name }} with times {{ bookable_times_for_day }} -->
       {%- assign next_available_date = check_timestamp -%}
       {%- assign next_available_times = bookable_times_for_day -%}
       
@@ -168,6 +180,8 @@
       {%- else -%}
         {%- assign next_date_label = check_timestamp | date: '%A, %b %d' -%}
       {%- endif -%}
+    {%- else -%}
+      <!-- DEBUG: No bookable times found for {{ check_day_name }}, continuing to next day -->
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
