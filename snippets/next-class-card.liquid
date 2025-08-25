@@ -16,34 +16,34 @@
   {%- comment -%} Exit if no event metaobject {%- endcomment -%}
 {%- else -%}
 
-{%- assign raw_days = event.workshop_days -%}
+{%- comment -%} Access workshop_days as .value to get the actual references {%- endcomment -%}
+{%- assign raw_days = event.workshop_days.value -%}
 {%- assign times_text = event.workshop_time | default: '' -%}
 {%- assign timezone = event.time_zone | default: 'EST' -%}
 
-{%- comment -%} Debug: Show what we're getting {%- endcomment -%}
-<!-- DEBUG: raw_days = {{ raw_days }} -->
-<!-- DEBUG: raw_days type = {{ raw_days | type }} -->
-<!-- DEBUG: raw_days.size = {{ raw_days.size }} -->
-
-{%- comment -%} Handle different workshop_days formats {%- endcomment -%}
+{%- comment -%} Handle metaobject reference array {%- endcomment -%}
 {%- assign days_text = '' -%}
-{%- if raw_days != blank -%}
-  {%- comment -%} Try to access as metaobject reference array first {%- endcomment -%}
-  {%- if raw_days.first != blank -%}
-    {%- comment -%} This should be an array of day metaobjects {%- endcomment -%}
-    {%- assign day_names_array = '' -%}
-    {%- for day_ref in raw_days -%}
-      <!-- DEBUG: day_ref = {{ day_ref }} -->
-      <!-- DEBUG: day_ref.name = {{ day_ref.name }} -->
+{%- if raw_days != blank and raw_days.size > 0 -%}
+  {%- assign day_names_array = '' -%}
+  {%- for day_ref in raw_days -%}
+    {%- if day_ref.name != blank -%}
+      {%- assign day_names_array = day_names_array | append: day_ref.name -%}
+      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign days_text = day_names_array -%}
+{%- endif -%}
+
+{%- comment -%} Fallback: if no day names found, try without .value {%- endcomment -%}
+{%- if days_text == blank -%}
+  {%- assign raw_days_direct = event.workshop_days -%}
+  {%- if raw_days_direct != blank -%}
+    {%- for day_ref in raw_days_direct -%}
       {%- if day_ref.name != blank -%}
-        {%- assign day_names_array = day_names_array | append: day_ref.name -%}
-        {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
+        {%- assign days_text = days_text | append: day_ref.name -%}
+        {%- unless forloop.last -%}{%- assign days_text = days_text | append: ', ' -%}{%- endunless -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- assign days_text = day_names_array -%}
-  {%- else -%}
-    {%- comment -%} Fallback to string format {%- endcomment -%}
-    {%- assign days_text = raw_days | replace: '["', '' | replace: '"]', '' | replace: '"', '' | replace: 'gid://shopify/Metaobject/', '' -%}
   {%- endif -%}
 {%- endif -%}
 
@@ -201,7 +201,11 @@
 {%- else -%}
   {%- comment -%} Show schedule info when no immediate class found {%- endcomment -%}
   <div class="schedule-info">
-    <span class="schedule-text">Classes: {{ days_text }} at {{ times_text }}</span>
+    {%- if days_text != blank -%}
+      <span class="schedule-text">Classes: {{ days_text }} at {{ times_text }}</span>
+    {%- else -%}
+      <span class="schedule-text">Multiple sessions available at {{ times_text }}</span>
+    {%- endif -%}
   </div>
 {%- endif -%}
 
