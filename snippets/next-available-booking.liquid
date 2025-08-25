@@ -168,11 +168,25 @@
   {%- endif -%}
 {%- endfor -%}
 
-{%- comment -%} Display schedule information {%- endcomment -%}
+{%- comment -%} Display schedule information with compact day names {%- endcomment -%}
 {%- if days_text != blank and times_text != blank -%}
+  {%- comment -%} Convert full day names to abbreviations {%- endcomment -%}
+  {%- assign compact_days = days_text -%}
+  {%- assign compact_days = compact_days | replace: 'Monday', 'Mon' -%}
+  {%- assign compact_days = compact_days | replace: 'Tuesday', 'Tue' -%}
+  {%- assign compact_days = compact_days | replace: 'Wednesday', 'Wed' -%}
+  {%- assign compact_days = compact_days | replace: 'Thursday', 'Thu' -%}
+  {%- assign compact_days = compact_days | replace: 'Friday', 'Fri' -%}
+  {%- assign compact_days = compact_days | replace: 'Saturday', 'Sat' -%}
+  {%- assign compact_days = compact_days | replace: 'Sunday', 'Sun' -%}
+  
   <div class="workshop-schedule-info">
-    <span class="schedule-label">Schedule:</span>
-    <span class="schedule-details">{{ days_text | replace: ',', ', ' }} at {{ times_text }}</span>
+    <div class="schedule-content">
+      <span class="schedule-icon">📅</span>
+      <span class="schedule-days">{{ compact_days | replace: ',', ', ' }}</span>
+      <span class="schedule-divider">•</span>
+      <span class="schedule-times">{{ times_text }}</span>
+    </div>
   </div>
 {%- endif -%}
 
@@ -211,22 +225,42 @@
 <style>
 .workshop-schedule-info {
   margin: 8px 0 12px 0;
-  padding: 8px 12px;
-  background: #f8f9fa;
-  border-radius: 6px;
-  border-left: 3px solid #6c757d;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #e8f4fd 0%, #d4edda 100%);
+  border-radius: 8px;
+  border: 1px solid #b3d4fc;
   font-size: 0.85em;
-  line-height: 1.4;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
 }
 
-.schedule-label {
+.schedule-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.schedule-icon {
+  font-size: 1.1em;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+}
+
+.schedule-days {
   font-weight: 600;
-  color: #495057;
-  margin-right: 6px;
+  color: #0056b3;
+  font-size: 0.9em;
 }
 
-.schedule-details {
+.schedule-divider {
   color: #6c757d;
+  font-weight: bold;
+  margin: 0 2px;
+}
+
+.schedule-times {
+  font-weight: 500;
+  color: #28a745;
+  font-size: 0.9em;
 }
 
 .today-booking-available {
@@ -341,6 +375,21 @@
 
 /* Mobile responsive */
 @media (max-width: 768px) {
+  .workshop-schedule-info {
+    padding: 8px 12px;
+    font-size: 0.8em;
+  }
+  
+  .schedule-content {
+    gap: 6px;
+    justify-content: center;
+  }
+  
+  .schedule-days,
+  .schedule-times {
+    font-size: 0.85em;
+  }
+  
   .today-booking-available,
   .future-booking-available,
   .more-dates-available {
