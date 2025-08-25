@@ -107,6 +107,9 @@
                 <p class="workshop-description">No description available for this workshop.</p>
               {% endif %}
               
+              <!-- Next Class Info (above Book Now button) -->
+              {% render 'next-class-card', event_metaobject: event %}
+              
               <div class="workshop-price-section">
                 <button class="book-now-btn">
                   Book Now

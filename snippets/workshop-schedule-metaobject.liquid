@@ -1,0 +1,284 @@
+{% comment %}
+  Workshop Schedule Parser for Metaobjects
+  Works with your metaobject fields:
+  - event.workshop_days
+  - event.workshop_time  
+  - event.time_zone
+  
+  Usage:
+  {% render 'workshop-schedule-metaobject', event_metaobject: shop.metaobjects.events['turkish-mosaic-lamp'] %}
+  
+  Example metaobject values:
+  workshop_days: "Tuesday to Sunday"
+  workshop_time: "11:30am and 5pm"
+  time_zone: "EST"
+{% endcomment %}
+
+{%- assign event = event_metaobject -%}
+{%- assign workshop_title = event.title | default: 'Workshop' -%}
+{%- assign days_text = event.workshop_days | default: '' -%}
+{%- assign times_text = event.workshop_time | default: '' -%}
+{%- assign timezone = event.time_zone | default: 'EST' -%}
+
+{%- comment -%} Combine into schedule format for parsing {%- endcomment -%}
+{%- assign schedule_text = days_text | append: ' at ' | append: times_text -%}
+
+{%- comment -%} Parse days {%- endcomment -%}
+{%- assign parsed_days = '' -%}
+{%- assign day_names = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ',' -%}
+{%- assign day_numbers = '1,2,3,4,5,6,0' | split: ',' -%}
+
+{%- comment -%} Handle different day formats {%- endcomment -%}
+{%- if days_text contains ' to ' -%}
+  {%- comment -%} Handle range: "Tuesday to Sunday" {%- endcomment -%}
+  {%- assign range_parts = days_text | split: ' to ' -%}
+  {%- assign start_day = range_parts[0] | strip -%}
+  {%- assign end_day = range_parts[1] | strip -%}
+  
+  {%- assign start_index = -1 -%}
+  {%- assign end_index = -1 -%}
+  
+  {%- for day in day_names -%}
+    {%- if day == start_day -%}
+      {%- assign start_index = forloop.index0 -%}
+    {%- endif -%}
+    {%- if day == end_day -%}
+      {%- assign end_index = forloop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- comment -%} Build day list for range {%- endcomment -%}
+  {%- assign range_days = '' -%}
+  {%- if start_index >= 0 and end_index >= 0 -%}
+    {%- if end_index >= start_index -%}
+      {%- for i in (start_index..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Handle week wraparound (e.g., Friday to Monday) {%- endcomment -%}
+      {%- for i in (start_index..6) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- assign range_days = range_days | append: ',' -%}
+      {%- endfor -%}
+      {%- for i in (0..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign parsed_days = range_days -%}
+
+{%- elsif days_text contains ' and ' or days_text contains ', ' -%}
+  {%- comment -%} Handle multiple days: "Friday and Tuesday" or "Monday, Wednesday, Friday" {%- endcomment -%}
+  {%- assign separator = ' and ' -%}
+  {%- if days_text contains ', ' -%}
+    {%- assign separator = ', ' -%}
+  {%- endif -%}
+  
+  {%- assign individual_days = days_text | split: separator -%}
+  {%- assign day_numbers_list = '' -%}
+  
+  {%- for individual_day in individual_days -%}
+    {%- assign clean_day = individual_day | strip -%}
+    {%- for day in day_names -%}
+      {%- if day == clean_day -%}
+        {%- assign day_num = day_numbers[forloop.index0] -%}
+        {%- assign day_numbers_list = day_numbers_list | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign parsed_days = day_numbers_list -%}
+
+{%- else -%}
+  {%- comment -%} Handle single day: "Friday" {%- endcomment -%}
+  {%- for day in day_names -%}
+    {%- if day == days_text -%}
+      {%- assign parsed_days = day_numbers[forloop.index0] -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Parse times {%- endcomment -%}
+{%- assign parsed_times = '' -%}
+{%- if times_text contains ' and ' -%}
+  {%- assign parsed_times = times_text | split: ' and ' -%}
+{%- elsif times_text contains ', ' -%}
+  {%- assign parsed_times = times_text | split: ', ' -%}
+{%- else -%}
+  {%- assign parsed_times = times_text | split: ',' -%}
+{%- endif -%}
+
+{%- comment -%} Generate upcoming dates (next 30 days) {%- endcomment -%}
+{%- assign today = 'now' | date: '%s' | plus: 0 -%}
+{%- assign upcoming_dates = '' -%}
+{%- assign dates_found = 0 -%}
+{%- assign max_dates = 10 -%}
+
+{%- for day_offset in (0..30) -%}
+  {%- if dates_found >= max_dates -%}
+    {%- break -%}
+  {%- endif -%}
+  
+  {%- assign check_date = today | plus: day_offset | times: 86400 -%}
+  {%- assign day_of_week = check_date | date: '%w' -%}
+  
+  {%- assign day_matches = false -%}
+  {%- assign days_array = parsed_days | split: ',' -%}
+  {%- for target_day in days_array -%}
+    {%- assign target_day_clean = target_day | strip -%}
+    {%- if day_of_week == target_day_clean -%}
+      {%- assign day_matches = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- if day_matches -%}
+    {%- assign date_formatted = check_date | date: '%B %d, %Y' -%}
+    {%- assign day_name = check_date | date: '%A' -%}
+    
+    {%- for time in parsed_times -%}
+      {%- assign clean_time = time | strip -%}
+      {%- assign upcoming_dates = upcoming_dates | append: date_formatted | append: ' at ' | append: clean_time -%}
+      {%- assign dates_found = dates_found | plus: 1 -%}
+      {%- unless forloop.last -%}{%- assign upcoming_dates = upcoming_dates | append: '|' -%}{%- endunless -%}
+    {%- endfor -%}
+    
+    {%- unless forloop.last and dates_found < max_dates -%}{%- assign upcoming_dates = upcoming_dates | append: '|' -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Output structured data {%- endcomment -%}
+<div class="workshop-schedule-metaobject" data-workshop="{{ workshop_title }}" data-timezone="{{ timezone }}">
+  <div class="schedule-info">
+    <h3 class="workshop-title">{{ workshop_title }}</h3>
+    <div class="schedule-details">
+      <span class="days">📅 {{ days_text }}</span>
+      <span class="times">🕐 {{ times_text }}</span>
+      <span class="timezone">🌍 {{ timezone }}</span>
+    </div>
+  </div>
+  
+  <div class="upcoming-dates">
+    <h4>Next Available Sessions:</h4>
+    {%- assign dates_array = upcoming_dates | split: '|' -%}
+    {%- if dates_array.size > 0 -%}
+      <div class="dates-grid">
+        {%- for date in dates_array -%}
+          {%- if date != blank -%}
+            <div class="date-item">
+              <span class="date-text">{{ date }}</span>
+              <button class="book-btn" data-date="{{ date }}">Book Now</button>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="no-dates">No upcoming sessions scheduled</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.workshop-schedule-metaobject {
+  border: 1px solid #e1e1e1;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.workshop-title {
+  color: #2c5aa0;
+  margin: 0 0 16px 0;
+  font-size: 1.5em;
+}
+
+.schedule-details {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.schedule-details span {
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: #495057;
+}
+
+.upcoming-dates h4 {
+  color: #333;
+  margin: 0 0 12px 0;
+  font-size: 1.1em;
+}
+
+.dates-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.date-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.date-text {
+  font-weight: 500;
+  color: #495057;
+}
+
+.book-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.book-btn:hover {
+  background: #218838;
+}
+
+.no-dates {
+  color: #6c757d;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .schedule-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .dates-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .date-item {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+</style>

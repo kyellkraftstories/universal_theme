@@ -1,0 +1,180 @@
+{% comment %}
+  Workshop Schedule Parser
+  Parses schedule text and generates upcoming dates
+  
+  Usage:
+  {% render 'workshop-schedule-parser', schedule_text: 'Tuesday to Sunday at 11:30am and 5pm', workshop_name: 'Turkish Mosaic Lamp' %}
+  
+  Supported formats:
+  - "Tuesday to Sunday at 11:30am and 5pm"
+  - "Friday and Tuesday at 4pm"
+  - "Friday at 2:30pm"
+  - "Monday, Wednesday, Friday at 2pm and 6pm"
+{% endcomment %}
+
+{%- assign schedule = schedule_text | strip -%}
+{%- assign workshop_title = workshop_name | default: 'Workshop' -%}
+
+{%- comment -%} Split schedule into days and times {%- endcomment -%}
+{%- assign schedule_parts = schedule | split: ' at ' -%}
+{%- assign days_part = schedule_parts[0] | strip -%}
+{%- assign times_part = schedule_parts[1] | strip -%}
+
+{%- comment -%} Parse days {%- endcomment -%}
+{%- assign parsed_days = '' -%}
+{%- assign day_names = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ',' -%}
+{%- assign day_numbers = '1,2,3,4,5,6,0' | split: ',' -%}
+
+{%- comment -%} Handle different day formats {%- endcomment -%}
+{%- if days_part contains ' to ' -%}
+  {%- comment -%} Handle range: "Tuesday to Sunday" {%- endcomment -%}
+  {%- assign range_parts = days_part | split: ' to ' -%}
+  {%- assign start_day = range_parts[0] | strip -%}
+  {%- assign end_day = range_parts[1] | strip -%}
+  
+  {%- assign start_index = -1 -%}
+  {%- assign end_index = -1 -%}
+  
+  {%- for day in day_names -%}
+    {%- if day == start_day -%}
+      {%- assign start_index = forloop.index0 -%}
+    {%- endif -%}
+    {%- if day == end_day -%}
+      {%- assign end_index = forloop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- comment -%} Build day list for range {%- endcomment -%}
+  {%- assign range_days = '' -%}
+  {%- if start_index >= 0 and end_index >= 0 -%}
+    {%- if end_index >= start_index -%}
+      {%- for i in (start_index..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Handle week wraparound (e.g., Friday to Monday) {%- endcomment -%}
+      {%- for i in (start_index..6) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- assign range_days = range_days | append: ',' -%}
+      {%- endfor -%}
+      {%- for i in (0..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign parsed_days = range_days -%}
+
+{%- elsif days_part contains ' and ' or days_part contains ', ' -%}
+  {%- comment -%} Handle multiple days: "Friday and Tuesday" or "Monday, Wednesday, Friday" {%- endcomment -%}
+  {%- assign separator = ' and ' -%}
+  {%- if days_part contains ', ' -%}
+    {%- assign separator = ', ' -%}
+  {%- endif -%}
+  
+  {%- assign individual_days = days_part | split: separator -%}
+  {%- assign day_numbers_list = '' -%}
+  
+  {%- for individual_day in individual_days -%}
+    {%- assign clean_day = individual_day | strip -%}
+    {%- for day in day_names -%}
+      {%- if day == clean_day -%}
+        {%- assign day_num = day_numbers[forloop.index0] -%}
+        {%- assign day_numbers_list = day_numbers_list | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign parsed_days = day_numbers_list -%}
+
+{%- else -%}
+  {%- comment -%} Handle single day: "Friday" {%- endcomment -%}
+  {%- for day in day_names -%}
+    {%- if day == days_part -%}
+      {%- assign parsed_days = day_numbers[forloop.index0] -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Parse times {%- endcomment -%}
+{%- assign parsed_times = '' -%}
+{%- if times_part contains ' and ' -%}
+  {%- assign parsed_times = times_part | split: ' and ' -%}
+{%- elsif times_part contains ', ' -%}
+  {%- assign parsed_times = times_part | split: ', ' -%}
+{%- else -%}
+  {%- assign parsed_times = times_part | split: ',' -%}
+{%- endif -%}
+
+{%- comment -%} Generate upcoming dates (next 30 days) {%- endcomment -%}
+{%- assign today = 'now' | date: '%s' | plus: 0 -%}
+{%- assign upcoming_dates = '' -%}
+{%- assign dates_found = 0 -%}
+{%- assign max_dates = 10 -%}
+
+{%- for day_offset in (0..30) -%}
+  {%- if dates_found >= max_dates -%}
+    {%- break -%}
+  {%- endif -%}
+  
+  {%- assign check_date = today | plus: day_offset | times: 86400 -%}
+  {%- assign day_of_week = check_date | date: '%w' -%}
+  
+  {%- assign day_matches = false -%}
+  {%- assign days_array = parsed_days | split: ',' -%}
+  {%- for target_day in days_array -%}
+    {%- assign target_day_clean = target_day | strip -%}
+    {%- if day_of_week == target_day_clean -%}
+      {%- assign day_matches = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- if day_matches -%}
+    {%- assign date_formatted = check_date | date: '%B %d, %Y' -%}
+    {%- assign day_name = check_date | date: '%A' -%}
+    
+    {%- for time in parsed_times -%}
+      {%- assign clean_time = time | strip -%}
+      {%- assign upcoming_dates = upcoming_dates | append: date_formatted | append: ' at ' | append: clean_time -%}
+      {%- assign dates_found = dates_found | plus: 1 -%}
+      {%- unless forloop.last -%}{%- assign upcoming_dates = upcoming_dates | append: '|' -%}{%- endunless -%}
+    {%- endfor -%}
+    
+    {%- unless forloop.last and dates_found < max_dates -%}{%- assign upcoming_dates = upcoming_dates | append: '|' -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Output structured data {%- endcomment -%}
+<div class="workshop-schedule" data-workshop="{{ workshop_title }}">
+  <div class="schedule-info">
+    <strong>{{ workshop_title }}</strong><br>
+    <span class="schedule-text">{{ schedule_text }}</span>
+  </div>
+  
+  <div class="upcoming-dates">
+    <h4>Upcoming Dates:</h4>
+    {%- assign dates_array = upcoming_dates | split: '|' -%}
+    {%- for date in dates_array -%}
+      {%- if date != blank -%}
+        <div class="date-item">{{ date }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- comment -%} Debug output (remove in production) {%- endcomment -%}
+<!--
+DEBUG INFO:
+Original: {{ schedule_text }}
+Days part: {{ days_part }}
+Times part: {{ times_part }}
+Parsed days: {{ parsed_days }}
+Parsed times: {{ parsed_times | join: ', ' }}
+-->

@@ -1,0 +1,235 @@
+{% comment %}
+  Next Class Display for Workshop Cards
+  Shows the next upcoming class with language that implies more dates available
+  
+  Usage:
+  {% render 'next-class-card', event_metaobject: product.metafields.custom.event_reference %}
+  
+  Shows compact format like:
+  "Next class: Tomorrow at 11:30am"
+  "Next class: Dec 18 at 5pm"
+  "Classes available: Mon, Wed, Fri at 2pm"
+{% endcomment %}
+
+{%- assign event = event_metaobject -%}
+{%- unless event -%}
+  {%- comment -%} Exit if no event metaobject {%- endcomment -%}
+{%- else -%}
+
+{%- assign days_text = event.workshop_days | default: '' -%}
+{%- assign times_text = event.workshop_time | default: '' -%}
+{%- assign timezone = event.time_zone | default: 'EST' -%}
+
+{%- comment -%} Only proceed if we have schedule data {%- endcomment -%}
+{%- if days_text != blank and times_text != blank -%}
+
+{%- comment -%} Parse days into numbers {%- endcomment -%}
+{%- assign parsed_days = '' -%}
+{%- assign day_names = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ',' -%}
+{%- assign day_numbers = '1,2,3,4,5,6,0' | split: ',' -%}
+
+{%- comment -%} Handle different day formats {%- endcomment -%}
+{%- if days_text contains ' to ' -%}
+  {%- comment -%} Handle range: "Tuesday to Sunday" {%- endcomment -%}
+  {%- assign range_parts = days_text | split: ' to ' -%}
+  {%- assign start_day = range_parts[0] | strip -%}
+  {%- assign end_day = range_parts[1] | strip -%}
+  
+  {%- assign start_index = -1 -%}
+  {%- assign end_index = -1 -%}
+  
+  {%- for day in day_names -%}
+    {%- if day == start_day -%}
+      {%- assign start_index = forloop.index0 -%}
+    {%- endif -%}
+    {%- if day == end_day -%}
+      {%- assign end_index = forloop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- assign range_days = '' -%}
+  {%- if start_index >= 0 and end_index >= 0 -%}
+    {%- if end_index >= start_index -%}
+      {%- for i in (start_index..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (start_index..6) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- assign range_days = range_days | append: ',' -%}
+      {%- endfor -%}
+      {%- for i in (0..end_index) -%}
+        {%- assign day_num = day_numbers[i] -%}
+        {%- assign range_days = range_days | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign range_days = range_days | append: ',' -%}{%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign parsed_days = range_days -%}
+
+{%- elsif days_text contains ' and ' or days_text contains ', ' -%}
+  {%- assign separator = ' and ' -%}
+  {%- if days_text contains ', ' -%}
+    {%- assign separator = ', ' -%}
+  {%- endif -%}
+  
+  {%- assign individual_days = days_text | split: separator -%}
+  {%- assign day_numbers_list = '' -%}
+  
+  {%- for individual_day in individual_days -%}
+    {%- assign clean_day = individual_day | strip -%}
+    {%- for day in day_names -%}
+      {%- if day == clean_day -%}
+        {%- assign day_num = day_numbers[forloop.index0] -%}
+        {%- assign day_numbers_list = day_numbers_list | append: day_num -%}
+        {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign parsed_days = day_numbers_list -%}
+
+{%- else -%}
+  {%- for day in day_names -%}
+    {%- if day == days_text -%}
+      {%- assign parsed_days = day_numbers[forloop.index0] -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Parse times {%- endcomment -%}
+{%- assign parsed_times = '' -%}
+{%- if times_text contains ' and ' -%}
+  {%- assign parsed_times = times_text | split: ' and ' -%}
+{%- elsif times_text contains ', ' -%}
+  {%- assign parsed_times = times_text | split: ', ' -%}
+{%- else -%}
+  {%- assign parsed_times = times_text | split: ',' -%}
+{%- endif -%}
+
+{%- comment -%} Find next upcoming class {%- endcomment -%}
+{%- assign today = 'now' | date: '%s' | plus: 0 -%}
+{%- assign next_class_found = false -%}
+{%- assign next_class_date = '' -%}
+{%- assign next_class_time = '' -%}
+{%- assign next_class_day_name = '' -%}
+
+{%- for day_offset in (0..14) -%}
+  {%- if next_class_found -%}
+    {%- break -%}
+  {%- endif -%}
+  
+  {%- assign check_date = today | plus: day_offset | times: 86400 -%}
+  {%- assign day_of_week = check_date | date: '%w' -%}
+  
+  {%- assign day_matches = false -%}
+  {%- assign days_array = parsed_days | split: ',' -%}
+  {%- for target_day in days_array -%}
+    {%- assign target_day_clean = target_day | strip -%}
+    {%- if day_of_week == target_day_clean -%}
+      {%- assign day_matches = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- if day_matches -%}
+    {%- assign next_class_date = check_date -%}
+    {%- assign next_class_time = parsed_times[0] | strip -%}
+    {%- assign next_class_day_name = check_date | date: '%A' -%}
+    {%- assign next_class_found = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Display the next class info {%- endcomment -%}
+{%- if next_class_found -%}
+  {%- assign today_date = 'now' | date: '%Y-%m-%d' -%}
+  {%- assign tomorrow_date = 'now' | plus: 86400 | date: '%Y-%m-%d' -%}
+  {%- assign class_date_formatted = next_class_date | date: '%Y-%m-%d' -%}
+  
+  <div class="next-class-info">
+    {%- if class_date_formatted == today_date -%}
+      <span class="next-class-text">Today at {{ next_class_time }}</span>
+    {%- elsif class_date_formatted == tomorrow_date -%}
+      <span class="next-class-text">Tomorrow at {{ next_class_time }}</span>
+    {%- else -%}
+      {%- assign date_display = next_class_date | date: '%b %d' -%}
+      <span class="next-class-text">{{ date_display }} at {{ next_class_time }}</span>
+    {%- endif -%}
+    
+    {%- comment -%} Add language that implies more sessions {%- endcomment -%}
+    {%- assign times_count = parsed_times.size -%}
+    {%- assign days_count = days_array.size -%}
+    
+    {%- if times_count > 1 or days_count > 1 -%}
+      <span class="more-times-hint">& more times</span>
+    {%- else -%}
+      <span class="weekly-hint">Weekly sessions</span>
+    {%- endif -%}
+  </div>
+
+{%- else -%}
+  {%- comment -%} Show schedule info when no immediate class found {%- endcomment -%}
+  <div class="schedule-info">
+    <span class="schedule-text">Classes: {{ days_text }} at {{ times_text }}</span>
+  </div>
+{%- endif -%}
+
+{%- endif -%}
+{%- endunless -%}
+
+<style>
+.next-class-info {
+  margin: 8px 0 12px 0;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 100%);
+  border-radius: 6px;
+  border-left: 3px solid #28a745;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+
+.next-class-text {
+  font-weight: 600;
+  color: #1e7e34;
+  display: block;
+}
+
+.more-times-hint,
+.weekly-hint {
+  font-size: 0.85em;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.schedule-info {
+  margin: 8px 0 12px 0;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #6c757d;
+  font-size: 0.85em;
+}
+
+.schedule-text {
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .next-class-info,
+  .schedule-info {
+    margin: 6px 0 10px 0;
+    padding: 6px 10px;
+    font-size: 0.85em;
+  }
+  
+  .next-class-text {
+    font-size: 0.9em;
+  }
+}
+</style>

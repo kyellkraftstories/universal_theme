@@ -133,7 +133,8 @@
           <p class="workshop-description">{{ product.description | strip_html | truncatewords: 25 }}</p>
         {%- endif -%}
         
-
+        <!-- Next Class Info (above Book Now button) -->
+        {% render 'next-class-card', event_metaobject: event %}
         
         <!-- Price Section -->
         {%- if show_price -%}
