@@ -69,6 +69,7 @@
 {%- assign next_available_times = '' -%}
 {%- assign next_date_label = '' -%}
 {%- assign is_today = false -%}
+{%- assign is_tomorrow = false -%}
 
 {%- comment -%} Search for next available booking opportunity within 14 days {%- endcomment -%}
 {%- for day_offset in (0..14) -%}
@@ -158,6 +159,7 @@
         {%- assign is_today = true -%}
       {%- elsif day_offset == 1 -%}
         {%- assign next_date_label = 'Tomorrow' -%}
+        {%- assign is_tomorrow = true -%}
       {%- elsif day_offset <= 6 -%}
         {%- comment -%} For dates within a week, show the day name {%- endcomment -%}
         {%- assign next_date_label = check_timestamp | date: '%A' -%}
@@ -200,14 +202,21 @@
       <span class="booking-notice">Book now</span>
     </div>
     <div class="session-note">More sessions available throughout the week</div>
-  {%- else -%}
-    {%- comment -%} FUTURE DATE - Blue design {%- endcomment -%}
+  {%- elsif is_tomorrow -%}
+    {%- comment -%} TOMORROW ONLY - Blue design {%- endcomment -%}
     <div class="future-booking-available">
       <div class="future-badge">{{ next_date_label }}</div>
       <span class="future-times">{{ next_available_times }}</span>
       <span class="booking-notice">Next available</span>
     </div>
     <div class="session-note">More times available • Check full schedule</div>
+  {%- else -%}
+    {%- comment -%} LATER DATES - Generic available dates design {%- endcomment -%}
+    <div class="more-dates-available">
+      <div class="calendar-icon">📅</div>
+      <span class="more-dates-text">Next available: {{ next_date_label }}</span>
+      <span class="times-hint">{{ next_available_times }}</span>
+    </div>
   {%- endif -%}
 {%- else -%}
   {%- comment -%} No immediate bookings found - show general info {%- endcomment -%}
