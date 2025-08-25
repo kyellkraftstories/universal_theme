@@ -171,6 +171,30 @@
   color: #007bff;
 }
 
+.section-{{ section.id }} .workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--gap);
+}
+
+.section-{{ section.id }} .workshop-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+  background: #ffffff;
+  height: fit-content;
+}
+
+.section-{{ section.id }} .workshop-item:hover {
+  border-color: #c0c0c0;
+  transform: translateY(-2px);
+}
+
+.section-{{ section.id }} .workshop-content {
+  padding: 20px;
+}
+
 .section-{{ section.id }} .workshop-thumbnail {
   display: block;
   text-decoration: none;
@@ -310,6 +334,28 @@
   
   .section-{{ section.id }} .workshop-description {
     font-size: 1.4rem;
+  }
+}
+
+/* Mobile responsive for bordered cards */
+@media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .section-{{ section.id }} .workshop-content {
+    padding: 16px;
+  }
+  
+  .section-{{ section.id }} .workshop-item:hover {
+    transform: none; /* Remove lift effect on mobile */
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .section-{{ section.id }} .workshop-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 </style>
