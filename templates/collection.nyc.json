@@ -110,8 +110,8 @@
         "title_size": 36,
         "subtitle_size": 18,
         "header_spacing": 40,
-        "columns": 3,
-        "grid_gap": 32,
+        "columns": 2,
+        "grid_gap": 46,
         "color_scheme": "",
         "top_padding": 36,
         "bottom_padding": 36,
@@ -140,12 +140,15 @@
         "add_side_paddings": true
       }
     },
-
     "private_event_nyc": {
       "type": "private-event-request",
       "settings": {
         "title": "Plan Your NYC Private Workshop",
+        "heading_size": "h2",
         "subtitle": "Ready to book a team building event in Manhattan? Tell us about your group and we will create the perfect NYC workshop experience.",
+        "text": "",
+        "body_size": "body2",
+        "button_text": "Send Request",
         "color_scheme": "default",
         "container_size": "medium",
         "add_side_paddings": true,
