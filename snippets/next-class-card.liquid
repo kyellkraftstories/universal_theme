@@ -19,27 +19,19 @@
 {%- assign times_text = event.workshop_time | default: '' -%}
 {%- assign timezone = event.time_zone | default: 'EST' -%}
 
-{%- comment -%} Extract day names using the exact same pattern as categories {%- endcomment -%}
+{%- comment -%} Extract day names - handle multi-select field {%- endcomment -%}
 {%- assign days_text = '' -%}
 
-<!-- DEBUG: event.workshop_days = {{ event.workshop_days }} -->
-<!-- DEBUG: event.workshop_days.value = {{ event.workshop_days.value }} -->
-<!-- DEBUG: times_text = {{ times_text }} -->
-
-{%- if event.workshop_days.value != blank -%}
-  {%- assign day_names_array = '' -%}
-  {%- for day_ref in event.workshop_days.value -%}
-    <!-- DEBUG: day_ref = {{ day_ref }} -->
-    <!-- DEBUG: day_ref.name = {{ day_ref.name }} -->
-    {%- if day_ref.name != blank -%}
-      {%- assign day_names_array = day_names_array | append: day_ref.name -%}
-      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- assign days_text = day_names_array -%}
+{%- comment -%} workshop_days is likely a multi-select field, not metaobject references {%- endcomment -%}
+{%- if event.workshop_days != blank -%}
+  {%- comment -%} Try as array first {%- endcomment -%}
+  {%- if event.workshop_days.size > 0 -%}
+    {%- assign days_text = event.workshop_days | join: ', ' -%}
+  {%- else -%}
+    {%- comment -%} Try as single value {%- endcomment -%}
+    {%- assign days_text = event.workshop_days -%}
+  {%- endif -%}
 {%- endif -%}
-
-<!-- DEBUG: Final days_text = {{ days_text }} -->
 
 {%- comment -%} Show schedule info even if days parsing fails {%- endcomment -%}
 {%- if times_text != blank -%}
