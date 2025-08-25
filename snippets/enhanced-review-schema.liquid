@@ -372,36 +372,47 @@
 }
 </script>
 
-<!-- FAQ Schema for Review-Related Questions -->
+<!-- Review-Related Questions Schema (Individual Questions) -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What do customers say about {{ organization_name }} workshops?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our customers consistently rate us {{ average_rating }}/5 stars. They love our professional instruction, high-quality materials, and welcoming atmosphere. Perfect for team building, date nights, and personal creative growth."
-      }
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Question",
+    "name": "What do customers say about {{ organization_name }} workshops?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Our customers consistently rate us {{ average_rating }}/5 stars. They love our professional instruction, high-quality materials, and welcoming atmosphere. Perfect for team building, date nights, and personal creative growth."
     },
-    {
-      "@type": "Question", 
-      "name": "Are {{ organization_name }} workshops suitable for beginners?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Absolutely! Our workshops are designed for all skill levels. Our experienced instructors provide step-by-step guidance, and no prior experience is necessary. We've helped thousands of beginners create beautiful projects."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What makes {{ organization_name }} workshops special?",
-      "acceptedAnswer": {
-        "@type": "Answer", 
-        "text": "Our customers highlight our expert instruction, premium materials, welcoming studio atmosphere, and the lasting results they achieve. We specialize in team building and creating memorable experiences that bring people together."
-      }
+    "about": {
+      "@type": "Thing",
+      "name": "{{ organization_name }} Workshop Reviews"
     }
-  ]
-}
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Question", 
+    "name": "Are {{ organization_name }} workshops suitable for beginners?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Absolutely! Our workshops are designed for all skill levels. Our experienced instructors provide step-by-step guidance, and no prior experience is necessary. We've helped thousands of beginners create beautiful projects."
+    },
+    "about": {
+      "@type": "Thing",
+      "name": "Workshop Skill Level Requirements"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Question",
+    "name": "What makes {{ organization_name }} workshops special?",
+    "acceptedAnswer": {
+      "@type": "Answer", 
+      "text": "Our customers highlight our expert instruction, premium materials, welcoming studio atmosphere, and the lasting results they achieve. We specialize in team building and creating memorable experiences that bring people together."
+    },
+    "about": {
+      "@type": "Thing",
+      "name": "Workshop Unique Features"
+    }
+  }
+]
 </script>
