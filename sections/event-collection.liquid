@@ -462,7 +462,7 @@
               "category": "Workshop",
               "duration": "PT2H",
               "isAccessibleForFree": false
-            }{% unless event_count >= 50 or forloop.last %},{% endunless %}
+            }{% if event_count < 50 %},{% endif %}
           {%- endfor -%}
         {%- endunless -%}
         {%- if event_count >= 50 -%}{%- break -%}{%- endif -%}
