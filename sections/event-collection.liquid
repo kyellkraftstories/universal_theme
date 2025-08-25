@@ -387,7 +387,7 @@
               "@context": "https://schema.org",
               "@type": "Event",
               "name": "{{ product.title | escape }} Workshop",
-              "description": "{{ product.description | strip_html | truncatewords: 25 | escape }}",
+              "description": "{% if product.description != blank %}{{ product.description | strip_html | truncatewords: 25 | escape }}{% else %}Join us for this hands-on {{ product.title | downcase }} workshop in {{ location_city }}. Perfect for individuals, couples, families, and team building. All materials and expert instruction included.{% endif %}",
               "startDate": "{{ start_datetime }}",
               "endDate": "{{ end_datetime }}",
               "eventStatus": "https://schema.org/EventScheduled",
