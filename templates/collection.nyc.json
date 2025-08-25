@@ -140,50 +140,7 @@
         "add_side_paddings": true
       }
     },
-    "cross_collection_nyc": {
-      "type": "multicolumn",
-      "blocks": {
-        "rec_virtual": {
-          "type": "column",
-          "settings": {
-            "title": "Can't Make It In-Person? Go Virtual!",
-            "text": "<p>Same great workshops, delivered anywhere. Perfect for remote team members or when travel isn't possible. <strong>Available worldwide.</strong></p>",
-            "link_text": "Explore Virtual Workshops",
-            "link_url": "/collections/virtual"
-          }
-        },
-        "rec_honolulu": {
-          "type": "column",
-          "settings": {
-            "title": "West Coast Team? Try Honolulu",
-            "text": "<p>Beautiful Hawaii studio location for West Coast teams. Unique cultural experience with local artists. <strong>Popular with California companies.</strong></p>",
-            "link_text": "View Honolulu Options",
-            "link_url": "/collections/honolulu"
-          }
-        }
-      },
-      "block_order": [
-        "rec_virtual",
-        "rec_honolulu"
-      ],
-      "name": "Alternative Workshop Locations",
-      "settings": {
-        "color_scheme": "secondary",
-        "container_size": "large",
-        "desktop_columns": 2,
-        "mobile_columns": 1,
-        "column_alignment": "left",
-        "heading": "Can't Join Us in NYC?",
-        "heading_size": "h3",
-        "heading_alignment": "center",
-        "text": "We offer the same amazing workshop experiences in other formats and locations:",
-        "text_size": "body3",
-        "text_alignment": "center",
-        "add_side_paddings": true,
-        "section_spacing_top": 50,
-        "section_spacing_bottom": 30
-      }
-    },
+
     "private_event_nyc": {
       "type": "private-event-request",
       "settings": {
@@ -203,7 +160,6 @@
     "video_banner_NYC",
     "main_events",
     "category_events_corporate",
-    "cross_collection_nyc",
     "private_event_nyc"
   ]
 }
