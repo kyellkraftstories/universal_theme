@@ -351,7 +351,6 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "@id": "virtual-workshop-kit-{{ location }}",
   "name": "Virtual Workshop Kit - {{ offer_name }}",
   "description": "Complete workshop kit shipped to your door for virtual workshop participation. Includes all materials, tools, and step-by-step guide for the perfect at-home workshop experience.",
   "image": [
@@ -375,7 +374,7 @@
     "price": "79",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
-    "url": "{{ request.origin }}{{ page.url }}",
+    "url": "{{ shop.url }}/collections/virtual",
     "seller": {
       "@type": "Organization",
       "name": "KraftStories"

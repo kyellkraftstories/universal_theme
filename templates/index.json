@@ -76,8 +76,8 @@
         "sf_category": {
           "type": "category",
           "settings": {
-            "category_name": "SAN FRANCISCO CLASSES",
-            "category_link": "/collections/san-francisco",
+            "category_name": "IRVINE CLASSES",
+            "category_link": "/collections/irvine",
             "category_color": "#ffa500"
           }
         },
