@@ -109,35 +109,79 @@
   {%- endif -%}
   {%- assign parsed_days = range_days -%}
 
-{%- elsif days_text contains ' and ' or days_text contains ', ' -%}
-  {%- assign separator = ' and ' -%}
-  {%- if days_text contains ', ' -%}
-    {%- assign separator = ', ' -%}
-  {%- endif -%}
-  
-  {%- assign individual_days = days_text | split: separator -%}
+{%- elsif days_text contains ', ' -%}
+  {%- comment -%} Handle comma-separated days: "Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday" {%- endcomment -%}
+  {%- assign individual_days = days_text | split: ', ' -%}
   {%- assign day_numbers_list = '' -%}
   
   {%- for individual_day in individual_days -%}
     {%- assign clean_day = individual_day | strip -%}
-    {%- for day in day_names -%}
-      {%- if day == clean_day -%}
-        {%- assign day_num = day_numbers[forloop.index0] -%}
-        {%- assign day_numbers_list = day_numbers_list | append: day_num -%}
-        {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
-        {%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
+    <!-- DEBUG: Processing day: '{{ clean_day }}' -->
+    {%- case clean_day -%}
+      {%- when 'Sunday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '0' -%}
+      {%- when 'Monday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '1' -%}
+      {%- when 'Tuesday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '2' -%}
+      {%- when 'Wednesday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '3' -%}
+      {%- when 'Thursday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '4' -%}
+      {%- when 'Friday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '5' -%}
+      {%- when 'Saturday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '6' -%}
+    {%- endcase -%}
+    {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- assign parsed_days = day_numbers_list -%}
+
+{%- elsif days_text contains ' and ' -%}
+  {%- comment -%} Handle "and" separated days {%- endcomment -%}
+  {%- assign individual_days = days_text | split: ' and ' -%}
+  {%- assign day_numbers_list = '' -%}
+  
+  {%- for individual_day in individual_days -%}
+    {%- assign clean_day = individual_day | strip -%}
+    {%- case clean_day -%}
+      {%- when 'Sunday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '0' -%}
+      {%- when 'Monday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '1' -%}
+      {%- when 'Tuesday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '2' -%}
+      {%- when 'Wednesday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '3' -%}
+      {%- when 'Thursday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '4' -%}
+      {%- when 'Friday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '5' -%}
+      {%- when 'Saturday' -%}
+        {%- assign day_numbers_list = day_numbers_list | append: '6' -%}
+    {%- endcase -%}
+    {%- unless forloop.last -%}{%- assign day_numbers_list = day_numbers_list | append: ',' -%}{%- endunless -%}
   {%- endfor -%}
   {%- assign parsed_days = day_numbers_list -%}
 
 {%- else -%}
-  {%- for day in day_names -%}
-    {%- if day == days_text -%}
-      {%- assign parsed_days = day_numbers[forloop.index0] -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
+  {%- comment -%} Handle single day {%- endcomment -%}
+  {%- case days_text -%}
+    {%- when 'Sunday' -%}
+      {%- assign parsed_days = '0' -%}
+    {%- when 'Monday' -%}
+      {%- assign parsed_days = '1' -%}
+    {%- when 'Tuesday' -%}
+      {%- assign parsed_days = '2' -%}
+    {%- when 'Wednesday' -%}
+      {%- assign parsed_days = '3' -%}
+    {%- when 'Thursday' -%}
+      {%- assign parsed_days = '4' -%}
+    {%- when 'Friday' -%}
+      {%- assign parsed_days = '5' -%}
+    {%- when 'Saturday' -%}
+      {%- assign parsed_days = '6' -%}
+  {%- endcase -%}
 {%- endif -%}
 
 {%- comment -%} Parse times {%- endcomment -%}
