@@ -33,7 +33,7 @@
   {%- assign days_text = day_names_array -%}
 {%- endif -%}
 
-{%- comment -%} Parse times {%- endcomment -%}
+{%- comment -%} Parse times first - needed for the search loop {%- endcomment -%}
 {%- assign parsed_times = '' -%}
 {%- if times_text != blank -%}
   {%- if times_text contains ' and ' -%}
@@ -46,6 +46,8 @@
 {%- endif -%}
 
 {%- comment -%} Find the nearest available booking date {%- endcomment -%}
+{%- comment -%} NOTE: Liquid uses UTC time by default. For accurate timezone handling, 
+     consider using JavaScript-based solutions for real-time calculations {%- endcomment -%}
 {%- assign today_timestamp = 'now' | date: '%s' -%}
 {%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
 {%- assign current_minute = 'now' | date: '%M' | plus: 0 -%}
@@ -133,8 +135,11 @@
         {%- assign is_today = true -%}
       {%- elsif day_offset == 1 -%}
         {%- assign next_date_label = 'Tomorrow' -%}
+      {%- elsif day_offset <= 6 -%}
+        {%- comment -%} For dates within a week, show the day name {%- endcomment -%}
+        {%- assign next_date_label = check_timestamp | date: '%A' -%}
       {%- else -%}
-        {%- assign next_date_label = check_timestamp | date: '%b %d' -%}
+        {%- assign next_date_label = check_timestamp | date: '%A, %b %d' -%}
       {%- endif -%}
     {%- endif -%}
   {%- endif -%}

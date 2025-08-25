@@ -32,6 +32,38 @@
   {%- assign days_text = day_names_array -%}
 {%- endif -%}
 
+{%- comment -%} Parse times first - needed for the search loop {%- endcomment -%}
+{%- assign parsed_times = '' -%}
+{%- if times_text != blank -%}
+  {%- if times_text contains ' and ' -%}
+    {%- assign parsed_times = times_text | split: ' and ' -%}
+  {%- elsif times_text contains ', ' -%}
+    {%- assign parsed_times = times_text | split: ', ' -%}
+  {%- else -%}
+    {%- assign parsed_times = times_text | split: ',' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Check which days have workshops {%- endcomment -%}
+{%- assign today_day_name = 'now' | date: '%A' -%}
+{%- assign tomorrow_timestamp = 'now' | date: '%s' | plus: 86400 -%}
+{%- assign tomorrow_day_name = tomorrow_timestamp | date: '%A' -%}
+
+{%- assign runs_today = false -%}
+{%- assign runs_tomorrow = false -%}
+
+{%- if days_text contains today_day_name -%}
+  {%- assign runs_today = true -%}
+{%- endif -%}
+
+{%- if days_text contains tomorrow_day_name -%}
+  {%- assign runs_tomorrow = true -%}
+{%- endif -%}
+
+{%- comment -%} Initialize booking time variables {%- endcomment -%}
+{%- assign today_bookable_times = '' -%}
+{%- assign tomorrow_times = '' -%}
+
 {%- comment -%} Find the nearest available booking date {%- endcomment -%}
 {%- assign today_timestamp = 'now' | date: '%s' -%}
 {%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
@@ -138,17 +170,7 @@
   {%- endif -%}
 {%- endfor -%}
 
-{%- comment -%} Parse times for the search loop {%- endcomment -%}
-{%- assign parsed_times = '' -%}
-{%- if times_text != blank -%}
-  {%- if times_text contains ' and ' -%}
-    {%- assign parsed_times = times_text | split: ' and ' -%}
-  {%- elsif times_text contains ', ' -%}
-    {%- assign parsed_times = times_text | split: ', ' -%}
-  {%- else -%}
-    {%- assign parsed_times = times_text | split: ',' -%}
-  {%- endif -%}
-{%- endif -%}
+
 
 {%- comment -%} Display the next available booking opportunity {%- endcomment -%}
 {%- if runs_today and parsed_times.size > 0 -%}
@@ -197,7 +219,6 @@
 {%- endif -%}
 
 {%- comment -%} Prepare tomorrow's times (if tomorrow has classes) {%- endcomment -%}
-{%- assign tomorrow_times = '' -%}
 {%- if runs_tomorrow and parsed_times.size > 0 -%}
   {%- for time in parsed_times -%}
     {%- assign clean_time = time | strip -%}
