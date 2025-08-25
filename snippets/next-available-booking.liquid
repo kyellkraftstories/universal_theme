@@ -172,20 +172,30 @@
 
 {%- comment -%} Display schedule information with compact day names {%- endcomment -%}
 {%- if days_text != blank and times_text != blank -%}
-  {%- comment -%} Convert full day names to abbreviations {%- endcomment -%}
-  {%- assign compact_days = days_text -%}
-  {%- assign compact_days = compact_days | replace: 'Monday', 'Mon' -%}
-  {%- assign compact_days = compact_days | replace: 'Tuesday', 'Tue' -%}
-  {%- assign compact_days = compact_days | replace: 'Wednesday', 'Wed' -%}
-  {%- assign compact_days = compact_days | replace: 'Thursday', 'Thu' -%}
-  {%- assign compact_days = compact_days | replace: 'Friday', 'Fri' -%}
-  {%- assign compact_days = compact_days | replace: 'Saturday', 'Sat' -%}
-  {%- assign compact_days = compact_days | replace: 'Sunday', 'Sun' -%}
+  {%- comment -%} Count how many days are selected {%- endcomment -%}
+  {%- assign days_array = days_text | split: ',' -%}
+  {%- assign days_count = days_array.size -%}
+  
+  {%- comment -%} If 5+ days selected, show "Daily" instead of listing all days {%- endcomment -%}
+  {%- if days_count >= 5 -%}
+    {%- assign display_days = 'Daily' -%}
+  {%- else -%}
+    {%- comment -%} Convert full day names to abbreviations {%- endcomment -%}
+    {%- assign compact_days = days_text -%}
+    {%- assign compact_days = compact_days | replace: 'Monday', 'Mon' -%}
+    {%- assign compact_days = compact_days | replace: 'Tuesday', 'Tue' -%}
+    {%- assign compact_days = compact_days | replace: 'Wednesday', 'Wed' -%}
+    {%- assign compact_days = compact_days | replace: 'Thursday', 'Thu' -%}
+    {%- assign compact_days = compact_days | replace: 'Friday', 'Fri' -%}
+    {%- assign compact_days = compact_days | replace: 'Saturday', 'Sat' -%}
+    {%- assign compact_days = compact_days | replace: 'Sunday', 'Sun' -%}
+    {%- assign display_days = compact_days | replace: ',', ', ' -%}
+  {%- endif -%}
   
   <div class="workshop-schedule-info">
     <div class="schedule-content">
       <span class="schedule-icon">📅</span>
-      <span class="schedule-days">{{ compact_days | replace: ',', ', ' }}</span>
+      <span class="schedule-days">{{ display_days }}</span>
       <span class="schedule-divider">•</span>
       <span class="schedule-times">{{ times_text }}</span>
     </div>
