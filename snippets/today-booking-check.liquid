@@ -141,7 +141,7 @@
     <span class="tomorrow-times">{{ tomorrow_times }}</span>
     <span class="booking-notice">Next available</span>
   </div>
-  <div class="session-note">Multiple sessions available daily</div>
+  <div class="session-note">More times available • Check full schedule</div>
 
 {%- elsif runs_today and runs_tomorrow and tomorrow_times != blank -%}
   {%- comment -%} Today has classes but all too soon - show tomorrow if available {%- endcomment -%}
@@ -150,7 +150,7 @@
     <span class="tomorrow-times">{{ tomorrow_times }}</span>
     <span class="booking-notice">Next available</span>
   </div>
-  <div class="session-note">Multiple sessions available daily</div>
+  <div class="session-note">More times available • Check full schedule</div>
 
 {%- else -%}
   {%- comment -%} Show colorful "more dates available" when no immediate bookings {%- endcomment -%}
