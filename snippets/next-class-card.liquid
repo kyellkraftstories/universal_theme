@@ -21,9 +21,16 @@
 
 {%- comment -%} Extract day names using the exact same pattern as categories {%- endcomment -%}
 {%- assign days_text = '' -%}
+
+<!-- DEBUG: event.workshop_days = {{ event.workshop_days }} -->
+<!-- DEBUG: event.workshop_days.value = {{ event.workshop_days.value }} -->
+<!-- DEBUG: times_text = {{ times_text }} -->
+
 {%- if event.workshop_days.value != blank -%}
   {%- assign day_names_array = '' -%}
   {%- for day_ref in event.workshop_days.value -%}
+    <!-- DEBUG: day_ref = {{ day_ref }} -->
+    <!-- DEBUG: day_ref.name = {{ day_ref.name }} -->
     {%- if day_ref.name != blank -%}
       {%- assign day_names_array = day_names_array | append: day_ref.name -%}
       {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
@@ -32,8 +39,12 @@
   {%- assign days_text = day_names_array -%}
 {%- endif -%}
 
-{%- comment -%} Only proceed if we have schedule data {%- endcomment -%}
-{%- if days_text != blank and times_text != blank -%}
+<!-- DEBUG: Final days_text = {{ days_text }} -->
+
+{%- comment -%} Show schedule info even if days parsing fails {%- endcomment -%}
+{%- if times_text != blank -%}
+  {%- if days_text != blank -%}
+    {%- comment -%} Full schedule processing when we have both days and times {%- endcomment -%}
 
 {%- comment -%} Parse days into numbers {%- endcomment -%}
 {%- assign parsed_days = '' -%}
@@ -183,18 +194,21 @@
     {%- endif -%}
   </div>
 
-{%- else -%}
-  {%- comment -%} Show schedule info when no immediate class found {%- endcomment -%}
-  <div class="schedule-info">
-    {%- if days_text != blank -%}
+  {%- else -%}
+    {%- comment -%} Show schedule info when no immediate class found {%- endcomment -%}
+    <div class="schedule-info">
       <span class="schedule-text">Classes: {{ days_text }} at {{ times_text }}</span>
-    {%- else -%}
+    </div>
+  {%- endif -%}
+
+  {%- else -%}
+    {%- comment -%} Show times only when day parsing fails {%- endcomment -%}
+    <div class="schedule-info">
       <span class="schedule-text">Multiple sessions available at {{ times_text }}</span>
-    {%- endif -%}
-  </div>
+    </div>
+  {%- endif -%}
 {%- endif -%}
 
-{%- endif -%}
 {%- endunless -%}
 
 <style>
