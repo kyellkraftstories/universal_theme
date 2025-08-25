@@ -16,35 +16,20 @@
   {%- comment -%} Exit if no event metaobject {%- endcomment -%}
 {%- else -%}
 
-{%- comment -%} Access workshop_days as .value to get the actual references {%- endcomment -%}
-{%- assign raw_days = event.workshop_days.value -%}
 {%- assign times_text = event.workshop_time | default: '' -%}
 {%- assign timezone = event.time_zone | default: 'EST' -%}
 
-{%- comment -%} Handle metaobject reference array {%- endcomment -%}
+{%- comment -%} Extract day names using the exact same pattern as categories {%- endcomment -%}
 {%- assign days_text = '' -%}
-{%- if raw_days != blank and raw_days.size > 0 -%}
+{%- if event.workshop_days.value != blank -%}
   {%- assign day_names_array = '' -%}
-  {%- for day_ref in raw_days -%}
+  {%- for day_ref in event.workshop_days.value -%}
     {%- if day_ref.name != blank -%}
       {%- assign day_names_array = day_names_array | append: day_ref.name -%}
       {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
   {%- assign days_text = day_names_array -%}
-{%- endif -%}
-
-{%- comment -%} Fallback: if no day names found, try without .value {%- endcomment -%}
-{%- if days_text == blank -%}
-  {%- assign raw_days_direct = event.workshop_days -%}
-  {%- if raw_days_direct != blank -%}
-    {%- for day_ref in raw_days_direct -%}
-      {%- if day_ref.name != blank -%}
-        {%- assign days_text = days_text | append: day_ref.name -%}
-        {%- unless forloop.last -%}{%- assign days_text = days_text | append: ', ' -%}{%- endunless -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
 {%- endif -%}
 
 {%- comment -%} Only proceed if we have schedule data {%- endcomment -%}
