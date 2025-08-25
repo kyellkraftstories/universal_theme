@@ -99,6 +99,15 @@
     "keywords": "{{ offer_keywords }}",
     "audience": "{{ target_audience }}",
     {% if offer_type == 'gift_certificate' %}
+    "offers": {
+      "@type": "Offer",
+      "price": "50",
+      "priceCurrency": "USD",
+      "priceRange": "$25-$150",
+      "availability": "https://schema.org/InStock"
+    },
+    {% endif %}
+    {% if offer_type == 'gift_certificate' %}
     "additionalProperty": [
       {
         "@type": "PropertyValue",
@@ -339,90 +348,88 @@
 </script>
 {% endif %}
 
-<!-- Offer-Related Questions Schema (Individual Questions) -->
+<!-- Offer-Related Questions Schema (Individual Questions - not FAQPage to avoid conflicts) -->
 <script type="application/ld+json">
-[
-  {% if offer_type == 'gift_certificate' %}
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "How do workshop gift certificates work?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Our gift certificates are valid for 12 months and can be redeemed for any workshop or experience. Recipients can book online or call to schedule. Perfect for birthdays, anniversaries, and special occasions."
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "mainEntity": [
+    {% if offer_type == 'gift_certificate' %}
+    {
+      "@type": "Question",
+      "name": "How do workshop gift certificates work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our gift certificates are valid for 12 months and can be redeemed for any workshop or experience. Recipients can book online or call to schedule. Perfect for birthdays, anniversaries, and special occasions."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Gift Certificate Usage"
+      }
     },
-    "about": {
-      "@type": "Thing",
-      "name": "Gift Certificate Usage"
+    {
+      "@type": "Question",
+      "name": "What workshops can be booked with gift certificates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gift certificates can be used for any of our workshops including terrarium making, mosaic lamp creation, team building events, and private group sessions. Recipients have full flexibility to choose their preferred experience."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Gift Certificate Workshop Options"
+      }
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "What workshops can be booked with gift certificates?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Gift certificates can be used for any of our workshops including terrarium making, mosaic lamp creation, team building events, and private group sessions. Recipients have full flexibility to choose their preferred experience."
+    {% elsif offer_type == 'corporate' %}
+    {
+      "@type": "Question",
+      "name": "What are the group size requirements for corporate packages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our corporate packages start at {{ min_group_size }} people and can accommodate groups up to 50+. Larger groups receive volume discounts and can be split into multiple sessions if needed."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Corporate Package Requirements"
+      }
     },
-    "about": {
-      "@type": "Thing",
-      "name": "Gift Certificate Workshop Options"
+    {
+      "@type": "Question",
+      "name": "How far in advance should corporate events be booked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend booking corporate events 2-4 weeks in advance to ensure availability. For large groups or specific dates, earlier booking is preferred."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Corporate Event Booking Timeline"
+      }
     }
-  }
-  {% elsif offer_type == 'corporate' %}
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "What are the group size requirements for corporate packages?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Our corporate packages start at {{ min_group_size }} people and can accommodate groups up to 50+. Larger groups receive volume discounts and can be split into multiple sessions if needed."
+    {% else %}
+    {
+      "@type": "Question",
+      "name": "How long are seasonal workshop deals valid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our seasonal promotions are typically valid for 2-4 weeks or while supplies last. {{ discount_percent }}% off regular workshop prices during promotional periods."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Promotional Deal Duration"
+      }
     },
-    "about": {
-      "@type": "Thing",
-      "name": "Corporate Package Requirements"
+    {
+      "@type": "Question",
+      "name": "Can promotional pricing be combined with other offers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Promotional pricing cannot be combined with other discounts or offers. However, group discounts may still apply for bookings of 6+ people."
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Promotional Pricing Terms"
+      }
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "How far in advance should corporate events be booked?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "We recommend booking corporate events 2-4 weeks in advance to ensure availability. For large groups or specific dates, earlier booking is preferred."
-    },
-    "about": {
-      "@type": "Thing",
-      "name": "Corporate Event Booking Timeline"
-    }
-  }
-  {% else %}
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "How long are seasonal workshop deals valid?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Our seasonal promotions are typically valid for 2-4 weeks or while supplies last. {{ discount_percent }}% off regular workshop prices during promotional periods."
-    },
-    "about": {
-      "@type": "Thing",
-      "name": "Promotional Deal Duration"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Question",
-    "name": "Can promotional pricing be combined with other offers?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Promotional pricing cannot be combined with other discounts or offers. However, group discounts may still apply for bookings of 6+ people."
-    },
-    "about": {
-      "@type": "Thing",
-      "name": "Promotional Pricing Terms"
-    }
-  }
-  {% endif %}
-]
+    {% endif %}
+  ]
+}
 </script>
