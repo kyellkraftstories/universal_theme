@@ -171,16 +171,44 @@
   color: #007bff;
 }
 
-.section-{{ section.id }} .workshop-thumbnail {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 0;
-  line-height: 1.2;
-  color: #333;
-}
+  .section-{{ section.id }} .workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: max(var(--gap), 30px); /* Ensure minimum 30px gap */
+    padding: 0;
+  }
+
+  .section-{{ section.id }} .workshop-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    height: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .section-{{ section.id }} .workshop-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .section-{{ section.id }} .workshop-content {
+    padding: 20px;
+  }
+
+  .section-{{ section.id }} .workshop-thumbnail {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+  }
+
+  .section-{{ section.id }} .workshop-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 
 .section-{{ section.id }} .event-rating {
   margin-top: 8px;
@@ -311,8 +339,27 @@
   .section-{{ section.id }} .workshop-description {
     font-size: 1.4rem;
   }
-}
-</style>
+  }
+
+  /* Mobile responsive for better spacing */
+  @media (max-width: 768px) {
+    .section-{{ section.id }} .workshop-grid {
+      grid-template-columns: 1fr;
+      gap: 24px; /* Slightly less gap on mobile */
+    }
+    
+    .section-{{ section.id }} .workshop-content {
+      padding: 16px;
+    }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .section-{{ section.id }} .workshop-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px; /* Medium gap for tablets */
+    }
+  }
+  </style>
 
 <!-- Google Events Schema for Workshop Discovery -->
 {%- if collection != blank and collection.products.size > 0 -%}
