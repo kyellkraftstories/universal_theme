@@ -81,7 +81,8 @@
     {%- break -%}
   {%- endif -%}
   
-  {%- assign check_timestamp = today_timestamp | plus: day_offset | times: 86400 -%}
+  {%- assign day_offset_seconds = day_offset | times: 86400 -%}
+  {%- assign check_timestamp = today_timestamp | plus: day_offset_seconds -%}
   {%- assign check_day_name = check_timestamp | date: '%A' -%}
   
   <!-- DEBUG: Day offset {{ day_offset }}: {{ check_day_name }} ({{ check_timestamp | date: '%Y-%m-%d' }}) -->
