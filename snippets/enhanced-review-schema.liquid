@@ -316,6 +316,7 @@
     "priceCurrency": "USD",
     "price": "45",
     "priceRange": "$35-$95",
+    "category": "{% if page_type == 'workshop' %}Workshop Registration{% elsif page_type == 'service' %}Creative Services{% else %}Product Sale{% endif %}",
     "eligibleRegion": {
       "@type": "Place",
       "name": "{% if location %}{{ location | capitalize }}{% else %}United States{% endif %}"
@@ -326,7 +327,48 @@
       "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
       "merchantReturnDays": 30
     }
-  }
+  }{% if page_type == 'workshop' %},
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Onsite",
+    "courseWorkload": "PT2H",
+    "courseSchedule": {
+      "@type": "Schedule",
+      "repeatFrequency": "Weekly",
+      "byDay": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    },
+    "location": {
+      "@type": "Place",
+      "name": "KraftStories {% if location %}{{ location | capitalize }}{% endif %} Studio",
+      "address": {
+        "@type": "PostalAddress",
+        {% if location == 'honolulu' %}
+        "streetAddress": "15 N Pauahi St",
+        "addressLocality": "Honolulu",
+        "addressRegion": "HI",
+        "postalCode": "96817",
+        "addressCountry": "US"
+        {% elsif location == 'nyc' or location == 'new-york' %}
+        "streetAddress": "Manhattan",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10001",
+        "addressCountry": "US"
+        {% elsif location == 'irvine' %}
+        "streetAddress": "2126 Spectrum",
+        "addressLocality": "Irvine",
+        "addressRegion": "CA",
+        "postalCode": "92618",
+        "addressCountry": "US"
+        {% else %}
+        "streetAddress": "Studio Location",
+        "addressLocality": "United States",
+        "addressRegion": "US",
+        "addressCountry": "US"
+        {% endif %}
+      }
+    }
+  }{% endif %}
 }
 </script>
 
