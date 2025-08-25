@@ -34,14 +34,8 @@
     <!-- DEBUG: day_ref.title = {{ day_ref.title }} -->
     <!-- DEBUG: day_ref.day_name = {{ day_ref.day_name }} -->
     <!-- DEBUG: day_ref fields = {{ day_ref | json }} -->
-    {%- if day_ref.name != blank -%}
-      {%- assign day_names_array = day_names_array | append: day_ref.name -%}
-      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
-    {%- elsif day_ref.title != blank -%}
-      {%- assign day_names_array = day_names_array | append: day_ref.title -%}
-      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
-    {%- elsif day_ref.day_name != blank -%}
-      {%- assign day_names_array = day_names_array | append: day_ref.day_name -%}
+    {%- if day_ref.day != blank -%}
+      {%- assign day_names_array = day_names_array | append: day_ref.day -%}
       {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
@@ -50,9 +44,9 @@
   {%- assign day_names_array = '' -%}
   {%- for day_ref in event.workshop_days -%}
     <!-- DEBUG: fallback day_ref = {{ day_ref }} -->
-    <!-- DEBUG: fallback day_ref.name = {{ day_ref.name }} -->
-    {%- if day_ref.name != blank -%}
-      {%- assign day_names_array = day_names_array | append: day_ref.name -%}
+    <!-- DEBUG: fallback day_ref.day = {{ day_ref.day }} -->
+    {%- if day_ref.day != blank -%}
+      {%- assign day_names_array = day_names_array | append: day_ref.day -%}
       {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
