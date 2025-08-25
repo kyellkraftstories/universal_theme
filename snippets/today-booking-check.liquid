@@ -34,13 +34,18 @@
 
 {%- comment -%} Check if workshop runs today and tomorrow {%- endcomment -%}
 {%- assign today_name = 'now' | date: '%A' -%}
-{%- assign tomorrow_name = 'now' | plus: 86400 | date: '%A' -%}
+{%- assign tomorrow_timestamp = 'now' | date: '%s' | plus: 86400 -%}
+{%- assign tomorrow_name = tomorrow_timestamp | date: '%A' -%}
 {%- assign runs_today = false -%}
 {%- assign runs_tomorrow = false -%}
 
 <!-- DEBUG: days_text = "{{ days_text }}" -->
 <!-- DEBUG: today_name = "{{ today_name }}" -->
 <!-- DEBUG: tomorrow_name = "{{ tomorrow_name }}" -->
+<!-- DEBUG: now timestamp = {{ 'now' | date: '%s' }} -->
+<!-- DEBUG: tomorrow timestamp = {{ tomorrow_timestamp }} -->
+<!-- DEBUG: now formatted = {{ 'now' | date: '%Y-%m-%d %A' }} -->
+<!-- DEBUG: tomorrow formatted = {{ tomorrow_timestamp | date: '%Y-%m-%d %A' }} -->
 
 {%- if days_text contains today_name -%}
   {%- assign runs_today = true -%}
