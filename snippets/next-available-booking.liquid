@@ -189,7 +189,14 @@
     {%- assign compact_days = compact_days | replace: 'Friday', 'Fri' -%}
     {%- assign compact_days = compact_days | replace: 'Saturday', 'Sat' -%}
     {%- assign compact_days = compact_days | replace: 'Sunday', 'Sun' -%}
-    {%- assign display_days = compact_days | replace: ',', ', ' -%}
+    {%- assign day_list = compact_days | replace: ',', ', ' -%}
+    
+    {%- comment -%} Add "Every" prefix for exactly 3 days {%- endcomment -%}
+    {%- if days_count == 3 -%}
+      {%- assign display_days = 'Every ' | append: day_list -%}
+    {%- else -%}
+      {%- assign display_days = day_list -%}
+    {%- endif -%}
   {%- endif -%}
   
   <div class="workshop-schedule-info">
@@ -202,7 +209,7 @@
   </div>
 {%- endif -%}
 
-{%- comment -%} Display the next available booking opportunity {%- endcomment -%}
+{%- comment -%} Display the next available booking opportunity - only Today and Tomorrow {%- endcomment -%}
 {%- if next_available_date != blank -%}
   {%- if is_today -%}
     {%- comment -%} TODAY - Urgent green design {%- endcomment -%}
@@ -220,22 +227,6 @@
       <span class="booking-notice">Next available</span>
     </div>
     <div class="session-note">More times available • Check full schedule</div>
-  {%- else -%}
-    {%- comment -%} LATER DATES - Generic available dates design {%- endcomment -%}
-    <div class="more-dates-available">
-      <div class="calendar-icon">📅</div>
-      <span class="more-dates-text">Next available: {{ next_date_label }}</span>
-      <span class="times-hint">{{ next_available_times }}</span>
-    </div>
-  {%- endif -%}
-{%- else -%}
-  {%- comment -%} No immediate bookings found - show general info {%- endcomment -%}
-  {%- if times_text != blank -%}
-    <div class="more-dates-available">
-      <div class="calendar-icon">📅</div>
-      <span class="more-dates-text">More dates available</span>
-      <span class="times-hint">{{ times_text }}</span>
-    </div>
   {%- endif -%}
 {%- endif -%}
 
