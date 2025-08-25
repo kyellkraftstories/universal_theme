@@ -344,7 +344,7 @@
 
   <!-- Generate Events for "What to do tomorrow" Discovery -->
   {%- assign today = 'now' | date: '%s' -%}
-  {%- assign days_ahead = 14 -%}
+  {%- assign days_ahead = 7 -%}
   
   <script type="application/ld+json">
   [
@@ -358,10 +358,10 @@
         
         {%- comment %} Skip Mondays (day 1) for Honolulu {%- endcomment -%}
         {%- unless is_honolulu and day_of_week == '1' -%}
-          {%- assign time_slots = '10:00,14:00,18:00' | split: ',' -%}
+          {%- assign time_slots = '10:00,18:00' | split: ',' -%}
           {%- for time_slot in time_slots -%}
             {%- assign event_count = event_count | plus: 1 -%}
-            {%- if event_count > 50 -%}{%- break -%}{%- endif -%}
+            {%- if event_count > 20 -%}{%- break -%}{%- endif -%}
             
             {%- assign start_time = event_date | append: 'T' | append: time_slot | append: ':00' -%}
             {%- assign end_time_hour = time_slot | split: ':' | first | plus: 2 -%}
@@ -462,12 +462,12 @@
               "category": "Workshop",
               "duration": "PT2H",
               "isAccessibleForFree": false
-            }{% if event_count < 50 %},{% endif %}
+            }{% if event_count < 20 %},{% endif %}
           {%- endfor -%}
         {%- endunless -%}
-        {%- if event_count >= 50 -%}{%- break -%}{%- endif -%}
+        {%- if event_count >= 20 -%}{%- break -%}{%- endif -%}
       {%- endfor -%}
-      {%- if event_count >= 50 -%}{%- break -%}{%- endif -%}
+      {%- if event_count >= 20 -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
   ]
   </script>
