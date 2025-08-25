@@ -38,6 +38,10 @@
 {%- assign runs_today = false -%}
 {%- assign runs_tomorrow = false -%}
 
+<!-- DEBUG: days_text = "{{ days_text }}" -->
+<!-- DEBUG: today_name = "{{ today_name }}" -->
+<!-- DEBUG: tomorrow_name = "{{ tomorrow_name }}" -->
+
 {%- if days_text contains today_name -%}
   {%- assign runs_today = true -%}
 {%- endif -%}
@@ -45,6 +49,9 @@
 {%- if days_text contains tomorrow_name -%}
   {%- assign runs_tomorrow = true -%}
 {%- endif -%}
+
+<!-- DEBUG: runs_today = {{ runs_today }} -->
+<!-- DEBUG: runs_tomorrow = {{ runs_tomorrow }} -->
 
 {%- comment -%} Get current time for 2-hour advance calculation {%- endcomment -%}
 {%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
