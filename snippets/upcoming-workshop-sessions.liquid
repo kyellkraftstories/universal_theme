@@ -1,0 +1,348 @@
+{% comment %}
+  Upcoming Workshop Sessions Display
+  
+  Displays upcoming workshop sessions based on schedule metaobjects
+  
+  Usage:
+  {% render 'upcoming-workshop-sessions', event: event, limit: 5 %}
+  {% render 'upcoming-workshop-sessions', event: event, limit: 3, location: 'nyc' %}
+  
+  Parameters:
+  - event: Event metaobject with workshop_schedules reference
+  - limit: Maximum number of sessions to display (default: 5)
+  - location: Optional location filter (nyc, honolulu, irvine, virtual)
+  - format: Display format ('list', 'inline', 'buttons') - default: 'list'
+{% endcomment %}
+
+{%- assign limit = limit | default: 5 -%}
+{%- assign format = format | default: 'list' -%}
+{%- assign today = 'now' | date: '%s' -%}
+{%- assign upcoming_sessions = '' | split: ',' -%}
+{%- assign sessions_found = 0 -%}
+
+{%- comment %} Only process if event has workshop_schedules {%- endcomment -%}
+{%- if event.workshop_schedules.value != blank -%}
+
+  {%- for schedule_ref in event.workshop_schedules.value -%}
+    {%- assign schedule = schedule_ref -%}
+    
+    {%- comment %} Filter by location if specified {%- endcomment -%}
+    {%- if location != blank and schedule.location.value != location -%}
+      {%- continue -%}
+    {%- endif -%}
+    
+    {%- comment %} Only process active schedules {%- endcomment -%}
+    {%- if schedule.active.value == true -%}
+      
+      {%- comment %} Check next 45 days for available sessions {%- endcomment -%}
+      {%- for day_offset in (1..45) -%}
+        {%- if sessions_found >= limit -%}
+          {%- break -%}
+        {%- endif -%}
+        
+        {%- assign check_date = today | plus: day_offset | times: 86400 -%}
+        {%- assign day_name = check_date | date: '%A' | downcase -%}
+        {%- assign is_available = false -%}
+        
+        {%- comment %} Check if this day is available in schedule {%- endcomment -%}
+        {%- case day_name -%}
+          {%- when 'monday' -%}
+            {%- assign is_available = schedule.monday.value -%}
+          {%- when 'tuesday' -%}
+            {%- assign is_available = schedule.tuesday.value -%}
+          {%- when 'wednesday' -%}
+            {%- assign is_available = schedule.wednesday.value -%}
+          {%- when 'thursday' -%}
+            {%- assign is_available = schedule.thursday.value -%}
+          {%- when 'friday' -%}
+            {%- assign is_available = schedule.friday.value -%}
+          {%- when 'saturday' -%}
+            {%- assign is_available = schedule.saturday.value -%}
+          {%- when 'sunday' -%}
+            {%- assign is_available = schedule.sunday.value -%}
+        {%- endcase -%}
+        
+        {%- comment %} Check seasonal availability if dates are set {%- endcomment -%}
+        {%- if is_available and schedule.seasonal_start.value != blank and schedule.seasonal_end.value != blank -%}
+          {%- assign season_start = schedule.seasonal_start.value | date: '%s' -%}
+          {%- assign season_end = schedule.seasonal_end.value | date: '%s' -%}
+          {%- if check_date < season_start or check_date > season_end -%}
+            {%- assign is_available = false -%}
+          {%- endif -%}
+        {%- endif -%}
+        
+        {%- comment %} Check booking lead time {%- endcomment -%}
+        {%- if is_available -%}
+          {%- assign lead_days = schedule.booking_lead_days.value | default: 1 -%}
+          {%- assign min_booking_date = today | plus: lead_days | times: 86400 -%}
+          {%- if check_date < min_booking_date -%}
+            {%- assign is_available = false -%}
+          {%- endif -%}
+        {%- endif -%}
+        
+        {%- if is_available -%}
+          {%- assign date_formatted = check_date | date: '%B %d, %Y' -%}
+          {%- assign day_formatted = check_date | date: '%A' -%}
+          {%- assign short_date = check_date | date: '%m/%d' -%}
+          
+          {%- comment %} Collect all available times for this day {%- endcomment -%}
+          {%- assign all_times = '' | split: ',' -%}
+          
+          {%- if schedule.morning_times.value != blank -%}
+            {%- assign morning_array = schedule.morning_times.value | split: ', ' -%}
+            {%- assign all_times = all_times | concat: morning_array -%}
+          {%- endif -%}
+          
+          {%- if schedule.afternoon_times.value != blank -%}
+            {%- assign afternoon_array = schedule.afternoon_times.value | split: ', ' -%}
+            {%- assign all_times = all_times | concat: afternoon_array -%}
+          {%- endif -%}
+          
+          {%- if schedule.evening_times.value != blank -%}
+            {%- assign evening_array = schedule.evening_times.value | split: ', ' -%}
+            {%- assign all_times = all_times | concat: evening_array -%}
+          {%- endif -%}
+          
+          {%- comment %} Create session entries for each time {%- endcomment -%}
+          {%- for time in all_times -%}
+            {%- if sessions_found >= limit -%}
+              {%- break -%}
+            {%- endif -%}
+            
+            {%- comment %} Format session data {%- endcomment -%}
+            {%- assign duration = schedule.duration_minutes.value | default: 120 -%}
+            {%- assign capacity = schedule.max_capacity.value | default: 10 -%}
+            {%- assign location_name = schedule.location.value | capitalize -%}
+            
+            {%- capture session_data -%}
+              {{- day_formatted -}}|{{- date_formatted -}}|{{- time -}}|{{- duration -}}|{{- capacity -}}|{{- location_name -}}|{{- short_date -}}
+            {%- endcapture -%}
+            
+            {%- assign upcoming_sessions = upcoming_sessions | append: session_data -%}
+            {%- assign sessions_found = sessions_found | plus: 1 -%}
+            
+            {%- unless forloop.last or sessions_found >= limit -%}
+              {%- assign upcoming_sessions = upcoming_sessions | append: '~' -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment %} Display the sessions based on format {%- endcomment -%}
+  {%- if upcoming_sessions != blank -%}
+    {%- assign sessions_array = upcoming_sessions | split: '~' -%}
+    
+    {%- if format == 'list' -%}
+      <div class="upcoming-sessions">
+        <h4 class="upcoming-sessions__title">Upcoming Sessions:</h4>
+        <ul class="upcoming-sessions__list">
+          {%- for session in sessions_array -%}
+            {%- assign session_parts = session | split: '|' -%}
+            {%- assign day = session_parts[0] -%}
+            {%- assign date = session_parts[1] -%}
+            {%- assign time = session_parts[2] -%}
+            {%- assign duration = session_parts[3] -%}
+            {%- assign capacity = session_parts[4] -%}
+            {%- assign loc = session_parts[5] -%}
+            
+            <li class="upcoming-sessions__item">
+              <span class="session-date">{{ day }}, {{ date }}</span>
+              <span class="session-time">{{ time }}</span>
+              <span class="session-duration">({{ duration }} min)</span>
+              {%- if location == blank -%}
+                <span class="session-location">{{ loc }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      
+    {%- elsif format == 'inline' -%}
+      <div class="upcoming-sessions upcoming-sessions--inline">
+        <strong>Next available:</strong>
+        {%- for session in sessions_array limit: 3 -%}
+          {%- assign session_parts = session | split: '|' -%}
+          {%- assign day = session_parts[0] -%}
+          {%- assign short_date = session_parts[6] -%}
+          {%- assign time = session_parts[2] -%}
+          
+          <span class="session-inline">
+            {{ day | truncate: 3, '' }} {{ short_date }} at {{ time }}
+          </span>
+          {%- unless forloop.last -%}, {%- endunless -%}
+        {%- endfor -%}
+      </div>
+      
+    {%- elsif format == 'buttons' -%}
+      <div class="upcoming-sessions upcoming-sessions--buttons">
+        <h4 class="upcoming-sessions__title">Available Times:</h4>
+        <div class="session-buttons">
+          {%- for session in sessions_array -%}
+            {%- assign session_parts = session | split: '|' -%}
+            {%- assign day = session_parts[0] -%}
+            {%- assign short_date = session_parts[6] -%}
+            {%- assign time = session_parts[2] -%}
+            
+            <button class="session-button" type="button" data-session="{{ session }}">
+              <span class="session-button__date">{{ day | truncate: 3, '' }} {{ short_date }}</span>
+              <span class="session-button__time">{{ time }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+    
+  {%- else -%}
+    <div class="upcoming-sessions upcoming-sessions--empty">
+      <p>No upcoming sessions scheduled. <a href="/pages/contact">Contact us</a> for availability.</p>
+    </div>
+  {%- endif -%}
+
+{%- else -%}
+  <div class="upcoming-sessions upcoming-sessions--no-schedule">
+    <p>Schedule information not available. <a href="/pages/contact">Contact us</a> for current availability.</p>
+  </div>
+{%- endif -%}
+
+<style>
+  .upcoming-sessions {
+    margin: 1rem 0;
+  }
+  
+  .upcoming-sessions__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  
+  .upcoming-sessions__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .upcoming-sessions__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+  }
+  
+  .session-date {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 140px;
+  }
+  
+  .session-time {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .session-duration {
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .session-location {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .upcoming-sessions--inline {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  .session-inline {
+    background: #f5f5f5;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  
+  .session-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .session-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+  }
+  
+  .session-button:hover {
+    border-color: #2196f3;
+    background: #f3f9ff;
+  }
+  
+  .session-button__date {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+  }
+  
+  .session-button__time {
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+  
+  .upcoming-sessions--empty,
+  .upcoming-sessions--no-schedule {
+    padding: 1rem;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    color: #856404;
+  }
+  
+  .upcoming-sessions--empty a,
+  .upcoming-sessions--no-schedule a {
+    color: #d63031;
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .upcoming-sessions__item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+    
+    .session-date {
+      min-width: auto;
+    }
+    
+    .session-buttons {
+      justify-content: center;
+    }
+    
+    .session-button {
+      min-width: 80px;
+      padding: 0.5rem 0.75rem;
+    }
+  }
+</style>
