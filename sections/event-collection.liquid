@@ -517,7 +517,7 @@
           },
           "hasCourseInstance": {
             "@type": "CourseInstance",
-            "courseMode": "Onsite",
+            "courseMode": "{% if collection_handle == 'virtual' %}Online{% else %}Onsite{% endif %}",
             "courseWorkload": "PT2H",
             "courseSchedule": {
               "@type": "Schedule",
@@ -525,6 +525,14 @@
               "repeatCount": 52,
               "byDay": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
             },
+            {% if collection_handle == 'virtual' %}
+            "location": {
+              "@type": "VirtualLocation",
+              "name": "KraftStories Virtual Studio",
+              "url": "https://kraftstories.com/collections/virtual",
+              "description": "Interactive online workshop platform with live instruction and kit delivery"
+            }
+            {% else %}
             "location": {
               "@type": "Place",
               "name": "{{ location_name }}",
@@ -536,7 +544,20 @@
                 "addressCountry": "{{ location_country }}"
               }
             }
-          }
+            {% endif %}
+          },
+          {% if collection_handle == 'virtual' %}
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "maximumAttendeeCapacity": 15,
+          "educationalCredentialAwarded": "Workshop Completion Certificate",
+          "coursePrerequisites": "Basic internet connection and enthusiasm for creativity",
+          "learningResourceType": "Interactive Virtual Workshop",
+          "educationalUse": "Skill Development",
+          "inLanguage": "en-US",
+          "isAccessibleForFree": false,
+          {% else %}
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          {% endif %}
         }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ]

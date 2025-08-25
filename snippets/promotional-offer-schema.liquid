@@ -263,7 +263,7 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Creative Workshop Gift Certificate{{ location_suffix }}",
-  "description": "The perfect experience gift! Our workshop gift certificates allow recipients to choose from terrarium making, mosaic crafts, and other creative experiences. Great for birthdays, anniversaries, or any special occasion.",
+  "description": "The perfect experience gift! Our workshop gift certificates allow recipients to choose from terrarium making, mosaic crafts, and other creative experiences. Great for birthdays, anniversaries, or any special occasions.",
   "image": [
     "{{ 'gift-card.png' | asset_url }}",
     "{{ 'group-1.png' | asset_url }}"
@@ -346,6 +346,102 @@
   }
 }
 </script>
+
+<!-- Virtual Workshop Kit Product Schema (for gift certificates and virtual workshops) -->
+{% if offer_type == 'gift_certificate' and location == 'virtual' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "virtual-workshop-kit-{{ location }}",
+  "name": "Virtual Workshop Kit - {{ offer_name }}",
+  "description": "Complete workshop kit shipped to your door for virtual workshop participation. Includes all materials, tools, and step-by-step guide for the perfect at-home workshop experience.",
+  "image": [
+    "{{ 'gift-card.png' | asset_url }}",
+    "{{ 'group-1.png' | asset_url }}",
+    "{{ 'group-2.png' | asset_url }}"
+  ],
+  "brand": {
+    "@type": "Organization",
+    "name": "KraftStories"
+  },
+  "category": "Workshop Kit",
+  "itemCondition": "https://schema.org/NewCondition",
+  "weight": {
+    "@type": "QuantitativeValue",
+    "value": "2",
+    "unitCode": "LBR"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "79",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ request.origin }}{{ page.url }}",
+    "seller": {
+      "@type": "Organization",
+      "name": "KraftStories"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "15.00",
+        "currency": "USD"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue", 
+          "minValue": 3,
+          "maxValue": 7,
+          "unitCode": "DAY"
+        }
+      },
+      "shippingDestination": [
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "CA"
+        }
+      ]
+    }
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Kit Contents",
+      "value": "All materials, tools, and instruction guide included"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Shipping Timing",
+      "value": "Delivered 3-5 days before workshop date"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Workshop Platform",
+      "value": "Live interactive Zoom session"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "89",
+    "bestRating": "5"
+  }
+}
+</script>
+{% endif %}
 {% endif %}
 
 <!-- Offer-Related Questions Schema (Individual Questions - not FAQPage to avoid conflicts) -->
