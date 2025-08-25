@@ -387,18 +387,38 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .workshop-schedule-info {
-    padding: 8px 12px;
-    font-size: 0.8em;
+    padding: 10px 12px;
+    font-size: 0.85em;
   }
   
   .schedule-content {
-    gap: 6px;
-    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    text-align: center;
   }
   
-  .schedule-days,
+  .schedule-icon {
+    order: 1;
+    font-size: 1em;
+  }
+  
+  .schedule-days {
+    order: 2;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: #495057;
+  }
+  
+  .schedule-divider {
+    display: none; /* Hide bullet on mobile */
+  }
+  
   .schedule-times {
+    order: 3;
     font-size: 0.85em;
+    color: #6c757d;
+    font-weight: 500;
   }
   
   .today-booking-available,
