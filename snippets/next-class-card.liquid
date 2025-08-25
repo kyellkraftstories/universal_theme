@@ -16,18 +16,25 @@
   {%- comment -%} Exit if no event metaobject {%- endcomment -%}
 {%- else -%}
 
-{%- assign raw_days = event.workshop_days | default: '' -%}
+{%- assign raw_days = event.workshop_days -%}
 {%- assign times_text = event.workshop_time | default: '' -%}
 {%- assign timezone = event.time_zone | default: 'EST' -%}
+
+{%- comment -%} Debug: Show what we're getting {%- endcomment -%}
+<!-- DEBUG: raw_days = {{ raw_days }} -->
+<!-- DEBUG: raw_days type = {{ raw_days | type }} -->
+<!-- DEBUG: raw_days.size = {{ raw_days.size }} -->
 
 {%- comment -%} Handle different workshop_days formats {%- endcomment -%}
 {%- assign days_text = '' -%}
 {%- if raw_days != blank -%}
-  {%- comment -%} Check if raw_days is an array of metaobject references {%- endcomment -%}
-  {%- if raw_days.first.name != blank -%}
-    {%- comment -%} Handle metaobject references - extract day names {%- endcomment -%}
+  {%- comment -%} Try to access as metaobject reference array first {%- endcomment -%}
+  {%- if raw_days.first != blank -%}
+    {%- comment -%} This should be an array of day metaobjects {%- endcomment -%}
     {%- assign day_names_array = '' -%}
     {%- for day_ref in raw_days -%}
+      <!-- DEBUG: day_ref = {{ day_ref }} -->
+      <!-- DEBUG: day_ref.name = {{ day_ref.name }} -->
       {%- if day_ref.name != blank -%}
         {%- assign day_names_array = day_names_array | append: day_ref.name -%}
         {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
@@ -35,8 +42,8 @@
     {%- endfor -%}
     {%- assign days_text = day_names_array -%}
   {%- else -%}
-    {%- comment -%} Handle plain text format {%- endcomment -%}
-    {%- assign days_text = raw_days -%}
+    {%- comment -%} Fallback to string format {%- endcomment -%}
+    {%- assign days_text = raw_days | replace: '["', '' | replace: '"]', '' | replace: '"', '' | replace: 'gid://shopify/Metaobject/', '' -%}
   {%- endif -%}
 {%- endif -%}
 
