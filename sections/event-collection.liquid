@@ -220,6 +220,12 @@
   width: 100%;
   height: auto;
   display: block;
+  transition: none; /* Remove any transitions */
+}
+
+/* Override the bundle.css zoom effect that causes overflow */
+.section-{{ section.id }} .workshop-thumbnail:hover img {
+  transform: none !important; /* Prevent the scale(1.05) from bundle.css */
 }
 
 .section-{{ section.id }} .event-rating {
