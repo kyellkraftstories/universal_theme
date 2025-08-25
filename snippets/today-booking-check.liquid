@@ -141,25 +141,23 @@
     <span class="booking-notice">Next available</span>
   </div>
 
-{%- elsif runs_today -%}
-  {%- comment -%} Today has classes but all too soon - mention tomorrow if available {%- endcomment -%}
-  {%- if runs_tomorrow -%}
-    <div class="tomorrow-booking-available">
-      <div class="tomorrow-badge">Tomorrow</div>
-      <span class="tomorrow-times">{{ tomorrow_times }}</span>
-      <span class="booking-notice">Next available</span>
-    </div>
-  {%- else -%}
-    <div class="schedule-info">
-      <span class="schedule-text">Next: Check tomorrow's schedule</span>
-    </div>
-  {%- endif -%}
+{%- elsif runs_today and runs_tomorrow and tomorrow_times != blank -%}
+  {%- comment -%} Today has classes but all too soon - show tomorrow if available {%- endcomment -%}
+  <div class="tomorrow-booking-available">
+    <div class="tomorrow-badge">Tomorrow</div>
+    <span class="tomorrow-times">{{ tomorrow_times }}</span>
+    <span class="booking-notice">Next available</span>
+  </div>
 
 {%- else -%}
-  {%- comment -%} Show general schedule when not running today {%- endcomment -%}
-  <div class="schedule-info">
-    <span class="schedule-text">Sessions available at {{ times_text }}</span>
-  </div>
+  {%- comment -%} Show colorful "more dates available" when no immediate bookings {%- endcomment -%}
+  {%- if times_text != blank -%}
+    <div class="more-dates-available">
+      <div class="calendar-icon">📅</div>
+      <span class="more-dates-text">More dates available</span>
+      <span class="times-hint">{{ times_text }}</span>
+    </div>
+  {%- endif -%}
 {%- endif -%}
 
 {%- endunless -%}
@@ -227,6 +225,40 @@
   flex-grow: 1;
 }
 
+.more-dates-available {
+  margin: 8px 0 12px 0;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border-radius: 8px;
+  border-left: 4px solid #ff9800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+  transition: transform 0.2s ease;
+}
+
+.more-dates-available:hover {
+  transform: translateY(-1px);
+}
+
+.calendar-icon {
+  font-size: 1.2em;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+}
+
+.more-dates-text {
+  font-weight: 600;
+  color: #e65100;
+  flex-grow: 1;
+}
+
+.times-hint {
+  font-size: 0.8em;
+  color: #bf360c;
+  font-style: italic;
+}
+
 .schedule-info {
   margin: 8px 0 12px 0;
   padding: 8px 12px;
@@ -244,16 +276,22 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .today-booking-available,
-  .tomorrow-booking-available {
+  .tomorrow-booking-available,
+  .more-dates-available {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
   }
   
   .today-times,
-  .tomorrow-times {
+  .tomorrow-times,
+  .more-dates-text {
     text-align: center;
     width: 100%;
+  }
+  
+  .calendar-icon {
+    align-self: center;
   }
 }
 </style>
