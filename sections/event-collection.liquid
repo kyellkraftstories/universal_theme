@@ -176,20 +176,24 @@
     grid-template-columns: repeat(var(--columns), 1fr);
     gap: max(var(--gap), 30px); /* Ensure minimum 30px gap */
     padding: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .section-{{ section.id }} .workshop-item {
-    border: 1px solid #e0e0e0;
+    border: 1px solid #d1d5db !important;
     border-radius: 12px;
     overflow: hidden;
     background: #ffffff;
     height: fit-content;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    box-sizing: border-box;
   }
 
   .section-{{ section.id }} .workshop-item:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-color: #9ca3af !important;
   }
 
   .section-{{ section.id }} .workshop-content {
