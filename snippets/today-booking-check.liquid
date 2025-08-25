@@ -1,0 +1,212 @@
+{% comment %}
+  Today's Booking Availability Check
+  Shows if workshops can be booked for today (2-hour advance notice required)
+  
+  Usage:
+  {% render 'today-booking-check', event_metaobject: event %}
+{% endcomment %}
+
+{%- assign event = event_metaobject -%}
+{%- unless event -%}
+  {%- comment -%} Exit if no event metaobject {%- endcomment -%}
+{%- else -%}
+
+{%- assign times_text = event.workshop_time | default: '' -%}
+{%- assign timezone = event.time_zone | default: 'EST' -%}
+
+{%- comment -%} Extract day names from metaobject references {%- endcomment -%}
+{%- assign days_text = '' -%}
+{%- if event.workshop_days.value != blank -%}
+  {%- assign day_names_array = '' -%}
+  {%- for day_ref in event.workshop_days.value -%}
+    {%- if day_ref.day != blank -%}
+      {%- assign day_names_array = day_names_array | append: day_ref.day -%}
+      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign days_text = day_names_array -%}
+{%- endif -%}
+
+{%- comment -%} Check if workshop runs today {%- endcomment -%}
+{%- assign today_name = 'now' | date: '%A' -%}
+{%- assign runs_today = false -%}
+
+{%- if days_text contains today_name -%}
+  {%- assign runs_today = true -%}
+{%- endif -%}
+
+{%- comment -%} Parse times and check if any are still bookable (2+ hours from now) {%- endcomment -%}
+{%- assign bookable_times = '' -%}
+{%- assign current_hour = 'now' | date: '%H' | plus: 0 -%}
+{%- assign current_minute = 'now' | date: '%M' | plus: 0 -%}
+{%- assign current_total_minutes = current_hour | times: 60 | plus: current_minute -%}
+
+{%- if runs_today and times_text != blank -%}
+  {%- comment -%} Parse times {%- endcomment -%}
+  {%- assign parsed_times = '' -%}
+  {%- if times_text contains ' and ' -%}
+    {%- assign parsed_times = times_text | split: ' and ' -%}
+  {%- elsif times_text contains ', ' -%}
+    {%- assign parsed_times = times_text | split: ', ' -%}
+  {%- else -%}
+    {%- assign parsed_times = times_text | split: ',' -%}
+  {%- endif -%}
+  
+  {%- for time in parsed_times -%}
+    {%- assign clean_time = time | strip -%}
+    
+    {%- comment -%} Convert time to 24-hour format for comparison {%- endcomment -%}
+    {%- assign time_hour = 0 -%}
+    {%- assign time_minute = 0 -%}
+    
+    {%- if clean_time contains 'pm' -%}
+      {%- assign time_parts = clean_time | replace: 'pm', '' | split: ':' -%}
+      {%- assign hour_part = time_parts[0] | strip | plus: 0 -%}
+      {%- if hour_part != 12 -%}
+        {%- assign time_hour = hour_part | plus: 12 -%}
+      {%- else -%}
+        {%- assign time_hour = 12 -%}
+      {%- endif -%}
+      {%- if time_parts.size > 1 -%}
+        {%- assign time_minute = time_parts[1] | strip | plus: 0 -%}
+      {%- endif -%}
+    {%- elsif clean_time contains 'am' -%}
+      {%- assign time_parts = clean_time | replace: 'am', '' | split: ':' -%}
+      {%- assign hour_part = time_parts[0] | strip | plus: 0 -%}
+      {%- if hour_part == 12 -%}
+        {%- assign time_hour = 0 -%}
+      {%- else -%}
+        {%- assign time_hour = hour_part -%}
+      {%- endif -%}
+      {%- if time_parts.size > 1 -%}
+        {%- assign time_minute = time_parts[1] | strip | plus: 0 -%}
+      {%- endif -%}
+    {%- endif -%}
+    
+    {%- assign time_total_minutes = time_hour | times: 60 | plus: time_minute -%}
+    {%- assign minutes_until_class = time_total_minutes | minus: current_total_minutes -%}
+    
+    {%- comment -%} If class is more than 120 minutes (2 hours) away, it's bookable {%- endcomment -%}
+    {%- if minutes_until_class >= 120 -%}
+      {%- assign bookable_times = bookable_times | append: clean_time -%}
+      {%- unless forloop.last -%}{%- assign bookable_times = bookable_times | append: ' and ' -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Display results {%- endcomment -%}
+{%- if runs_today -%}
+  {%- if bookable_times != blank -%}
+    {%- comment -%} Show available times for today {%- endcomment -%}
+    <div class="today-booking-available">
+      <div class="today-badge">Today</div>
+      <span class="today-times">{{ bookable_times }}</span>
+      <span class="booking-notice">Book 2hrs ahead</span>
+    </div>
+  {%- else -%}
+    {%- comment -%} Show that today's classes are too soon {%- endcomment -%}
+    <div class="today-booking-unavailable">
+      <div class="today-badge-unavailable">Today</div>
+      <span class="unavailable-text">Classes today need 2hr advance booking</span>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {%- comment -%} Show general schedule when not running today {%- endcomment -%}
+  <div class="schedule-info">
+    <span class="schedule-text">Sessions available at {{ times_text }}</span>
+  </div>
+{%- endif -%}
+
+{%- endunless -%}
+
+<style>
+.today-booking-available {
+  margin: 8px 0 12px 0;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  border-radius: 8px;
+  border-left: 4px solid #28a745;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+}
+
+.today-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.today-times {
+  font-weight: 600;
+  color: #155724;
+  flex-grow: 1;
+}
+
+.booking-notice {
+  font-size: 0.8em;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.today-booking-unavailable {
+  margin: 8px 0 12px 0;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border-radius: 8px;
+  border-left: 4px solid #ffc107;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+}
+
+.today-badge-unavailable {
+  background: #ffc107;
+  color: #212529;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.unavailable-text {
+  color: #856404;
+  font-weight: 500;
+}
+
+.schedule-info {
+  margin: 8px 0 12px 0;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #6c757d;
+  font-size: 0.85em;
+}
+
+.schedule-text {
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .today-booking-available,
+  .today-booking-unavailable {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .today-times {
+    text-align: center;
+    width: 100%;
+  }
+}
+</style>

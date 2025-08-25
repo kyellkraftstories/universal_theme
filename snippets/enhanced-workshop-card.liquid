@@ -133,16 +133,8 @@
           <p class="workshop-description">{{ product.description | strip_html | truncatewords: 25 }}</p>
         {%- endif -%}
         
-        <!-- Next Class Info (above Book Now button) -->
-        {%- comment -%} Temporarily disabled - fixing date calculation {%- endcomment -%}
-        {%- comment -%} {% render 'next-class-card', event_metaobject: event %} {%- endcomment -%}
-        
-        <!-- Simple fallback display -->
-        {%- if event.workshop_time != blank -%}
-          <div class="schedule-info" style="margin: 8px 0 12px 0; padding: 8px 12px; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #6c757d; font-size: 0.85em;">
-            <span style="color: #495057; font-weight: 500;">Sessions available at {{ event.workshop_time }}</span>
-          </div>
-        {%- endif -%}
+        <!-- Today's Booking Check (2-hour advance notice) -->
+        {% render 'today-booking-check', event_metaobject: event %}
         
         <!-- Price Section -->
         {%- if show_price -%}
