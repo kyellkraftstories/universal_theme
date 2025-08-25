@@ -175,6 +175,8 @@
   display: grid;
   grid-template-columns: repeat(var(--columns), 1fr);
   gap: var(--gap);
+  padding: 10px; /* Add padding to prevent overflow during zoom */
+  overflow: hidden; /* Prevent any child elements from overflowing */
 }
 
 .section-{{ section.id }} .workshop-item {
@@ -183,6 +185,18 @@
   overflow: hidden;
   background: #ffffff;
   height: fit-content;
+  transform-origin: center center;
+  /* Ensure zoom effects don't cause overflow */
+  max-width: 100%;
+  box-sizing: border-box;
+  /* Prevent any scaling from causing overflow */
+  contain: layout style;
+}
+
+/* If there are any zoom animations on the cards, contain them */
+.section-{{ section.id }} .workshop-item * {
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .section-{{ section.id }} .workshop-content {
