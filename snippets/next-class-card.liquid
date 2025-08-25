@@ -16,9 +16,29 @@
   {%- comment -%} Exit if no event metaobject {%- endcomment -%}
 {%- else -%}
 
-{%- assign days_text = event.workshop_days | default: '' -%}
+{%- assign raw_days = event.workshop_days | default: '' -%}
 {%- assign times_text = event.workshop_time | default: '' -%}
 {%- assign timezone = event.time_zone | default: 'EST' -%}
+
+{%- comment -%} Handle different workshop_days formats {%- endcomment -%}
+{%- assign days_text = '' -%}
+{%- if raw_days != blank -%}
+  {%- comment -%} Check if raw_days is an array of metaobject references {%- endcomment -%}
+  {%- if raw_days.first.name != blank -%}
+    {%- comment -%} Handle metaobject references - extract day names {%- endcomment -%}
+    {%- assign day_names_array = '' -%}
+    {%- for day_ref in raw_days -%}
+      {%- if day_ref.name != blank -%}
+        {%- assign day_names_array = day_names_array | append: day_ref.name -%}
+        {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ', ' -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign days_text = day_names_array -%}
+  {%- else -%}
+    {%- comment -%} Handle plain text format {%- endcomment -%}
+    {%- assign days_text = raw_days -%}
+  {%- endif -%}
+{%- endif -%}
 
 {%- comment -%} Only proceed if we have schedule data {%- endcomment -%}
 {%- if days_text != blank and times_text != blank -%}
