@@ -267,8 +267,15 @@
 
 @media (max-width: 768px) {
   .schedule-details {
-    flex-direction: column;
+    /* Keep elements on one line but allow wrapping if needed */
     gap: 8px;
+    justify-content: center;
+  }
+  
+  .schedule-details span {
+    font-size: 0.8em;
+    padding: 6px 10px;
+    white-space: nowrap;
   }
   
   .dates-grid {
@@ -276,9 +283,20 @@
   }
   
   .date-item {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
+    /* Keep date and button on one line */
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .date-text {
+    font-size: 0.9em;
+  }
+  
+  .book-btn {
+    font-size: 0.8em;
+    padding: 8px 12px;
+    flex-shrink: 0;
   }
 }
 </style>
