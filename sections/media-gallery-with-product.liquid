@@ -150,12 +150,21 @@
   assign collection_url = ''
   assign collection_text = ''
   
+  comment "DEBUG: Media gallery product and metafield data"
+  echo "<!-- MEDIA DEBUG: Product handle: " | append: product.handle | append: " -->"
+  echo "<!-- MEDIA DEBUG: Custom event handle: " | append: product.metafields.custom.event_handle | append: " -->"
+  
   if product and product.metafields.custom.event_handle != blank
     assign event_handle = product.metafields.custom.event_handle.value
     assign event = shop.metaobjects.event[event_handle]
     
+    echo "<!-- MEDIA DEBUG: Event found: " | append: event.id | append: " -->"
+    echo "<!-- MEDIA DEBUG: Event type: " | append: event.event_type.value | append: " -->"
+    
     if event and event.event_type.value != blank
       assign event_type_val = event.event_type.value | downcase
+      echo "<!-- MEDIA DEBUG: Event type lowercased: " | append: event_type_val | append: " -->"
+      
       if event_type_val contains 'honolulu'
         assign collection_url = '/collections/honolulu'
         assign collection_text = 'See All Honolulu Classes'
@@ -177,6 +186,35 @@
       endif
     endif
   endif
+  
+  comment "Fallback: Check product title/handle if no event metaobject"
+  if collection_url == blank and product
+    assign product_title_lower = product.title | downcase
+    assign product_handle_lower = product.handle | downcase
+    
+    echo "<!-- MEDIA DEBUG FALLBACK: Product title: " | append: product_title_lower | append: " -->"
+    echo "<!-- MEDIA DEBUG FALLBACK: Product handle: " | append: product_handle_lower | append: " -->"
+    
+    if product_title_lower contains 'honolulu' or product_handle_lower contains 'honolulu'
+      assign collection_url = '/collections/honolulu'
+      assign collection_text = 'See All Honolulu Classes'
+    elsif product_title_lower contains 'new york' or product_title_lower contains 'nyc' or product_handle_lower contains 'new-york' or product_handle_lower contains 'nyc'
+      assign collection_url = '/pages/team-building-events-nyc'
+      assign collection_text = 'See All NYC Classes'
+    elsif product_title_lower contains 'irvine' or product_handle_lower contains 'irvine'
+      assign collection_url = '/collections/irvine'
+      assign collection_text = 'See All Irvine Classes'
+    elsif product_title_lower contains 'san francisco' or product_title_lower contains 'sf' or product_handle_lower contains 'san-francisco' or product_handle_lower contains 'sf'
+      assign collection_url = '/collections/san-francisco'
+      assign collection_text = 'See All San Francisco Classes'
+    elsif product_title_lower contains 'virtual' or product_handle_lower contains 'virtual'
+      assign collection_url = '/collections/virtual'
+      assign collection_text = 'See All Virtual Classes'
+    endif
+  endif
+  
+  echo "<!-- MEDIA DEBUG: Final collection URL: " | append: collection_url | append: " -->"
+  echo "<!-- MEDIA DEBUG: Final collection text: " | append: collection_text | append: " -->"
 -%}
 
 <div class="media-gallery-with-product-wrapper container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
