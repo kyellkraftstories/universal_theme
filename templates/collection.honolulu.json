@@ -38,9 +38,9 @@
         "rotate_images": false,
         "icon": "none",
         "subheading": "",
-        "heading": "Fun and Creative Craft Classes in Honolulu",
+        "heading": "Craft Classes in Honolulu",
         "heading_size": "h1",
-        "body": "<p><strong>KraftStories is a boutique craft studio in Chinatown, Honolulu 🌺</strong><br/><br/>Hands-on classes inspired by Hawaii<br/>Make your own souvenir – paint, glue, or build<br/>Great for tourists, locals & families<br/>🚶 Walk-ins welcome | 📅 Private bookings available</p><p>Come as you are and leave with something beautiful you made yourself!</p><p>Get Directions <a href=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\" target=\"_blank\" title=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\">15 N Pauahi St, Honolulu, HI 96817</a></p>",
+        "body": "<p><strong>Create, connect, and take home something beautiful</strong></p><p>Hands-on workshops inspired by Hawaii's creative spirit. Perfect for tourists, locals, families, and team building.</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 560,
@@ -52,7 +52,88 @@
         "call_button_style": "link",
         "add_side_paddings": true,
         "section_spacing_top": 50,
-        "section_spacing_bottom": 40
+        "section_spacing_bottom": 30
+      }
+    },
+    "studio_info_location": {
+      "type": "location-contact",
+      "name": "Studio Location & Info",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "heading_size": "h3",
+        "body_size": "body3",
+        "title": "Visit Our Honolulu Studio",
+        "subtitle": "Located in the heart of Chinatown, our boutique studio welcomes walk-ins and offers private bookings",
+        "studio_name": "KraftStories Honolulu",
+        "studio_subtitle": "Chinatown Arts District",
+        "address": "15 N Pauahi St, Honolulu, HI 96817",
+        "phone": "(650) 200-3809",
+        "email": "info@kraftstories.com",
+        "hours": "Tuesday - Sunday, 10am - 8pm",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "add_side_paddings": true
+      }
+    },
+    "value_props_info": {
+      "type": "info-cards",
+      "name": "Why Choose Our Studio",
+      "blocks": {
+        "value_prop_1": {
+          "type": "card",
+          "settings": {
+            "card_title": "🚶 Walk-ins Welcome",
+            "card_description": "Come as you are! No reservations needed for most workshops. Just show up and create.",
+            "card_link": "",
+            "card_button_text": "",
+            "button_style": "primary"
+          }
+        },
+        "value_prop_2": {
+          "type": "card",
+          "settings": {
+            "card_title": "🌺 Hawaii-Inspired",
+            "card_description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity.",
+            "card_link": "",
+            "card_button_text": "",
+            "button_style": "primary"
+          }
+        },
+        "value_prop_3": {
+          "type": "card",
+          "settings": {
+            "card_title": "👨‍👩‍👧‍👦 For Everyone",
+            "card_description": "Perfect for tourists, locals, families, couples, and team building events.",
+            "card_link": "",
+            "card_button_text": "",
+            "button_style": "primary"
+          }
+        },
+        "value_prop_4": {
+          "type": "card",
+          "settings": {
+            "card_title": "📅 Private Bookings",
+            "card_description": "Book private workshops for special occasions, team events, or group celebrations.",
+            "card_link": "/pages/contact",
+            "card_button_text": "Book Private Event",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "value_prop_1",
+        "value_prop_2",
+        "value_prop_3",
+        "value_prop_4"
+      ],
+      "settings": {
+        "cards_per_row": 4,
+        "gap_between_cards": 20,
+        "container_size": "large",
+        "add_side_paddings": true,
+        "top_padding": 40,
+        "bottom_padding": 40
       }
     },
     "video_banner_diHLEh": {
@@ -180,6 +261,8 @@
   "order": [
     "sub_nav",
     "collection_banner",
+    "studio_info_location",
+    "value_props_info",
     "video_banner_diHLEh",
     "main_events",
     "category_events_Vm6ThF",

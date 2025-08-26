@@ -68,7 +68,7 @@
         "subheading": "",
         "heading": "Craft Classes in Honolulu",
         "heading_size": "h1",
-        "body": "<p>KraftStories is a boutique event studio that brings people together through creative, hands-on virtual workshops in China Town. </p><p>Walk-ins welcome (Come as you are)</p><p>Get Directions <a href=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\" target=\"_blank\" title=\"https://maps.app.goo.gl/L19ccxi6vNQzniEK9\">15 N Pauahi St, Honolulu, HI 96817</a></p>",
+        "body": "<p><strong>Create, connect, and take home something beautiful</strong></p><p>Join our hands-on workshops inspired by Hawaii's creative spirit.</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
@@ -80,7 +80,27 @@
         "call_button_style": "link",
         "add_side_paddings": true,
         "section_spacing_top": 30,
-        "section_spacing_bottom": 30
+        "section_spacing_bottom": 20
+      }
+    },
+    "studio_location_info": {
+      "type": "location-contact",
+      "name": "Studio Info",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "heading_size": "h4",
+        "body_size": "body4",
+        "title": "Visit Our Studio",
+        "subtitle": "Walk-ins welcome • Private bookings available",
+        "studio_name": "KraftStories Honolulu",
+        "studio_subtitle": "Chinatown Arts District",
+        "address": "15 N Pauahi St, Honolulu, HI 96817",
+        "phone": "(650) 200-3809",
+        "hours": "Tuesday - Sunday, 10am - 8pm",
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30,
+        "add_side_paddings": true
       }
     },
     "event_collection_giNmrJ": {
@@ -1143,6 +1163,7 @@
     "page",
     "sub_nav_3HLcDH",
     "images_with_text_rFBqtK",
+    "studio_location_info",
     "event_collection_giNmrJ",
     "category_events_AqfMyF",
     "class_offerings_xBXfxK",
