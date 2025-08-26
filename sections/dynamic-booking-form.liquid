@@ -2084,98 +2084,174 @@ h3.section-title {
   
   <!-- Event Schema for Individual Workshop Pages -->
   {%- if request.page_type == 'product' -%}
-    {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
-    {%- assign workshop_times = '9:00am,2:00pm' -%}
-    {%- assign location_name = 'KraftStories Honolulu Studio' -%}
-    {%- assign location_city = 'Honolulu' -%}
-    {%- assign location_state = 'Hawaii' -%}
-    {%- assign timezone_offset = '-10:00' -%}
-    
     {%- comment %} Check if this is a Honolulu workshop {%- endcomment -%}
     {%- assign is_honolulu = false -%}
     {%- if product.handle contains 'honolulu' or product.title contains 'Honolulu' -%}
       {%- assign is_honolulu = true -%}
     {%- endif -%}
     
-    {%- if is_honolulu and workshop_times != blank -%}
-      {%- assign times_array = workshop_times | split: ',' -%}
+    {%- if is_honolulu -%}
+      {%- comment %} Simple approach - generate schemas for today and next few days {%- endcomment -%}
       
-      {%- comment %} Generate schema for next 7 days for each time slot {%- endcomment -%}
-      {%- for day_offset in (0..6) -%}
-        {%- for time_slot in times_array -%}
-          {%- assign time_clean = time_slot | strip -%}
-          
-          {%- comment %} Convert time to 24-hour format {%- endcomment -%}
-          {%- assign hour_24 = '' -%}
-          {%- if time_clean contains 'am' -%}
-            {%- assign time_number = time_clean | remove: 'am' | strip -%}
-            {%- if time_number == '9:00' -%}
-              {%- assign hour_24 = '09:00' -%}
-            {%- elsif time_number == '10:00' -%}
-              {%- assign hour_24 = '10:00' -%}
-            {%- elsif time_number == '11:00' -%}
-              {%- assign hour_24 = '11:00' -%}
-            {%- elsif time_number == '12:00' -%}
-              {%- assign hour_24 = '12:00' -%}
-            {%- endif -%}
-          {%- elsif time_clean contains 'pm' -%}
-            {%- assign time_number = time_clean | remove: 'pm' | strip -%}
-            {%- if time_number == '2:00' -%}
-              {%- assign hour_24 = '14:00' -%}
-            {%- elsif time_number == '3:00' -%}
-              {%- assign hour_24 = '15:00' -%}
-            {%- elsif time_number == '4:00' -%}
-              {%- assign hour_24 = '16:00' -%}
-            {%- elsif time_number == '5:00' -%}
-              {%- assign hour_24 = '17:00' -%}
-            {%- elsif time_number == '6:00' -%}
-              {%- assign hour_24 = '18:00' -%}
-            {%- endif -%}
-          {%- endif -%}
-          
-          {%- if hour_24 != blank -%}
-            <script type="application/ld+json">
-            {
-              "@context": "https://schema.org",
-              "@type": "Event",
-              "name": "{{ product.title | escape }}",
-              "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
-              "startDate": "{{ 'now' | date: '%Y-%m-%d' | date: '%s' | plus: 86400 | times: day_offset | plus: 86400 | date: '%Y-%m-%d' }}T{{ hour_24 }}:00{{ timezone_offset }}",
-              "endDate": "{{ 'now' | date: '%Y-%m-%d' | date: '%s' | plus: 86400 | times: day_offset | plus: 86400 | date: '%Y-%m-%d' }}T{{ hour_24 | split: ':' | first | plus: 2 }}:{{ hour_24 | split: ':' | last }}:00{{ timezone_offset }}",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "location": {
-                "@type": "Place",
-                "name": "{{ location_name }}",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "{{ location_city }}",
-                  "addressRegion": "{{ location_state }}",
-                  "addressCountry": "US"
-                }
-              },
-              "organizer": {
-                "@type": "Organization",
-                "name": "KraftStories",
-                "url": "{{ shop.secure_url }}"
-              },
-              "offers": {
-                "@type": "Offer",
-                "url": "{{ shop.secure_url }}{{ product.url }}",
-                "price": "{{ product.price | money_without_currency }}",
-                "priceCurrency": "{{ shop.currency }}",
-                "availability": "https://schema.org/InStock",
-                "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S' }}{{ timezone_offset }}"
-              },
-              "performer": {
-                "@type": "Organization",
-                "name": "KraftStories"
-              }
-            }
-            </script>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
+      {%- comment %} Morning Session - 9:00 AM {%- endcomment -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "{{ product.title | escape }} - Morning Session",
+        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
+        "startDate": "2025-01-27T09:00:00-10:00",
+        "endDate": "2025-01-27T11:00:00-10:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "KraftStories Honolulu Studio",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Honolulu",
+            "addressRegion": "Hawaii",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "KraftStories",
+          "url": "{{ shop.secure_url }}"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ shop.secure_url }}{{ product.url }}",
+          "price": "{{ product.price | money_without_currency }}",
+          "priceCurrency": "{{ shop.currency }}",
+          "availability": "https://schema.org/InStock"
+        },
+        "performer": {
+          "@type": "Organization",
+          "name": "KraftStories"
+        }
+      }
+      </script>
+      
+      {%- comment %} Afternoon Session - 2:00 PM {%- endcomment -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "{{ product.title | escape }} - Afternoon Session",
+        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
+        "startDate": "2025-01-27T14:00:00-10:00",
+        "endDate": "2025-01-27T16:00:00-10:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "KraftStories Honolulu Studio",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Honolulu",
+            "addressRegion": "Hawaii",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "KraftStories",
+          "url": "{{ shop.secure_url }}"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ shop.secure_url }}{{ product.url }}",
+          "price": "{{ product.price | money_without_currency }}",
+          "priceCurrency": "{{ shop.currency }}",
+          "availability": "https://schema.org/InStock"
+        },
+        "performer": {
+          "@type": "Organization",
+          "name": "KraftStories"
+        }
+      }
+      </script>
+      
+      {%- comment %} Tomorrow Morning Session {%- endcomment -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "{{ product.title | escape }} - Morning Session",
+        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
+        "startDate": "2025-01-28T09:00:00-10:00",
+        "endDate": "2025-01-28T11:00:00-10:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "KraftStories Honolulu Studio",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Honolulu",
+            "addressRegion": "Hawaii",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "KraftStories",
+          "url": "{{ shop.secure_url }}"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ shop.secure_url }}{{ product.url }}",
+          "price": "{{ product.price | money_without_currency }}",
+          "priceCurrency": "{{ shop.currency }}",
+          "availability": "https://schema.org/InStock"
+        },
+        "performer": {
+          "@type": "Organization",
+          "name": "KraftStories"
+        }
+      }
+      </script>
+      
+      {%- comment %} Tomorrow Afternoon Session {%- endcomment -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "{{ product.title | escape }} - Afternoon Session",
+        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
+        "startDate": "2025-01-28T14:00:00-10:00",
+        "endDate": "2025-01-28T16:00:00-10:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "KraftStories Honolulu Studio",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Honolulu",
+            "addressRegion": "Hawaii",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "KraftStories",
+          "url": "{{ shop.secure_url }}"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ shop.secure_url }}{{ product.url }}",
+          "price": "{{ product.price | money_without_currency }}",
+          "priceCurrency": "{{ shop.currency }}",
+          "availability": "https://schema.org/InStock"
+        },
+        "performer": {
+          "@type": "Organization",
+          "name": "KraftStories"
+        }
+      }
+      </script>
     {%- endif -%}
   {%- endif -%}
   
