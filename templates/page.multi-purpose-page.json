@@ -181,7 +181,7 @@
         "column_with_icon_eNwD9k": {
           "type": "column_with_icon",
           "settings": {
-            "icon": "calendar-outline",
+            "icon": "search",
             "icon_size": 64,
             "title": "1. Choose Your Workshop",
             "text": "<p>Browse our collection of hands-on workshops perfect for teams. From lei making to mosaic crafts, we have options for every group size and interest.</p>",
@@ -192,7 +192,7 @@
         "column_with_icon_GHXXi4": {
           "type": "column_with_icon",
           "settings": {
-            "icon": "location-outline",
+            "icon": "delivery-truck",
             "icon_size": 64,
             "title": "2. Choose Your Location",
             "text": "<p>Host at our beautiful Honolulu studio or we'll bring everything to your office. Either way, we handle all setup and provide expert instruction.</p>",
@@ -203,7 +203,7 @@
         "column_with_icon_KjphPk": {
           "type": "column_with_icon",
           "settings": {
-            "icon": "people-outline",
+            "icon": "love-outline",
             "icon_size": 64,
             "title": "3. Create & Connect",
             "text": "<p>Teams work together on beautiful handmade projects while building stronger relationships. Watch collaboration flourish through shared creativity.</p>",
@@ -214,7 +214,7 @@
         "column_with_icon_4th": {
           "type": "column_with_icon",
           "settings": {
-            "icon": "gift-outline",
+            "icon": "gift",
             "icon_size": 64,
             "title": "4. Take Home Memories",
             "text": "<p>Everyone leaves with their handmade creation and strengthened team bonds. We handle all cleanup so you can focus on celebrating your team's success.</p>",
