@@ -68,60 +68,36 @@
         "section_spacing_bottom": 80
       }
     },
-    "team_building_benefits_bjrETV": {
-      "type": "team-building-benefits",
-      "blocks": {
-        "benefit_AhKBmy": {
-          "type": "benefit",
-          "settings": {
-            "icon": "settings",
-            "title": "Stress-Free Planning",
-            "description": "We handle all supplies, setup, and cleanup."
-          }
-        },
-        "benefit_FWKQgD": {
-          "type": "benefit",
-          "settings": {
-            "icon": "love-solid",
-            "title": "Creative Collaboration",
-            "description": "Teams work side by side to design, paint, or craft something lasting."
-          }
-        },
-        "benefit_8X7Nye": {
-          "type": "benefit",
-          "settings": {
-            "icon": "clock",
-            "title": "Flexible Scheduling",
-            "description": "Perfect for 60–120 minute sessions within busy agendas."
-          }
-        },
-        "benefit_hr7hcR": {
-          "type": "benefit",
-          "settings": {
-            "icon": "briefcase",
-            "title": "Scalable Options",
-            "description": "From 8-person startups to 100+ conference groups, we've got you covered."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_AhKBmy",
-        "benefit_FWKQgD",
-        "benefit_8X7Nye",
-        "benefit_hr7hcR"
-      ],
-      "name": "Team Building Benefits",
+    "featured_collection_3jYYBg": {
+      "type": "featured-collection",
+      "name": "t:sections.featured_collection.name",
       "settings": {
-        "subheading": "Why Companies Love Us",
-        "heading": "Why Companies Love Our Honolulu Team Building Workshops",
-        "description": "<p>We're storytellers and we'll do everything it takes to bring your story to life.</p>",
-        "heading_size": "h2",
-        "body_size": "body3",
-        "text_alignment": "center",
-        "color_scheme": "",
+        "color_scheme": "default",
         "container_size": "medium",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Workshop Gallery",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "honolulu",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "before-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "caption",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
         "add_side_paddings": true,
-        "section_spacing_top": 48,
+        "section_spacing_top": 20,
         "section_spacing_bottom": 48
       }
     },
@@ -189,6 +165,63 @@
         "section_spacing_bottom": 64
       }
     },
+    "team_building_benefits_bjrETV": {
+      "type": "team-building-benefits",
+      "blocks": {
+        "benefit_AhKBmy": {
+          "type": "benefit",
+          "settings": {
+            "icon": "settings",
+            "title": "Stress-Free Planning",
+            "description": "We handle all supplies, setup, and cleanup."
+          }
+        },
+        "benefit_FWKQgD": {
+          "type": "benefit",
+          "settings": {
+            "icon": "love-solid",
+            "title": "Creative Collaboration",
+            "description": "Teams work side by side to design, paint, or craft something lasting."
+          }
+        },
+        "benefit_8X7Nye": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Flexible Scheduling",
+            "description": "Perfect for 60–120 minute sessions within busy agendas."
+          }
+        },
+        "benefit_hr7hcR": {
+          "type": "benefit",
+          "settings": {
+            "icon": "briefcase",
+            "title": "Scalable Options",
+            "description": "From 8-person startups to 100+ conference groups, we've got you covered."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_AhKBmy",
+        "benefit_FWKQgD",
+        "benefit_8X7Nye",
+        "benefit_hr7hcR"
+      ],
+      "name": "Team Building Benefits",
+      "settings": {
+        "subheading": "Why Companies Love Us",
+        "heading": "Why Companies Love Our Honolulu Team Building Workshops",
+        "description": "<p>We're storytellers and we'll do everything it takes to bring your story to life.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "text_alignment": "center",
+        "color_scheme": "",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
     "multicolumn_GNGhtj": {
       "type": "multicolumn",
       "blocks": {
@@ -245,7 +278,7 @@
       ],
       "name": "t:sections.multicolumn.name",
       "settings": {
-        "color_scheme": "secondary",
+        "color_scheme": "default",
         "container_size": "medium",
         "desktop_layout": "grid",
         "mobile_layout": "one-column-grid",
@@ -272,39 +305,6 @@
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
-      }
-    },
-    "featured_collection_3jYYBg": {
-      "type": "featured-collection",
-      "name": "t:sections.featured_collection.name",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
-        "desktop_layout": "carousel",
-        "mobile_layout": "carousel",
-        "title": "Workshop Gallery",
-        "heading_size": "h5",
-        "alignment": "center",
-        "collection": "honolulu",
-        "featured_products": [],
-        "img_ratio": "default",
-        "product_card_align": "left",
-        "cards_to_show": 16,
-        "desktop_columns": 4,
-        "desktop_space_between_cards": 16,
-        "mobile_space_between_cards": 16,
-        "show_navigation_on_hover": true,
-        "collection_card_position": "before-all-items",
-        "collection_card_content_position": "on-image-bottom",
-        "collection_card_content_align": "left",
-        "collection_card_heading_size": "h6",
-        "collection_card_show_product_count": "caption",
-        "collection_card_overlay_opacity": 15,
-        "autoplay_mode": "one_at_time",
-        "autoplay_interval": 3,
-        "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 48
       }
     },
     "instagram_jFJqtH": {
@@ -427,10 +427,10 @@
   "order": [
     "page",
     "hero_with_dynamic_items_rxVHnL",
-    "team_building_benefits_bjrETV",
-    "social_proof_stats_xyz789",
-    "multicolumn_GNGhtj",
     "featured_collection_3jYYBg",
+    "social_proof_stats_xyz789",
+    "team_building_benefits_bjrETV",
+    "multicolumn_GNGhtj",
     "instagram_jFJqtH",
     "location_contact_abc456",
     "private_event_request_i7GQ8P"
