@@ -142,27 +142,27 @@
         "add_side_paddings": true
       }
     },
-    "team_building_promo_xyz123": {
+    "team_building_promo_HUpDP7": {
       "type": "team-building-promo",
       "name": "Team Building Promo",
       "settings": {
         "show_icon": true,
         "icon": "briefcase",
-        "title": "Corporate Team Building Activities",
-        "heading_size": "h3",
-        "subtitle": "Perfect for Your Honolulu Team Events",
+        "title": "Team Building Activities",
+        "heading_size": "h2",
+        "subtitle": "Perfect for Corporate Groups",
         "subtitle_size": "caption1",
-        "description": "Planning a corporate retreat or team event in Hawaii? Discover our specialized team building workshops designed for groups of 8-100+ people. Professional instruction, all supplies included, and unforgettable team bonding.",
+        "description": "Looking for a unique team building experience? Our creative workshops are perfect for corporate groups, team offsites, and special events.",
         "body_size": "body3",
         "button_text": "Explore Team Building",
-        "button_link": "/pages/multi-purpose-page",
+        "button_link": "shopify://pages/team-building-activities-in-honolulu",
         "button_icon": "arrow",
-        "button_size": "caption1",
-        "color_scheme": "default",
+        "button_size": "body3",
+        "color_scheme": "",
         "container_size": "medium",
         "add_side_paddings": true,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 60
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
       }
     },
     "private_event_honolulu": {
@@ -188,7 +188,7 @@
     "video_banner_diHLEh",
     "main_events",
     "category_events_Vm6ThF",
-    "team_building_promo_xyz123",
+    "team_building_promo_HUpDP7",
     "private_event_honolulu"
   ]
 }
