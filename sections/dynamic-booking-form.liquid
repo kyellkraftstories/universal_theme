@@ -1321,11 +1321,19 @@ h3.section-title {
   overflow: hidden;
   min-width: fit-content;
   border: 1px solid #4A5568;
+  gap: 5px;
+}
+
+.product-purchase-bar .quantity-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
 }
 
 .product-purchase-bar .quantity-input {
-  width: 45px;
-    text-align: center;
+  width: 40px;
+  text-align: center;
   border: none;
   font-size: 1.5rem;
   font-weight: 500;
@@ -1333,6 +1341,13 @@ h3.section-title {
   background-color: transparent;
   padding: 10px 0;
   -moz-appearance: textfield;
+}
+
+.product-purchase-bar .quantity-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #495057;
+  white-space: nowrap;
 }
 
 .product-purchase-bar .quantity-input::-webkit-outer-spin-button,
@@ -1345,11 +1360,12 @@ h3.section-title {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  padding: 10px 15px;
-  font-size: 1.3rem;
-  font-weight: 600;
+  padding: 15px 18px;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: #495057;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
+  border-radius: 50%;
 }
 
 .product-purchase-bar .quantity-btn:hover {
@@ -2011,7 +2027,10 @@ h3.section-title {
         {% if section.settings.show_quantity_selector != false %}
           <div class="quantity-selector">
             <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1)">-</button>
-            <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input">
+            <div class="quantity-display">
+              <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input" onchange="updateQuantityDisplay(this.value)">
+              <span class="quantity-label" id="quantity-label-{{ product.id }}">person</span>
+            </div>
             <button type="button" class="quantity-btn plus" onclick="updateQuantity(1)">+</button>
           </div>
         {% endif %}
@@ -2334,7 +2353,7 @@ h3.section-title {
         <div class="form-fields-v2">
           <input type="text" id="private_name_style2" name="name" placeholder="Enter your name" required>
           <input type="email" id="private_email_style2" name="email" placeholder="Enter your email" required>
-          <textarea id="private_message_style2" name="message" placeholder="Add any additional notes or requests here (optional)" rows="3" required></textarea>
+          <textarea id="private_message_style2" name="message" placeholder="Preferred dates, special requests, accessibility needs, or any other details (optional)" rows="3" required></textarea>
         </div>
 
         <button type="button" class="quote-button-v2" onclick="submitFormStyle2(this)">
@@ -3386,6 +3405,37 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
   
   container.innerHTML = html;
 }
+
+// Quantity selector functions
+function updateQuantity(change) {
+  const quantityInput = document.querySelector('.quantity-input');
+  if (!quantityInput) return;
+  
+  let currentValue = parseInt(quantityInput.value) || 1;
+  let newValue = Math.max(1, currentValue + change);
+  
+  quantityInput.value = newValue;
+  updateQuantityDisplay(newValue);
+  
+  // Trigger change event for other listeners
+  quantityInput.dispatchEvent(new Event('change'));
+}
+
+function updateQuantityDisplay(quantity) {
+  const quantityLabel = document.querySelector('.quantity-label');
+  if (!quantityLabel) return;
+  
+  const numericQuantity = parseInt(quantity) || 1;
+  quantityLabel.textContent = numericQuantity === 1 ? 'person' : 'people';
+}
+
+// Initialize quantity display on page load
+document.addEventListener('DOMContentLoaded', function() {
+  const quantityInput = document.querySelector('.quantity-input');
+  if (quantityInput) {
+    updateQuantityDisplay(quantityInput.value);
+  }
+});
 
     </script>
 
