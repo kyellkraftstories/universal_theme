@@ -1719,202 +1719,128 @@ h3.section-title {
     }
   }
 
-/* Upcoming Classes List Styles */
-.upcoming-classes-list {
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-  border: 1px solid #dee2e6;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-.upcoming-classes-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.upcoming-classes-icon {
-  background: #28a745;
-  color: white;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-}
-
-.upcoming-classes-title {
-  margin: 0;
-  font-size: 1.2em;
-  color: #333;
-  font-weight: 600;
-}
-
-.upcoming-classes-schedule {
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
+/* Upcoming Classes Pills - Subtle Design Above Booking Form */
+.upcoming-classes-pills {
+  margin: 0 auto 20px auto;
+  max-width: 380px;
   text-align: center;
 }
 
-.schedule-summary {
+.pills-container {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   gap: 8px;
+}
+
+.pills-list {
+  display: flex;
   flex-wrap: wrap;
-}
-
-.schedule-days {
-  font-weight: 600;
-  color: #495057;
-  font-size: 0.9em;
-}
-
-.schedule-times {
-  color: #6c757d;
-  font-size: 0.9em;
-}
-
-.upcoming-dates-list {
-  display: flex;
-  flex-direction: column;
   gap: 8px;
+  justify-content: center;
 }
 
-.upcoming-date-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #e9ecef;
-  border-radius: 8px;
-  padding: 12px 16px;
-  transition: all 0.2s ease;
-}
-
-.upcoming-date-item:hover {
-  background: rgba(255, 255, 255, 1);
-  border-color: #28a745;
-  transform: translateY(-1px);
-}
-
-.upcoming-date-item.today {
-  background: linear-gradient(135deg, #e8f5e8, #d4edda);
-  border-color: #28a745;
-}
-
-.upcoming-date-item.tomorrow {
-  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-  border-color: #007bff;
-}
-
-.date-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.date-label {
-  font-weight: 600;
-  color: #333;
-  font-size: 0.95em;
-}
-
-.day-name {
-  font-size: 0.8em;
+.calculating-pills {
   color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.time-info {
-  text-align: right;
-}
-
-.time-label {
-  font-weight: 500;
-  color: #495057;
-  font-size: 0.9em;
-}
-
-.calculating-message,
-.no-upcoming,
-.no-schedule {
-  text-align: center;
-  color: #6c757d;
+  font-size: 0.85rem;
   font-style: italic;
-  padding: 20px;
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border-radius: 20px;
+  border: 1px solid #e9ecef;
 }
 
-/* Mobile responsive for upcoming classes */
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #495057;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.date-pill:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 6px rgba(0,123,255,0.1);
+}
+
+.date-pill.today {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border-color: #28a745;
+  font-weight: 600;
+}
+
+.date-pill.tomorrow {
+  background: linear-gradient(135deg, #ffc107, #fd7e14);
+  color: white;
+  border-color: #ffc107;
+  font-weight: 600;
+}
+
+.pill-date {
+  font-weight: 500;
+}
+
+.pill-time {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.today .pill-time, .tomorrow .pill-time {
+  opacity: 0.9;
+}
+
+.no-upcoming-pills, .no-schedule-pills {
+  color: #6c757d;
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 8px 16px;
+}
+
+/* Mobile responsive for pills */
 @media (max-width: 768px) {
-  .upcoming-classes-list {
-    padding: 16px;
-    margin: 16px 0;
+  .upcoming-classes-pills {
+    max-width: 100%;
+    margin: 0 10px 16px 10px;
   }
-  
-  .upcoming-classes-header {
-    gap: 10px;
-    margin-bottom: 12px;
+
+  .pills-list {
+    gap: 6px;
   }
-  
-  .upcoming-classes-icon {
-    width: 28px;
-    height: 28px;
-    font-size: 14px;
+
+  .date-pill {
+    padding: 5px 10px;
+    font-size: 0.75rem;
   }
-  
-  .upcoming-classes-title {
-    font-size: 1.1em;
-  }
-  
-  .upcoming-classes-schedule {
-    padding: 10px 12px;
-    margin-bottom: 12px;
-  }
-  
-  .schedule-summary {
-    flex-direction: column;
-    gap: 4px;
-  }
-  
-  .upcoming-date-item {
-    padding: 10px 12px;
-  }
-  
-  .date-label {
-    font-size: 0.9em;
-  }
-  
-  .day-name {
-    font-size: 0.75em;
-  }
-  
-  .time-label {
-    font-size: 0.85em;
+
+  .pill-time {
+    font-size: 0.7rem;
   }
 }
 
 @media (max-width: 480px) {
-  .upcoming-classes-list {
-    padding: 12px;
+  .upcoming-classes-pills {
+    margin: 0 5px 12px 5px;
   }
-  
-  .upcoming-date-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+
+  .date-pill {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    gap: 4px;
   }
-  
-  .time-info {
-    text-align: left;
-    width: 100%;
+
+  .pill-time {
+    font-size: 0.65rem;
+  }
+
+  .calculating-pills {
+    font-size: 0.8rem;
+    padding: 6px 12px;
   }
 }
 </style>
@@ -2091,70 +2017,7 @@ h3.section-title {
           {% if section.settings.show_next_class and has_schedule %}
             {% render 'next-class-calculator', event: event %}
             
-            <!-- Upcoming Classes List (Inline) -->
-            <div class="upcoming-classes-list">
-              <div class="upcoming-classes-header">
-                <div class="upcoming-classes-icon">📅</div>
-                <h3 class="upcoming-classes-title">Upcoming Classes</h3>
-              </div>
-              
-              <div class="upcoming-classes-schedule">
-                <div class="schedule-summary">
-                  {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
-                  {%- assign times_text = event.workshop_time | default: '' -%}
-                  {%- assign timezone = event.time_zone | default: 'EST' -%}
 
-                  {%- comment -%} Extract day names using EXACT same pattern as workshop cards {%- endcomment -%}
-                  {%- assign days_text = '' -%}
-                  {%- if event.workshop_days.value != blank -%}
-                    {%- assign day_names_array = '' -%}
-                    {%- for day_ref in event.workshop_days.value -%}
-                      {%- assign day_value = '' -%}
-                      {%- if day_ref.day != blank -%}
-                        {%- assign day_value = day_ref.day -%}
-                      {%- elsif day_ref.name != blank -%}
-                        {%- assign day_value = day_ref.name -%}
-                      {%- elsif day_ref.title != blank -%}
-                        {%- assign day_value = day_ref.title -%}
-                      {%- endif -%}
-                      
-                      {%- if day_value != blank -%}
-                        {%- assign day_names_array = day_names_array | append: day_value -%}
-                        {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ',' -%}{%- endunless -%}
-                      {%- endif -%}
-                    {%- endfor -%}
-                    {%- assign days_text = day_names_array -%}
-                  {%- endif -%}
-
-                  {%- comment -%} Parse times using same method as workshop cards {%- endcomment -%}
-                  {%- assign parsed_times = '' -%}
-                  {%- if times_text != blank -%}
-                    {%- if times_text contains ' and ' -%}
-                      {%- assign time_parts = times_text | split: ' and ' -%}
-                    {%- elsif times_text contains ', ' -%}
-                      {%- assign time_parts = times_text | split: ', ' -%}
-                    {%- else -%}
-                      {%- assign time_parts = times_text | split: ',' -%}
-                    {%- endif -%}
-                    
-                    {%- for time_part in time_parts -%}
-                      {%- assign clean_time = time_part | strip -%}
-                      {%- if clean_time != blank -%}
-                        {%- assign parsed_times = parsed_times | append: clean_time -%}
-                        {%- unless forloop.last -%}{%- assign parsed_times = parsed_times | append: '|' -%}{%- endunless -%}
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                  
-                  <span class="schedule-days" data-days="{{ days_text }}">{{ days_text }}</span>
-                  <span class="schedule-times" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}">{{ times_text }}</span>
-                </div>
-              </div>
-
-              <div id="upcoming-dates-{{ event.handle }}" class="upcoming-dates-list">
-                <div class="calculating-message">Calculating upcoming dates...</div>
-              </div>
-            </div>
           {% endif %}
         </div>
         
@@ -2353,6 +2216,65 @@ h3.section-title {
         </div>
           {% endif %}
     </div>
+    
+    <!-- Upcoming Classes Pills - Above Booking Form -->
+    {% if section.settings.show_next_class and has_schedule %}
+      <div class="upcoming-classes-pills">
+        <div class="pills-container" data-event-handle="{{ event.handle }}">
+          {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
+          {%- assign times_text = event.workshop_time | default: '' -%}
+          {%- assign timezone = event.time_zone | default: 'EST' -%}
+
+          {%- comment -%} Extract day names using EXACT same pattern as workshop cards {%- endcomment -%}
+          {%- assign days_text = '' -%}
+          {%- if event.workshop_days.value != blank -%}
+            {%- assign day_names_array = '' -%}
+            {%- for day_ref in event.workshop_days.value -%}
+              {%- assign day_value = '' -%}
+              {%- if day_ref.day != blank -%}
+                {%- assign day_value = day_ref.day -%}
+              {%- elsif day_ref.name != blank -%}
+                {%- assign day_value = day_ref.name -%}
+              {%- elsif day_ref.title != blank -%}
+                {%- assign day_value = day_ref.title -%}
+              {%- endif -%}
+              
+              {%- if day_value != blank -%}
+                {%- assign day_names_array = day_names_array | append: day_value -%}
+                {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ',' -%}{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign days_text = day_names_array -%}
+          {%- endif -%}
+
+          {%- comment -%} Parse times using same method as workshop cards {%- endcomment -%}
+          {%- assign parsed_times = '' -%}
+          {%- if times_text != blank -%}
+            {%- if times_text contains ' and ' -%}
+              {%- assign time_parts = times_text | split: ' and ' -%}
+            {%- elsif times_text contains ', ' -%}
+              {%- assign time_parts = times_text | split: ', ' -%}
+            {%- else -%}
+              {%- assign time_parts = times_text | split: ',' -%}
+            {%- endif -%}
+            
+            {%- for time_part in time_parts -%}
+              {%- assign clean_time = time_part | strip -%}
+              {%- if clean_time != blank -%}
+                {%- assign parsed_times = parsed_times | append: clean_time -%}
+                {%- unless forloop.last -%}{%- assign parsed_times = parsed_times | append: '|' -%}{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+          <span class="schedule-data-hidden" data-days="{{ days_text }}" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}" style="display: none;"></span>
+          
+          <div id="upcoming-pills-{{ event.handle }}" class="pills-list">
+            <div class="calculating-pills">📅 Loading upcoming dates...</div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
     
     <div class="booking-form-container">
       <!-- Alternative Private Booking Form - Style 2 (New Dark Theme) -->
@@ -3277,28 +3199,26 @@ function submitFormStyle2(button) {
 
 // Function to calculate upcoming dates for all events on the page
 function calculateAllUpcomingDates() {
-  // Find all upcoming dates containers
-  const containers = document.querySelectorAll('[id^="upcoming-dates-"]');
+  // Find all upcoming pills containers
+  const containers = document.querySelectorAll('[id^="upcoming-pills-"]');
   
   containers.forEach(container => {
-    const eventHandle = container.id.replace('upcoming-dates-', '');
+    const eventHandle = container.id.replace('upcoming-pills-', '');
     
-    // Get the schedule data from the parent upcoming-classes-list using data attributes
-    const parentList = container.closest('.upcoming-classes-list');
-    if (!parentList) return;
+    // Get the schedule data from the parent pills container using data attributes
+    const parentContainer = container.closest('.pills-container');
+    if (!parentContainer) return;
     
-    const daysElement = parentList.querySelector('.schedule-days');
-    const timesElement = parentList.querySelector('.schedule-times');
-    
-    if (!daysElement || !timesElement) return;
+    const dataElement = parentContainer.querySelector('.schedule-data-hidden');
+    if (!dataElement) return;
     
     // Use data attributes which contain the parsed data from Liquid
-    const daysText = daysElement.getAttribute('data-days') || daysElement.textContent.trim();
-    const parsedTimes = timesElement.getAttribute('data-times') || '';
-    const timezone = timesElement.getAttribute('data-timezone') || 'EST';
+    const daysText = dataElement.getAttribute('data-days') || '';
+    const parsedTimes = dataElement.getAttribute('data-times') || '';
+    const timezone = dataElement.getAttribute('data-timezone') || 'EST';
     
     if (!daysText || !parsedTimes) {
-      container.innerHTML = '<div class="no-schedule">No schedule information available</div>';
+      container.innerHTML = '<div class="no-schedule-pills">No schedule available</div>';
       return;
     }
     
@@ -3375,9 +3295,9 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
   // Sort by date and time
   upcomingDates.sort((a, b) => a.date - b.date);
   
-  // Render the dates
+  // Render the dates as pills
   if (upcomingDates.length === 0) {
-    container.innerHTML = '<div class="no-upcoming">No upcoming classes in the next 60 days</div>';
+    container.innerHTML = '<div class="no-upcoming-pills">No upcoming classes in the next 60 days</div>';
     return;
   }
   
@@ -3398,17 +3318,10 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
       dateLabel = date.toLocaleDateString('en-US', options);
     }
     
-    const dayName = date.toLocaleDateString('en-US', { weekday: 'short' });
-    
     html += `
-      <div class="upcoming-date-item ${dateInfo.isToday ? 'today' : ''} ${dateInfo.isTomorrow ? 'tomorrow' : ''}">
-        <div class="date-info">
-          <span class="date-label">${dateLabel}</span>
-          <span class="day-name">${dayName}</span>
-        </div>
-        <div class="time-info">
-          <span class="time-label">${dateInfo.timeString}</span>
-        </div>
+      <div class="date-pill ${dateInfo.isToday ? 'today' : ''} ${dateInfo.isTomorrow ? 'tomorrow' : ''}">
+        <span class="pill-date">${dateLabel}</span>
+        <span class="pill-time">${dateInfo.timeString}</span>
       </div>
     `;
   });
