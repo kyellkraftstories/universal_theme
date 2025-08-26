@@ -9,62 +9,9 @@
  */
 {
   "sections": {
-    "rich_text_EYfHwh": {
-      "type": "rich-text",
-      "blocks": {
-        "icon_y7367m": {
-          "type": "icon",
-          "settings": {
-            "icon": "none",
-            "icon_size": 48
-          }
-        },
-        "heading_XXLbRY": {
-          "type": "heading",
-          "settings": {
-            "title": "Our Craft Studio Locations",
-            "heading_size": "h1"
-          }
-        },
-        "text_f4yGdz": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Welcome to our terrarium and mosaic art studio! Our locations offer unique, hands-on experiences perfect for team-building, family activities, and unleashing your creativity. Whether you're looking to craft a self-sustaining terrarium, design a beautiful Turkish mosaic lamp, or explore other artistic endeavors, our expert instructors are here to guide you every step of the way. Join us for workshops that inspire, educate, and provide lasting memories. Book your session today and discover the joy of creating something beautiful!</p>",
-            "text_2": "",
-            "text_3": "",
-            "body_size": "body3"
-          }
-        },
-        "buttons_cNHTay": {
-          "type": "buttons",
-          "settings": {
-            "btn_text": "Check out our workshops",
-            "btn_url": "shopify://pages/virtual-team-building-events",
-            "btn_style": "link",
-            "extra_btn_text": "",
-            "extra_btn_url": "",
-            "extra_btn_style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "icon_y7367m",
-        "heading_XXLbRY",
-        "text_f4yGdz",
-        "buttons_cNHTay"
-      ],
-      "settings": {
-        "color_scheme": "custom-3",
-        "enable_background_around_container": false,
-        "container_size": "small",
-        "content_align": "left",
-        "add_side_paddings": true,
-        "section_spacing_top": 64,
-        "section_spacing_bottom": 64
-      }
-    },
     "page": {
       "type": "page",
+      "disabled": true,
       "settings": {
         "color_scheme": "default",
         "container_size": "xsmall",
@@ -73,10 +20,109 @@
         "section_spacing_top": 51,
         "section_spacing_bottom": 96
       }
+    },
+    "hero_with_dynamic_items_rxVHnL": {
+      "type": "hero-with-dynamic-items",
+      "blocks": {
+        "image_xAYdD8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Team_building_activity_honolulu.jpg"
+          }
+        },
+        "image_PgJR8B": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Team_building_event_d1ceabd2-4b09-4195-b2bc-219f5150dbeb.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_xAYdD8",
+        "image_PgJR8B"
+      ],
+      "name": "t:sections.images_with_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "Aloha 🌴",
+        "heading": "Team Building Activites Honoulu 🥥🌺🍍🌸",
+        "heading_size": "h1",
+        "body": "<p><strong>Bring your team together—creatively.</strong> Whether you’re planning an offsite, welcoming new hires, or breaking down silos across departments, our hands-on craft workshops turn coworkers into collaborators.</p>",
+        "body_size": "body2",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "Request Private Event",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "featured_collection_3jYYBg": {
+      "type": "featured-collection",
+      "name": "t:sections.featured_collection.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Our Team Event Offerings",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "honolulu",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "caption",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 48
+      }
+    },
+    "private_event_request_i7GQ8P": {
+      "type": "private-event-request",
+      "name": "Private Event Form",
+      "settings": {
+        "title": "Request a Private Event",
+        "heading_size": "h2",
+        "subtitle": "Tell us about your event and we will create the perfect experience for your team",
+        "text": "",
+        "body_size": "body2",
+        "button_text": "Send Request",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 64
+      }
     }
   },
   "order": [
-    "rich_text_EYfHwh",
-    "page"
+    "page",
+    "hero_with_dynamic_items_rxVHnL",
+    "featured_collection_3jYYBg",
+    "private_event_request_i7GQ8P"
   ]
 }
