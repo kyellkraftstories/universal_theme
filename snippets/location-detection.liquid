@@ -401,16 +401,10 @@
           </div>
         `;
 
-        // Insert after the hero section on virtual page
-        const heroSection = document.querySelector('.images-with-text, .hero-section, .section:first-of-type');
-        if (heroSection) {
-          heroSection.parentNode.insertBefore(virtualSuggestion, heroSection.nextSibling);
-        } else {
-          // Fallback: insert at the beginning of main content
-          const mainContent = document.querySelector('main, .main-content, .page-content');
-          if (mainContent) {
-            mainContent.insertBefore(virtualSuggestion, mainContent.firstChild);
-          }
+        // Insert at the top of the page (consistent with other location banners)
+        const firstSection = document.querySelector('.section, main > div:first-child');
+        if (firstSection) {
+          firstSection.parentNode.insertBefore(virtualSuggestion, firstSection);
         }
         
         // Track the suggestion
