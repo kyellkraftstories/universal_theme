@@ -2084,6 +2084,8 @@ h3.section-title {
             {% assign has_schedule = true %}
           {% elsif event.schedule_days.value != blank and event.schedule_time.value != blank %}
             {% assign has_schedule = true %}
+          {% elsif event.workshop_days.value != blank and event.workshop_time != blank %}
+            {% assign has_schedule = true %}
           {% endif %}
           
           {% if section.settings.show_next_class and has_schedule %}
