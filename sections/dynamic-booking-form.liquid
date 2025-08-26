@@ -1326,12 +1326,12 @@ h3.section-title {
 }
 
 .product-purchase-bar .quantity-display {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  height: 100%;
-  justify-content: center;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 12px !important;
+  height: 100% !important;
+  justify-content: center !important;
 }
 
 .product-purchase-bar .quantity-input {
@@ -1371,16 +1371,34 @@ h3.section-title {
   font-size: 16px;
   font-weight: 700;
   color: #495057;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 50px;
+  position: relative;
 }
 
 .product-purchase-bar .quantity-btn:hover {
   color: #000;
+  background-color: rgba(0,0,0,0.05);
+}
+
+.product-purchase-bar .quantity-btn:active {
+  transform: scale(0.95);
+  background-color: rgba(0,0,0,0.1);
+}
+
+/* Add a nice press animation */
+@keyframes quantityBtnPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.product-purchase-bar .quantity-btn.animate-press {
+  animation: quantityBtnPress 0.2s ease;
 }
 
 .product-purchase-bar .add-to-cart-btn {
@@ -2037,12 +2055,12 @@ h3.section-title {
         <input type="hidden" name="id" value="{{ selected_variant.id }}" data-product-form-variant>
         {% if section.settings.show_quantity_selector != false %}
           <div class="quantity-selector">
-            <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1)">-</button>
+            <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1, this)">-</button>
             <div class="quantity-display">
               <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input" onchange="updateQuantityDisplay(this.value)">
               <span class="quantity-label" id="quantity-label-{{ product.id }}">person</span>
             </div>
-            <button type="button" class="quantity-btn plus" onclick="updateQuantity(1)">+</button>
+            <button type="button" class="quantity-btn plus" onclick="updateQuantity(1, this)">+</button>
           </div>
         {% endif %}
         <button
@@ -3418,15 +3436,32 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
 }
 
 // Quantity selector functions
-function updateQuantity(change) {
+function updateQuantity(change, buttonElement) {
   const quantityInput = document.querySelector('.quantity-input');
-  if (!quantityInput) return;
+  const quantityLabel = document.querySelector('.quantity-label');
+  
+  if (!quantityInput || !quantityLabel) {
+    console.log('Elements not found!', {quantityInput, quantityLabel});
+    return;
+  }
+  
+  // Add animation to the button
+  if (buttonElement) {
+    buttonElement.classList.add('animate-press');
+    setTimeout(() => {
+      buttonElement.classList.remove('animate-press');
+    }, 200);
+  }
   
   let currentValue = parseInt(quantityInput.value) || 1;
   let newValue = Math.max(1, currentValue + change);
   
   quantityInput.value = newValue;
-  updateQuantityDisplay(newValue);
+  
+  // Update the text immediately
+  quantityLabel.textContent = newValue === 1 ? 'person' : 'people';
+  
+  console.log('Updated to:', newValue, 'Text:', quantityLabel.textContent);
   
   // Trigger change event for other listeners
   quantityInput.dispatchEvent(new Event('change'));
@@ -3434,36 +3469,48 @@ function updateQuantity(change) {
 
 function updateQuantityDisplay(quantity) {
   const quantityLabel = document.querySelector('.quantity-label');
-  if (!quantityLabel) return;
+  if (!quantityLabel) {
+    console.log('Quantity label not found!');
+    return;
+  }
   
   const numericQuantity = parseInt(quantity) || 1;
-  
-  // Debug log to check the logic
-  console.log('Quantity:', numericQuantity, 'Should show:', numericQuantity === 1 ? 'person' : 'people');
-  
   quantityLabel.textContent = numericQuantity === 1 ? 'person' : 'people';
+  
+  console.log('Display updated:', numericQuantity, '→', quantityLabel.textContent);
 }
 
-// Initialize quantity display on page load with multiple attempts
-document.addEventListener('DOMContentLoaded', function() {
-  // Try immediately
-  initializeQuantityDisplay();
-  
-  // Try again after a short delay in case elements aren't ready
-  setTimeout(initializeQuantityDisplay, 100);
-  setTimeout(initializeQuantityDisplay, 500);
+// Force initialization when page loads
+window.addEventListener('load', function() {
+  console.log('Window loaded, initializing...');
+  setTimeout(function() {
+    const quantityInput = document.querySelector('.quantity-input');
+    const quantityLabel = document.querySelector('.quantity-label');
+    
+    console.log('Found elements:', {quantityInput, quantityLabel});
+    
+    if (quantityInput && quantityLabel) {
+      const currentValue = parseInt(quantityInput.value) || 1;
+      quantityLabel.textContent = currentValue === 1 ? 'person' : 'people';
+      console.log('Force initialized with:', currentValue, '→', quantityLabel.textContent);
+    }
+  }, 1000);
 });
 
-function initializeQuantityDisplay() {
-  const quantityInput = document.querySelector('.quantity-input');
-  const quantityLabel = document.querySelector('.quantity-label');
-  
-  if (quantityInput && quantityLabel) {
-    const currentValue = parseInt(quantityInput.value) || 1;
-    updateQuantityDisplay(currentValue);
-    console.log('Initialized quantity display with value:', currentValue);
-  }
-}
+// Also try on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('DOM loaded, trying to initialize...');
+  setTimeout(function() {
+    const quantityInput = document.querySelector('.quantity-input');
+    const quantityLabel = document.querySelector('.quantity-label');
+    
+    if (quantityInput && quantityLabel) {
+      const currentValue = parseInt(quantityInput.value) || 1;
+      quantityLabel.textContent = currentValue === 1 ? 'person' : 'people';
+      console.log('DOM init:', currentValue, '→', quantityLabel.textContent);
+    }
+  }, 500);
+});
 
     </script>
 
