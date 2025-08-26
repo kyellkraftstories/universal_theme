@@ -1889,6 +1889,7 @@ h3.section-title {
           
           {% if section.settings.show_next_class and has_schedule %}
             {% render 'next-class-calculator', event: event %}
+            {% render 'upcoming-classes-list', event_metaobject: event %}
           {% endif %}
         </div>
         
