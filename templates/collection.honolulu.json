@@ -83,7 +83,7 @@
         "benefit_walkns": {
           "type": "benefit",
           "settings": {
-            "icon": "heart",
+            "icon": "store",
             "title": "Walk-ins Welcome",
             "description": "Come as you are! No reservations needed for most workshops. Just show up and create."
           }
@@ -91,7 +91,7 @@
         "benefit_hawaii": {
           "type": "benefit",
           "settings": {
-            "icon": "star",
+            "icon": "star-solid",
             "title": "Hawaii-Inspired",
             "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity."
           }
@@ -99,7 +99,7 @@
         "benefit_everyone": {
           "type": "benefit",
           "settings": {
-            "icon": "love-solid",
+            "icon": "world",
             "title": "For Everyone",
             "description": "Perfect for tourists, locals, families, couples, and team building events."
           }
@@ -107,7 +107,7 @@
         "benefit_private": {
           "type": "benefit",
           "settings": {
-            "icon": "calendar",
+            "icon": "gift",
             "title": "Private Bookings",
             "description": "Book private workshops for special occasions, team events, or group celebrations."
           }
