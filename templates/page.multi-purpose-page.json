@@ -222,6 +222,83 @@
         "section_spacing_bottom": 48
       }
     },
+    "instagram_jFJqtH": {
+      "type": "instagram",
+      "blocks": {
+        "post_7PWM8w": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/HonoluluTeamBuildingevents.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_hEqyMf": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Resin_Jewelry-10_7bf29876-0913-4666-96ed-8e260d8fc94c.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_Bb6P87": {
+          "type": "post",
+          "disabled": true,
+          "settings": {
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_MGtcT9": {
+          "type": "post",
+          "disabled": true,
+          "settings": {
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_jUGpyc": {
+          "type": "post",
+          "disabled": true,
+          "settings": {
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_7PWM8w",
+        "post_hEqyMf",
+        "post_Bb6P87",
+        "post_MGtcT9",
+        "post_jUGpyc"
+      ],
+      "name": "t:sections.instagram.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "Gallery",
+        "heading_size": "h5",
+        "text": "Show your products, collections, and social media posts or tell about recent events.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 0.7,
+        "desktop_columns": 2,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_arrows_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 8
+      }
+    },
     "multicolumn_GNGhtj": {
       "type": "multicolumn",
       "blocks": {
@@ -331,6 +408,7 @@
     "featured_collection_3jYYBg",
     "social_proof_stats_xyz789",
     "team_building_benefits_bjrETV",
+    "instagram_jFJqtH",
     "multicolumn_GNGhtj",
     "private_event_request_i7GQ8P"
   ]
