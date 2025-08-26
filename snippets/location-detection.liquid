@@ -383,23 +383,142 @@
         // Create location suggestion banner for virtual page
         const virtualSuggestion = document.createElement('div');
         virtualSuggestion.className = 'virtual-location-suggestion';
-        virtualSuggestion.innerHTML = `
-          <div style="background: linear-gradient(135deg, ${locationConfig.color || '#4A90E2'}, ${locationConfig.secondaryColor || '#667eea'}); color: white; padding: 20px; text-align: center; border-radius: 12px; margin: 20px auto; box-shadow: 0 4px 20px rgba(74, 144, 226, 0.25); border: 1px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden; max-width: 700px; width: 90%;">
-            <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1;">
-              <div style="background: rgba(255,255,255,0.2); border-radius: 50%; padding: 12px; backdrop-filter: blur(10px);">
-                <span style="font-size: 32px;">${locationConfig.emoji || '📍'}</span>
-              </div>
-              <div style="flex: 1; min-width: 250px; text-align: left;">
-                <h3 style="margin: 0 0 10px 0; font-size: 1.3em; font-weight: 700; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">We detected you're in ${locationConfig.name}!</h3>
-                <p style="margin: 0 0 15px 0; font-size: 1rem; color: white; opacity: 0.95; line-height: 1.5;">While you're browsing virtual workshops, did you know we also have an amazing in-person studio in ${locationConfig.name}? Experience the same creative workshops with hands-on local instruction!</p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <a href="${locationConfig.collectionUrl}" style="display: inline-block; background: rgba(255,255,255,0.9); color: ${locationConfig.color || '#4A90E2'}; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 0.95rem;">View ${locationConfig.name} In-Person Classes →</a>
-                  <button onclick="this.parentElement.parentElement.parentElement.parentElement.style.display='none'" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">Stay Virtual</button>
+        // Create elegant design based on location
+        let bannerHTML = '';
+        
+        if (this.localLocation === 'hawaii') {
+          bannerHTML = `
+            <div style="
+              background: linear-gradient(135deg, 
+                #FF6B6B 0%, 
+                #FF8E8E 25%, 
+                #FFB86C 50%, 
+                #F7DC6F 75%, 
+                #82E0AA 100%
+              );
+              color: white; 
+              padding: 24px; 
+              text-align: center; 
+              border-radius: 16px; 
+              margin: 20px auto; 
+              box-shadow: 
+                0 8px 32px rgba(255, 107, 107, 0.2),
+                0 4px 16px rgba(0, 0, 0, 0.1);
+              border: 1px solid rgba(255, 255, 255, 0.3); 
+              position: relative; 
+              overflow: hidden; 
+              max-width: 720px; 
+              width: 92%;
+              backdrop-filter: blur(10px);
+            ">
+              <!-- Tropical background pattern -->
+              <div style="
+                position: absolute;
+                top: -10px;
+                right: -10px;
+                width: 120px;
+                height: 120px;
+                background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+              "></div>
+              <div style="
+                position: absolute;
+                bottom: -5px;
+                left: -5px;
+                width: 80px;
+                height: 80px;
+                background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+              "></div>
+              
+              <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1;">
+                <div style="
+                  background: linear-gradient(45deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15)); 
+                  border-radius: 50%; 
+                  padding: 16px; 
+                  backdrop-filter: blur(15px);
+                  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+                  border: 2px solid rgba(255, 255, 255, 0.2);
+                ">
+                  <span style="font-size: 36px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">🌺</span>
+                </div>
+                <div style="flex: 1; min-width: 280px; text-align: left;">
+                  <h3 style="
+                    margin: 0 0 12px 0; 
+                    font-size: 1.4em; 
+                    font-weight: 700; 
+                    color: white; 
+                    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                    letter-spacing: -0.02em;
+                  ">Aloha! We detected you're in Hawaii! 🏝️</h3>
+                  <p style="
+                    margin: 0 0 18px 0; 
+                    font-size: 1.05rem; 
+                    color: white; 
+                    opacity: 0.95; 
+                    line-height: 1.6;
+                    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+                  ">While you're browsing virtual workshops, did you know we also have an amazing in-person studio right here in Hawaii? Experience the same creative workshops with hands-on local instruction!</p>
+                  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="${locationConfig.collectionUrl}" style="
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      background: linear-gradient(45deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85)); 
+                      color: #D35400; 
+                      padding: 12px 24px; 
+                      border-radius: 12px; 
+                      text-decoration: none; 
+                      font-weight: 600; 
+                      transition: all 0.3s ease; 
+                      font-size: 1rem;
+                      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                      border: 1px solid rgba(255,255,255,0.5);
+                    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'">
+                      <span>🏖️</span>
+                      <span>View Hawaii In-Person Classes</span>
+                    </a>
+                    <button onclick="this.parentElement.parentElement.parentElement.parentElement.style.display='none'" style="
+                      background: rgba(255,255,255,0.15); 
+                      color: white; 
+                      border: 2px solid rgba(255,255,255,0.3); 
+                      padding: 12px 20px; 
+                      border-radius: 12px; 
+                      cursor: pointer; 
+                      font-size: 0.95rem;
+                      font-weight: 500;
+                      transition: all 0.3s ease;
+                      backdrop-filter: blur(10px);
+                    " onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">Stay Virtual</button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        `;
+          `;
+        } else {
+          // Default design for other locations
+          bannerHTML = `
+            <div style="background: linear-gradient(135deg, ${locationConfig.color || '#4A90E2'}, ${locationConfig.secondaryColor || '#667eea'}); color: white; padding: 20px; text-align: center; border-radius: 12px; margin: 20px auto; box-shadow: 0 4px 20px rgba(74, 144, 226, 0.25); border: 1px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden; max-width: 700px; width: 90%;">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1;">
+                <div style="background: rgba(255,255,255,0.2); border-radius: 50%; padding: 12px; backdrop-filter: blur(10px);">
+                  <span style="font-size: 32px;">${locationConfig.emoji || '📍'}</span>
+                </div>
+                <div style="flex: 1; min-width: 250px; text-align: left;">
+                  <h3 style="margin: 0 0 10px 0; font-size: 1.3em; font-weight: 700; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">We detected you're in ${locationConfig.name}!</h3>
+                  <p style="margin: 0 0 15px 0; font-size: 1rem; color: white; opacity: 0.95; line-height: 1.5;">While you're browsing virtual workshops, did you know we also have an amazing in-person studio in ${locationConfig.name}? Experience the same creative workshops with hands-on local instruction!</p>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="${locationConfig.collectionUrl}" style="display: inline-block; background: rgba(255,255,255,0.9); color: ${locationConfig.color || '#4A90E2'}; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 0.95rem;">View ${locationConfig.name} In-Person Classes →</a>
+                    <button onclick="this.parentElement.parentElement.parentElement.parentElement.style.display='none'" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">Stay Virtual</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        virtualSuggestion.innerHTML = bannerHTML;
 
         // Insert at the top of the page (consistent with other location banners)
         const firstSection = document.querySelector('.section, main > div:first-child');
