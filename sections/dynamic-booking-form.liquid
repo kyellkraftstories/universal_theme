@@ -1719,11 +1719,11 @@ h3.section-title {
     }
   }
 
-/* Upcoming Classes Pills - Subtle Design Above Booking Form */
+/* Upcoming Classes Pills - Under Product Title */
 .upcoming-classes-pills {
-  margin: 0 auto 20px auto;
-  max-width: 380px;
-  text-align: center;
+  margin: 15px 0 20px 0;
+  width: 100%;
+  text-align: left;
 }
 
 .pills-container {
@@ -1736,7 +1736,7 @@ h3.section-title {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .calculating-pills {
@@ -1746,39 +1746,35 @@ h3.section-title {
   padding: 8px 16px;
   background: #f8f9fa;
   border-radius: 20px;
-  border: 1px solid #e9ecef;
 }
 
 .date-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: #ffffff;
-  border: 1px solid #e9ecef;
+  padding: 8px 16px;
+  background: #f8f9fa;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #495057;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .date-pill:hover {
-  border-color: #007bff;
-  box-shadow: 0 2px 6px rgba(0,123,255,0.1);
+  background: #e9ecef;
+  transform: translateY(-1px);
 }
 
 .date-pill.today {
   background: linear-gradient(135deg, #28a745, #20c997);
   color: white;
-  border-color: #28a745;
   font-weight: 600;
 }
 
 .date-pill.tomorrow {
   background: linear-gradient(135deg, #ffc107, #fd7e14);
   color: white;
-  border-color: #ffc107;
   font-weight: 600;
 }
 
@@ -1805,8 +1801,7 @@ h3.section-title {
 /* Mobile responsive for pills */
 @media (max-width: 768px) {
   .upcoming-classes-pills {
-    max-width: 100%;
-    margin: 0 10px 16px 10px;
+    margin: 12px 0 16px 0;
   }
 
   .pills-list {
@@ -1814,28 +1809,28 @@ h3.section-title {
   }
 
   .date-pill {
-    padding: 5px 10px;
-    font-size: 0.75rem;
+    padding: 6px 12px;
+    font-size: 0.8rem;
   }
 
   .pill-time {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
   .upcoming-classes-pills {
-    margin: 0 5px 12px 5px;
+    margin: 10px 0 12px 0;
   }
 
   .date-pill {
-    padding: 4px 8px;
-    font-size: 0.7rem;
+    padding: 6px 10px;
+    font-size: 0.75rem;
     gap: 4px;
   }
 
   .pill-time {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .calculating-pills {
@@ -1909,6 +1904,65 @@ h3.section-title {
               </div>
             {% endif %}
           </div>
+          
+          <!-- Upcoming Classes Pills - Right Under Title -->
+          {% if section.settings.show_next_class and has_schedule %}
+            <div class="upcoming-classes-pills">
+              <div class="pills-container" data-event-handle="{{ event.handle }}">
+                {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
+                {%- assign times_text = event.workshop_time | default: '' -%}
+                {%- assign timezone = event.time_zone | default: 'EST' -%}
+
+                {%- comment -%} Extract day names using EXACT same pattern as workshop cards {%- endcomment -%}
+                {%- assign days_text = '' -%}
+                {%- if event.workshop_days.value != blank -%}
+                  {%- assign day_names_array = '' -%}
+                  {%- for day_ref in event.workshop_days.value -%}
+                    {%- assign day_value = '' -%}
+                    {%- if day_ref.day != blank -%}
+                      {%- assign day_value = day_ref.day -%}
+                    {%- elsif day_ref.name != blank -%}
+                      {%- assign day_value = day_ref.name -%}
+                    {%- elsif day_ref.title != blank -%}
+                      {%- assign day_value = day_ref.title -%}
+                    {%- endif -%}
+                    
+                    {%- if day_value != blank -%}
+                      {%- assign day_names_array = day_names_array | append: day_value -%}
+                      {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ',' -%}{%- endunless -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- assign days_text = day_names_array -%}
+                {%- endif -%}
+
+                {%- comment -%} Parse times using same method as workshop cards {%- endcomment -%}
+                {%- assign parsed_times = '' -%}
+                {%- if times_text != blank -%}
+                  {%- if times_text contains ' and ' -%}
+                    {%- assign time_parts = times_text | split: ' and ' -%}
+                  {%- elsif times_text contains ', ' -%}
+                    {%- assign time_parts = times_text | split: ', ' -%}
+                  {%- else -%}
+                    {%- assign time_parts = times_text | split: ',' -%}
+                  {%- endif -%}
+                  
+                  {%- for time_part in time_parts -%}
+                    {%- assign clean_time = time_part | strip -%}
+                    {%- if clean_time != blank -%}
+                      {%- assign parsed_times = parsed_times | append: clean_time -%}
+                      {%- unless forloop.last -%}{%- assign parsed_times = parsed_times | append: '|' -%}{%- endunless -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+
+                <span class="schedule-data-hidden" data-days="{{ days_text }}" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}" style="display: none;"></span>
+                
+                <div id="upcoming-pills-{{ event.handle }}" class="pills-list">
+                  <div class="calculating-pills">📅 Loading upcoming dates...</div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
           
         </div>
           {% endif %}
@@ -2217,64 +2271,7 @@ h3.section-title {
           {% endif %}
     </div>
     
-    <!-- Upcoming Classes Pills - Above Booking Form -->
-    {% if section.settings.show_next_class and has_schedule %}
-      <div class="upcoming-classes-pills">
-        <div class="pills-container" data-event-handle="{{ event.handle }}">
-          {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
-          {%- assign times_text = event.workshop_time | default: '' -%}
-          {%- assign timezone = event.time_zone | default: 'EST' -%}
 
-          {%- comment -%} Extract day names using EXACT same pattern as workshop cards {%- endcomment -%}
-          {%- assign days_text = '' -%}
-          {%- if event.workshop_days.value != blank -%}
-            {%- assign day_names_array = '' -%}
-            {%- for day_ref in event.workshop_days.value -%}
-              {%- assign day_value = '' -%}
-              {%- if day_ref.day != blank -%}
-                {%- assign day_value = day_ref.day -%}
-              {%- elsif day_ref.name != blank -%}
-                {%- assign day_value = day_ref.name -%}
-              {%- elsif day_ref.title != blank -%}
-                {%- assign day_value = day_ref.title -%}
-              {%- endif -%}
-              
-              {%- if day_value != blank -%}
-                {%- assign day_names_array = day_names_array | append: day_value -%}
-                {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ',' -%}{%- endunless -%}
-              {%- endif -%}
-            {%- endfor -%}
-            {%- assign days_text = day_names_array -%}
-          {%- endif -%}
-
-          {%- comment -%} Parse times using same method as workshop cards {%- endcomment -%}
-          {%- assign parsed_times = '' -%}
-          {%- if times_text != blank -%}
-            {%- if times_text contains ' and ' -%}
-              {%- assign time_parts = times_text | split: ' and ' -%}
-            {%- elsif times_text contains ', ' -%}
-              {%- assign time_parts = times_text | split: ', ' -%}
-            {%- else -%}
-              {%- assign time_parts = times_text | split: ',' -%}
-            {%- endif -%}
-            
-            {%- for time_part in time_parts -%}
-              {%- assign clean_time = time_part | strip -%}
-              {%- if clean_time != blank -%}
-                {%- assign parsed_times = parsed_times | append: clean_time -%}
-                {%- unless forloop.last -%}{%- assign parsed_times = parsed_times | append: '|' -%}{%- endunless -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-
-          <span class="schedule-data-hidden" data-days="{{ days_text }}" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}" style="display: none;"></span>
-          
-          <div id="upcoming-pills-{{ event.handle }}" class="pills-list">
-            <div class="calculating-pills">📅 Loading upcoming dates...</div>
-          </div>
-        </div>
-      </div>
-    {% endif %}
     
     <div class="booking-form-container">
       <!-- Alternative Private Booking Form - Style 2 (New Dark Theme) -->
