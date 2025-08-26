@@ -1090,6 +1090,8 @@ h3.section-title {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .private-event-title-internal {
@@ -1512,7 +1514,68 @@ h3.section-title {
     }
   }
 
+/* Small Mobile Devices - Prevent Private Event Form Overflow */
+@media (max-width: 480px) {
+  .private-booking-card-v2 {
+    max-width: 100%;
+    margin: 0 10px 20px 10px;
+    padding: 16px;
+  }
   
+  .private-event-title-internal h2 {
+    font-size: 18px;
+  }
+  
+  .form-fields-v2 input,
+  .form-fields-v2 textarea {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  
+  .quote-button-v2 {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .private-booking-card-v2 {
+    margin: 0 5px 20px 5px;
+    padding: 12px;
+  }
+  
+  .private-event-title-internal h2 {
+    font-size: 16px;
+  }
+  
+  .form-fields-v2 input,
+  .form-fields-v2 textarea {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  .quote-button-v2 {
+    padding: 12px;
+    font-size: 13px;
+  }
+  
+  /* Style 1 Private Booking Form - Small Device Fixes */
+  .booking-form.private {
+    margin: 0 5px;
+    padding: 16px 12px;
+  }
+  
+  .booking-form.private .booking-title {
+    font-size: 16px;
+  }
+  
+  .booking-form.private input,
+  .booking-form.private select,
+  .booking-form.private textarea {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}
 
 /* Accordion Styles */
 .accordion-item {
