@@ -150,7 +150,7 @@
   assign collection_url = ''
   assign collection_text = ''
   
-  {%- comment -%} DEBUG: Media gallery product and metafield data {%- endcomment -%}
+  # DEBUG: Media gallery product and metafield data
   echo "<!-- MEDIA DEBUG: Product handle: " | append: product.handle | append: " -->"
   echo "<!-- MEDIA DEBUG: Custom event handle: " | append: product.metafields.custom.event_handle | append: " -->"
   
@@ -187,7 +187,7 @@
     endif
   endif
   
-  {%- comment -%} Fallback: Check product title/handle if no event metaobject {%- endcomment -%}
+  # Fallback: Check product title/handle if no event metaobject
   if collection_url == blank and product
     assign product_title_lower = product.title | downcase
     assign product_handle_lower = product.handle | downcase
