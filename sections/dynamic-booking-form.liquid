@@ -1777,6 +1777,13 @@ h3.section-title {
   font-weight: 500;
 }
 
+.date-pill.schedule-pill {
+  background: rgba(0, 123, 255, 0.05);
+  color: #495057;
+  font-weight: 500;
+  border: 1px solid rgba(0, 123, 255, 0.1);
+}
+
 .pill-date {
   font-weight: 500;
   font-size: 16px;
@@ -3261,100 +3268,121 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
   // Use the parsed times that were processed by Liquid (pipe-separated)
   const times = parsedTimes.split('|').map(t => t.trim());
   
-  // Map day names to JavaScript day numbers (0 = Sunday)
+  if (dayNames.length === 0 || times.length === 0) {
+    container.innerHTML = '<div class="no-schedule-pills">No schedule available</div>';
+    return;
+  }
+  
+  // Create general schedule display like workshop cards
+  let displayDays;
+  if (dayNames.length >= 5) {
+    displayDays = 'Daily';
+  } else {
+    // Convert to abbreviations
+    const shortDays = dayNames.map(day => {
+      const dayMap = {
+        'Monday': 'Mon', 'Tuesday': 'Tue', 'Wednesday': 'Wed', 'Thursday': 'Thu',
+        'Friday': 'Fri', 'Saturday': 'Sat', 'Sunday': 'Sun'
+      };
+      return dayMap[day] || day;
+    });
+    
+    if (dayNames.length < 3) {
+      displayDays = 'Every ' + shortDays.join(', ');
+    } else {
+      displayDays = shortDays.join(', ');
+    }
+  }
+  
+  const timesDisplay = times.join(', ');
+  
+  // Check for Today/Tomorrow availability
+  const today = new Date();
+  const tomorrow = new Date(today.getTime() + 86400000);
   const dayMap = {
     'Sunday': 0, 'Monday': 1, 'Tuesday': 2, 'Wednesday': 3,
     'Thursday': 4, 'Friday': 5, 'Saturday': 6
   };
   
-  const validDayNumbers = dayNames.map(day => dayMap[day]).filter(num => num !== undefined);
+  const todayDayName = Object.keys(dayMap).find(key => dayMap[key] === today.getDay());
+  const tomorrowDayName = Object.keys(dayMap).find(key => dayMap[key] === tomorrow.getDay());
   
-  if (validDayNumbers.length === 0 || times.length === 0) {
-    container.innerHTML = '<div class="no-schedule">No upcoming classes scheduled</div>';
-    return;
-  }
+  const todayAvailable = dayNames.includes(todayDayName);
+  const tomorrowAvailable = dayNames.includes(tomorrowDayName);
   
-  const upcomingDates = [];
-  const today = new Date();
-  let searchDate = new Date(today);
-  
-  // Look ahead up to 60 days to find 5 dates
-  for (let i = 0; i < 60 && upcomingDates.length < 5; i++) {
-    const dayOfWeek = searchDate.getDay();
-    
-    if (validDayNumbers.includes(dayOfWeek)) {
-      // For each time on this day
-      times.forEach(time => {
-        if (upcomingDates.length < 5) {
-          const dateTime = new Date(searchDate);
-          
-          // Parse time and set it
-          const timeParts = time.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)?/i);
-          if (timeParts) {
-            let hours = parseInt(timeParts[1]);
-            const minutes = parseInt(timeParts[2] || '0');
-            const ampm = timeParts[3];
-            
-            if (ampm) {
-              if (ampm.toUpperCase() === 'PM' && hours !== 12) hours += 12;
-              if (ampm.toUpperCase() === 'AM' && hours === 12) hours = 0;
-            }
-            
-            dateTime.setHours(hours, minutes, 0, 0);
-            
-            // Only include future dates (with 2-hour buffer for today)
-            const isToday = dateTime.toDateString() === today.toDateString();
-            const twoHoursFromNow = new Date(today.getTime() + (2 * 60 * 60 * 1000));
-            
-            if (!isToday || dateTime > twoHoursFromNow) {
-              upcomingDates.push({
-                date: new Date(dateTime),
-                timeString: time,
-                isToday: isToday,
-                isTomorrow: dateTime.toDateString() === new Date(today.getTime() + 86400000).toDateString()
-              });
-            }
-          }
-        }
-      });
+  // Check if today's times are still available (2-hour lead time)
+  const twoHoursFromNow = new Date(today.getTime() + (2 * 60 * 60 * 1000));
+  const todayHasAvailableTimes = todayAvailable && times.some(time => {
+    const timeParts = time.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)?/i);
+    if (timeParts) {
+      let hours = parseInt(timeParts[1]);
+      const minutes = parseInt(timeParts[2] || '0');
+      const ampm = timeParts[3];
+      
+      if (ampm) {
+        if (ampm.toUpperCase() === 'PM' && hours !== 12) hours += 12;
+        if (ampm.toUpperCase() === 'AM' && hours === 12) hours = 0;
+      }
+      
+      const timeToday = new Date(today);
+      timeToday.setHours(hours, minutes, 0, 0);
+      return timeToday > twoHoursFromNow;
     }
-    
-    searchDate.setDate(searchDate.getDate() + 1);
-  }
-  
-  // Sort by date and time
-  upcomingDates.sort((a, b) => a.date - b.date);
-  
-  // Render the dates as pills
-  if (upcomingDates.length === 0) {
-    container.innerHTML = '<div class="no-upcoming-pills">No upcoming classes in the next 60 days</div>';
-    return;
-  }
+    return false;
+  });
   
   let html = '';
-  upcomingDates.forEach((dateInfo, index) => {
-    const date = dateInfo.date;
-    let dateLabel;
-    
-    if (dateInfo.isToday) {
-      dateLabel = 'Today';
-    } else if (dateInfo.isTomorrow) {
-      dateLabel = 'Tomorrow';
-    } else {
-      const options = { month: 'short', day: 'numeric' };
-      if (date.getFullYear() !== today.getFullYear()) {
-        options.year = 'numeric';
+  
+  // Always show general schedule first
+  html += `
+    <div class="date-pill schedule-pill">
+      <span class="pill-date">${displayDays}</span>
+      <span class="pill-time">${timesDisplay}</span>
+    </div>
+  `;
+  
+  // Add Today pill if available
+  if (todayHasAvailableTimes) {
+    const availableTodayTimes = times.filter(time => {
+      const timeParts = time.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)?/i);
+      if (timeParts) {
+        let hours = parseInt(timeParts[1]);
+        const minutes = parseInt(timeParts[2] || '0');
+        const ampm = timeParts[3];
+        
+        if (ampm) {
+          if (ampm.toUpperCase() === 'PM' && hours !== 12) hours += 12;
+          if (ampm.toUpperCase() === 'AM' && hours === 12) hours = 0;
+        }
+        
+        const timeToday = new Date(today);
+        timeToday.setHours(hours, minutes, 0, 0);
+        return timeToday > twoHoursFromNow;
       }
-      dateLabel = date.toLocaleDateString('en-US', options);
-    }
+      return false;
+    });
     
-    html += `
-      <div class="date-pill ${dateInfo.isToday ? 'today' : ''} ${dateInfo.isTomorrow ? 'tomorrow' : ''}">
-        <span class="pill-date">${dateLabel}</span>
-        <span class="pill-time">${dateInfo.timeString}</span>
-      </div>
-    `;
-  });
+    availableTodayTimes.forEach(time => {
+      html += `
+        <div class="date-pill today">
+          <span class="pill-date">Today</span>
+          <span class="pill-time">${time}</span>
+        </div>
+      `;
+    });
+  }
+  
+  // Add Tomorrow pill if available
+  if (tomorrowAvailable) {
+    times.forEach(time => {
+      html += `
+        <div class="date-pill tomorrow">
+          <span class="pill-date">Tomorrow</span>
+          <span class="pill-time">${time}</span>
+        </div>
+      `;
+    });
+  }
   
   container.innerHTML = html;
 }
