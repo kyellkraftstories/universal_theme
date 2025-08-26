@@ -1,0 +1,334 @@
+{% comment %}
+  Team Building Promotion Section
+  Subtle section to promote team building activities
+{% endcomment %}
+
+{%- liquid
+  assign color_scheme = section.settings.color_scheme | default: 'default'
+  assign container_size = section.settings.container_size | default: 'medium'
+  assign heading_size = section.settings.heading_size | default: 'h3'
+  assign body_size = section.settings.body_size | default: 'body3'
+-%}
+
+<style>
+  .team-building-promo-section {
+    padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px 0;
+  }
+  
+  .team-building-promo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .promo-card {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(34, 197, 94, 0.03));
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+  }
+  
+  .promo-card:hover {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.05));
+    border-color: rgba(34, 197, 94, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.1);
+  }
+  
+  .promo-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px auto;
+    color: #22C55E;
+  }
+  
+  .promo-title {
+    margin: 0 0 12px 0;
+    color: #22C55E;
+    line-height: 1.2;
+  }
+  
+  .promo-subtitle {
+    margin: 0 0 20px 0;
+    opacity: 0.7;
+  }
+  
+  .promo-description {
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+  
+  .promo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #22C55E;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .promo-button:hover {
+    background: #16A34A;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  }
+  
+  .promo-button-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  @media (max-width: 768px) {
+    .promo-card {
+      padding: 32px 24px;
+    }
+  }
+</style>
+
+<div class="team-building-promo-section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="team-building-promo-container container container--{{ container_size }}{% if section.settings.add_side_paddings %} container--with-aside-paddings{% endif %}">
+    
+    <div class="promo-card">
+      {% if section.settings.show_icon %}
+        {% render 'icon-pack', icon: section.settings.icon | default: 'briefcase', class: 'promo-icon' %}
+      {% endif %}
+      
+      {% if section.settings.title != blank %}
+        <{{ heading_size }} class="{{ heading_size }} promo-title">
+          {{ section.settings.title }}
+        </{{ heading_size }}>
+      {% endif %}
+      
+      {% if section.settings.subtitle != blank %}
+        <div class="{{ section.settings.subtitle_size | default: 'caption1' }} promo-subtitle">{{ section.settings.subtitle }}</div>
+      {% endif %}
+      
+      {% if section.settings.description != blank %}
+        <div class="{{ body_size }} promo-description">{{ section.settings.description }}</div>
+      {% endif %}
+      
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="promo-button {{ section.settings.button_size | default: 'caption1' }}">
+          {% if section.settings.button_icon != blank %}
+            {% render 'icon-pack', icon: section.settings.button_icon, class: 'promo-button-icon' %}
+          {% endif %}
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Team Building Promo",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon name",
+      "default": "briefcase",
+      "info": "Use theme icon names like 'briefcase', 'people', 'settings', etc."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Team Building Activities"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Perfect for Corporate Groups"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "options": [
+        {
+          "value": "caption1",
+          "label": "t:sections.general_section_settings.caption_size_1_option"
+        },
+        {
+          "value": "caption2",
+          "label": "t:sections.general_section_settings.caption_size_2_option"
+        },
+        {
+          "value": "caption3",
+          "label": "t:sections.general_section_settings.caption_size_3_option"
+        }
+      ],
+      "default": "caption1"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Looking for a unique team building experience? Our creative workshops are perfect for corporate groups, team offsites, and special events."
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "t:sections.general_section_settings.label_for_body_size_setting",
+      "options": [
+        {
+          "value": "body1",
+          "label": "t:sections.general_section_settings.body_size_1_option"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.general_section_settings.body_size_4_option"
+        }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Explore Team Building"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/pages/multi-purpose-page"
+    },
+    {
+      "type": "text",
+      "id": "button_icon",
+      "label": "Button icon",
+      "default": "arrow",
+      "info": "Optional icon for the button"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button text size",
+      "options": [
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "caption1",
+          "label": "t:sections.general_section_settings.caption_size_1_option"
+        },
+        {
+          "value": "caption2",
+          "label": "t:sections.general_section_settings.caption_size_2_option"
+        }
+      ],
+      "default": "caption1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Team Building Promo"
+    }
+  ]
+}
+{% endschema %}
