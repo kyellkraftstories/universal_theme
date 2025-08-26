@@ -67,8 +67,10 @@
       {%- for category in unique_categories -%}
         {%- assign category_products = '' | split: ',' -%}
         {%- assign category_products_array = '' -%}
+        {%- assign category_description = blank -%}
+        {%- assign category_metaobject = blank -%}
         
-        {%- comment %} Collect products for this category {%- endcomment -%}
+        {%- comment %} Collect products for this category and get category description {%- endcomment -%}
         {%- for product in collection.products -%}
           {%- assign event_handle = product.metafields.custom.event_handle -%}
           {%- if event_handle != blank -%}
@@ -76,10 +78,16 @@
             {%- if event != blank and event.category.value != blank -%}
               {%- for category_ref in event.category.value -%}
                 {%- if category_ref.name == category -%}
+                  {%- comment %} Collect product for this category {%- endcomment -%}
                   {%- if category_products_array == blank -%}
                     {%- assign category_products_array = product.id -%}
                   {%- else -%}
                     {%- assign category_products_array = category_products_array | append: ',' | append: product.id -%}
+                  {%- endif -%}
+                  
+                  {%- comment %} Get category description from metaobject (only once) {%- endcomment -%}
+                  {%- if category_description == blank and category_ref.description != blank -%}
+                    {%- assign category_description = category_ref.description -%}
                   {%- endif -%}
                 {%- endif -%}
               {%- endfor -%}
@@ -98,7 +106,11 @@
               </h2>
               {%- if section.settings.show_category_description -%}
                 <p class="category-subtitle" style="font-size: {{ section.settings.subtitle_size | default: 18 }}px; color: #666; margin-bottom: 0; max-width: 600px; margin-left: auto; margin-right: auto;">
-                  Explore our {{ category | downcase }} workshops
+                  {%- if category_description != blank -%}
+                    {{ category_description }}
+                  {%- else -%}
+                    Explore our {{ category | downcase }} workshops
+                  {%- endif -%}
                 </p>
               {%- endif -%}
             </div>
