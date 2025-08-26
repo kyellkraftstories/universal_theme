@@ -116,8 +116,8 @@
         <div class="{{ body_size }} promo-description">{{ section.settings.description }}</div>
       {% endif %}
       
-      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
-        <a href="{{ section.settings.button_link }}" class="promo-button {{ section.settings.button_size | default: 'caption1' }}">
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link | default: '/pages/multi-purpose-page' }}" class="promo-button {{ section.settings.button_size | default: 'caption1' }}">
           {% if section.settings.button_icon != blank %}
             {% render 'icon-pack', icon: section.settings.button_icon, class: 'promo-button-icon' %}
           {% endif %}
