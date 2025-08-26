@@ -147,6 +147,14 @@
         "stat_3": {
           "type": "stat",
           "settings": {
+            "number": "2000+",
+            "label": "5-Star Reviews",
+            "description": "Consistently rated excellent by our clients"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
             "number": "100%",
             "label": "Expert Instruction",
             "description": "Professional artists and experienced facilitators"
@@ -156,7 +164,8 @@
       "block_order": [
         "stat_1",
         "stat_2",
-        "stat_3"
+        "stat_3",
+        "stat_4"
       ],
       "name": "Social Proof Stats",
       "settings": {
@@ -164,7 +173,11 @@
         "heading": "Proven Experience You Can Trust",
         "heading_size": "h2",
         "body_size": "body3",
+        "stat_number_size": "h1",
+        "stat_label_size": "h5",
         "show_founder_story": true,
+        "founder_name_size": "h2",
+        "founder_title_size": "caption1",
         "founder_name": "Nur",
         "founder_title": "Founder & Creative Director",
         "founder_story": "<p>After years of building KraftStories and hosting thousands of creative experiences, our founder Nur has made Hawaii home. Now she's bringing that same proven expertise directly to Hawaiian teams, combining the aloha spirit with world-class team building experiences.</p>",
