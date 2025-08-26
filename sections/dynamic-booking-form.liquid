@@ -1513,14 +1513,24 @@ h3.section-title {
     }
     
 
+    .product-purchase-bar .product-form {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+      width: 100%;
+    }
+
     .product-purchase-bar .quantity-selector {
       flex: 0 0 auto;
+      justify-self: center;
+      align-self: center;
     }
 
     .product-purchase-bar .add-to-cart-btn {
       min-width: 0;
       width: 100%;
-        margin-left: 20px;
+      margin-left: 0;
+      order: 2;
     }
 
     .title-with-tag-column {
