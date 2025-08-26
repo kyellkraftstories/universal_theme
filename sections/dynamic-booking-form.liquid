@@ -1930,9 +1930,9 @@ h3.section-title {
 <!-- DEBUG: Template: {{ template.name | default: 'NO TEMPLATE NAME' }} -->
 <!-- DEBUG: Product exists: {{ product.title | default: 'NO PRODUCT FOUND' }} -->
 <!-- DEBUG: Product ID: {{ product.id | default: 'NO PRODUCT ID' }} -->
-<!-- DEBUG: Section context type: {{ section.settings.type | default: 'unknown' }} -->
-{%- comment -%} Only generate schemas on individual product pages {%- endcomment -%}
-{%- if request.page_type == 'product' and product -%}
+<!-- DEBUG: Section context: {{ section.id | default: 'NO SECTION ID' }} -->
+{%- comment -%} Try to generate schemas on product pages regardless of product object availability {%- endcomment -%}
+{%- if request.page_type == 'product' -%}
   {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
   {%- assign workshop_times = '' -%}
   {%- assign location_name = '' -%}
