@@ -1924,13 +1924,19 @@ h3.section-title {
 
 </style>
 
-
+<!-- Event Schema for Individual Workshop Pages -->
+{%- if product and template contains 'product' -%}
+  {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
+  {%- assign workshop_times = '' -%}
+  {%- assign location_name = '' -%}
+  {%- assign location_city = '' -%}
+  {%- assign location_state = '' -%}
+  {%- assign timezone_offset = '-08:00' -%}
+  
+  {%- comment %} Try to get event data from metafields {%- endcomment -%}
   {%- if product.metafields.event.event_handle.value != blank -%}
     {%- assign event_handle = product.metafields.event.event_handle.value -%}
     {%- assign event = shop.metaobjects.event[event_handle] -%}
-    <!-- DEBUG: Found event via metafields.event: {{ event_handle }} -->
-    <!-- DEBUG: Event workshop_time: {{ event.workshop_time }} -->
-    <!-- DEBUG: Event event_type: {{ event.event_type.value }} -->
     {%- if event and event.workshop_time != blank -%}
       {%- assign workshop_times = event.workshop_time -%}
     {%- endif -%}
@@ -1956,20 +1962,13 @@ h3.section-title {
   {%- elsif product.metafields.custom.event_handle != blank -%}
     {%- assign event_handle = product.metafields.custom.event_handle.value -%}
     {%- assign event = shop.metaobjects.event[event_handle] -%}
-    <!-- DEBUG: Found event via metafields.custom: {{ event_handle }} -->
-    <!-- DEBUG: Event workshop_time: {{ event.workshop_time }} -->
     {%- if event and event.workshop_time != blank -%}
       {%- assign workshop_times = event.workshop_time -%}
     {%- endif -%}
   {%- endif -%}
   
-  <!-- DEBUG: Final workshop_times: {{ workshop_times }} -->
-  <!-- DEBUG: Final location_name: {{ location_name }} -->
-  
   {%- comment %} Generate Event schemas if we have workshop times {%- endcomment -%}
-  <!-- DEBUG: Checking conditions - workshop_times not blank: {{ workshop_times != blank }}, location_name not blank: {{ location_name != blank }} -->
   {%- if workshop_times != blank and location_name != blank -%}
-    <!-- DEBUG: GENERATING EVENT SCHEMAS! -->
     {%- comment %} Parse workshop times {%- endcomment -%}
     {%- assign parsed_times = '' -%}
     {%- if workshop_times contains ' and ' -%}
@@ -2074,186 +2073,10 @@ h3.section-title {
       {%- endfor -%}
     ]
     </script>
-    <!-- DEBUG: Event schemas generated successfully! -->
-  {%- else -%}
-    <!-- DEBUG: No Event schemas generated - missing workshop_times or location_name -->
   {%- endif -%}
-<!-- DEBUG: TEMPORARY - Removed closing conditional -->
+{%- endif -%}
 
 <div class="booking section section-{{ section.id }} color-{{ color_scheme }}">
-  
-  <!-- Event Schema for Individual Workshop Pages -->
-  {%- if request.page_type == 'product' -%}
-    {%- comment %} Check if this is a Honolulu workshop {%- endcomment -%}
-    {%- assign is_honolulu = false -%}
-    {%- if product.handle contains 'honolulu' or product.title contains 'Honolulu' -%}
-      {%- assign is_honolulu = true -%}
-    {%- endif -%}
-    
-    {%- if is_honolulu -%}
-      {%- comment %} Simple approach - generate schemas for today and next few days {%- endcomment -%}
-      
-      {%- comment %} Morning Session - 9:00 AM {%- endcomment -%}
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "{{ product.title | escape }} - Morning Session",
-        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
-        "startDate": "2025-08-25T09:00:00-10:00",
-        "endDate": "2025-08-25T11:00:00-10:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "KraftStories Honolulu Studio",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Honolulu",
-            "addressRegion": "Hawaii",
-            "addressCountry": "US"
-          }
-        },
-        "organizer": {
-          "@type": "Organization",
-          "name": "KraftStories",
-          "url": "{{ shop.secure_url }}"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "{{ shop.secure_url }}{{ product.url }}",
-          "price": "{{ product.price | money_without_currency }}",
-          "priceCurrency": "{{ shop.currency }}",
-          "availability": "https://schema.org/InStock"
-        },
-        "performer": {
-          "@type": "Organization",
-          "name": "KraftStories"
-        }
-      }
-      </script>
-      
-      {%- comment %} Afternoon Session - 2:00 PM {%- endcomment -%}
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "{{ product.title | escape }} - Afternoon Session",
-        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
-        "startDate": "2025-08-25T14:00:00-10:00",
-        "endDate": "2025-08-25T16:00:00-10:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "KraftStories Honolulu Studio",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Honolulu",
-            "addressRegion": "Hawaii",
-            "addressCountry": "US"
-          }
-        },
-        "organizer": {
-          "@type": "Organization",
-          "name": "KraftStories",
-          "url": "{{ shop.secure_url }}"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "{{ shop.secure_url }}{{ product.url }}",
-          "price": "{{ product.price | money_without_currency }}",
-          "priceCurrency": "{{ shop.currency }}",
-          "availability": "https://schema.org/InStock"
-        },
-        "performer": {
-          "@type": "Organization",
-          "name": "KraftStories"
-        }
-      }
-      </script>
-      
-      {%- comment %} Tomorrow Morning Session {%- endcomment -%}
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "{{ product.title | escape }} - Morning Session",
-        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
-        "startDate": "2025-08-26T09:00:00-10:00",
-        "endDate": "2025-08-26T11:00:00-10:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "KraftStories Honolulu Studio",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Honolulu",
-            "addressRegion": "Hawaii",
-            "addressCountry": "US"
-          }
-        },
-        "organizer": {
-          "@type": "Organization",
-          "name": "KraftStories",
-          "url": "{{ shop.secure_url }}"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "{{ shop.secure_url }}{{ product.url }}",
-          "price": "{{ product.price | money_without_currency }}",
-          "priceCurrency": "{{ shop.currency }}",
-          "availability": "https://schema.org/InStock"
-        },
-        "performer": {
-          "@type": "Organization",
-          "name": "KraftStories"
-        }
-      }
-      </script>
-      
-      {%- comment %} Tomorrow Afternoon Session {%- endcomment -%}
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "{{ product.title | escape }} - Afternoon Session",
-        "description": "{{ product.description | strip_html | truncate: 160 | escape }}",
-        "startDate": "2025-08-26T14:00:00-10:00",
-        "endDate": "2025-08-26T16:00:00-10:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "KraftStories Honolulu Studio",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Honolulu",
-            "addressRegion": "Hawaii",
-            "addressCountry": "US"
-          }
-        },
-        "organizer": {
-          "@type": "Organization",
-          "name": "KraftStories",
-          "url": "{{ shop.secure_url }}"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "{{ shop.secure_url }}{{ product.url }}",
-          "price": "{{ product.price | money_without_currency }}",
-          "priceCurrency": "{{ shop.currency }}",
-          "availability": "https://schema.org/InStock"
-        },
-        "performer": {
-          "@type": "Organization",
-          "name": "KraftStories"
-        }
-      }
-      </script>
-    {%- endif -%}
-  {%- endif -%}
   
   <div class="booking__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}">
     
