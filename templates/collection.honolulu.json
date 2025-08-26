@@ -1,4 +1,12 @@
-
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "sub_nav": {
@@ -11,27 +19,33 @@
     "collection_banner": {
       "type": "images-with-text",
       "blocks": {
+        "image_cbQQhq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/candlehonolulu1.webp"
+          }
+        },
+        "image_iPpkcQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
+          }
+        },
         "image_XY4JNx": {
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/MossWallArtWorkshop-03.jpg"
           }
-        },
-        "image_iPpkcQ": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
-          }
         }
       },
       "block_order": [
-        "image_XY4JNx",
-        "image_iPpkcQ"
+        "image_cbQQhq",
+        "image_iPpkcQ",
+        "image_XY4JNx"
       ],
       "settings": {
         "color_scheme": "default",
-        "container_size": "small",
+        "container_size": "medium",
         "content_layout": "left",
         "image_layout": "collage",
         "img_ratio": "1.1",
@@ -55,30 +69,8 @@
         "section_spacing_bottom": 30
       }
     },
-    "studio_info_location": {
-      "type": "location-contact",
-      "name": "Studio Location & Info",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
-        "heading_size": "h3",
-        "body_size": "body3",
-        "title": "Visit Us",
-        "subtitle": "Location & Contact",
-        "studio_name": "KraftStories Honolulu",
-        "studio_subtitle": "Chinatown Arts District",
-        "address": "15 N Pauahi St, Honolulu, HI 96817",
-        "phone": "(650) 200-3809",
-        "email": "info@kraftstories.com",
-        "hours": "Tuesday - Sunday, 10am - 8pm",
-        "section_spacing_top": 40,
-        "section_spacing_bottom": 40,
-        "add_side_paddings": true
-      }
-    },
     "value_props_benefits": {
       "type": "team-building-benefits",
-      "name": "Why Choose Our Studio",
       "blocks": {
         "benefit_walkns": {
           "type": "benefit",
@@ -119,6 +111,7 @@
         "benefit_everyone",
         "benefit_private"
       ],
+      "name": "Why Choose Our Studio",
       "settings": {
         "subheading": "Why Choose Us",
         "heading": "What Makes Our Honolulu Studio Special",
@@ -252,6 +245,28 @@
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
+      }
+    },
+    "studio_info_location": {
+      "type": "location-contact",
+      "name": "Studio Location & Info",
+      "settings": {
+        "subheading": "Visit Us",
+        "heading": "Location & Contact",
+        "heading_size": "h3",
+        "body_size": "body3",
+        "studio_name": "KraftStories Honolulu",
+        "studio_name_size": "h3",
+        "studio_subtitle": "Chinatown Arts District",
+        "studio_subtitle_size": "caption1",
+        "address": "15 N Pauahi St, Honolulu, HI 96817",
+        "phone": "(650) 200-3809",
+        "email": "info@kraftstories.com",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
       }
     }
   },

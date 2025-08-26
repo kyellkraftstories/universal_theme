@@ -1,4 +1,12 @@
-
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "page": {
@@ -87,20 +95,17 @@
       "type": "location-contact",
       "name": "Studio Info",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
         "heading_size": "h4",
         "body_size": "body4",
-        "title": "Visit Our Studio",
-        "subtitle": "Walk-ins welcome • Private bookings available",
         "studio_name": "KraftStories Honolulu",
         "studio_subtitle": "Chinatown Arts District",
         "address": "15 N Pauahi St, Honolulu, HI 96817",
         "phone": "(650) 200-3809",
-        "hours": "Tuesday - Sunday, 10am - 8pm",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
         "section_spacing_top": 30,
-        "section_spacing_bottom": 30,
-        "add_side_paddings": true
+        "section_spacing_bottom": 30
       }
     },
     "event_collection_giNmrJ": {
@@ -109,9 +114,6 @@
       "settings": {
         "collection": "honolulu",
         "show_category_description": true,
-        "show_uncategorized": true,
-        "uncategorized_title": "Additional Workshops",
-        "uncategorized_description": "More creative experiences available at our Honolulu studio",
         "text_alignment": "center",
         "title_size": 32,
         "subtitle_size": 16,
@@ -804,7 +806,7 @@
     },
     "reviews_section_FrjECk": {
       "type": "reviews-section",
-          "settings": {
+      "settings": {
         "section_title": "Customer Reviews",
         "sheet_id": "1eKZDnouIu1__4FV1bnL02-pDV7rCnYFkJ30mZBt2MhM",
         "api_key": "AIzaSyBSC_eVnk-ByD74Kkfe_KNqYWOdPMfX--I",
@@ -931,7 +933,7 @@
         },
         "column_RdrejR": {
           "type": "column",
-      "settings": {
+          "settings": {
             "image": "shopify://shop_images/Turkish_coffee_workshop.jpg",
             "desktop_image_width": 100,
             "mobile_image_width": 100,
@@ -1019,8 +1021,8 @@
         "column_zzPEHF",
         "column_xbr4Rx"
       ],
-          "disabled": true,
-          "settings": {
+      "disabled": true,
+      "settings": {
         "color_scheme": "default",
         "container_size": "large",
         "desktop_layout": "grid",
@@ -1083,7 +1085,7 @@
     },
     "contact_form_WfkVYh": {
       "type": "contact-form",
-          "settings": {
+      "settings": {
         "color_scheme": "default",
         "container_size": "xsmall",
         "title": "Book Workshop",
