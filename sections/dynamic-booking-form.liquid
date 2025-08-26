@@ -1921,140 +1921,14 @@ h3.section-title {
   }
 }
 
-/* Back to Collection Button Styles */
-.back-to-collection-container {
-  position: relative;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: flex-start;
-}
 
-.back-to-collection-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 12px;
-  border-radius: 25px;
-  text-decoration: none;
-  color: #253230;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-  box-sizing: border-box;
-  position: relative;
-  border: 1px solid #253230;
-  background-color: transparent;
-}
-
-.back-to-collection-btn:hover {
-  background-color: rgba(37, 50, 48, 0.08);
-  color: #253230;
-}
-
-.back-to-collection-btn svg {
-  margin-right: 8px;
-  transition: transform 0.3s ease;
-}
-
-.back-to-collection-btn:hover svg {
-  transform: translateX(-2px);
-}
-
-@media (max-width: 600px) {
-  .back-to-collection-container {
-    margin-bottom: 15px;
-  }
-  
-  .back-to-collection-btn {
-    padding: 9px 10px;
-    font-size: 13px;
-  }
-}
 </style>
 
 <div class="booking section section-{{ section.id }} color-{{ color_scheme }}">
   
   <div class="booking__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}">
     
-    {%- comment -%} Back to Collection Button Logic {%- endcomment -%}
-    {%- assign collection_url = '' -%}
-    {%- assign collection_text = '' -%}
-    
-    {%- comment -%} Debug: Check what data we have {%- endcomment -%}
-    <!-- DEBUG: Product handle: {{ product.handle }} -->
-    <!-- DEBUG: Event handle metafield: {{ product.metafields.event.event_handle.value }} -->
-    
-    {%- if product.metafields.event.event_handle.value != blank -%}
-      {%- assign event_handle = product.metafields.event.event_handle.value -%}
-      {%- assign event = shop.metaobjects.event[event_handle] -%}
-      
-      <!-- DEBUG: Event found: {{ event.id }} -->
-      <!-- DEBUG: Event type: {{ event.event_type.value }} -->
-      
-      {%- if event and event.event_type.value != blank -%}
-        {%- assign event_type_val = event.event_type.value | downcase -%}
-        <!-- DEBUG: Event type lowercased: {{ event_type_val }} -->
-        
-        {%- if event_type_val contains 'honolulu' -%}
-          {%- assign collection_url = '/collections/honolulu' -%}
-          {%- assign collection_text = 'See All Honolulu Classes' -%}
-        {%- elsif event_type_val contains 'new york' or event_type_val contains 'nyc' -%}
-          {%- assign collection_url = '/pages/team-building-events-nyc' -%}
-          {%- assign collection_text = 'See All NYC Classes' -%}
-        {%- elsif event_type_val contains 'irvine' -%}
-          {%- assign collection_url = '/collections/irvine' -%}
-          {%- assign collection_text = 'See All Irvine Classes' -%}
-        {%- elsif event_type_val contains 'san francisco' or event_type_val contains 'sf' -%}
-          {%- assign collection_url = '/collections/san-francisco' -%}
-          {%- assign collection_text = 'See All San Francisco Classes' -%}
-        {%- elsif event_type_val contains 'virtual' -%}
-          {%- assign collection_url = '/collections/virtual' -%}
-          {%- assign collection_text = 'See All Virtual Classes' -%}
-        {%- else -%}
-          {%- assign collection_url = '/collections/workshops-dynamic' -%}
-          {%- assign collection_text = 'See All Classes' -%}
-        {%- endif -%}
-      {%- endif -%}
-    {%- else -%}
-      {%- comment -%} Fallback: Check if this is a Honolulu workshop by product title/handle {%- endcomment -%}
-      {%- assign product_title_lower = product.title | downcase -%}
-      {%- assign product_handle_lower = product.handle | downcase -%}
-      
-      <!-- DEBUG: Product title: {{ product_title_lower }} -->
-      <!-- DEBUG: Product handle: {{ product_handle_lower }} -->
-      
-      {%- if product_title_lower contains 'honolulu' or product_handle_lower contains 'honolulu' -%}
-        {%- assign collection_url = '/collections/honolulu' -%}
-        {%- assign collection_text = 'See All Honolulu Classes' -%}
-      {%- elsif product_title_lower contains 'new york' or product_title_lower contains 'nyc' or product_handle_lower contains 'new-york' or product_handle_lower contains 'nyc' -%}
-        {%- assign collection_url = '/pages/team-building-events-nyc' -%}
-        {%- assign collection_text = 'See All NYC Classes' -%}
-      {%- elsif product_title_lower contains 'irvine' or product_handle_lower contains 'irvine' -%}
-        {%- assign collection_url = '/collections/irvine' -%}
-        {%- assign collection_text = 'See All Irvine Classes' -%}
-      {%- elsif product_title_lower contains 'san francisco' or product_title_lower contains 'sf' or product_handle_lower contains 'san-francisco' or product_handle_lower contains 'sf' -%}
-        {%- assign collection_url = '/collections/san-francisco' -%}
-        {%- assign collection_text = 'See All San Francisco Classes' -%}
-      {%- elsif product_title_lower contains 'virtual' or product_handle_lower contains 'virtual' -%}
-        {%- assign collection_url = '/collections/virtual' -%}
-        {%- assign collection_text = 'See All Virtual Classes' -%}
-      {%- endif -%}
-    {%- endif -%}
-    
-    <!-- DEBUG: Final collection URL: {{ collection_url }} -->
-    <!-- DEBUG: Final collection text: {{ collection_text }} -->
 
-    {%- if collection_url != '' -%}
-      <!-- Back to Collection Button -->
-      <div class="back-to-collection-container">
-        <a href="{{ collection_url }}" class="back-to-collection-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          {{ collection_text }}
-        </a>
-      </div>
-    {%- endif -%}
-    
     <!-- Product Purchase Bar (Spans across both columns) -->
     <div class="product-purchase-bar" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
