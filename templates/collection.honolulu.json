@@ -63,8 +63,8 @@
         "container_size": "medium",
         "heading_size": "h3",
         "body_size": "body3",
-        "title": "Visit Our Honolulu Studio",
-        "subtitle": "Located in the heart of Chinatown, our boutique studio welcomes walk-ins and offers private bookings",
+        "title": "Visit Us",
+        "subtitle": "Location & Contact",
         "studio_name": "KraftStories Honolulu",
         "studio_subtitle": "Chinatown Arts District",
         "address": "15 N Pauahi St, Honolulu, HI 96817",
@@ -76,64 +76,61 @@
         "add_side_paddings": true
       }
     },
-    "value_props_info": {
-      "type": "info-cards",
+    "value_props_benefits": {
+      "type": "team-building-benefits",
       "name": "Why Choose Our Studio",
       "blocks": {
-        "value_prop_1": {
-          "type": "card",
+        "benefit_walkns": {
+          "type": "benefit",
           "settings": {
-            "card_title": "🚶 Walk-ins Welcome",
-            "card_description": "Come as you are! No reservations needed for most workshops. Just show up and create.",
-            "card_link": "",
-            "card_button_text": "",
-            "button_style": "primary"
+            "icon": "heart",
+            "title": "Walk-ins Welcome",
+            "description": "Come as you are! No reservations needed for most workshops. Just show up and create."
           }
         },
-        "value_prop_2": {
-          "type": "card",
+        "benefit_hawaii": {
+          "type": "benefit",
           "settings": {
-            "card_title": "🌺 Hawaii-Inspired",
-            "card_description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity.",
-            "card_link": "",
-            "card_button_text": "",
-            "button_style": "primary"
+            "icon": "star",
+            "title": "Hawaii-Inspired",
+            "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity."
           }
         },
-        "value_prop_3": {
-          "type": "card",
+        "benefit_everyone": {
+          "type": "benefit",
           "settings": {
-            "card_title": "👨‍👩‍👧‍👦 For Everyone",
-            "card_description": "Perfect for tourists, locals, families, couples, and team building events.",
-            "card_link": "",
-            "card_button_text": "",
-            "button_style": "primary"
+            "icon": "love-solid",
+            "title": "For Everyone",
+            "description": "Perfect for tourists, locals, families, couples, and team building events."
           }
         },
-        "value_prop_4": {
-          "type": "card",
+        "benefit_private": {
+          "type": "benefit",
           "settings": {
-            "card_title": "📅 Private Bookings",
-            "card_description": "Book private workshops for special occasions, team events, or group celebrations.",
-            "card_link": "/pages/contact",
-            "card_button_text": "Book Private Event",
-            "button_style": "primary"
+            "icon": "calendar",
+            "title": "Private Bookings",
+            "description": "Book private workshops for special occasions, team events, or group celebrations."
           }
         }
       },
       "block_order": [
-        "value_prop_1",
-        "value_prop_2",
-        "value_prop_3",
-        "value_prop_4"
+        "benefit_walkns",
+        "benefit_hawaii",
+        "benefit_everyone",
+        "benefit_private"
       ],
       "settings": {
-        "cards_per_row": 4,
-        "gap_between_cards": 20,
-        "container_size": "large",
+        "subheading": "Why Choose Us",
+        "heading": "What Makes Our Honolulu Studio Special",
+        "description": "<p>Experience the unique blend of creativity, culture, and community that makes KraftStories the perfect place for your next artistic adventure.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "text_alignment": "center",
+        "color_scheme": "",
+        "container_size": "medium",
         "add_side_paddings": true,
-        "top_padding": 40,
-        "bottom_padding": 40
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "video_banner_diHLEh": {
@@ -261,12 +258,12 @@
   "order": [
     "sub_nav",
     "collection_banner",
-    "studio_info_location",
-    "value_props_info",
+    "value_props_benefits",
     "video_banner_diHLEh",
     "main_events",
     "category_events_Vm6ThF",
     "team_building_promo_HUpDP7",
-    "private_event_honolulu"
+    "private_event_honolulu",
+    "studio_info_location"
   ]
 }
