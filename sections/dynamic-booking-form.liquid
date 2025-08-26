@@ -1741,54 +1741,67 @@ h3.section-title {
 
 .calculating-pills {
   color: #6c757d;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-style: italic;
-  padding: 8px 16px;
-  background: #f8f9fa;
-  border-radius: 20px;
+  padding: 6px 12px;
+  background: transparent;
+  border-radius: 12px;
 }
 
 .date-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  background: #f8f9fa;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  color: #495057;
+  gap: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #6c757d;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .date-pill:hover {
-  background: #e9ecef;
-  transform: translateY(-1px);
+  background: rgba(0,0,0,0.05);
 }
 
 .date-pill.today {
-  background: linear-gradient(135deg, #28a745, #20c997);
+  background: linear-gradient(135deg, #4caf50, #45a049);
   color: white;
   font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .date-pill.tomorrow {
-  background: linear-gradient(135deg, #ffc107, #fd7e14);
-  color: white;
-  font-weight: 600;
+  background: rgba(255, 193, 7, 0.1);
+  color: #856404;
+  font-weight: 500;
 }
 
 .pill-date {
   font-weight: 500;
+  font-size: 0.8rem;
 }
 
 .pill-time {
   font-size: 0.75rem;
-  opacity: 0.8;
+  opacity: 0.7;
+  font-weight: 400;
 }
 
-.today .pill-time, .tomorrow .pill-time {
+.today .pill-date {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.today .pill-time {
   opacity: 0.9;
+  font-weight: 500;
+}
+
+.tomorrow .pill-time {
+  opacity: 0.8;
+  font-weight: 500;
 }
 
 .no-upcoming-pills, .no-schedule-pills {
@@ -1801,7 +1814,7 @@ h3.section-title {
 /* Mobile responsive for pills */
 @media (max-width: 768px) {
   .upcoming-classes-pills {
-    margin: 12px 0 16px 0;
+    margin: 10px 0 14px 0;
   }
 
   .pills-list {
@@ -1809,33 +1822,41 @@ h3.section-title {
   }
 
   .date-pill {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-  }
-
-  .pill-time {
+    padding: 4px 8px;
     font-size: 0.75rem;
   }
-}
 
-@media (max-width: 480px) {
-  .upcoming-classes-pills {
-    margin: 10px 0 12px 0;
-  }
-
-  .date-pill {
-    padding: 6px 10px;
+  .pill-date {
     font-size: 0.75rem;
-    gap: 4px;
   }
 
   .pill-time {
     font-size: 0.7rem;
   }
+}
+
+@media (max-width: 480px) {
+  .upcoming-classes-pills {
+    margin: 8px 0 12px 0;
+  }
+
+  .date-pill {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    gap: 3px;
+  }
+
+  .pill-date {
+    font-size: 0.7rem;
+  }
+
+  .pill-time {
+    font-size: 0.65rem;
+  }
 
   .calculating-pills {
-    font-size: 0.8rem;
-    padding: 6px 12px;
+    font-size: 0.75rem;
+    padding: 4px 8px;
   }
 }
 </style>
