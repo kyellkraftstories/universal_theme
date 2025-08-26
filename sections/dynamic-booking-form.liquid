@@ -1322,24 +1322,30 @@ h3.section-title {
   min-width: fit-content;
   border: 1px solid #4A5568;
   gap: 0;
+  height: 50px;
 }
 
 .product-purchase-bar .quantity-display {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 8px;
+  gap: 6px;
+  padding: 0 12px;
+  height: 100%;
+  justify-content: center;
 }
 
 .product-purchase-bar .quantity-input {
-  width: 30px;
+  width: 25px;
   text-align: center;
   border: none;
   font-size: 16px;
   font-weight: 600;
   color: #212529;
   background-color: transparent;
-  padding: 10px 0;
+  padding: 0;
+  margin: 0;
+  height: 30px;
+  line-height: 30px;
   -moz-appearance: textfield;
 }
 
@@ -1348,6 +1354,7 @@ h3.section-title {
   font-weight: 500;
   color: #495057;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .product-purchase-bar .quantity-input::-webkit-outer-spin-button,
@@ -1360,12 +1367,16 @@ h3.section-title {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  padding: 12px 15px;
+  padding: 0 16px;
   font-size: 16px;
   font-weight: 700;
   color: #495057;
   transition: all 0.2s ease;
-  min-width: 40px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
 }
 
 .product-purchase-bar .quantity-btn:hover {
@@ -3426,16 +3437,33 @@ function updateQuantityDisplay(quantity) {
   if (!quantityLabel) return;
   
   const numericQuantity = parseInt(quantity) || 1;
+  
+  // Debug log to check the logic
+  console.log('Quantity:', numericQuantity, 'Should show:', numericQuantity === 1 ? 'person' : 'people');
+  
   quantityLabel.textContent = numericQuantity === 1 ? 'person' : 'people';
 }
 
-// Initialize quantity display on page load
+// Initialize quantity display on page load with multiple attempts
 document.addEventListener('DOMContentLoaded', function() {
-  const quantityInput = document.querySelector('.quantity-input');
-  if (quantityInput) {
-    updateQuantityDisplay(quantityInput.value);
-  }
+  // Try immediately
+  initializeQuantityDisplay();
+  
+  // Try again after a short delay in case elements aren't ready
+  setTimeout(initializeQuantityDisplay, 100);
+  setTimeout(initializeQuantityDisplay, 500);
 });
+
+function initializeQuantityDisplay() {
+  const quantityInput = document.querySelector('.quantity-input');
+  const quantityLabel = document.querySelector('.quantity-label');
+  
+  if (quantityInput && quantityLabel) {
+    const currentValue = parseInt(quantityInput.value) || 1;
+    updateQuantityDisplay(currentValue);
+    console.log('Initialized quantity display with value:', currentValue);
+  }
+}
 
     </script>
 
