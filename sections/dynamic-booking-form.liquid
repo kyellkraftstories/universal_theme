@@ -2098,32 +2098,54 @@ h3.section-title {
               
               <div class="upcoming-classes-schedule">
                 <div class="schedule-summary">
-                  {% assign days_text = '' %}
-                  {% if event.workshop_days.value != blank %}
-                    {% assign day_names_array = '' %}
-                    {% for day_ref in event.workshop_days.value %}
-                      {% assign day_value = '' %}
-                      {% if day_ref.day != blank %}
-                        {% assign day_value = day_ref.day %}
-                      {% elsif day_ref.name != blank %}
-                        {% assign day_value = day_ref.name %}
-                      {% elsif day_ref.title != blank %}
-                        {% assign day_value = day_ref.title %}
-                      {% endif %}
+                  {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
+                  {%- assign times_text = event.workshop_time | default: '' -%}
+                  {%- assign timezone = event.time_zone | default: 'EST' -%}
+
+                  {%- comment -%} Extract day names using EXACT same pattern as workshop cards {%- endcomment -%}
+                  {%- assign days_text = '' -%}
+                  {%- if event.workshop_days.value != blank -%}
+                    {%- assign day_names_array = '' -%}
+                    {%- for day_ref in event.workshop_days.value -%}
+                      {%- assign day_value = '' -%}
+                      {%- if day_ref.day != blank -%}
+                        {%- assign day_value = day_ref.day -%}
+                      {%- elsif day_ref.name != blank -%}
+                        {%- assign day_value = day_ref.name -%}
+                      {%- elsif day_ref.title != blank -%}
+                        {%- assign day_value = day_ref.title -%}
+                      {%- endif -%}
                       
-                      {% if day_value != blank %}
-                        {% assign day_names_array = day_names_array | append: day_value %}
-                        {% unless forloop.last %}{% assign day_names_array = day_names_array | append: ', ' %}{% endunless %}
-                      {% endif %}
-                    {% endfor %}
-                    {% assign days_text = day_names_array %}
-                  {% endif %}
+                      {%- if day_value != blank -%}
+                        {%- assign day_names_array = day_names_array | append: day_value -%}
+                        {%- unless forloop.last -%}{%- assign day_names_array = day_names_array | append: ',' -%}{%- endunless -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- assign days_text = day_names_array -%}
+                  {%- endif -%}
+
+                  {%- comment -%} Parse times using same method as workshop cards {%- endcomment -%}
+                  {%- assign parsed_times = '' -%}
+                  {%- if times_text != blank -%}
+                    {%- if times_text contains ' and ' -%}
+                      {%- assign time_parts = times_text | split: ' and ' -%}
+                    {%- elsif times_text contains ', ' -%}
+                      {%- assign time_parts = times_text | split: ', ' -%}
+                    {%- else -%}
+                      {%- assign time_parts = times_text | split: ',' -%}
+                    {%- endif -%}
+                    
+                    {%- for time_part in time_parts -%}
+                      {%- assign clean_time = time_part | strip -%}
+                      {%- if clean_time != blank -%}
+                        {%- assign parsed_times = parsed_times | append: clean_time -%}
+                        {%- unless forloop.last -%}{%- assign parsed_times = parsed_times | append: '|' -%}{%- endunless -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
                   
-                  {% assign times_text = event.workshop_time | default: '' %}
-                  {% assign timezone = event.time_zone | default: 'EST' %}
-                  
-                  <span class="schedule-days">{{ days_text }}</span>
-                  <span class="schedule-times">{{ times_text }}</span>
+                  <span class="schedule-days" data-days="{{ days_text }}">{{ days_text }}</span>
+                  <span class="schedule-times" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}">{{ times_text }}</span>
                 </div>
               </div>
 
@@ -3259,7 +3281,7 @@ function calculateAllUpcomingDates() {
   containers.forEach(container => {
     const eventHandle = container.id.replace('upcoming-dates-', '');
     
-    // Get the schedule data from the parent upcoming-classes-list
+    // Get the schedule data from the parent upcoming-classes-list using data attributes
     const parentList = container.closest('.upcoming-classes-list');
     if (!parentList) return;
     
@@ -3268,21 +3290,24 @@ function calculateAllUpcomingDates() {
     
     if (!daysElement || !timesElement) return;
     
-    const daysText = daysElement.textContent.trim();
-    const timesText = timesElement.textContent.trim();
+    // Use data attributes which contain the parsed data from Liquid
+    const daysText = daysElement.getAttribute('data-days') || daysElement.textContent.trim();
+    const parsedTimes = timesElement.getAttribute('data-times') || '';
+    const timezone = timesElement.getAttribute('data-timezone') || 'EST';
     
-    if (!daysText || !timesText) {
+    if (!daysText || !parsedTimes) {
       container.innerHTML = '<div class="no-schedule">No schedule information available</div>';
       return;
     }
     
-    calculateUpcomingDatesForEvent(container, daysText, timesText);
+    calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezone);
   });
 }
 
-function calculateUpcomingDatesForEvent(container, daysText, timesText) {
+function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezone) {
   const dayNames = daysText.split(',').map(d => d.trim());
-  const times = timesText.split(',').map(t => t.trim());
+  // Use the parsed times that were processed by Liquid (pipe-separated)
+  const times = parsedTimes.split('|').map(t => t.trim());
   
   // Map day names to JavaScript day numbers (0 = Sunday)
   const dayMap = {
