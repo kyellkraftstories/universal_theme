@@ -1,0 +1,782 @@
+{%- comment -%}
+Dynamic Team Building Section
+Powered by metaobjects for scalable content management
+Usage: Add to any page template and configure via theme customizer
+{%- endcomment -%}
+
+{%- liquid
+  # Get metaobject based on page handle or collection handle
+  assign config_handle = page.handle | default: collection.handle
+  assign team_building_config = shop.metaobjects.team_building_config[config_handle]
+  
+  # Fallback to default if no specific config found
+  if team_building_config == blank
+    assign team_building_config = shop.metaobjects.team_building_config['default']
+  endif
+-%}
+
+{%- if team_building_config != blank -%}
+
+{%- comment -%} Dynamic SEO Enhancement {%- endcomment -%}
+{%- if team_building_config.page_title != blank -%}
+  <script>
+    document.title = {{ team_building_config.page_title | json }};
+  </script>
+{%- endif -%}
+
+{%- if team_building_config.meta_description != blank -%}
+  <script>
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', {{ team_building_config.meta_description | json }});
+    } else {
+      var newMeta = document.createElement('meta');
+      newMeta.name = 'description';
+      newMeta.content = {{ team_building_config.meta_description | json }};
+      document.getElementsByTagName('head')[0].appendChild(newMeta);
+    }
+  </script>
+{%- endif -%}
+
+{%- comment -%} Hero Section {%- endcomment -%}
+{%- if section.settings.show_hero and team_building_config.hero_title != blank -%}
+  <section class="section section--hero-team-building color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="hero-team-building">
+        {%- if team_building_config.hero_image -%}
+          <div class="hero-team-building__image">
+            {%- render 'media', 
+                media: team_building_config.hero_image, 
+                sizes: '(min-width: 1200px) 600px, 50vw',
+                class: 'hero-team-building__media' -%}
+          </div>
+        {%- endif -%}
+        
+        <div class="hero-team-building__content">
+          {%- if team_building_config.hero_subheading != blank -%}
+            <p class="hero-team-building__subheading text-size--{{ section.settings.subheading_size }}">
+              {{ team_building_config.hero_subheading }}
+            </p>
+          {%- endif -%}
+          
+          {%- if team_building_config.hero_title != blank -%}
+            <h1 class="hero-team-building__title text-size--{{ section.settings.heading_size }}">
+              {{ team_building_config.hero_title }}
+            </h1>
+          {%- endif -%}
+          
+          {%- if team_building_config.hero_description != blank -%}
+            <div class="hero-team-building__description text-size--{{ section.settings.body_size }}">
+              {{ team_building_config.hero_description }}
+            </div>
+          {%- endif -%}
+          
+          <div class="hero-team-building__buttons">
+            {%- if team_building_config.hero_button_text != blank and team_building_config.hero_button_url != blank -%}
+              <a href="{{ team_building_config.hero_button_url }}" class="btn btn--primary">
+                {{ team_building_config.hero_button_text }}
+              </a>
+            {%- endif -%}
+            
+            {%- if team_building_config.hero_phone_text != blank and team_building_config.hero_phone_number != blank -%}
+              <a href="tel:{{ team_building_config.hero_phone_number }}" class="btn btn--outline">
+                {{ team_building_config.hero_phone_text }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Target Audience Section {%- endcomment -%}
+{%- if section.settings.show_audience and team_building_config.audience_title != blank -%}
+  <section class="section section--audience color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="audience-section">
+        <div class="audience-section__content">
+          <h2 class="audience-section__title text-size--{{ section.settings.heading_size }}">
+            {{ team_building_config.audience_title }}
+          </h2>
+          
+          {%- if team_building_config.audience_subtitle != blank -%}
+            <p class="audience-section__subtitle text-size--{{ section.settings.subheading_size }}">
+              {{ team_building_config.audience_subtitle }}
+            </p>
+          {%- endif -%}
+          
+          {%- if team_building_config.audience_description != blank -%}
+            <div class="audience-section__description text-size--{{ section.settings.body_size }}">
+              {{ team_building_config.audience_description }}
+            </div>
+          {%- endif -%}
+        </div>
+        
+        {%- if team_building_config.audience_image -%}
+          <div class="audience-section__image">
+            {%- render 'media', 
+                media: team_building_config.audience_image, 
+                sizes: '(min-width: 1200px) 500px, 50vw',
+                class: 'audience-section__media' -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Benefits Section {%- endcomment -%}
+{%- if section.settings.show_benefits and team_building_config.benefits_title != blank -%}
+  <section class="section section--benefits color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="benefits-section">
+        <header class="benefits-section__header">
+          <h2 class="benefits-section__title text-size--{{ section.settings.heading_size }}">
+            {{ team_building_config.benefits_title }}
+          </h2>
+          
+          {%- if team_building_config.benefits_subtitle != blank -%}
+            <p class="benefits-section__subtitle text-size--{{ section.settings.subheading_size }}">
+              {{ team_building_config.benefits_subtitle }}
+            </p>
+          {%- endif -%}
+        </header>
+        
+        {%- if team_building_config.benefits_list != blank -%}
+          <div class="benefits-grid">
+            {%- for benefit in team_building_config.benefits_list -%}
+              <div class="benefit-card">
+                {%- if benefit.icon != blank -%}
+                  <div class="benefit-card__icon">
+                    {%- render 'icon', name: benefit.icon, size: 48 -%}
+                  </div>
+                {%- endif -%}
+                
+                <h3 class="benefit-card__title text-size--{{ section.settings.card_heading_size }}">
+                  {{ benefit.title }}
+                </h3>
+                
+                <p class="benefit-card__description text-size--{{ section.settings.card_body_size }}">
+                  {{ benefit.description }}
+                </p>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Process Section {%- endcomment -%}
+{%- if section.settings.show_process and team_building_config.process_title != blank -%}
+  <section class="section section--process color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="process-section">
+        <header class="process-section__header">
+          <h2 class="process-section__title text-size--{{ section.settings.heading_size }}">
+            {{ team_building_config.process_title }}
+          </h2>
+          
+          {%- if team_building_config.process_subtitle != blank -%}
+            <p class="process-section__subtitle text-size--{{ section.settings.subheading_size }}">
+              {{ team_building_config.process_subtitle }}
+            </p>
+          {%- endif -%}
+        </header>
+        
+        {%- if team_building_config.process_steps != blank -%}
+          <div class="process-steps">
+            {%- for step in team_building_config.process_steps -%}
+              <div class="process-step">
+                <div class="process-step__number">
+                  {{ step.step_number }}
+                </div>
+                
+                {%- if step.icon != blank -%}
+                  <div class="process-step__icon">
+                    {%- render 'icon', name: step.icon, size: 40 -%}
+                  </div>
+                {%- endif -%}
+                
+                <h3 class="process-step__title text-size--{{ section.settings.card_heading_size }}">
+                  {{ step.title }}
+                </h3>
+                
+                <p class="process-step__description text-size--{{ section.settings.card_body_size }}">
+                  {{ step.description }}
+                </p>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Custom Stats Section {%- endcomment -%}
+{%- if section.settings.show_stats and team_building_config.stats_title != blank -%}
+  <section class="section section--stats color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="stats-section">
+        <header class="stats-section__header">
+          <h2 class="stats-section__title text-size--{{ section.settings.heading_size }}">
+            {{ team_building_config.stats_title }}
+          </h2>
+          
+          {%- if team_building_config.stats_subtitle != blank -%}
+            <p class="stats-section__subtitle text-size--{{ section.settings.subheading_size }}">
+              {{ team_building_config.stats_subtitle }}
+            </p>
+          {%- endif -%}
+        </header>
+        
+        {%- if team_building_config.custom_stats != blank -%}
+          <div class="stats-grid">
+            {%- for stat in team_building_config.custom_stats -%}
+              <div class="stat-card">
+                <div class="stat-card__number text-size--{{ section.settings.stat_number_size }}">
+                  {{ stat.number }}
+                </div>
+                
+                <h3 class="stat-card__label text-size--{{ section.settings.stat_label_size }}">
+                  {{ stat.label }}
+                </h3>
+                
+                <p class="stat-card__description text-size--{{ section.settings.card_body_size }}">
+                  {{ stat.description }}
+                </p>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Workshop Gallery Section {%- endcomment -%}
+{%- if section.settings.show_gallery and team_building_config.gallery_collection != blank -%}
+  <section class="section section--gallery color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="gallery-section">
+        {%- if team_building_config.gallery_title != blank -%}
+          <header class="gallery-section__header">
+            <h2 class="gallery-section__title text-size--{{ section.settings.heading_size }}">
+              {{ team_building_config.gallery_title }}
+            </h2>
+            
+            {%- if team_building_config.gallery_description != blank -%}
+              <div class="gallery-section__description text-size--{{ section.settings.body_size }}">
+                {{ team_building_config.gallery_description }}
+              </div>
+            {%- endif -%}
+          </header>
+        {%- endif -%}
+        
+        {%- assign collection = team_building_config.gallery_collection -%}
+        {%- if collection.products.size > 0 -%}
+          <div class="gallery-grid">
+            {%- for product in collection.products limit: section.settings.products_to_show -%}
+              {%- render 'product-card', product: product, class: 'gallery-card' -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Location Section {%- endcomment -%}
+{%- if section.settings.show_location and team_building_config.show_location and team_building_config.location_title != blank -%}
+  <section class="section section--location color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="location-section">
+        <header class="location-section__header">
+          <h2 class="location-section__title text-size--{{ section.settings.heading_size }}">
+            {{ team_building_config.location_title }}
+          </h2>
+          
+          {%- if team_building_config.location_description != blank -%}
+            <div class="location-section__description text-size--{{ section.settings.body_size }}">
+              {{ team_building_config.location_description }}
+            </div>
+          {%- endif -%}
+        </header>
+        
+        {%- if team_building_config.location_features != blank -%}
+          <div class="location-features">
+            {%- for feature in team_building_config.location_features -%}
+              <div class="location-feature">
+                {%- if feature.icon != blank -%}
+                  <div class="location-feature__icon">
+                    {%- render 'icon', name: feature.icon, size: 32 -%}
+                  </div>
+                {%- endif -%}
+                
+                <h3 class="location-feature__title text-size--{{ section.settings.card_heading_size }}">
+                  {{ feature.title }}
+                </h3>
+                
+                <p class="location-feature__description text-size--{{ section.settings.card_body_size }}">
+                  {{ feature.description }}
+                </p>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Final CTA Section {%- endcomment -%}
+{%- if section.settings.show_cta and team_building_config.cta_title != blank -%}
+  <section class="section section--cta color-{{ section.settings.color_scheme }}">
+    <div class="container container--{{ section.settings.container_size }}">
+      <div class="cta-section">
+        <h2 class="cta-section__title text-size--{{ section.settings.heading_size }}">
+          {{ team_building_config.cta_title }}
+        </h2>
+        
+        {%- if team_building_config.cta_description != blank -%}
+          <div class="cta-section__description text-size--{{ section.settings.body_size }}">
+            {{ team_building_config.cta_description }}
+          </div>
+        {%- endif -%}
+        
+        {%- if team_building_config.cta_button_text != blank and team_building_config.cta_button_url != blank -%}
+          <a href="{{ team_building_config.cta_button_url }}" class="btn btn--primary btn--large">
+            {{ team_building_config.cta_button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Dynamic Schema Markup {%- endcomment -%}
+{%- if section.settings.show_schema -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ team_building_config.hero_title | default: 'KraftStories Team Building' }}",
+    "description": "{{ team_building_config.meta_description | default: 'Creative team building workshops in Honolulu' }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "15 N Pauahi St",
+      "addressLocality": "Honolulu",
+      "addressRegion": "HI",
+      "postalCode": "96817",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 21.3116621,
+      "longitude": -157.8615194
+    },
+    "telephone": "{{ team_building_config.hero_phone_number | default: '+16502003809' }}",
+    "priceRange": "$75-$250",
+    "serviceType": "{{ team_building_config.target_keywords | default: 'Team Building Workshops' }}",
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Honolulu"
+      },
+      {
+        "@type": "State",
+        "name": "Hawaii"
+      }
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{%- endif -%}
+
+<style>
+/* Dynamic Team Building Section Styles */
+.section--hero-team-building {
+  padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px;
+}
+
+.hero-team-building {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-team-building__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-team-building__buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section--audience,
+.section--benefits,
+.section--process,
+.section--stats,
+.section--gallery,
+.section--location,
+.section--cta {
+  padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px;
+}
+
+.audience-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 2rem;
+  background: var(--color-background-secondary);
+  border-radius: 12px;
+}
+
+.benefit-card__icon {
+  margin-bottom: 1rem;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.process-step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.location-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.location-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.cta-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--color-background-secondary);
+  border-radius: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-team-building,
+  .audience-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .benefits-grid,
+  .process-steps,
+  .stats-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-team-building__buttons {
+    justify-content: center;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Dynamic Team Building",
+  "tag": "section",
+  "class": "section-dynamic-team-building",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Toggles"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show Hero Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_audience",
+      "label": "Show Target Audience Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_benefits",
+      "label": "Show Benefits Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_process",
+      "label": "Show Process Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Stats Section",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gallery",
+      "label": "Show Workshop Gallery",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location",
+      "label": "Show Location Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show Final CTA",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_schema",
+      "label": "Include Schema Markup",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {"value": "h1", "label": "H1"},
+        {"value": "h2", "label": "H2"},
+        {"value": "h3", "label": "H3"},
+        {"value": "h4", "label": "H4"},
+        {"value": "h5", "label": "H5"},
+        {"value": "h6", "label": "H6"}
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "subheading_size",
+      "label": "Subheading Size",
+      "options": [
+        {"value": "caption1", "label": "Caption 1"},
+        {"value": "caption2", "label": "Caption 2"},
+        {"value": "caption3", "label": "Caption 3"},
+        {"value": "body3", "label": "Body 3"},
+        {"value": "body4", "label": "Body 4"}
+      ],
+      "default": "caption1"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "Body Text Size",
+      "options": [
+        {"value": "body0", "label": "Body 0 (Largest)"},
+        {"value": "body1", "label": "Body 1"},
+        {"value": "body2", "label": "Body 2"},
+        {"value": "body3", "label": "Body 3"},
+        {"value": "body4", "label": "Body 4"},
+        {"value": "body5", "label": "Body 5"},
+        {"value": "body6", "label": "Body 6 (Smallest)"}
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "card_heading_size",
+      "label": "Card Heading Size",
+      "options": [
+        {"value": "h4", "label": "H4"},
+        {"value": "h5", "label": "H5"},
+        {"value": "h6", "label": "H6"}
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "select",
+      "id": "card_body_size",
+      "label": "Card Body Size",
+      "options": [
+        {"value": "body3", "label": "Body 3"},
+        {"value": "body4", "label": "Body 4"},
+        {"value": "body5", "label": "Body 5"},
+        {"value": "body6", "label": "Body 6"}
+      ],
+      "default": "body4"
+    },
+    {
+      "type": "select",
+      "id": "stat_number_size",
+      "label": "Stat Number Size",
+      "options": [
+        {"value": "display1", "label": "Display 1"},
+        {"value": "display2", "label": "Display 2"},
+        {"value": "display3", "label": "Display 3"},
+        {"value": "h1", "label": "H1"},
+        {"value": "h2", "label": "H2"}
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "select",
+      "id": "stat_label_size",
+      "label": "Stat Label Size",
+      "options": [
+        {"value": "h4", "label": "H4"},
+        {"value": "h5", "label": "H5"},
+        {"value": "h6", "label": "H6"}
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        {"value": "page-width", "label": "Page Width"},
+        {"value": "large", "label": "Large"},
+        {"value": "medium", "label": "Medium"},
+        {"value": "small", "label": "Small"}
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        {"value": "default", "label": "Default"},
+        {"value": "primary", "label": "Primary"},
+        {"value": "secondary", "label": "Secondary"},
+        {"value": "white", "label": "White"},
+        {"value": "black", "label": "Black"}
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "label": "Section Spacing Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "label": "Section Spacing Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Gallery Settings"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to Show in Gallery",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Team Building",
+      "settings": {
+        "show_hero": true,
+        "show_audience": true,
+        "show_benefits": true,
+        "show_process": true,
+        "show_gallery": true,
+        "show_location": true,
+        "show_cta": true,
+        "show_schema": true
+      }
+    }
+  ]
+}
+{% endschema %}
+

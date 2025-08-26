@@ -1,0 +1,970 @@
+{% comment %}
+  This section dynamically displays events from a selected collection,
+  mimicking the style of the original class-offerings section.
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = options.collection
+  assign color_scheme = options.color_scheme
+-%}
+
+<div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    <!-- Header Section -->
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="workshop-collection-header" style="text-align: {{ section.settings.text_alignment | default: 'center' }}; margin-bottom: {{ section.settings.header_spacing | default: 40 }}px;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="workshop-collection-title" style="font-size: {{ section.settings.title_size | default: 36 }}px; margin-bottom: 16px; font-weight: 600;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="workshop-collection-subtitle" style="font-size: {{ section.settings.subtitle_size | default: 18 }}px; color: #666; margin-bottom: 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+            {{ section.settings.subheading }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+      {%- if collection != blank -%}
+        {%- for product in collection.products -%}
+          <div class="workshop-item">
+            <a href="{{ product.url }}" class="workshop-thumbnail">
+              <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+              <div class="tags">
+                {% for tag in product.tags %}
+                  <span class="tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </a>
+            <div class="workshop-content">
+              {%- assign event_handle = product.metafields.custom.event_handle -%}
+              <!-- Debug: Event Handle: "{{ event_handle }}" -->
+              {%- if event_handle != blank -%}
+                {%- assign event = shop.metaobjects.event[event_handle] -%}
+                <!-- Debug: Event Found: {% if event != blank %}true{% else %}false{% endif %} -->
+                <!-- Debug: Event Object: {{ event | json }} -->
+                {%- if event != blank and event.category.value != blank -%}
+                  <p class="workshop-category">
+                    {%- for category_ref in event.category.value -%}
+                      {%- if category_ref.name != blank -%}
+                        {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </p>
+                {%- else -%}
+                  <p class="workshop-category">Event</p>
+                {%- endif -%}
+              {%- else -%}
+                <!-- Debug: No Event Handle Found -->
+                <p class="workshop-category">Event</p>
+              {%- endif -%}
+              
+              <h3 class="event-title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h3>
+              
+              <!-- Loox Native Rating Widget -->
+              {% liquid
+                assign rating_count = product.metafields.loox.avg_rating | plus: 0
+                assign rating_reviews_count = product.metafields.loox.num_reviews | plus: 0
+              %}
+              
+              <!-- Rating and Travel Tags Row - Always Active -->
+              <div class="event-rating">
+                {% if rating_count > 0 %}
+                  <div class="loox-rating" 
+                       data-id="{{ product.id }}" 
+                       data-rating="{{ rating_count }}" 
+                       data-raters="{{ rating_reviews_count }}"
+                       data-fetch="true"
+                       data-show-text="true"></div>
+                  
+                  <!-- Travel-Friendly Tag on same line -->
+                  {% render 'dynamic-event-tags', event: event, show_separator: true %}
+                {%- else -%}
+                  {% render 'dynamic-event-tags', event: event %}
+                {%- endif -%}
+              </div>
+              
+              <!-- Short Description (for collection display) -->
+              {%- if event != blank -%}
+                {%- assign short_desc = event.short_description -%}
+                {%- assign event_description = event.event_description -%}
+              {%- else -%}
+                {%- assign short_desc = blank -%}
+                {%- assign event_description = blank -%}
+              {%- endif -%}
+              
+              {% if section.settings.use_short_description and short_desc != blank %}
+                <p class="workshop-description">{{ short_desc | truncatewords: 20 }}</p>
+              {% elsif event_description != blank %}
+                <p class="workshop-description">{{ event_description | strip_html | truncatewords: 20 }}</p>
+              {% elsif product.description != blank %}
+                <p class="workshop-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+              {% else %}
+                <p class="workshop-description">No description available for this workshop.</p>
+              {% endif %}
+              
+              <!-- Next Available Booking -->
+              {% render 'next-available-booking', event_metaobject: event %}
+              
+              <div class="workshop-price-section">
+                <a href="{{ product.url }}" class="book-now-btn">
+                  Book Now
+                  <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="price-divider"></span>
+                  <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.columns) -%}
+          <div class="workshop-item">
+            <div class="workshop-thumbnail">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <div class="workshop-content">
+              <h3 class="event-title">{{ 'Event Title' | t }}</h3>
+              <p>{{ 'Event description placeholder.' | t }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
+
+<style>
+.section-{{ section.id }} .workshop-category {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+
+.section-{{ section.id }} .event-title {
+  font-size: 2.3rem;
+}
+
+.section-{{ section.id }} .event-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.section-{{ section.id }} .event-title a:hover {
+  color: #007bff;
+}
+
+  .section-{{ section.id }} .workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: max(var(--gap), 30px); /* Ensure minimum 30px gap */
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .section-{{ section.id }} .workshop-item {
+    border: 1px solid #d1d5db !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    height: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  .section-{{ section.id }} .workshop-item:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .section-{{ section.id }} .workshop-content {
+    padding: 20px;
+  }
+
+  .section-{{ section.id }} .workshop-thumbnail {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    height: 250px; /* Fixed height for consistent layout */
+    position: relative;
+  }
+
+  .section-{{ section.id }} .workshop-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+.section-{{ section.id }} .event-rating {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.section-{{ section.id }} .workshop-description {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: #555;
+  font-style: normal;
+}
+
+.section-{{ section.id }} .workshop-price-section {
+  margin-top: 10px;
+}
+
+.section-{{ section.id }} .book-now-btn {
+  background: transparent;
+  color: #004c3f;
+  padding: 8px 16px;
+  border: 1px solid #004c3f;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.section-{{ section.id }} .book-now-btn .arrow-icon {
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+  left: 0;
+  transition: left 0.3s ease;
+}
+
+.section-{{ section.id }} .price-divider {
+  height: 16px;
+  width: 1px;
+  background-color: #004c3f;
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.section-{{ section.id }} .button-price {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.section-{{ section.id }} .book-now-btn:hover {
+  border-color: #003b31;
+  color: #003b31;
+}
+
+.section-{{ section.id }} .book-now-btn:hover .arrow-icon {
+  left: 4px;
+}
+
+/* Travel Tags Styles */
+.section-{{ section.id }} .travel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.section-{{ section.id }} .travel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.section-{{ section.id }} .travel-tag.travel-friendly {
+  background-color: #e8f5e8;
+  color: #2d5a2d;
+  border: 1px solid #c8e6c8;
+}
+
+.section-{{ section.id }} .travel-tag.travel-restricted {
+  background-color: #ffeaea;
+  color: #8b2a2a;
+  border: 1px solid #ffd6d6;
+}
+
+.section-{{ section.id }} .travel-tag.certificate-required {
+  background-color: #e8f4fd;
+  color: #1e4a6b;
+  border: 1px solid #b3d9f2;
+}
+
+.section-{{ section.id }} .travel-icon {
+  flex-shrink: 0;
+}
+
+.section-{{ section.id }} .travel-notes {
+  font-size: 1.3rem;
+  color: #666;
+  margin: 8px 0;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .section-{{ section.id }} .workshop-category {
+    font-size: 1.1rem;
+  }
+  
+  .section-{{ section.id }} .event-title {
+    font-size: 2.0rem; /* Increased from 1.8rem for better mobile readability */
+  }
+  
+  .section-{{ section.id }} .workshop-description {
+    font-size: 1.4rem;
+  }
+  }
+
+  /* Mobile responsive for better spacing */
+  @media (max-width: 768px) {
+    .section-{{ section.id }} .workshop-grid {
+      grid-template-columns: 1fr;
+      gap: 24px; /* Slightly less gap on mobile */
+    }
+    
+    .section-{{ section.id }} .workshop-content {
+      padding: 16px;
+    }
+    
+    .section-{{ section.id }} .workshop-thumbnail {
+      height: 200px; /* Smaller height on mobile */
+    }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .section-{{ section.id }} .workshop-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px; /* Medium gap for tablets */
+    }
+    
+    .section-{{ section.id }} .workshop-thumbnail {
+      height: 220px; /* Medium height on tablets */
+    }
+  }
+  </style>
+
+<!-- Google Events Schema for Workshop Discovery -->
+{%- if collection != blank and collection.products.size > 0 -%}
+  {%- assign collection_handle = collection.handle -%}
+  {%- assign is_honolulu = false -%}
+  {%- assign is_nyc = false -%}
+  {%- assign is_irvine = false -%}
+  {%- assign is_virtual = false -%}
+  
+  {%- if collection_handle == 'honolulu' -%}
+    {%- assign is_honolulu = true -%}
+  {%- elsif collection_handle == 'nyc' or collection_handle == 'new-york' -%}
+    {%- assign is_nyc = true -%}
+  {%- elsif collection_handle == 'irvine' -%}
+    {%- assign is_irvine = true -%}
+  {%- elsif collection_handle == 'virtual' -%}
+    {%- assign is_virtual = true -%}
+  {%- endif -%}
+  
+  {%- if is_honolulu -%}
+    {%- assign location_name = "KraftStories Honolulu Studio" -%}
+    {%- assign location_address = "15 N Pauahi St, Honolulu, HI 96817" -%}
+    {%- assign location_city = "Honolulu" -%}
+    {%- assign location_state = "HI" -%}
+    {%- assign location_zip = "96817" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "Pacific/Honolulu" -%}
+  {%- elsif is_nyc -%}
+    {%- assign location_name = "KraftStories NYC Studio" -%}
+    {%- assign location_address = "Manhattan, New York, NY" -%}
+    {%- assign location_city = "New York" -%}
+    {%- assign location_state = "NY" -%}
+    {%- assign location_zip = "10001" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/New_York" -%}
+  {%- elsif is_irvine -%}
+    {%- assign location_name = "KraftStories Irvine Studio" -%}
+    {%- assign location_address = "2126 Spectrum, Irvine, CA 92618" -%}
+    {%- assign location_city = "Irvine" -%}
+    {%- assign location_state = "CA" -%}
+    {%- assign location_zip = "92618" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- elsif is_virtual -%}
+    {%- assign location_name = "KraftStories Virtual Studio" -%}
+    {%- assign location_address = "Online Workshop Platform" -%}
+    {%- assign location_city = "Virtual" -%}
+    {%- assign location_state = "Online" -%}
+    {%- assign location_zip = "" -%}
+    {%- assign location_country = "Global" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- else -%}
+    {%- assign location_name = "KraftStories Studio" -%}
+    {%- assign location_address = "Various Locations" -%}
+    {%- assign location_city = "Multiple Cities" -%}
+    {%- assign location_state = "Multiple States" -%}
+    {%- assign location_zip = "" -%}
+    {%- assign location_country = "US" -%}
+    {%- assign timezone = "America/Los_Angeles" -%}
+  {%- endif -%}
+
+  <!-- Generate Events for "What to do tomorrow" Discovery -->
+  {%- assign today = 'now' | date: '%s' -%}
+  {%- assign days_ahead = 7 -%}
+  
+  <script type="application/ld+json">
+  [
+    {%- assign event_count = 0 -%}
+    {%- for product in collection.products limit: 8 -%}
+      {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
+      {%- assign workshop_times = '' -%}
+      {%- assign time_slots = '' -%}
+      
+      {%- comment %} Try to get event data from metafields {%- endcomment -%}
+      {%- if product.metafields.event.event_handle.value != blank -%}
+        {%- assign event_handle = product.metafields.event.event_handle.value -%}
+        {%- assign event = shop.metaobjects.event[event_handle] -%}
+        {%- if event and event.workshop_time != blank -%}
+          {%- assign workshop_times = event.workshop_time -%}
+        {%- endif -%}
+      {%- elsif product.metafields.custom.event_handle != blank -%}
+        {%- assign event_handle = product.metafields.custom.event_handle.value -%}
+        {%- assign event = shop.metaobjects.event[event_handle] -%}
+        {%- if event and event.workshop_time != blank -%}
+          {%- assign workshop_times = event.workshop_time -%}
+        {%- endif -%}
+      {%- endif -%}
+      
+      {%- comment %} Parse workshop times or fallback to location defaults {%- endcomment -%}
+      {%- if workshop_times != blank -%}
+        {%- comment %} Convert times like "9:00am and 2pm" to 24-hour format {%- endcomment -%}
+        {%- assign parsed_times = '' -%}
+        {%- if workshop_times contains ' and ' -%}
+          {%- assign time_parts = workshop_times | split: ' and ' -%}
+        {%- elsif workshop_times contains ', ' -%}
+          {%- assign time_parts = workshop_times | split: ', ' -%}
+        {%- else -%}
+          {%- assign time_parts = workshop_times | split: ',' -%}
+        {%- endif -%}
+        
+        {%- for time_part in time_parts -%}
+          {%- assign clean_time = time_part | strip -%}
+          {%- if clean_time contains 'am' or clean_time contains 'pm' -%}
+            {%- assign hour_part = clean_time | remove: 'am' | remove: 'pm' | strip -%}
+            {%- if clean_time contains 'pm' and hour_part != '12' -%}
+              {%- assign hour_num = hour_part | split: ':' | first | plus: 12 -%}
+              {%- if hour_part contains ':' -%}
+                {%- assign minute_part = hour_part | split: ':' | last -%}
+                {%- assign formatted_time = hour_num | append: ':' | append: minute_part -%}
+              {%- else -%}
+                {%- assign formatted_time = hour_num | append: ':00' -%}
+              {%- endif -%}
+            {%- elsif clean_time contains 'am' and hour_part == '12' -%}
+              {%- assign formatted_time = '00:00' -%}
+            {%- else -%}
+              {%- if hour_part contains ':' -%}
+                {%- assign formatted_time = hour_part -%}
+              {%- else -%}
+                {%- assign formatted_time = hour_part | append: ':00' -%}
+              {%- endif -%}
+              {%- if formatted_time.size == 4 -%}
+                {%- assign formatted_time = '0' | append: formatted_time -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- if parsed_times == blank -%}
+              {%- assign parsed_times = formatted_time -%}
+            {%- else -%}
+              {%- assign parsed_times = parsed_times | append: ',' | append: formatted_time -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign time_slots = parsed_times | split: ',' -%}
+      {%- else -%}
+        {%- comment %} Fallback to location-based times if no metaobject data {%- endcomment -%}
+        {%- if is_honolulu -%}
+          {%- assign time_slots = '09:00,14:00' | split: ',' -%}
+        {%- else -%}
+          {%- assign time_slots = '10:00,18:00' | split: ',' -%}
+        {%- endif -%}
+      {%- endif -%}
+      
+      {%- comment %} Generate time slots for this workshop over the next 2 weeks {%- endcomment -%}
+      {%- for day_offset in (1..days_ahead) -%}
+        {%- assign event_date_timestamp = today | plus: day_offset | times: 86400 -%}
+        {%- assign event_date = event_date_timestamp | date: '%Y-%m-%d' -%}
+        {%- assign day_of_week = event_date_timestamp | date: '%w' -%}
+        
+        {%- comment %} Skip Mondays (day 1) for Honolulu {%- endcomment -%}
+        {%- unless is_honolulu and day_of_week == '1' -%}
+          {%- for time_slot in time_slots -%}
+            {%- assign event_count = event_count | plus: 1 -%}
+            {%- if event_count > 20 -%}{%- break -%}{%- endif -%}
+            
+            {%- assign start_time = event_date | append: 'T' | append: time_slot | append: ':00' -%}
+            {%- assign end_time_hour = time_slot | split: ':' | first | plus: 2 -%}
+            {%- if end_time_hour < 10 -%}
+              {%- assign end_time = event_date | append: 'T0' | append: end_time_hour | append: ':00:00' -%}
+            {%- else -%}
+              {%- assign end_time = event_date | append: 'T' | append: end_time_hour | append: ':00:00' -%}
+            {%- endif -%}
+            
+            {%- comment %} Add timezone offset {%- endcomment -%}
+            {%- if is_honolulu -%}
+              {%- assign start_datetime = start_time | append: '-10:00' -%}
+              {%- assign end_datetime = end_time | append: '-10:00' -%}
+            {%- elsif is_nyc -%}
+              {%- assign start_datetime = start_time | append: '-05:00' -%}
+              {%- assign end_datetime = end_time | append: '-05:00' -%}
+            {%- else -%}
+              {%- assign start_datetime = start_time | append: '-08:00' -%}
+              {%- assign end_datetime = end_time | append: '-08:00' -%}
+            {%- endif -%}
+            
+            {
+              "@context": "https://schema.org",
+              "@type": "Event",
+              "name": "{{ product.title | escape }} Workshop",
+              "description": "{% if product.description != blank %}{{ product.description | strip_html | truncatewords: 25 | escape }}{% else %}Join us for this hands-on {{ product.title | downcase | remove: 'workshop' | strip }} workshop in {{ location_city }}. Perfect for individuals, couples, families, and team building. All materials and expert instruction included.{% endif %}",
+              "startDate": "{{ start_datetime }}",
+              "endDate": "{{ end_datetime }}",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "image": "{{ product.featured_image | img_url: '1200x630' }}",
+              "url": "{{ shop.url }}{{ product.url }}",
+              "location": {
+                "@type": "Place",
+                "name": "{{ location_name }}",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "{{ location_address }}",
+                  "addressLocality": "{{ location_city }}",
+                  "addressRegion": "{{ location_state }}",
+                  "postalCode": "{{ location_zip }}",
+                  "addressCountry": "{{ location_country }}"
+                },
+                {%- if is_honolulu -%}
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 21.3116621,
+                  "longitude": -157.8615194
+                }
+                {%- elsif is_nyc -%}
+                "geo": {
+                  "@type": "GeoCoordinates", 
+                  "latitude": 40.7589,
+                  "longitude": -73.9851
+                }
+                {%- elsif is_irvine -%}
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 33.6846,
+                  "longitude": -117.8265
+                }
+                {%- endif -%}
+              },
+              "organizer": {
+                "@type": "Organization",
+                "name": "KraftStories",
+                "url": "https://kraftstories.com",
+                "telephone": "(650) 200-3809",
+                "email": "info@kraftstories.com"
+              },
+              "offers": {
+                "@type": "Offer",
+                "name": "Workshop Registration",
+                "price": "{{ product.price | divided_by: 100.0 }}",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ shop.url }}{{ product.url }}",
+                "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S-00:00' }}"
+              },
+              "performer": {
+                "@type": "Organization",
+                "name": "KraftStories Creative Team"
+              },
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "Adults, Families, Tourists, Teams"
+              },
+              "keywords": [
+                "{{ location_city | downcase }} activities",
+                "things to do in {{ location_city | downcase }}", 
+                "craft workshop", 
+                "creative workshop",
+                "team building",
+                "{{ location_city | downcase }} events",
+                "workshop {{ location_city | downcase }}",
+                "art class {{ location_city | downcase }}"
+              ],
+              "category": "Workshop",
+              "duration": "PT2H",
+              "isAccessibleForFree": false
+            }{% if event_count < 20 %},{% endif %}
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if event_count >= 20 -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if event_count >= 20 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  ]
+  </script>
+
+  <!-- Educational Course Schema for Learning-focused Searches -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "{{ location_name }}",
+    "description": "Hands-on creative workshops and educational experiences in {{ location_city }}",
+    "url": "{{ shop.url }}/collections/{{ collection_handle }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ location_address }}",
+      "addressLocality": "{{ location_city }}",
+      "addressRegion": "{{ location_state }}",
+      "postalCode": "{{ location_zip }}",
+      "addressCountry": "{{ location_country }}"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Creative Workshop Courses",
+      "itemListElement": [
+        {%- for product in collection.products limit: 10 -%}
+        {
+          "@type": "Course",
+          "name": "{{ product.title | escape }}",
+          "description": "{% if product.description != blank %}{{ product.description | strip_html | truncatewords: 30 | escape }}{% else %}Hands-on creative workshop experience focusing on {{ product.title | strip | downcase | split: ' ' | first }} techniques. Perfect for team building, individual learning, and artistic expression in a supportive group environment.{% endif %}",
+          "provider": {
+            "@type": "Organization", 
+            "name": "KraftStories"
+          },
+          "educationalLevel": "Beginner to Advanced",
+          "about": "Creative Arts, Craft Techniques, Team Building",
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "Adult Learner"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "{{ product.price | divided_by: 100.0 }}",
+            "priceCurrency": "USD",
+            "category": "Workshop Registration",
+            "availability": "https://schema.org/InStock",
+            "url": "{{ shop.url }}{{ product.url }}"
+          },
+          "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "{% if collection_handle == 'virtual' %}Online{% else %}Onsite{% endif %}",
+            "courseWorkload": "PT2H",
+            "courseSchedule": {
+              "@type": "Schedule",
+              "repeatFrequency": "Weekly",
+              "repeatCount": 52,
+              "byDay": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            },
+            {% if collection_handle == 'virtual' %}
+            "location": {
+              "@type": "VirtualLocation",
+              "name": "KraftStories Virtual Studio",
+              "url": "https://kraftstories.com/collections/virtual",
+              "description": "Interactive online workshop platform with live instruction and kit delivery"
+            }
+            {% else %}
+            "location": {
+              "@type": "Place",
+              "name": "{{ location_name }}",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "{{ location_address }}",
+                "addressLocality": "{{ location_city }}",
+                "addressRegion": "{{ location_state }}",
+                "addressCountry": "{{ location_country }}"
+              }
+            }
+            {% endif %}
+          },
+          {% if collection_handle == 'virtual' %}
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "maximumAttendeeCapacity": 15,
+          "educationalCredentialAwarded": "Workshop Completion Certificate",
+          "coursePrerequisites": "Basic internet connection and enthusiasm for creativity",
+          "learningResourceType": "Interactive Virtual Workshop",
+          "educationalUse": "Skill Development",
+          "inLanguage": "en-US",
+          "isAccessibleForFree": false,
+          {% else %}
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          {% endif %}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  }
+  </script>
+
+  <!-- Additional High-Impact SEO Schemas -->
+  {% render 'seo-enhancement-schemas', page_type: 'workshop', location: collection_handle %}
+  
+  <!-- Corporate Team Building & Local Workshop Schemas -->
+  {% render 'corporate-team-building-schema', location: collection_handle, service_area_miles: 25 %}
+  
+  <!-- Enhanced Review Schema for Social Proof -->
+  {% render 'enhanced-review-schema', 
+     product_name: collection.title,
+     page_type: 'workshop',
+     location: collection_handle,
+     enable_aggregate: true,
+     enable_business_schema: true %}
+  
+  <!-- Promotional Offer Schema for Gift Certificates & Corporate Deals -->
+  {% render 'promotional-offer-schema', 
+     offer_type: 'gift_certificate',
+     location: collection_handle,
+     discount_percent: 0,
+     valid_until: '2024-12-31' %}
+     
+  {% render 'promotional-offer-schema', 
+     offer_type: 'corporate',
+     location: collection_handle,
+     discount_percent: 20,
+     min_group_size: 8,
+     valid_until: '2024-06-30' %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Event Collection",
+  "tag": "section",
+  "class": "event-collection-section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Event Collection"
+    },
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "Our Workshops"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading", 
+      "label": "Subtitle",
+      "default": "Discover our creative workshops and craft your next masterpiece"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center", 
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Text Alignment"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size", 
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Header Bottom Spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop Columns"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px",
+      "label": "Grid Gap"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "custom-5",
+          "label": "Custom 5"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "full",
+          "label": "Full Width"
+        }
+      ],
+      "default": "large",
+      "label": "Container Size"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_short_description",
+      "default": true,
+      "label": "Use short description metafield",
+      "info": "If enabled, will use the 'short_description' metafield. If disabled or empty, will use the product description."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Event Collection"
+    }
+  ]
+}
+{% endschema %} 

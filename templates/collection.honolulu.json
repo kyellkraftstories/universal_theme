@@ -102,8 +102,8 @@
       }
     },
     "main_events": {
-      "type": "event-collection-by-category",
-      "name": "Workshop Collection by Category",
+      "type": "event-collection-cat",
+      "name": "Workshop Collection Cat",
       "settings": {
         "collection": "honolulu",
         "show_category_description": true,

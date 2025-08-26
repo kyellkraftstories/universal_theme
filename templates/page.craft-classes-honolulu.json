@@ -92,8 +92,8 @@
       }
     },
     "event_collection_giNmrJ": {
-      "type": "event-collection-by-category",
-      "name": "Event Collection by Category",
+      "type": "event-collection-cat",
+      "name": "Event Collection Cat",
       "settings": {
         "collection": "honolulu",
         "show_category_description": true,
