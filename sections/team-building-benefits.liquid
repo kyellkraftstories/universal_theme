@@ -21,140 +21,117 @@
     padding: 0 20px;
   }
   
+  .team-benefits-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  
   .team-benefits-header {
-    text-align: {{ section.settings.text_alignment }};
-    margin-bottom: 48px;
+    text-align: left;
   }
   
   .team-benefits-title {
-    margin: 0 0 16px 0;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
   }
   
   .team-benefits-subtitle {
+    opacity: 0.7;
+    margin: 0 0 16px 0;
+  }
+  
+  .team-benefits-description {
     opacity: 0.8;
+    line-height: 1.6;
     margin: 0;
   }
   
-  .team-benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 20px;
-    margin-top: 40px;
-  }
-  
-  .benefit-card {
+  .team-benefits-list {
     display: flex;
     flex-direction: column;
-    padding: 24px 20px;
-    border-radius: 16px;
-    background: transparent;
-    border: 3px solid;
-    border-image: linear-gradient(45deg, #FF6B35, #F7931E, #FFD23F, #06FFA5) 1;
+    gap: 32px;
+  }
+  
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
     transition: all 0.3s ease;
-    position: relative;
-    text-align: center;
   }
   
-  .benefit-card:nth-child(1) {
-    border-image: linear-gradient(45deg, #FF6B35, #F7931E) 1;
-  }
-  
-  .benefit-card:nth-child(2) {
-    border-image: linear-gradient(45deg, #F7931E, #FFD23F) 1;
-  }
-  
-  .benefit-card:nth-child(3) {
-    border-image: linear-gradient(45deg, #FFD23F, #06FFA5) 1;
-  }
-  
-  .benefit-card:nth-child(4) {
-    border-image: linear-gradient(45deg, #06FFA5, #00D4FF) 1;
-  }
-  
-  .benefit-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  .benefit-item:hover {
+    transform: translateX(8px);
   }
   
   .benefit-icon-wrapper {
-    width: 48px;
-    height: 48px;
-    margin: 0 auto 16px auto;
-    background: transparent;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    background: #1a1a1a;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
+    margin-top: 4px;
   }
   
-  .benefit-card:nth-child(1) .benefit-icon {
-    color: #FF6B35;
-  }
-  
-  .benefit-card:nth-child(2) .benefit-icon {
-    color: #F7931E;
-  }
-  
-  .benefit-card:nth-child(3) .benefit-icon {
-    color: #FFD23F;
-  }
-  
-  .benefit-card:nth-child(4) .benefit-icon {
-    color: #06FFA5;
-  }
-  
-  .benefit-card:hover .benefit-icon-wrapper {
-    transform: scale(1.1);
+  .benefit-item:hover .benefit-icon-wrapper {
+    background: #333;
+    transform: scale(1.05);
   }
   
   .benefit-icon {
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
+    color: white;
     transition: all 0.3s ease;
   }
   
   .benefit-content {
     flex: 1;
-    position: relative;
-    z-index: 1;
   }
   
   .benefit-title {
     margin: 0 0 8px 0;
-    font-weight: 600;
+    font-weight: 500;
   }
   
   .benefit-description {
     margin: 0;
-    opacity: 0.8;
-    line-height: 1.5;
+    opacity: 0.7;
+    line-height: 1.6;
   }
   
   @media (max-width: 768px) {
-    .team-benefits-grid {
+    .team-benefits-container {
       grid-template-columns: 1fr;
-      grid-template-rows: auto;
-      gap: 16px;
-      margin-top: 32px;
+      gap: 40px;
     }
     
-    .benefit-card {
-      padding: 20px 16px;
-      border-width: 2px;
+    .team-benefits-header {
+      text-align: center;
+    }
+    
+    .team-benefits-list {
+      gap: 24px;
+    }
+    
+    .benefit-item {
+      gap: 16px;
     }
     
     .benefit-icon-wrapper {
-      width: 40px;
-      height: 40px;
-      margin-bottom: 12px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
     }
     
     .benefit-icon {
-      width: 28px;
-      height: 28px;
+      width: 20px;
+      height: 20px;
     }
   }
 </style>
@@ -162,26 +139,28 @@
 <div class="team-benefits-section section-{{ section.id }} color-{{ color_scheme }}">
   <div class="team-benefits-container container container--{{ container_size }}{% if section.settings.add_side_paddings %} container--with-aside-paddings{% endif %}">
     
-    {% if section.settings.heading != blank or section.settings.subheading != blank %}
-      <div class="team-benefits-header">
-        {% if section.settings.subheading != blank %}
-          <div class="caption body-color team-benefits-subtitle">{{ section.settings.subheading }}</div>
-        {% endif %}
-        
-        {% if section.settings.heading != blank %}
-          <{{ heading_size }} class="{{ heading_size }} team-benefits-title">
-            {{ section.settings.heading }}
-          </{{ heading_size }}>
-        {% endif %}
-      </div>
-    {% endif %}
+    <div class="team-benefits-header">
+      {% if section.settings.subheading != blank %}
+        <div class="caption body-color team-benefits-subtitle">{{ section.settings.subheading }}</div>
+      {% endif %}
+      
+      {% if section.settings.heading != blank %}
+        <{{ heading_size }} class="{{ heading_size }} team-benefits-title">
+          {{ section.settings.heading }}
+        </{{ heading_size }}>
+      {% endif %}
+      
+      {% if section.settings.description != blank %}
+        <div class="{{ body_size }} team-benefits-description">{{ section.settings.description }}</div>
+      {% endif %}
+    </div>
     
     {% if section.blocks.size > 0 %}
-      <div class="team-benefits-grid">
+      <div class="team-benefits-list">
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'benefit' %}
-              <div class="benefit-card" {{ block.shopify_attributes }}>
+              <div class="benefit-item" {{ block.shopify_attributes }}>
                 {% if block.settings.icon != 'none' %}
                   <div class="benefit-icon-wrapper">
                     {% render 'icon-pack', icon: block.settings.icon, class: 'benefit-icon' %}
@@ -222,6 +201,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Why Companies Love Our Honolulu Team Building Workshops"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We're storytellers and we'll do everything it takes to bring your story to life.</p>"
     },
     {
       "type": "select",
