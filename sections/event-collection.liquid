@@ -452,7 +452,11 @@
         
         {%- comment %} Skip Mondays (day 1) for Honolulu {%- endcomment -%}
         {%- unless is_honolulu and day_of_week == '1' -%}
-          {%- assign time_slots = '10:00,18:00' | split: ',' -%}
+          {%- if is_honolulu -%}
+            {%- assign time_slots = '09:00,14:00' | split: ',' -%}
+          {%- else -%}
+            {%- assign time_slots = '10:00,18:00' | split: ',' -%}
+          {%- endif -%}
           {%- for time_slot in time_slots -%}
             {%- assign event_count = event_count | plus: 1 -%}
             {%- if event_count > 20 -%}{%- break -%}{%- endif -%}
