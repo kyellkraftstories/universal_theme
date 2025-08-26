@@ -388,31 +388,24 @@
         
         if (this.localLocation === 'hawaii') {
           bannerHTML = `
-            <div style="
-              background: linear-gradient(135deg, 
-                #FF6B6B 0%, 
-                #FF8E8E 25%, 
-                #FFB86C 50%, 
-                #F7DC6F 75%, 
-                #82E0AA 100%
-              );
-              color: white; 
-              padding: 24px; 
-              text-align: center; 
-              border-radius: 16px; 
-              margin: 20px auto; 
-              box-shadow: 
-                0 8px 32px rgba(255, 107, 107, 0.2),
-                0 4px 16px rgba(0, 0, 0, 0.1);
-              border: 1px solid rgba(255, 255, 255, 0.3); 
-              position: relative; 
-              overflow: hidden; 
-              max-width: 720px; 
-              width: 92%;
-              backdrop-filter: blur(10px);
-            ">
-              <!-- Tropical background pattern -->
-              <div style="
+            <style>
+              .hawaii-location-banner {
+                background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 25%, #FFB86C 50%, #F7DC6F 75%, #82E0AA 100%);
+                color: white;
+                padding: 24px;
+                text-align: center;
+                border-radius: 16px;
+                margin: 20px auto;
+                box-shadow: 0 8px 32px rgba(255, 107, 107, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                position: relative;
+                overflow: hidden;
+                max-width: 720px;
+                width: 92%;
+                backdrop-filter: blur(10px);
+              }
+              
+              .hawaii-banner-bg-accent-1 {
                 position: absolute;
                 top: -10px;
                 right: -10px;
@@ -421,8 +414,9 @@
                 background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
                 border-radius: 50%;
                 pointer-events: none;
-              "></div>
-              <div style="
+              }
+              
+              .hawaii-banner-bg-accent-2 {
                 position: absolute;
                 bottom: -5px;
                 left: -5px;
@@ -431,67 +425,118 @@
                 background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
                 border-radius: 50%;
                 pointer-events: none;
-              "></div>
+              }
               
-              <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1;">
-                <div style="
-                  background: linear-gradient(45deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15)); 
-                  border-radius: 50%; 
-                  padding: 16px; 
-                  backdrop-filter: blur(15px);
-                  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-                  border: 2px solid rgba(255, 255, 255, 0.2);
-                ">
-                  <span style="font-size: 36px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">🌺</span>
+              .hawaii-banner-content {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+                flex-wrap: wrap;
+                position: relative;
+                z-index: 1;
+              }
+              
+              .hawaii-banner-emoji {
+                background: linear-gradient(45deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15));
+                border-radius: 50%;
+                padding: 16px;
+                backdrop-filter: blur(15px);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+                border: 2px solid rgba(255, 255, 255, 0.2);
+              }
+              
+              .hawaii-banner-emoji span {
+                font-size: 36px;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+              }
+              
+              .hawaii-banner-text {
+                flex: 1;
+                min-width: 280px;
+                text-align: left;
+              }
+              
+              .hawaii-banner-title {
+                margin: 0 0 12px 0;
+                font-size: 2rem;
+                font-weight: 700;
+                color: white;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                letter-spacing: -0.02em;
+              }
+              
+              .hawaii-banner-description {
+                margin: 0 0 18px 0;
+                font-size: 1.25rem;
+                color: white;
+                opacity: 0.95;
+                line-height: 1.6;
+                text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+              }
+              
+              .hawaii-banner-buttons {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+              }
+              
+              .hawaii-banner-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: linear-gradient(45deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+                color: #D35400;
+                padding: 14px 28px;
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                font-size: 1.25rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.5);
+              }
+              
+              .hawaii-banner-cta:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+              }
+              
+              .hawaii-banner-dismiss {
+                background: rgba(255,255,255,0.15);
+                color: white;
+                border: 2px solid rgba(255,255,255,0.3);
+                padding: 14px 24px;
+                border-radius: 50px;
+                cursor: pointer;
+                font-size: 1.125rem;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(10px);
+              }
+              
+              .hawaii-banner-dismiss:hover {
+                background: rgba(255,255,255,0.25);
+              }
+            </style>
+            
+            <div class="hawaii-location-banner">
+              <div class="hawaii-banner-bg-accent-1"></div>
+              <div class="hawaii-banner-bg-accent-2"></div>
+              
+              <div class="hawaii-banner-content">
+                <div class="hawaii-banner-emoji">
+                  <span>🌺</span>
                 </div>
-                <div style="flex: 1; min-width: 280px; text-align: left;">
-                  <h3 style="
-                    margin: 0 0 12px 0; 
-                    font-size: 2rem; 
-                    font-weight: 700; 
-                    color: white; 
-                    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-                    letter-spacing: -0.02em;
-                  ">Aloha! We detected you're in Hawaii! 🏝️</h3>
-                  <p style="
-                    margin: 0 0 18px 0; 
-                    font-size: 1.25rem; 
-                    color: white; 
-                    opacity: 0.95; 
-                    line-height: 1.6;
-                    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
-                  ">While you're browsing virtual workshops, did you know we also have an amazing in-person studio right here in Hawaii? Experience the same creative workshops with hands-on local instruction!</p>
-                  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <a href="${locationConfig.collectionUrl}" style="
-                      display: inline-flex;
-                      align-items: center;
-                      gap: 8px;
-                      background: linear-gradient(45deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85)); 
-                      color: #D35400; 
-                      padding: 14px 28px; 
-                      border-radius: 50px; 
-                      text-decoration: none; 
-                      font-weight: 600; 
-                      transition: all 0.3s ease; 
-                      font-size: 1.25rem;
-                      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                      border: 1px solid rgba(255,255,255,0.5);
-                    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'">
+                <div class="hawaii-banner-text">
+                  <h3 class="hawaii-banner-title">Aloha! We detected you're in Hawaii! 🏝️</h3>
+                  <p class="hawaii-banner-description">While you're browsing virtual workshops, did you know we also have an amazing in-person studio right here in Hawaii? Experience the same creative workshops with hands-on local instruction!</p>
+                  <div class="hawaii-banner-buttons">
+                    <a href="${locationConfig.collectionUrl}" class="hawaii-banner-cta">
                       <span>🏖️</span>
                       <span>View Hawaii In-Person Classes</span>
                     </a>
-                    <button onclick="this.parentElement.parentElement.parentElement.parentElement.style.display='none'" style="
-                      background: rgba(255,255,255,0.15); 
-                      color: white; 
-                      border: 2px solid rgba(255,255,255,0.3); 
-                      padding: 14px 24px; 
-                      border-radius: 50px; 
-                      cursor: pointer; 
-                      font-size: 1.125rem;
-                      font-weight: 500;
-                      transition: all 0.3s ease;
-                      backdrop-filter: blur(10px);
-                    " onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">Stay Virtual</button>
+                    <button onclick="this.closest('.hawaii-location-banner').style.display='none'" class="hawaii-banner-dismiss">Stay Virtual</button>
                   </div>
                 </div>
               </div>
