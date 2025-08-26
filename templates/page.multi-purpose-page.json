@@ -68,6 +68,61 @@
         "section_spacing_bottom": 80
       }
     },
+    "team_building_benefits_xyz123": {
+      "type": "team-building-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🌴",
+            "title": "Stress-Free Planning",
+            "description": "We handle all supplies, setup, and cleanup."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🎨",
+            "title": "Creative Collaboration",
+            "description": "Teams work side by side to design, paint, or craft something lasting."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "⏱",
+            "title": "Flexible Scheduling",
+            "description": "Perfect for 60–120 minute sessions within busy agendas."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🏢",
+            "title": "Scalable Options",
+            "description": "From 8-person startups to 100+ conference groups, we've got you covered."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ],
+      "name": "Team Building Benefits",
+      "settings": {
+        "subheading": "",
+        "heading": "Why Companies Love Our Honolulu Team Building Workshops",
+        "heading_size": "h2",
+        "text_alignment": "center",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 64
+      }
+    },
     "featured_collection_3jYYBg": {
       "type": "featured-collection",
       "name": "t:sections.featured_collection.name",
@@ -122,6 +177,7 @@
   "order": [
     "page",
     "hero_with_dynamic_items_rxVHnL",
+    "team_building_benefits_xyz123",
     "featured_collection_3jYYBg",
     "private_event_request_i7GQ8P"
   ]
