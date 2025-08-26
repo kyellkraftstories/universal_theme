@@ -83,7 +83,7 @@
         "benefit_walkns": {
           "type": "benefit",
           "settings": {
-            "icon": "store",
+            "icon": "checkmark",
             "title": "Walk-ins Welcome",
             "description": "Come as you are! No reservations needed for most workshops. Just show up and create."
           }
@@ -107,7 +107,7 @@
         "benefit_private": {
           "type": "benefit",
           "settings": {
-            "icon": "gift",
+            "icon": "medal",
             "title": "Private Bookings",
             "description": "Book private workshops for special occasions, team events, or group celebrations."
           }
