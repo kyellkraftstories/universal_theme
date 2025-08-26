@@ -107,7 +107,7 @@
         "benefit_AhKBmy": {
           "type": "benefit",
           "settings": {
-            "icon": "🌴",
+            "icon": "settings",
             "title": "Stress-Free Planning",
             "description": "We handle all supplies, setup, and cleanup."
           }
@@ -115,7 +115,7 @@
         "benefit_FWKQgD": {
           "type": "benefit",
           "settings": {
-            "icon": "🎨",
+            "icon": "love-solid",
             "title": "Creative Collaboration",
             "description": "Teams work side by side to design, paint, or craft something lasting."
           }
@@ -123,7 +123,7 @@
         "benefit_8X7Nye": {
           "type": "benefit",
           "settings": {
-            "icon": "⏱",
+            "icon": "clock",
             "title": "Flexible Scheduling",
             "description": "Perfect for 60–120 minute sessions within busy agendas."
           }
@@ -131,7 +131,7 @@
         "benefit_hr7hcR": {
           "type": "benefit",
           "settings": {
-            "icon": "🏢",
+            "icon": "briefcase",
             "title": "Scalable Options",
             "description": "From 8-person startups to 100+ conference groups, we've got you covered."
           }

@@ -37,28 +37,24 @@
   
   .team-benefits-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 24px;
     margin-top: 48px;
   }
   
   .benefit-card {
     display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 28px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+    flex-direction: column;
+    padding: 32px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+    border: 1px solid rgba(255, 107, 53, 0.15);
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
-  }
-  
-  .benefit-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    background: rgba(255, 255, 255, 0.08);
+    text-align: center;
   }
   
   .benefit-card::before {
@@ -67,53 +63,85 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #FF6B35, #F7931E, #FFD23F);
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.02) 0%, rgba(247, 147, 30, 0.02) 100%);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease;
+  }
+  
+  .benefit-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255, 107, 53, 0.15);
+    border-color: rgba(255, 107, 53, 0.25);
   }
   
   .benefit-card:hover::before {
     opacity: 1;
   }
   
+  .benefit-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px auto;
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .benefit-card:hover .benefit-icon-wrapper {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+  }
+  
   .benefit-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-    flex-shrink: 0;
-    padding: 12px;
-    background: rgba(255, 107, 53, 0.1);
-    border-radius: 12px;
-    border: 2px solid rgba(255, 107, 53, 0.2);
+    width: 28px;
+    height: 28px;
+    color: white;
   }
   
   .benefit-content {
     flex: 1;
+    position: relative;
+    z-index: 1;
   }
   
   .benefit-title {
-    margin: 0 0 8px 0;
+    margin: 0 0 12px 0;
+    font-weight: 600;
   }
   
   .benefit-description {
     margin: 0;
-    opacity: 0.9;
+    opacity: 0.85;
+    line-height: 1.6;
   }
   
   @media (max-width: 768px) {
     .team-benefits-grid {
       grid-template-columns: 1fr;
-      gap: 24px;
+      grid-template-rows: auto;
+      gap: 20px;
     }
     
     .benefit-card {
-      padding: 24px;
-      gap: 16px;
+      padding: 28px 20px;
+    }
+    
+    .benefit-icon-wrapper {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 16px;
     }
     
     .benefit-icon {
-      font-size: 2rem;
-      padding: 10px;
+      width: 24px;
+      height: 24px;
     }
   }
 </style>
@@ -141,9 +169,9 @@
           {% case block.type %}
             {% when 'benefit' %}
               <div class="benefit-card" {{ block.shopify_attributes }}>
-                {% if block.settings.icon != blank %}
-                  <div class="benefit-icon">
-                    {{ block.settings.icon }}
+                {% if block.settings.icon != 'none' %}
+                  <div class="benefit-icon-wrapper">
+                    {% render 'icon-pack', icon: block.settings.icon, class: 'benefit-icon' %}
                   </div>
                 {% endif %}
                 
@@ -362,10 +390,72 @@
       "name": "Benefit",
       "settings": [
         {
-          "type": "text",
+          "type": "select",
           "id": "icon",
-          "label": "Icon (emoji)",
-          "default": "🌴"
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "settings",
+              "label": "Settings"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "checkmark",
+              "label": "Checkmark"
+            },
+            {
+              "value": "briefcase",
+              "label": "Briefcase"
+            },
+            {
+              "value": "customer-support",
+              "label": "Customer Support"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
+            },
+            {
+              "value": "fast-delivery",
+              "label": "Fast Delivery"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            },
+            {
+              "value": "medal",
+              "label": "Medal"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "world",
+              "label": "World"
+            },
+            {
+              "value": "user",
+              "label": "User"
+            },
+            {
+              "value": "love-solid",
+              "label": "Heart"
+            },
+            {
+              "value": "lamp",
+              "label": "Lamp"
+            }
+          ],
+          "default": "checkmark"
         },
         {
           "type": "text",
@@ -389,7 +479,7 @@
         {
           "type": "benefit",
           "settings": {
-            "icon": "🌴",
+            "icon": "settings",
             "title": "Stress-Free Planning",
             "description": "We handle all supplies, setup, and cleanup."
           }
@@ -397,7 +487,7 @@
         {
           "type": "benefit",
           "settings": {
-            "icon": "🎨",
+            "icon": "love-solid",
             "title": "Creative Collaboration",
             "description": "Teams work side by side to design, paint, or craft something lasting."
           }
@@ -405,7 +495,7 @@
         {
           "type": "benefit",
           "settings": {
-            "icon": "⏱",
+            "icon": "clock",
             "title": "Flexible Scheduling",
             "description": "Perfect for 60–120 minute sessions within busy agendas."
           }
@@ -413,7 +503,7 @@
         {
           "type": "benefit",
           "settings": {
-            "icon": "🏢",
+            "icon": "briefcase",
             "title": "Scalable Options",
             "description": "From 8-person startups to 100+ conference groups, we've got you covered."
           }
