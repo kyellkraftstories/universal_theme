@@ -1925,6 +1925,9 @@ h3.section-title {
 </style>
 
 <!-- Event Schema for Individual Workshop Pages -->
+<!-- DEBUG: Starting Event Schema Generation -->
+<!-- DEBUG: Product exists: {{ product.title }} -->
+<!-- DEBUG: Template: {{ template }} -->
 {%- if product and template contains 'product' -%}
   {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
   {%- assign workshop_times = '' -%}
@@ -1934,9 +1937,14 @@ h3.section-title {
   {%- assign timezone_offset = '-08:00' -%}
   
   {%- comment %} Try to get event data from metafields {%- endcomment -%}
+  <!-- DEBUG: Checking metafields.event.event_handle.value: {{ product.metafields.event.event_handle.value }} -->
+  <!-- DEBUG: Checking metafields.custom.event_handle: {{ product.metafields.custom.event_handle }} -->
   {%- if product.metafields.event.event_handle.value != blank -%}
     {%- assign event_handle = product.metafields.event.event_handle.value -%}
     {%- assign event = shop.metaobjects.event[event_handle] -%}
+    <!-- DEBUG: Found event via metafields.event: {{ event_handle }} -->
+    <!-- DEBUG: Event workshop_time: {{ event.workshop_time }} -->
+    <!-- DEBUG: Event event_type: {{ event.event_type.value }} -->
     {%- if event and event.workshop_time != blank -%}
       {%- assign workshop_times = event.workshop_time -%}
     {%- endif -%}
@@ -1962,13 +1970,20 @@ h3.section-title {
   {%- elsif product.metafields.custom.event_handle != blank -%}
     {%- assign event_handle = product.metafields.custom.event_handle.value -%}
     {%- assign event = shop.metaobjects.event[event_handle] -%}
+    <!-- DEBUG: Found event via metafields.custom: {{ event_handle }} -->
+    <!-- DEBUG: Event workshop_time: {{ event.workshop_time }} -->
     {%- if event and event.workshop_time != blank -%}
       {%- assign workshop_times = event.workshop_time -%}
     {%- endif -%}
   {%- endif -%}
   
+  <!-- DEBUG: Final workshop_times: {{ workshop_times }} -->
+  <!-- DEBUG: Final location_name: {{ location_name }} -->
+  
   {%- comment %} Generate Event schemas if we have workshop times {%- endcomment -%}
+  <!-- DEBUG: Checking conditions - workshop_times not blank: {{ workshop_times != blank }}, location_name not blank: {{ location_name != blank }} -->
   {%- if workshop_times != blank and location_name != blank -%}
+    <!-- DEBUG: GENERATING EVENT SCHEMAS! -->
     {%- comment %} Parse workshop times {%- endcomment -%}
     {%- assign parsed_times = '' -%}
     {%- if workshop_times contains ' and ' -%}
@@ -2073,7 +2088,12 @@ h3.section-title {
       {%- endfor -%}
     ]
     </script>
+    <!-- DEBUG: Event schemas generated successfully! -->
+  {%- else -%}
+    <!-- DEBUG: No Event schemas generated - missing workshop_times or location_name -->
   {%- endif -%}
+{%- else -%}
+  <!-- DEBUG: Not a product page or no product found -->
 {%- endif -%}
 
 <div class="booking section section-{{ section.id }} color-{{ color_scheme }}">
