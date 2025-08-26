@@ -3074,7 +3074,7 @@ function submitForm(button) {
     participant_count: participantCount,
     total_amount: `$${totalAmount}`,
     event_image: productImage,
-    customer_message: optionalMessage
+    optional_message: optionalMessage
   };
   
   const submitButton = button;
@@ -3097,7 +3097,7 @@ function submitForm(button) {
         participant_count: participantCount,
         total_amount: `$${totalAmount}`,
         event_image: productImage,
-        customer_message: optionalMessage
+        optional_message: optionalMessage
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
@@ -3269,7 +3269,7 @@ function submitFormStyle2(button) {
         location_details: locationDetails,
         event_page_link: eventPageLink,
         event_image: productImage,
-        customer_message: message
+        optional_message: message
       };
       
       return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
