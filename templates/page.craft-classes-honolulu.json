@@ -101,7 +101,7 @@
         "title_size": 32,
         "subtitle_size": 16,
         "header_spacing": 32,
-        "category_spacing": 50,
+        "category_spacing": 52,
         "columns": 3,
         "grid_gap": 32,
         "color_scheme": "",
