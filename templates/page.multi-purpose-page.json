@@ -125,6 +125,56 @@
         "section_spacing_bottom": 48
       }
     },
+    "social_proof_stats_xyz789": {
+      "type": "social-proof-stats",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "number": "20,000+",
+            "label": "People Served",
+            "description": "Creative experiences delivered across the country"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "number": "500+",
+            "label": "Fortune 500 Companies",
+            "description": "Trusted by leading organizations worldwide"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "number": "100%",
+            "label": "Expert Instruction",
+            "description": "Professional artists and experienced facilitators"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "name": "Social Proof Stats",
+      "settings": {
+        "subheading": "Trusted by Thousands",
+        "heading": "Proven Experience You Can Trust",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "show_founder_story": true,
+        "founder_name": "Nur",
+        "founder_title": "Founder & Creative Director",
+        "founder_story": "<p>After years of building KraftStories and hosting thousands of creative experiences, our founder Nur has made Hawaii home. Now she's bringing that same proven expertise directly to Hawaiian teams, combining the aloha spirit with world-class team building experiences.</p>",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 64
+      }
+    },
     "multicolumn_GNGhtj": {
       "type": "multicolumn",
       "blocks": {
@@ -265,6 +315,7 @@
     "page",
     "hero_with_dynamic_items_rxVHnL",
     "team_building_benefits_bjrETV",
+    "social_proof_stats_xyz789",
     "multicolumn_GNGhtj",
     "featured_collection_3jYYBg",
     "private_event_request_i7GQ8P"
