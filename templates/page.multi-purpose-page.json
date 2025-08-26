@@ -279,7 +279,7 @@
       "name": "t:sections.multicolumn.name",
       "settings": {
         "color_scheme": "secondary",
-        "container_size": "large",
+        "container_size": "medium",
         "desktop_layout": "grid",
         "mobile_layout": "one-column-grid",
         "title": "How It Works",
