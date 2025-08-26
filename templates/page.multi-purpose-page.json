@@ -68,90 +68,6 @@
         "section_spacing_bottom": 80
       }
     },
-    "featured_collection_3jYYBg": {
-      "type": "featured-collection",
-      "name": "t:sections.featured_collection.name",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
-        "desktop_layout": "carousel",
-        "mobile_layout": "carousel",
-        "title": "Our Team Event Offerings",
-        "heading_size": "h5",
-        "alignment": "center",
-        "collection": "honolulu",
-        "featured_products": [],
-        "img_ratio": "default",
-        "product_card_align": "left",
-        "cards_to_show": 16,
-        "desktop_columns": 4,
-        "desktop_space_between_cards": 16,
-        "mobile_space_between_cards": 16,
-        "show_navigation_on_hover": true,
-        "collection_card_position": "after-all-items",
-        "collection_card_content_position": "on-image-bottom",
-        "collection_card_content_align": "left",
-        "collection_card_heading_size": "h6",
-        "collection_card_show_product_count": "caption",
-        "collection_card_overlay_opacity": 15,
-        "autoplay_mode": "disabled",
-        "autoplay_interval": 3,
-        "add_side_paddings": true,
-        "section_spacing_top": 96,
-        "section_spacing_bottom": 48
-      }
-    },
-    "how_it_works_abc123": {
-      "type": "how-it-works",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Choose Your Workshop",
-            "description": "Select from our variety of creative workshops - from lei making to mosaic crafts. Perfect for teams of 8-100+ people."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "We Come to You",
-            "description": "Our instructors bring all supplies, tools, and materials directly to your office or venue. Zero setup required from your team."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Create Together",
-            "description": "Teams collaborate side-by-side on hands-on projects. Watch colleagues become collaborators through shared creativity."
-          }
-        },
-        "step_4": {
-          "type": "step",
-          "settings": {
-            "title": "Take Home Memories",
-            "description": "Everyone leaves with a beautiful handmade creation and stronger team bonds. Plus, we handle all the cleanup!"
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "step_4"
-      ],
-      "name": "How It Works",
-      "settings": {
-        "subheading": "Simple Process",
-        "heading": "How It Works",
-        "heading_size": "h2",
-        "body_size": "body3",
-        "color_scheme": "default",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 64,
-        "section_spacing_bottom": 64
-      }
-    },
     "team_building_benefits_bjrETV": {
       "type": "team-building-benefits",
       "blocks": {
@@ -198,12 +114,120 @@
       "settings": {
         "subheading": "Why Companies Love Us",
         "heading": "Why Companies Love Our Honolulu Team Building Workshops",
+        "description": "<p>We're storytellers and we'll do everything it takes to bring your story to life.</p>",
         "heading_size": "h2",
+        "body_size": "body3",
         "text_alignment": "center",
         "color_scheme": "",
         "container_size": "medium",
         "add_side_paddings": true,
         "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_GNGhtj": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_eNwD9k": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_GHXXi4": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_KjphPk": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_eNwD9k",
+        "column_with_icon_GHXXi4",
+        "column_with_icon_KjphPk"
+      ],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Multicolumn",
+        "heading_size": "h5",
+        "text": "Show multiple columns of text paired with images or icons to share useful information about your store: shipping and return conditions, special offers and upcoming sales.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "featured_collection_3jYYBg": {
+      "type": "featured-collection",
+      "name": "t:sections.featured_collection.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Our Team Event Offerings",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "honolulu",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "caption",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
         "section_spacing_bottom": 48
       }
     },
@@ -229,7 +253,7 @@
     "page",
     "hero_with_dynamic_items_rxVHnL",
     "team_building_benefits_bjrETV",
-    "how_it_works_abc123",
+    "multicolumn_GNGhtj",
     "featured_collection_3jYYBg",
     "private_event_request_i7GQ8P"
   ]
