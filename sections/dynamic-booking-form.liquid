@@ -1926,9 +1926,13 @@ h3.section-title {
 
 <!-- Event Schema for Individual Workshop Pages -->
 <!-- DEBUG: Starting Event Schema Generation -->
-<!-- DEBUG: Product exists: {{ product.title }} -->
-<!-- DEBUG: Template: {{ template }} -->
-{%- if product and template contains 'product' -%}
+<!-- DEBUG: Product exists: {{ product.title | default: 'NO PRODUCT FOUND' }} -->
+<!-- DEBUG: Template: {{ template | default: 'NO TEMPLATE' }} -->
+<!-- DEBUG: Request.page_type: {{ request.page_type }} -->
+<!-- DEBUG: Template.name: {{ template.name | default: 'NO TEMPLATE NAME' }} -->
+<!-- DEBUG: Product ID: {{ product.id | default: 'NO PRODUCT ID' }} -->
+{%- comment -%} More flexible conditional logic {%- endcomment -%}
+{%- if product and (template contains 'product' or request.page_type == 'product' or template.name contains 'product') -%}
   {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
   {%- assign workshop_times = '' -%}
   {%- assign location_name = '' -%}
