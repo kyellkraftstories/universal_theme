@@ -1906,7 +1906,20 @@ h3.section-title {
           </div>
           
           <!-- Upcoming Classes Pills - Right Under Title -->
-          {% if section.settings.show_next_class and has_schedule %}
+          {% assign pills_has_schedule = false %}
+          {% if event.schedule_entries != blank %}
+            {% assign pills_has_schedule = true %}
+          {% elsif event.schedule_1_days.value != blank and event.schedule_1_time.value != blank %}
+            {% assign pills_has_schedule = true %}
+          {% elsif event.schedule_slots.value != blank %}
+            {% assign pills_has_schedule = true %}
+          {% elsif event.schedule_days.value != blank and event.schedule_time.value != blank %}
+            {% assign pills_has_schedule = true %}
+          {% elsif event.workshop_days.value != blank and event.workshop_time != blank %}
+            {% assign pills_has_schedule = true %}
+          {% endif %}
+          
+          {% if section.settings.show_next_class and pills_has_schedule %}
             <div class="upcoming-classes-pills">
               <div class="pills-container" data-event-handle="{{ event.handle }}">
                 {%- comment -%} Use same data extraction logic as workshop cards {%- endcomment -%}
