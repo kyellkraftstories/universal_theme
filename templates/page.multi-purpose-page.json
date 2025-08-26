@@ -68,6 +68,28 @@
         "section_spacing_bottom": 80
       }
     },
+    "location_contact_abc456": {
+      "type": "location-contact",
+      "name": "Location & Contact",
+      "settings": {
+        "subheading": "Visit Us",
+        "heading": "Location & Contact",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "studio_name": "KraftStories Studio – Chinatown, Honolulu",
+        "studio_name_size": "h3",
+        "studio_subtitle": "Your Creative Team Building Destination",
+        "studio_subtitle_size": "caption1",
+        "address": "15 N Pauahi St, Honolulu, HI 96817",
+        "phone": "(650) 200-3809",
+        "email": "hawaii@kraftstories.com",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
     "featured_collection_3jYYBg": {
       "type": "featured-collection",
       "name": "t:sections.featured_collection.name",
@@ -76,7 +98,7 @@
         "container_size": "medium",
         "desktop_layout": "carousel",
         "mobile_layout": "carousel",
-        "title": "Our Team Event Offerings",
+        "title": "Workshop Gallery",
         "heading_size": "h5",
         "alignment": "center",
         "collection": "honolulu",
@@ -328,10 +350,11 @@
   "order": [
     "page",
     "hero_with_dynamic_items_rxVHnL",
-    "featured_collection_3jYYBg",
-    "social_proof_stats_xyz789",
     "team_building_benefits_bjrETV",
+    "social_proof_stats_xyz789",
     "multicolumn_GNGhtj",
+    "featured_collection_3jYYBg",
+    "location_contact_abc456",
     "private_event_request_i7GQ8P"
   ]
 }
