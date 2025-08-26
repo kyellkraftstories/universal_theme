@@ -102,16 +102,16 @@
       }
     },
     "main_events": {
-      "type": "event-collection",
-      "name": "Workshop Collection",
+      "type": "event-collection-by-category",
+      "name": "Workshop Collection by Category",
       "settings": {
         "collection": "honolulu",
-        "heading": "Creative Workshops for Everyone",
-        "subheading": "Join our hands-on workshops and make your own Hawaii-inspired souvenir. We have workshops everyday except Mondays.",
+        "show_category_description": true,
         "text_alignment": "center",
         "title_size": 36,
         "subtitle_size": 18,
         "header_spacing": 40,
+        "category_spacing": 60,
         "columns": 3,
         "grid_gap": 46,
         "color_scheme": "",

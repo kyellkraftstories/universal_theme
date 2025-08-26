@@ -92,10 +92,16 @@
       }
     },
     "event_collection_giNmrJ": {
-      "type": "event-collection",
-      "name": "Event Collection",
+      "type": "event-collection-by-category",
+      "name": "Event Collection by Category",
       "settings": {
         "collection": "honolulu",
+        "show_category_description": true,
+        "text_alignment": "center",
+        "title_size": 32,
+        "subtitle_size": 16,
+        "header_spacing": 32,
+        "category_spacing": 50,
         "columns": 3,
         "grid_gap": 32,
         "color_scheme": "",
