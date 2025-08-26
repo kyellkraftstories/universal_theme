@@ -1931,8 +1931,8 @@ h3.section-title {
 <!-- DEBUG: Product exists: {{ product.title | default: 'NO PRODUCT FOUND' }} -->
 <!-- DEBUG: Product ID: {{ product.id | default: 'NO PRODUCT ID' }} -->
 <!-- DEBUG: Section context: {{ section.id | default: 'NO SECTION ID' }} -->
-{%- comment -%} Try to generate schemas on product pages regardless of product object availability {%- endcomment -%}
-{%- if request.page_type == 'product' -%}
+{%- comment -%} TEMPORARY: Remove conditional to see debug output {%- endcomment -%}
+<!-- DEBUG: FORCE SHOWING - Removing conditional temporarily -->
   {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
   {%- assign workshop_times = '' -%}
   {%- assign location_name = '' -%}
@@ -2096,9 +2096,7 @@ h3.section-title {
   {%- else -%}
     <!-- DEBUG: No Event schemas generated - missing workshop_times or location_name -->
   {%- endif -%}
-{%- else -%}
-  <!-- DEBUG: Not a product page or no product found -->
-{%- endif -%}
+<!-- DEBUG: TEMPORARY - Removed closing conditional -->
 
 <div class="booking section section-{{ section.id }} color-{{ color_scheme }}">
   
