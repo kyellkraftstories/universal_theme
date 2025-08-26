@@ -1925,14 +1925,9 @@ h3.section-title {
 </style>
 
 <!-- Event Schema for Individual Workshop Pages -->
-<!-- DEBUG: Starting Event Schema Generation -->
-<!-- DEBUG: Request.page_type: {{ request.page_type }} -->
-<!-- DEBUG: Template: {{ template.name | default: 'NO TEMPLATE NAME' }} -->
-<!-- DEBUG: Product exists: {{ product.title | default: 'NO PRODUCT FOUND' }} -->
-<!-- DEBUG: Product ID: {{ product.id | default: 'NO PRODUCT ID' }} -->
-<!-- DEBUG: Section context: {{ section.id | default: 'NO SECTION ID' }} -->
-{%- comment -%} TEMPORARY: Remove conditional to see debug output {%- endcomment -%}
-<!-- DEBUG: FORCE SHOWING - Removing conditional temporarily -->
+<div style="display:none;">
+DEBUG START - Product: {{ product.title | default: 'NO PRODUCT' }} | ID: {{ product.id | default: 'NO ID' }} | Template: {{ template.name | default: 'NO TEMPLATE' }} | Page Type: {{ request.page_type }}
+</div>
   {%- comment %} Get workshop-specific times from metaobject data {%- endcomment -%}
   {%- assign workshop_times = '' -%}
   {%- assign location_name = '' -%}
@@ -1941,8 +1936,9 @@ h3.section-title {
   {%- assign timezone_offset = '-08:00' -%}
   
   {%- comment %} Try to get event data from metafields {%- endcomment -%}
-  <!-- DEBUG: Checking metafields.event.event_handle.value: {{ product.metafields.event.event_handle.value }} -->
-  <!-- DEBUG: Checking metafields.custom.event_handle: {{ product.metafields.custom.event_handle }} -->
+  <div style="display:none;">
+    METAFIELD DEBUG - event.event_handle: {{ product.metafields.event.event_handle.value | default: 'BLANK' }} | custom.event_handle: {{ product.metafields.custom.event_handle.value | default: 'BLANK' }}
+  </div>
   {%- if product.metafields.event.event_handle.value != blank -%}
     {%- assign event_handle = product.metafields.event.event_handle.value -%}
     {%- assign event = shop.metaobjects.event[event_handle] -%}
