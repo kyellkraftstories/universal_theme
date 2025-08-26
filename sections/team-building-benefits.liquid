@@ -6,6 +6,22 @@
 {%- liquid
   assign color_scheme = section.settings.color_scheme | default: 'default'
   assign container_size = section.settings.container_size | default: 'medium'
+  
+  # Set font sizes based on heading size setting
+  case section.settings.heading_size
+    when 'h1'
+      assign desktop_title_size = '2.5rem'
+      assign mobile_title_size = '2rem'
+    when 'h2'
+      assign desktop_title_size = '2rem'
+      assign mobile_title_size = '1.75rem'
+    when 'h3'
+      assign desktop_title_size = '1.75rem'
+      assign mobile_title_size = '1.5rem'
+    else
+      assign desktop_title_size = '1.5rem'
+      assign mobile_title_size = '1.25rem'
+  endcase
 -%}
 
 <style>
@@ -25,7 +41,7 @@
   }
   
   .team-benefits-title {
-    font-size: {{ section.settings.heading_size == 'h1' and '2.5rem' or section.settings.heading_size == 'h2' and '2rem' or section.settings.heading_size == 'h3' and '1.75rem' or '1.5rem' }};
+    font-size: {{ desktop_title_size }};
     font-weight: 700;
     margin: 0 0 16px 0;
     line-height: 1.2;
@@ -125,7 +141,7 @@
     }
     
     .team-benefits-title {
-      font-size: {{ section.settings.heading_size == 'h1' and '2rem' or section.settings.heading_size == 'h2' and '1.75rem' or section.settings.heading_size == 'h3' and '1.5rem' or '1.25rem' }};
+      font-size: {{ mobile_title_size }};
     }
   }
 </style>
