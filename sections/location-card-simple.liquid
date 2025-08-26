@@ -1,0 +1,342 @@
+{% comment %}
+  Simple Location Card Section
+  Subtle location info with link to team building page
+{% endcomment %}
+
+{%- liquid
+  assign color_scheme = section.settings.color_scheme | default: 'default'
+  assign container_size = section.settings.container_size | default: 'medium'
+  assign heading_size = section.settings.heading_size | default: 'h4'
+  assign body_size = section.settings.body_size | default: 'body3'
+-%}
+
+<style>
+  .location-card-simple-section {
+    padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px 0;
+  }
+  
+  .location-simple-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .location-simple-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(34, 197, 94, 0.15);
+    transform: translateY(-4px);
+  }
+  
+  .location-simple-title {
+    margin: 0 0 8px 0;
+    color: #22C55E;
+  }
+  
+  .location-simple-subtitle {
+    margin: 0 0 16px 0;
+    opacity: 0.7;
+  }
+  
+  .location-simple-address {
+    margin: 0 0 20px 0;
+    opacity: 0.8;
+  }
+  
+  .location-simple-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .location-simple-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 8px;
+    color: #22C55E;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .location-simple-button:hover {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .location-simple-button.primary {
+    background: #22C55E;
+    color: white;
+    border-color: #22C55E;
+  }
+  
+  .location-simple-button.primary:hover {
+    background: #16A34A;
+    border-color: #16A34A;
+  }
+  
+  .location-button-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  @media (max-width: 768px) {
+    .location-simple-card {
+      padding: 24px 20px;
+    }
+    
+    .location-simple-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .location-simple-button {
+      min-width: 140px;
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="location-card-simple-section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="container container--{{ container_size }}{% if section.settings.add_side_paddings %} container--with-aside-paddings{% endif %}">
+    <div class="location-simple-card">
+      
+      {% if section.settings.studio_name != blank %}
+        <{{ heading_size }} class="{{ heading_size }} location-simple-title">
+          {{ section.settings.studio_name }}
+        </{{ heading_size }}>
+      {% endif %}
+      
+      {% if section.settings.studio_subtitle != blank %}
+        <div class="{{ section.settings.subtitle_size | default: 'caption1' }} location-simple-subtitle">
+          {{ section.settings.studio_subtitle }}
+        </div>
+      {% endif %}
+      
+      {% if section.settings.address != blank %}
+        <div class="{{ body_size }} location-simple-address">
+          {% render 'icon-pack', icon: 'address-pin', class: 'location-button-icon' %}
+          {{ section.settings.address }}
+        </div>
+      {% endif %}
+      
+      <div class="location-simple-actions">
+        {% if section.settings.team_building_link != blank and section.settings.team_building_text != blank %}
+          <a href="{{ section.settings.team_building_link }}" class="location-simple-button primary caption1">
+            {% render 'icon-pack', icon: 'briefcase', class: 'location-button-icon' %}
+            {{ section.settings.team_building_text }}
+          </a>
+        {% endif %}
+        
+        {% if section.settings.show_directions and section.settings.address != blank %}
+          <a href="https://maps.google.com/?q={{ section.settings.address | url_encode }}" target="_blank" rel="noopener" class="location-simple-button caption1">
+            {% render 'icon-pack', icon: 'arrow', class: 'location-button-icon' %}
+            Get Directions
+          </a>
+        {% endif %}
+        
+        {% if section.settings.show_phone and section.settings.phone != blank %}
+          <a href="tel:{{ section.settings.phone | replace: '(', '' | replace: ')', '' | replace: ' ', '' | replace: '-', '' }}" class="location-simple-button caption1">
+            {% render 'icon-pack', icon: 'phone', class: 'location-button-icon' %}
+            {{ section.settings.phone }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Location Card Simple",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "studio_name",
+      "label": "Studio name",
+      "default": "KraftStories Studio"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        }
+      ],
+      "default": "h4"
+    },
+    {
+      "type": "text",
+      "id": "studio_subtitle",
+      "label": "Studio subtitle",
+      "default": "Chinatown, Honolulu"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "options": [
+        {
+          "value": "caption1",
+          "label": "t:sections.general_section_settings.caption_size_1_option"
+        },
+        {
+          "value": "caption2",
+          "label": "t:sections.general_section_settings.caption_size_2_option"
+        },
+        {
+          "value": "caption3",
+          "label": "t:sections.general_section_settings.caption_size_3_option"
+        }
+      ],
+      "default": "caption1"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "15 N Pauahi St, Honolulu, HI 96817"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "(650) 200-3809"
+    },
+    {
+      "type": "header",
+      "content": "Team Building Link"
+    },
+    {
+      "type": "text",
+      "id": "team_building_text",
+      "label": "Team building button text",
+      "default": "Team Building Activities"
+    },
+    {
+      "type": "url",
+      "id": "team_building_link",
+      "label": "Team building page link",
+      "default": "/pages/team-building-honolulu"
+    },
+    {
+      "type": "header",
+      "content": "Action Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_directions",
+      "label": "Show directions button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show phone button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "t:sections.general_section_settings.label_for_body_size_setting",
+      "options": [
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.general_section_settings.body_size_4_option"
+        }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Location Card Simple"
+    }
+  ]
+}
+{% endschema %}
