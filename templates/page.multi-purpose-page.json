@@ -406,7 +406,7 @@
         "section_spacing_bottom": 80
       }
     },
-    "private_event_request_i7GQ8P": {
+    "private_event_form_global": {
       "type": "private-event-request",
       "name": "Private Event Form",
       "settings": {
@@ -433,6 +433,6 @@
     "multicolumn_GNGhtj",
     "instagram_jFJqtH",
     "location_contact_abc456",
-    "private_event_request_i7GQ8P"
+    "private_event_form_global"
   ]
 }
