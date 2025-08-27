@@ -1921,6 +1921,82 @@ h3.section-title {
   }
 }
 
+/* Workshop Steps Styles */
+.workshop-steps-section {
+  margin: 40px 0;
+}
+
+.workshop-steps-section h3 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.workshop-steps-list {
+  /* Container for all steps */
+}
+
+.workshop-step {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  align-items: center;
+}
+
+.step-image {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.step-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-content h4 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #2c3e50;
+}
+
+.step-content p {
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .workshop-step {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .step-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+  }
+  
+  .step-content h4 {
+    font-size: 1.1em;
+  }
+  
+  .step-content p {
+    font-size: 0.9em;
+  }
+}
 
 </style>
 
@@ -2255,26 +2331,25 @@ h3.section-title {
 
         <!-- Workshop Steps - What you'll do -->
         {% if event.step_1_title.value != blank %}
-          <div class="workshop-steps-section" style="margin: 40px 0;">
-            <h3 style="font-size: 1.5em; font-weight: bold; margin-bottom: 24px; color: #333;">What you'll do</h3>
+          <div class="workshop-steps-section">
+            <h3>What you'll do</h3>
             
             <div class="workshop-steps-list">
               
               <!-- Step 1 -->
               {% if event.step_1_title.value != blank %}
-                <div class="workshop-step" style="display: flex; gap: 20px; margin-bottom: 32px; align-items: center;">
+                <div class="workshop-step">
                   {% if event.step_1_image.value != blank %}
-                    <div class="step-image" style="flex-shrink: 0; width: 120px; height: 120px; border-radius: 8px; overflow: hidden; background: #f5f5f5;">
+                    <div class="step-image">
                       <img src="{{ event.step_1_image.value | img_url: '240x240' }}" 
                            alt="{{ event.step_1_title.value | escape }}"
-                           style="width: 100%; height: 100%; object-fit: cover;"
                            loading="lazy">
                     </div>
                   {% endif %}
-                  <div class="step-content" style="flex: 1;">
-                    <h4 style="font-size: 1.2em; font-weight: 600; margin-bottom: 8px; color: #2c3e50;">{{ event.step_1_title.value }}</h4>
+                  <div class="step-content">
+                    <h4>{{ event.step_1_title.value }}</h4>
                     {% if event.step_1_description.value != blank %}
-                      <p style="color: #666; line-height: 1.5; margin: 0;">{{ event.step_1_description.value }}</p>
+                      <p>{{ event.step_1_description.value }}</p>
                     {% endif %}
                   </div>
                 </div>
@@ -2282,19 +2357,18 @@ h3.section-title {
               
               <!-- Step 2 -->
               {% if event.step_2_title.value != blank %}
-                <div class="workshop-step" style="display: flex; gap: 20px; margin-bottom: 32px; align-items: center;">
+                <div class="workshop-step">
                   {% if event.step_2_image.value != blank %}
-                    <div class="step-image" style="flex-shrink: 0; width: 120px; height: 120px; border-radius: 8px; overflow: hidden; background: #f5f5f5;">
+                    <div class="step-image">
                       <img src="{{ event.step_2_image.value | img_url: '240x240' }}" 
                            alt="{{ event.step_2_title.value | escape }}"
-                           style="width: 100%; height: 100%; object-fit: cover;"
                            loading="lazy">
                     </div>
                   {% endif %}
-                  <div class="step-content" style="flex: 1;">
-                    <h4 style="font-size: 1.2em; font-weight: 600; margin-bottom: 8px; color: #2c3e50;">{{ event.step_2_title.value }}</h4>
+                  <div class="step-content">
+                    <h4>{{ event.step_2_title.value }}</h4>
                     {% if event.step_2_description.value != blank %}
-                      <p style="color: #666; line-height: 1.5; margin: 0;">{{ event.step_2_description.value }}</p>
+                      <p>{{ event.step_2_description.value }}</p>
                     {% endif %}
                   </div>
                 </div>
@@ -2302,19 +2376,18 @@ h3.section-title {
               
               <!-- Step 3 -->
               {% if event.step_3_title.value != blank %}
-                <div class="workshop-step" style="display: flex; gap: 20px; margin-bottom: 32px; align-items: center;">
+                <div class="workshop-step">
                   {% if event.step_3_image.value != blank %}
-                    <div class="step-image" style="flex-shrink: 0; width: 120px; height: 120px; border-radius: 8px; overflow: hidden; background: #f5f5f5;">
+                    <div class="step-image">
                       <img src="{{ event.step_3_image.value | img_url: '240x240' }}" 
                            alt="{{ event.step_3_title.value | escape }}"
-                           style="width: 100%; height: 100%; object-fit: cover;"
                            loading="lazy">
                     </div>
                   {% endif %}
-                  <div class="step-content" style="flex: 1;">
-                    <h4 style="font-size: 1.2em; font-weight: 600; margin-bottom: 8px; color: #2c3e50;">{{ event.step_3_title.value }}</h4>
+                  <div class="step-content">
+                    <h4>{{ event.step_3_title.value }}</h4>
                     {% if event.step_3_description.value != blank %}
-                      <p style="color: #666; line-height: 1.5; margin: 0;">{{ event.step_3_description.value }}</p>
+                      <p>{{ event.step_3_description.value }}</p>
                     {% endif %}
                   </div>
                 </div>
@@ -2322,19 +2395,18 @@ h3.section-title {
               
               <!-- Step 4 (optional) -->
               {% if event.step_4_title.value != blank %}
-                <div class="workshop-step" style="display: flex; gap: 20px; margin-bottom: 32px; align-items: center;">
+                <div class="workshop-step">
                   {% if event.step_4_image.value != blank %}
-                    <div class="step-image" style="flex-shrink: 0; width: 120px; height: 120px; border-radius: 8px; overflow: hidden; background: #f5f5f5;">
+                    <div class="step-image">
                       <img src="{{ event.step_4_image.value | img_url: '240x240' }}" 
                            alt="{{ event.step_4_title.value | escape }}"
-                           style="width: 100%; height: 100%; object-fit: cover;"
                            loading="lazy">
                     </div>
                   {% endif %}
-                  <div class="step-content" style="flex: 1;">
-                    <h4 style="font-size: 1.2em; font-weight: 600; margin-bottom: 8px; color: #2c3e50;">{{ event.step_4_title.value }}</h4>
+                  <div class="step-content">
+                    <h4>{{ event.step_4_title.value }}</h4>
                     {% if event.step_4_description.value != blank %}
-                      <p style="color: #666; line-height: 1.5; margin: 0;">{{ event.step_4_description.value }}</p>
+                      <p>{{ event.step_4_description.value }}</p>
                     {% endif %}
                   </div>
                 </div>
