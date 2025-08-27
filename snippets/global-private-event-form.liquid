@@ -183,6 +183,15 @@
       font-weight: bold;
     }
     
+    /* Smooth scrolling and offset for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    #private-event-form-global {
+      scroll-margin-top: 100px;
+    }
+    
     @media (max-width: 768px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -199,6 +208,10 @@
       
       .private-event-form__subtitle {
         font-size: 1.2rem;
+      }
+      
+      #private-event-form-global {
+        scroll-margin-top: 80px;
       }
     }
   {% endstyle %}
