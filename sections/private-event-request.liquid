@@ -210,7 +210,7 @@
 
 {% render 'inline-css-minifier', css: css %}
 
-<div class='private-event-request section section-{{ section.id }} color-{{ color_scheme }}' id="private-event-form">
+<div class='private-event-request section section-{{ section.id }} color-{{ color_scheme }}' id="private-event-form-global">
   <div class='container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
     
     <div class="private-event-form-section">
@@ -222,7 +222,7 @@
         {%- endif -%}
       </div>
 
-      <form id='PrivateEventForm' class='private-event-form__form'>
+      <form id='PrivateEventFormGlobal' class='private-event-form__form'>
 
         <div class="form-grid">
           <!-- Name Field -->
@@ -362,7 +362,7 @@
         <input type="hidden" name="page" value="{{ request.path }}">
         <input type="hidden" name="timestamp" value="{{ 'now' | date: '%Y-%m-%d %H:%M:%S' }}">
 
-        <button type="submit" class="submit-button" onclick="submitPrivateEventForm(event)">
+        <button type="button" class="submit-button" onclick="submitPrivateEventForm(event)">
           {{ button_text }}
         </button>
 
@@ -459,7 +459,7 @@ function validateForm(form) {
 
 // Real-time validation setup
 function setupRealTimeValidation() {
-  const form = document.getElementById('PrivateEventForm');
+  const form = document.getElementById('PrivateEventFormGlobal');
   if (!form) return;
   
   // Define validation rules for each field
@@ -514,12 +514,21 @@ function setupRealTimeValidation() {
 // Initialize real-time validation when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
   setupRealTimeValidation();
+  
+  // Add form submit listener as backup
+  const form = document.getElementById('PrivateEventFormGlobal');
+  if (form) {
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      submitPrivateEventForm(event);
+    });
+  }
 });
 
 function submitPrivateEventForm(event) {
   event.preventDefault();
   
-  const form = document.getElementById('PrivateEventForm');
+  const form = document.getElementById('PrivateEventFormGlobal');
   const submitButton = form.querySelector('.submit-button');
   
   // Validate form before submission
@@ -550,9 +559,11 @@ function submitPrivateEventForm(event) {
   submitButton.disabled = true;
   
   // Send single email using EmailJS to both company and customer
+  console.log('Attempting to send email with EmailJS...', templateParams);
   emailjs
     .send("service_u73j0v4", "template_xyyui0b", templateParams)
     .then(() => {
+      console.log('EmailJS success');
       // Show success message
       document.getElementById('success-message-{{ section.id }}').style.display = 'block';
       form.style.display = 'none';
@@ -575,7 +586,8 @@ function submitPrivateEventForm(event) {
     .catch((error) => {
       console.error('EmailJS error:', error);
       document.getElementById('error-message-{{ section.id }}').style.display = 'block';
-      document.getElementById('error-message-{{ section.id }}').textContent = 'Failed to send request. Please try again or contact us directly at info@kraftstories.com';
+      const errorElement = document.getElementById('error-message-{{ section.id }}');
+      errorElement.innerHTML = '<h3>⚠️ Something went wrong</h3><p>Failed to send request: ' + (error.text || error.message || 'Unknown error') + '</p><p>Please try again or contact us directly at info@kraftstories.com</p>';
     })
     .finally(() => {
       submitButton.textContent = "{{ button_text | default: 'Send Request' }}";
@@ -585,7 +597,7 @@ function submitPrivateEventForm(event) {
 
 document.addEventListener('DOMContentLoaded', function() {
   // Track form interactions
-  const form = document.getElementById('PrivateEventForm');
+  const form = document.getElementById('PrivateEventFormGlobal');
   if (form) {
     // Track when workshop selection changes
     const workshopSelect = document.getElementById('private-event-workshop');
