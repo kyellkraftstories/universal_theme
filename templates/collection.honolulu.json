@@ -115,8 +115,8 @@
         "nav_contact"
       ],
       "settings": {
-        "desktop_layout": "horizontal",
-        "mobile_layout": "horizontal",
+        "desktop_layout": "grid",
+        "mobile_layout": "grid",
         "content_alignement": "center",
         "button_font_size": 14,
         "button_letter_spacing": 0,
