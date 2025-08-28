@@ -67,13 +67,12 @@ Add these fields to your **Event** metaobject in Shopify Admin:
 5. Set the field type and name exactly as specified
 6. Save the metaobject definition
 
-## How to Use the Workshop Steps Section
+## How to Use the Workshop Steps Feature
 
-1. Add the **Workshop Steps** section to your product templates
-2. Configure the section settings:
-   - Set heading (e.g., "What you'll do")
-   - Choose number of steps to display (3 or 4)
-   - Adjust spacing and styling
+The workshop steps are now integrated directly into the **Dynamic Booking Form** section:
+
+1. The "What you'll do" section appears automatically in product pages using the dynamic booking form
+2. Steps display between the event description and event highlights for optimal user flow
 3. For each event metaobject entry:
    - Upload images for each step
    - Add compelling titles for each step
@@ -102,7 +101,7 @@ Add these fields to your **Event** metaobject in Shopify Admin:
 
 ## Files Modified
 
-- `sections/workshop-steps.liquid` - New section for displaying workshop steps
+- `sections/dynamic-booking-form.liquid` - Integrated workshop steps display
 - This documentation file for setup instructions
 
-The section will automatically pull data from the event metaobject linked to each product via the `custom.event_handle` metafield.
+The workshop steps automatically appear when using the dynamic booking form and will pull data from the event metaobject linked to each product via the `custom.event_handle` metafield.

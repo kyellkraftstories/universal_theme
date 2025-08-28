@@ -9,7 +9,7 @@
   assign color_scheme = options.color_scheme
 -%}
 
-<div class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}">
+<div id="workshops" class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}" style="scroll-margin-top: 80px;">
   <div class="workshop__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
     
     {%- if collection != blank -%}

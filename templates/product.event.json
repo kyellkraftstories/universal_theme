@@ -130,7 +130,7 @@
       "type": "dynamic-booking-form",
       "name": "Dynamic Booking Form",
       "settings": {
-        "event_handle": "turkish-mosaic-lamp-honolulu",
+        "event_handle": "",
         "container_size": "medium",
         "add_side_paddings": true,
         "custom_booking_code": "",

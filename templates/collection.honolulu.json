@@ -95,7 +95,7 @@
           "type": "button",
           "settings": {
             "text": "Private Events",
-            "link": "#private-events"
+            "link": "#private-event-form-global"
           }
         },
         "nav_contact": {

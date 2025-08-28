@@ -39,7 +39,7 @@
 
 {% render 'inline-css-minifier', css: css %}
 
-<accordeon-container class='faq section-{{ section.id }} faq--{{ section_layout }} {% if title == blank and text == blank and btn_text == blank %} faq--without-content {% endif %} {% if enable_background_around_container == true %} section color-{{ color_scheme }} faq--with-background {% endif %}'>
+<accordeon-container id="faq" class='faq section-{{ section.id }} faq--{{ section_layout }} {% if title == blank and text == blank and btn_text == blank %} faq--without-content {% endif %} {% if enable_background_around_container == true %} section color-{{ color_scheme }} faq--with-background {% endif %}' style="scroll-margin-top: 80px;">
   <div class='container section-spacing container--{{ container_size }} {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
     <div class='faq__container  {% if section_layout == 'left-tabs' %} faq__container--with-tabs-on-left-side {% elsif section_layout == 'right-tabs' %} faq__container--with-tabs-on-right-side {% elsif section_layout == 'bottom-tabs' %} faq__container--with-tabs-on-bottom-side {% endif %} {% if enable_background_around_container != true %} section color-{{ color_scheme }} faq__container--with-background {% endif %}'>
       {%- if title != blank or text != blank or btn_text != blank -%}
