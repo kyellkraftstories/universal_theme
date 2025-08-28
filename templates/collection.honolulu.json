@@ -243,59 +243,59 @@
       "type": "faq",
       "blocks": {
         "faq_types": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "What types of craft classes are offered in Honolulu?",
-            "answer": "<p>We offer a wide variety of craft classes including fiber arts, resin jewelry making, wooden lei making, mosaic lamp workshops, terrarium building, and more. These classes cater to all skill levels and ages.</p>"
+            "title": "What types of craft classes are offered in Honolulu?",
+            "text": "<p>We offer a wide variety of craft classes including fiber arts, resin jewelry making, wooden lei making, mosaic lamp workshops, terrarium building, and more. These classes cater to all skill levels and ages.</p>"
           }
         },
         "faq_materials": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "Do I need to bring my own materials?",
-            "answer": "<p>Most workshops provide all necessary materials and tools. Specific details are included in each class description. For private lessons, material requirements will be communicated beforehand.</p>"
+            "title": "Do I need to bring my own materials?",
+            "text": "<p>Most workshops provide all necessary materials and tools. Specific details are included in each class description. For private lessons, material requirements will be communicated beforehand.</p>"
           }
         },
         "faq_beginners": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "Can beginners join the classes?",
-            "answer": "<p>Absolutely! Our classes are designed for all skill levels, including beginners. Instructors provide guidance to help you create beautiful projects while learning new techniques.</p>"
+            "title": "Can beginners join the classes?",
+            "text": "<p>Absolutely! Our classes are designed for all skill levels, including beginners. Instructors provide guidance to help you create beautiful projects while learning new techniques.</p>"
           }
         },
         "faq_families": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "Are there classes suitable for children and families?",
-            "answer": "<p>Yes, many of our workshops welcome keiki (children) and families. Please check the age requirements listed for each class to ensure suitability.</p>"
+            "title": "Are there classes suitable for children and families?",
+            "text": "<p>Yes, many of our workshops welcome keiki (children) and families. Please check the age requirements listed for each class to ensure suitability.</p>"
           }
         },
         "faq_registration": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "How do I register for a class?",
-            "answer": "<p>You can register online through our website or contact us directly by phone or email. Some workshops also accept walk-ins, but we recommend booking in advance due to limited space.</p>"
+            "title": "How do I register for a class?",
+            "text": "<p>You can register online through our website or contact us directly by phone or email. Some workshops also accept walk-ins, but we recommend booking in advance due to limited space.</p>"
           }
         },
         "faq_private": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "Are private workshops available?",
-            "answer": "<p>Yes, we offer private lessons and custom workshops tailored to your group's needs. These are perfect for corporate team building, special events, or personalized learning experiences.</p>"
+            "title": "Are private workshops available?",
+            "text": "<p>Yes, we offer private lessons and custom workshops tailored to your group's needs. These are perfect for corporate team building, special events, or personalized learning experiences.</p>"
           }
         },
         "faq_cancellation": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "What is the cancellation policy?",
-            "answer": "<p>If a class is canceled due to unforeseen circumstances or low enrollment, all registered participants will be notified and receive a full refund.</p>"
+            "title": "What is the cancellation policy?",
+            "text": "<p>If a class is canceled due to unforeseen circumstances or low enrollment, all registered participants will be notified and receive a full refund.</p>"
           }
         },
         "faq_location": {
-          "type": "faq",
+          "type": "question",
           "settings": {
-            "question": "Where is the studio located?",
-            "answer": "<p>Our Honolulu studio is located in the Chinatown Arts District at 15 N Pauahi St, Honolulu, HI 96817. Detailed directions are available on our website.</p>"
+            "title": "Where is the studio located?",
+            "text": "<p>Our Honolulu studio is located in the Chinatown Arts District at 15 N Pauahi St, Honolulu, HI 96817. Detailed directions are available on our website.</p>"
           }
         }
       },
@@ -310,8 +310,7 @@
         "faq_location"
       ],
       "settings": {
-        "subheading": "Questions & Answers",
-        "heading": "Frequently Asked Questions",
+        "title": "Frequently Asked Questions",
         "heading_size": "h2",
         "body_size": "body3",
         "color_scheme": "default",
