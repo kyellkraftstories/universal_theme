@@ -239,6 +239,88 @@
         "section_spacing_bottom": 80
       }
     },
+    "faq_honolulu": {
+      "type": "faq",
+      "blocks": {
+        "faq_types": {
+          "type": "faq",
+          "settings": {
+            "question": "What types of craft classes are offered in Honolulu?",
+            "answer": "<p>We offer a wide variety of craft classes including fiber arts, resin jewelry making, wooden lei making, mosaic lamp workshops, terrarium building, and more. These classes cater to all skill levels and ages.</p>"
+          }
+        },
+        "faq_materials": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to bring my own materials?",
+            "answer": "<p>Most workshops provide all necessary materials and tools. Specific details are included in each class description. For private lessons, material requirements will be communicated beforehand.</p>"
+          }
+        },
+        "faq_beginners": {
+          "type": "faq",
+          "settings": {
+            "question": "Can beginners join the classes?",
+            "answer": "<p>Absolutely! Our classes are designed for all skill levels, including beginners. Instructors provide guidance to help you create beautiful projects while learning new techniques.</p>"
+          }
+        },
+        "faq_families": {
+          "type": "faq",
+          "settings": {
+            "question": "Are there classes suitable for children and families?",
+            "answer": "<p>Yes, many of our workshops welcome keiki (children) and families. Please check the age requirements listed for each class to ensure suitability.</p>"
+          }
+        },
+        "faq_registration": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I register for a class?",
+            "answer": "<p>You can register online through our website or contact us directly by phone or email. Some workshops also accept walk-ins, but we recommend booking in advance due to limited space.</p>"
+          }
+        },
+        "faq_private": {
+          "type": "faq",
+          "settings": {
+            "question": "Are private workshops available?",
+            "answer": "<p>Yes, we offer private lessons and custom workshops tailored to your group's needs. These are perfect for corporate team building, special events, or personalized learning experiences.</p>"
+          }
+        },
+        "faq_cancellation": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the cancellation policy?",
+            "answer": "<p>If a class is canceled due to unforeseen circumstances or low enrollment, all registered participants will be notified and receive a full refund.</p>"
+          }
+        },
+        "faq_location": {
+          "type": "faq",
+          "settings": {
+            "question": "Where is the studio located?",
+            "answer": "<p>Our Honolulu studio is located in the Chinatown Arts District at 15 N Pauahi St, Honolulu, HI 96817. Detailed directions are available on our website.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_types",
+        "faq_materials",
+        "faq_beginners",
+        "faq_families",
+        "faq_registration",
+        "faq_private",
+        "faq_cancellation",
+        "faq_location"
+      ],
+      "settings": {
+        "subheading": "Questions & Answers",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
+    },
     "studio_info_location": {
       "type": "location-contact",
       "name": "Studio Location & Info",
@@ -267,6 +349,7 @@
     "collection_banner",
     "video_banner_diHLEh",
     "main_events",
+    "faq_honolulu",
     "value_props_benefits",
     "category_events_Vm6ThF",
     "team_building_promo_HUpDP7",
