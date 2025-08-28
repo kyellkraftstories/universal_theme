@@ -60,6 +60,82 @@
         "section_spacing_bottom": 30
       }
     },
+    "page_navigation": {
+      "type": "navigation-buttons",
+      "blocks": {
+        "nav_workshops": {
+          "type": "button",
+          "settings": {
+            "text": "Workshops",
+            "link": "#workshops"
+          }
+        },
+        "nav_faq": {
+          "type": "button",
+          "settings": {
+            "text": "FAQ",
+            "link": "#faq"
+          }
+        },
+        "nav_about": {
+          "type": "button",
+          "settings": {
+            "text": "About Studio",
+            "link": "#about-studio"
+          }
+        },
+        "nav_team_building": {
+          "type": "button",
+          "settings": {
+            "text": "Team Building",
+            "link": "#team-building"
+          }
+        },
+        "nav_private": {
+          "type": "button",
+          "settings": {
+            "text": "Private Events",
+            "link": "#private-events"
+          }
+        },
+        "nav_contact": {
+          "type": "button",
+          "settings": {
+            "text": "Contact",
+            "link": "#contact"
+          }
+        }
+      },
+      "block_order": [
+        "nav_workshops",
+        "nav_faq", 
+        "nav_about",
+        "nav_team_building",
+        "nav_private",
+        "nav_contact"
+      ],
+      "settings": {
+        "desktop_layout": "horizontal",
+        "mobile_layout": "horizontal",
+        "content_alignement": "center",
+        "button_font_size": 14,
+        "button_letter_spacing": 0,
+        "border_size": 1,
+        "top_and_bottom_spacing": 12,
+        "side_spacing": 20,
+        "space_between_buttons": 8,
+        "button_rounding": 25,
+        "button_full_rounded": true,
+        "button_background_color": "#ffffff",
+        "button_border_color": "#e0e0e0",
+        "button_label_color": "#333333",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
     "value_props_benefits": {
       "type": "team-building-benefits",
       "blocks": {
@@ -346,6 +422,7 @@
   "order": [
     "sub_nav",
     "collection_banner",
+    "page_navigation",
     "video_banner_diHLEh",
     "main_events",
     "faq_honolulu",
