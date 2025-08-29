@@ -17,6 +17,7 @@
   assign main_subtitle = section.settings.main_subtitle
   assign show_categories = section.settings.show_categories
   assign category_layout = section.settings.category_layout
+  assign layout_style = section.settings.layout_style
 -%}
 
 <div class="enhanced-workshop-section section section-{{ section.id }} color-{{ color_scheme }}">
@@ -105,30 +106,54 @@
             {%- if category_products.size > 0 -%}
               <div class="category-group">
                 <h3 class="category-title">{{ category }}</h3>
-                <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-                  {%- for product in category_products -%}
-                    {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
-                  {%- endfor -%}
-                </div>
+                {%- if layout_style == 'horizontal' -%}
+                  <div class="workshop-horizontal-list">
+                    {%- for product in category_products -%}
+                      {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+                    {%- for product in category_products -%}
+                      {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
               </div>
             {%- endif -%}
           {%- endfor -%}
         {%- else -%}
-          <!-- Fallback to standard grid if no categories found -->
+          <!-- Fallback to standard layout if no categories found -->
+          {%- if layout_style == 'horizontal' -%}
+            <div class="workshop-horizontal-list">
+              {%- for product in collection.products -%}
+                {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+              {%- for product in collection.products -%}
+                {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+      {%- else -%}
+        <!-- Standard Layout -->
+        {%- if layout_style == 'horizontal' -%}
+          <div class="workshop-horizontal-list">
+            {%- for product in collection.products -%}
+              {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
           <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
             {%- for product in collection.products -%}
               {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
             {%- endfor -%}
           </div>
         {%- endif -%}
-
-      {%- else -%}
-        <!-- Standard Grid Layout -->
-        <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-          {%- for product in collection.products -%}
-            {%- render 'enhanced-workshop-card', product: product, show_price: true -%}
-          {%- endfor -%}
-        </div>
       {%- endif -%}
 
     {%- else -%}
@@ -322,6 +347,13 @@
   color: var(--color-text-light);
 }
 
+/* Horizontal List Layout */
+.workshop-horizontal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .workshop-grid {
@@ -405,13 +437,31 @@
       "default": "grouped"
     },
     {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout Style",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid Layout"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal Layout"
+        }
+      ],
+      "default": "grid",
+      "info": "Choose between grid cards or horizontal layout (photo left, details right)"
+    },
+    {
       "type": "range",
       "id": "columns",
       "min": 2,
       "max": 4,
       "step": 1,
       "default": 3,
-      "label": "Columns per row"
+      "label": "Columns per row",
+      "info": "Only applies to grid layout"
     },
     {
       "type": "range",
@@ -420,7 +470,8 @@
       "max": 48,
       "step": 8,
       "default": 32,
-      "label": "Grid gap (px)"
+      "label": "Grid gap (px)",
+      "info": "Only applies to grid layout"
     },
     {
       "type": "select",
