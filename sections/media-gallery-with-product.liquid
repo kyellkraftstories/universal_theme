@@ -818,9 +818,8 @@
     .media-gallery-image-block {
       position: relative;
       flex: 0 0 calc(50vw - 20px);
-      height: calc(35vw - 15px);
-      min-height: 120px;
-      max-height: 200px;
+      height: calc(50vw - 20px);
+      min-height: 150px;
       scroll-snap-align: start;
       -webkit-scroll-snap-align: start;
       aspect-ratio: 1;
@@ -829,20 +828,17 @@
       display: block !important;
       -webkit-transform: translateZ(0);
       transform: translateZ(0);
-      margin: 0 auto;
     }
 
     /* Mobile column variations */
     .media-gallery-container[data-mobile-columns="1"] .media-gallery-image-block {
       flex: 0 0 calc(100vw - 40px);
-      height: calc(60vw - 30px);
-      max-height: 250px;
+      height: calc(100vw - 40px);
     }
 
     .media-gallery-container[data-mobile-columns="3"] .media-gallery-image-block {
       flex: 0 0 calc(33.333vw - 15px);
-      height: calc(25vw - 10px);
-      max-height: 120px;
+      height: calc(33.333vw - 15px);
     }
 
     /* Video blocks on mobile - same size as other images */
@@ -853,20 +849,17 @@
     /* Mobile orientation overrides */
     .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
       aspect-ratio: 9/16 !important;
-      height: calc(35vw * 1.4) !important;
-      max-height: 220px !important;
+      height: calc(50vw * 1.78) !important;
     }
 
     .media-gallery-container[data-orientation="horizontal"] .media-gallery-image-block {
       aspect-ratio: 16/9 !important;
-      height: calc(35vw * 0.45) !important;
-      max-height: 150px !important;
+      height: calc(50vw * 0.56) !important;
     }
 
     .media-gallery-container[data-orientation="square"] .media-gallery-image-block {
       aspect-ratio: 1/1 !important;
-      height: calc(35vw - 10px) !important;
-      max-height: 180px !important;
+      height: calc(50vw - 15px) !important;
     }
 
     .product-overlay {
@@ -996,7 +989,6 @@
     -webkit-transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     cursor: pointer;
     filter: brightness(1);
-    margin: 0 auto;
     transform-origin: center;
     -webkit-transform-origin: center;
     -webkit-backface-visibility: hidden;
@@ -1059,8 +1051,6 @@
     -webkit-object-fit: contain !important;
     position: relative !important;
     max-width: none !important;
-    margin: 0 auto !important;
-    display: block !important;
     -webkit-backface-visibility: hidden !important;
     backface-visibility: hidden !important;
   }
