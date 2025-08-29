@@ -113,17 +113,21 @@
 <style>
   /* Sticky Navigation Styles */
   .navigation-buttons--sticky {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
+    width: 100%;
   }
   
   .navigation-buttons--sticky.is-stuck {
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.98);
   }
   
   /* Active state for navigation buttons */
@@ -161,18 +165,18 @@ document.addEventListener('DOMContentLoaded', function() {
   
   function handleScroll() {
     const scrollY = window.scrollY;
-    const navTop = stickyNav.offsetTop;
+    const navRect = stickyNav.getBoundingClientRect();
     
-    // Add stuck class when scrolled past nav
-    if (scrollY > navTop && !isStuck) {
+    // Add stuck class when nav reaches top of viewport
+    if (navRect.top <= 0 && !isStuck) {
       stickyNav.classList.add('is-stuck');
       isStuck = true;
-    } else if (scrollY <= navTop && isStuck) {
+    } else if (navRect.top > 0 && isStuck) {
       stickyNav.classList.remove('is-stuck');
       isStuck = false;
     }
     
-    // Detect active section
+    // Detect active section with improved logic
     const sections = [
       { id: 'workshops', element: document.getElementById('workshops') },
       { id: 'faq', element: document.getElementById('faq') },
@@ -183,19 +187,36 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
     
     let activeSection = null;
+    const viewportMiddle = window.innerHeight / 2;
+    let closestSection = null;
+    let closestDistance = Infinity;
     
-    // Find which section is currently in view
+    // Find which section is closest to the middle of viewport
     sections.forEach(section => {
       if (section.element) {
         const rect = section.element.getBoundingClientRect();
-        const navHeight = stickyNav.offsetHeight;
+        const sectionMiddle = rect.top + (rect.height / 2);
+        const distance = Math.abs(sectionMiddle - viewportMiddle);
         
-        // Check if section is in viewport (accounting for sticky nav height)
-        if (rect.top <= navHeight + 50 && rect.bottom >= navHeight + 50) {
-          activeSection = section.id;
+        // Section is in viewport if any part is visible
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestSection = section.id;
+          }
+        }
+        
+        // Special handling for workshops section - make it active if in upper half
+        if (section.id === 'workshops' && rect.top < viewportMiddle && rect.bottom > 100) {
+          activeSection = 'workshops';
         }
       }
     });
+    
+    // Use closest section if no specific section was set
+    if (!activeSection && closestSection) {
+      activeSection = closestSection;
+    }
     
     // Update active button
     navButtons.forEach(button => {
@@ -222,6 +243,24 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Initial check
   handleScroll();
+  
+  // Debug: Log when navigation is found
+  console.log('Sticky navigation initialized:', stickyNav);
+  
+  // Ensure sticky behavior works on older browsers
+  if (stickyNav) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.boundingClientRect.top <= 0) {
+          entry.target.classList.add('is-stuck');
+        } else {
+          entry.target.classList.remove('is-stuck');
+        }
+      });
+    });
+    
+    observer.observe(stickyNav);
+  }
 });
 </script>
 
