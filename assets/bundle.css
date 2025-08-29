@@ -25325,12 +25325,7 @@ product-media-carousel[ready] {
   overflow: visible;
 }
 
-.navigation-buttons--simple-sticky {
-  position: sticky;
-  top: var(--navigation-sticky-top, 80px);
-  z-index: 100;
-  width: 100%;
-}
+
 
 .navigation-buttons__container {
   display: -webkit-box;

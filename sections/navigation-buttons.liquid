@@ -371,10 +371,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Get header height and set CSS variable immediately
     const header = document.querySelector('.shopify-section-header');
     const headerHeight = header ? header.getBoundingClientRect().height : 80;
-    document.documentElement.style.setProperty('--navigation-sticky-top', headerHeight + 'px');
+    document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
     
-    // Add the simple sticky class
-    stickyNav.classList.add('navigation-buttons--simple-sticky');
+    // The element already has navigation-buttons--sticky class
+    // Just ensure it's visible and working
     
     // Update header height on resize only
     let resizeTimeout;
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function() {
       resizeTimeout = setTimeout(() => {
         const header = document.querySelector('.shopify-section-header');
         const headerHeight = header ? header.getBoundingClientRect().height : 80;
-        document.documentElement.style.setProperty('--navigation-sticky-top', headerHeight + 'px');
+        document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
       }, 100);
     });
   }
