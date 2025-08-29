@@ -318,10 +318,14 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Add click handlers for immediate active state
   navButtons.forEach(button => {
-    button.addEventListener('click', function() {
+    button.addEventListener('click', function(e) {
       // Immediately set this button as active
       navButtons.forEach(btn => btn.classList.remove('active'));
       this.classList.add('active');
+      
+      // Debug log
+      console.log('Clicked navigation button:', this.textContent, 'href:', this.getAttribute('href'));
+      console.log('Active class added:', this.classList.contains('active'));
     });
   });
   
