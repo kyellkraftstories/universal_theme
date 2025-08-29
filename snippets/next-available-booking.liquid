@@ -209,6 +209,19 @@
   </div>
 {%- endif -%}
 
+{%- comment -%} DEBUG: Show what we're working with {%- endcomment -%}
+<div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px; border-radius: 5px;">
+  <strong>Debug Info:</strong><br>
+  Days Text: "{{ days_text }}"<br>
+  Times Text: "{{ times_text }}"<br>
+  Current Day: {{ 'now' | date: '%A' }}<br>
+  Current Time: {{ 'now' | date: '%H:%M' }}<br>
+  Next Available Date: "{{ next_available_date }}"<br>
+  Is Today: {{ is_today }}<br>
+  Next Date Label: "{{ next_date_label }}"<br>
+  Next Available Times: "{{ next_available_times }}"
+</div>
+
 {%- comment -%} Display only TODAY's booking opportunities - simplified {%- endcomment -%}
 {%- if next_available_date != blank and is_today -%}
   {%- comment -%} TODAY ONLY - Urgent green design {%- endcomment -%}
