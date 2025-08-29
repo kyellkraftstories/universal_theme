@@ -65,18 +65,10 @@
             "link": "#workshops"
           }
         },
-        "nav_faq": {
-          "type": "button",
-          "settings": {
-            "text": "FAQ",
-            "collection": "",
-            "link": "#faq"
-          }
-        },
         "nav_about": {
           "type": "button",
           "settings": {
-            "text": "About Studio",
+            "text": "About Our Studio",
             "collection": "",
             "link": "#about-studio"
           }
@@ -92,7 +84,7 @@
         "nav_private": {
           "type": "button",
           "settings": {
-            "text": "Private Events",
+            "text": "Request Private Events",
             "collection": "",
             "link": "#private-event-form-global"
           }
@@ -104,15 +96,23 @@
             "collection": "",
             "link": "#contact"
           }
+        },
+        "nav_faq": {
+          "type": "button",
+          "settings": {
+            "text": "FAQ",
+            "collection": "",
+            "link": "#faq"
+          }
         }
       },
       "block_order": [
         "nav_workshops",
-        "nav_faq",
         "nav_about",
         "nav_team_building",
         "nav_private",
-        "nav_contact"
+        "nav_contact",
+        "nav_faq"
       ],
       "settings": {
         "color_scheme": "default",
@@ -220,6 +220,102 @@
         "container_size": "small",
         "add_side_paddings": true,
         "use_short_description": true
+      }
+    },
+    "value_props_benefits": {
+      "type": "team-building-benefits",
+      "blocks": {
+        "benefit_walkns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "Walk-ins Welcome",
+            "description": "Come as you are! No reservations needed for most workshops. Just show up and create—workshops can be attended individually, offering flexibility for your schedule."
+          }
+        },
+        "benefit_hawaii": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star-solid",
+            "title": "Hawaii-Inspired",
+            "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity. Fiber arts, such as weaving and quilting, are also part of the Hawaii-inspired workshop offerings."
+          }
+        },
+        "benefit_everyone": {
+          "type": "benefit",
+          "settings": {
+            "icon": "world",
+            "title": "For Everyone",
+            "description": "Perfect for tourists, locals, families, couples, and team building events. Classes are available for all ages, from keiki to adults."
+          }
+        },
+        "benefit_private": {
+          "type": "benefit",
+          "settings": {
+            "icon": "medal",
+            "title": "Private Lessons and Workshops",
+            "description": "Book private workshops or one-on-one lessons tailored to your needs, focusing on various craft techniques."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_walkns",
+        "benefit_hawaii",
+        "benefit_everyone",
+        "benefit_private"
+      ],
+      "name": "Why Choose Our Studio",
+      "settings": {
+        "subheading": "Why Choose Us",
+        "heading": "What Makes Our Honolulu Studio Special",
+        "description": "<p>Experience the unique blend of creativity, culture, and community that makes KraftStories the perfect place for your next artistic adventure.</p><p>Many workshops are led by local artists who actively contribute to the creative community, bringing their expertise and passion to each session.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "text_alignment": "center",
+        "color_scheme": "",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "team_building_promo_HUpDP7": {
+      "type": "team-building-promo",
+      "name": "Team Building Promo",
+      "settings": {
+        "show_icon": true,
+        "icon": "briefcase",
+        "title": "Team Building Activities",
+        "heading_size": "h2",
+        "subtitle": "Perfect for Corporate Groups",
+        "subtitle_size": "caption1",
+        "description": "Looking for a unique team building experience? Our creative workshops are perfect for corporate groups, team offsites, and special events. We also offer team building activities specifically designed for women, focusing on empowerment and participation.",
+        "body_size": "body3",
+        "button_text": "Explore Team Building",
+        "button_link": "shopify://pages/team-building-activities-in-honolulu",
+        "button_icon": "arrow",
+        "button_size": "body3",
+        "color_scheme": "",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "private_event_honolulu": {
+      "type": "private-event-request",
+      "settings": {
+        "title": "Book Your Honolulu Private Workshop",
+        "heading_size": "h2",
+        "subtitle": "Planning a creative event in beautiful Hawaii? Tell us about your group and we will create an amazing Honolulu studio experience.",
+        "text": "",
+        "body_size": "body2",
+        "button_text": "Send Request",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
       }
     },
     "faq_honolulu": {
@@ -341,11 +437,11 @@
         "faq_location"
       ],
       "settings": {
-        "color_scheme": "default",
+        "color_scheme": "white",
         "enable_background_around_container": false,
-        "color_tabs": "content_tabs_separately",
-        "container_size": "small",
-        "section_layout": "bottom-tabs",
+        "color_tabs": "all",
+        "container_size": "medium",
+        "section_layout": "right-tabs",
         "expand_first_tab": false,
         "title": "Frequently Asked Questions",
         "heading_size": "h2",
@@ -358,63 +454,6 @@
         "add_side_paddings": true,
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
-      }
-    },
-    "value_props_benefits": {
-      "type": "team-building-benefits",
-      "blocks": {
-        "benefit_walkns": {
-          "type": "benefit",
-          "settings": {
-            "icon": "checkmark",
-            "title": "Walk-ins Welcome",
-            "description": "Come as you are! No reservations needed for most workshops. Just show up and create—workshops can be attended individually, offering flexibility for your schedule."
-          }
-        },
-        "benefit_hawaii": {
-          "type": "benefit",
-          "settings": {
-            "icon": "star-solid",
-            "title": "Hawaii-Inspired",
-            "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity. Fiber arts, such as weaving and quilting, are also part of the Hawaii-inspired workshop offerings."
-          }
-        },
-        "benefit_everyone": {
-          "type": "benefit",
-          "settings": {
-            "icon": "world",
-            "title": "For Everyone",
-            "description": "Perfect for tourists, locals, families, couples, and team building events. Classes are available for all ages, from keiki to adults."
-          }
-        },
-        "benefit_private": {
-          "type": "benefit",
-          "settings": {
-            "icon": "medal",
-            "title": "Private Lessons and Workshops",
-            "description": "Book private workshops or one-on-one lessons tailored to your needs, focusing on various craft techniques."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_walkns",
-        "benefit_hawaii",
-        "benefit_everyone",
-        "benefit_private"
-      ],
-      "name": "Why Choose Our Studio",
-      "settings": {
-        "subheading": "Why Choose Us",
-        "heading": "What Makes Our Honolulu Studio Special",
-        "description": "<p>Experience the unique blend of creativity, culture, and community that makes KraftStories the perfect place for your next artistic adventure.</p><p>Many workshops are led by local artists who actively contribute to the creative community, bringing their expertise and passion to each session.</p>",
-        "heading_size": "h2",
-        "body_size": "body3",
-        "text_alignment": "center",
-        "color_scheme": "",
-        "container_size": "small",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
       }
     },
     "category_events_Vm6ThF": {
@@ -435,45 +474,6 @@
         "bottom_padding": 36,
         "container_size": "large",
         "add_side_paddings": true
-      }
-    },
-    "team_building_promo_HUpDP7": {
-      "type": "team-building-promo",
-      "name": "Team Building Promo",
-      "settings": {
-        "show_icon": true,
-        "icon": "briefcase",
-        "title": "Team Building Activities",
-        "heading_size": "h2",
-        "subtitle": "Perfect for Corporate Groups",
-        "subtitle_size": "caption1",
-        "description": "Looking for a unique team building experience? Our creative workshops are perfect for corporate groups, team offsites, and special events. We also offer team building activities specifically designed for women, focusing on empowerment and participation.",
-        "body_size": "body3",
-        "button_text": "Explore Team Building",
-        "button_link": "shopify://pages/team-building-activities-in-honolulu",
-        "button_icon": "arrow",
-        "button_size": "body3",
-        "color_scheme": "",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 40,
-        "section_spacing_bottom": 40
-      }
-    },
-    "private_event_honolulu": {
-      "type": "private-event-request",
-      "settings": {
-        "title": "Book Your Honolulu Private Workshop",
-        "heading_size": "h2",
-        "subtitle": "Planning a creative event in beautiful Hawaii? Tell us about your group and we will create an amazing Honolulu studio experience.",
-        "text": "",
-        "body_size": "body2",
-        "button_text": "Send Request",
-        "color_scheme": "default",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80
       }
     },
     "studio_info_location": {
@@ -505,11 +505,11 @@
     "page_navigation",
     "collection_banner",
     "main_events",
-    "faq_honolulu",
     "value_props_benefits",
-    "category_events_Vm6ThF",
     "team_building_promo_HUpDP7",
     "private_event_honolulu",
+    "faq_honolulu",
+    "category_events_Vm6ThF",
     "studio_info_location"
   ]
 }
