@@ -391,30 +391,18 @@ document.addEventListener('DOMContentLoaded', function() {
       if (scrollY > originalTop && !stickyFallbackActive) {
         console.log('Activating dynamic sticky fallback');
         
-        // Get current header height
+        // Get current header height and set CSS variable
         const header = document.querySelector('.shopify-section-header');
         const headerHeight = header ? header.getBoundingClientRect().height : 80;
+        document.documentElement.style.setProperty('--navigation-sticky-top', headerHeight + 'px');
         
-        stickyNav.style.position = 'fixed';
-        stickyNav.style.top = headerHeight + 'px'; // Dynamic position below header
-        stickyNav.style.left = '0';
-        stickyNav.style.right = '0';
-        stickyNav.style.width = '100%';
-        stickyNav.style.zIndex = '100'; // Lower than header
-        stickyNav.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
         stickyFallbackActive = true;
         stickyNav.classList.add('is-stuck');
         
         console.log('Navigation positioned at:', headerHeight + 'px from top');
       } else if (scrollY <= originalTop && stickyFallbackActive) {
         console.log('Deactivating dynamic sticky fallback');
-        stickyNav.style.position = '';
-        stickyNav.style.top = '';
-        stickyNav.style.left = '';
-        stickyNav.style.right = '';
-        stickyNav.style.width = '';
-        stickyNav.style.zIndex = '';
-        stickyNav.style.transition = '';
+        document.documentElement.style.removeProperty('--navigation-sticky-top');
         stickyFallbackActive = false;
         stickyNav.classList.remove('is-stuck');
       }
