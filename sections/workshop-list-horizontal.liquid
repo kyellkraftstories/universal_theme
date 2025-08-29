@@ -1,0 +1,277 @@
+{% comment %}
+  Horizontal Workshop List Section
+  Features:
+  - 1-column layout for desktop: photo left, details right
+  - Clean, modern design
+  - No category display in cards
+  - Responsive mobile stacking
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign collection = collections[options.collection]
+  assign color_scheme = options.color_scheme
+  
+  assign main_title = section.settings.main_title | default: collection.title
+  assign main_subtitle = section.settings.main_subtitle
+  assign show_price = section.settings.show_price
+-%}
+
+<div class="workshop-list-horizontal section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="workshop-list__container container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}" style="padding-top: {{ section.settings.top_padding }}px; padding-bottom: {{ section.settings.bottom_padding }}px;">
+    
+    <!-- Main Title and Subtitle -->
+    {%- if main_title != blank or main_subtitle != blank -%}
+      <div class="section-header text-center">
+        {%- if main_title != blank -%}
+          <h2 class="section-title {{ section.settings.heading_size }}">{{ main_title }}</h2>
+        {%- endif -%}
+        {%- if main_subtitle != blank -%}
+          <p class="section-subtitle {{ section.settings.body_size }}">{{ main_subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if collection != blank and collection.products.size > 0 -%}
+      
+      <!-- Horizontal Workshop List -->
+      <div class="workshop-horizontal-list">
+        {%- for product in collection.products -%}
+          {% render 'workshop-horizontal-card', product: product, show_price: show_price %}
+        {%- endfor -%}
+      </div>
+
+    {%- else -%}
+      <!-- Empty State -->
+      <div class="empty-state text-center">
+        <p class="{{ section.settings.body_size }}">{{ 'No workshops found in this collection.' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+.workshop-list-horizontal {
+  background-color: var(--color-background);
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.workshop-horizontal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.empty-state {
+  padding: 4rem 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 2rem;
+  }
+  
+  .workshop-horizontal-list {
+    gap: 1.5rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Workshop List - Horizontal",
+  "tag": "section",
+  "class": "shopify-section-workshop-list-horizontal",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Section Title",
+      "info": "Leave blank to use collection title"
+    },
+    {
+      "type": "textarea",
+      "id": "main_subtitle",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show Price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ],
+      "default": "h2",
+      "label": "Section Title Size"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "Body 1"
+        },
+        {
+          "value": "body2",
+          "label": "Body 2"
+        },
+        {
+          "value": "body3",
+          "label": "Body 3"
+        },
+        {
+          "value": "body4",
+          "label": "Body 4"
+        }
+      ],
+      "default": "body3",
+      "label": "Body Text Size"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "Full Screen"
+        },
+        {
+          "value": "page-width",
+          "label": "Page Width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large",
+      "label": "Container Size"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        }
+      ],
+      "default": "default",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "px",
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Workshop List - Horizontal"
+    }
+  ]
+}
+{% endschema %}

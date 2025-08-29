@@ -1,0 +1,363 @@
+{% comment %}
+  Horizontal Workshop Card Snippet
+  Features:
+  - 1-column layout: photo left, details right
+  - Clean, modern design
+  - No category display
+  - Responsive mobile stacking
+{% endcomment %}
+
+{%- liquid
+  assign show_price = show_price | default: false
+  assign product = product | default: blank
+-%}
+
+{%- if product != blank -%}
+  <article class="workshop-horizontal-card">
+    <a href="{{ product.url }}" class="workshop-horizontal-link">
+      
+      <!-- Left Side: Image -->
+      <div class="workshop-horizontal-image">
+        {%- if product.featured_image != blank -%}
+          <img src="{{ product.featured_image | img_url: '600x400', crop: 'center' }}" 
+               alt="{{ product.title | escape }}" 
+               class="workshop-image"
+               loading="lazy"
+               width="600" 
+               height="400">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
+        {%- endif -%}
+        
+        <!-- Workshop Badge/Status -->
+        {%- if product.available == false -%}
+          <div class="workshop-badge workshop-badge--sold-out">Sold Out</div>
+        {%- elsif product.compare_at_price > product.price -%}
+          <div class="workshop-badge workshop-badge--sale">Sale</div>
+        {%- endif -%}
+      </div>
+      
+      <!-- Right Side: Content -->
+      <div class="workshop-horizontal-content">
+        
+        <!-- Title -->
+        <h3 class="workshop-title">{{ product.title }}</h3>
+        
+        <!-- Get Event Metafields for Description -->
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event = shop.metaobjects.event[event_handle] -%}
+        {%- endif -%}
+        
+        <!-- Rating and Travel Tags Row -->
+        {%- assign rating_count = product.metafields.loox.rating -%}
+        {%- assign rating_reviews_count = product.metafields.loox.reviews_count -%}
+        
+        <div class="workshop-rating-tags">
+          {% if rating_count > 0 %}
+            <div class="loox-rating" 
+                 data-id="{{ product.id }}" 
+                 data-rating="{{ rating_count }}" 
+                 data-raters="{{ rating_reviews_count }}"
+                 data-fetch="true"
+                 data-show-text="true"></div>
+            
+            <!-- Travel-Friendly Tag on same line -->
+            {% render 'dynamic-event-tags', event: event, show_separator: true %}
+          {%- else -%}
+            {% render 'dynamic-event-tags', event: event %}
+          {%- endif -%}
+        </div>
+        
+        <!-- Description -->
+        {%- if event != blank -%}
+          {%- assign short_desc = event.short_description -%}
+          {%- assign event_description = event.event_description -%}
+        {%- else -%}
+          {%- assign short_desc = blank -%}
+          {%- assign event_description = blank -%}
+        {%- endif -%}
+        
+        {%- if short_desc != blank -%}
+          <p class="workshop-description">{{ short_desc | truncatewords: 35 }}</p>
+        {%- elsif event_description != blank -%}
+          <p class="workshop-description">{{ event_description | strip_html | truncatewords: 35 }}</p>
+        {%- elsif product.description != blank -%}
+          <p class="workshop-description">{{ product.description | strip_html | truncatewords: 35 }}</p>
+        {%- endif -%}
+        
+        <!-- Next Available Booking -->
+        <div class="workshop-booking-info">
+          {% render 'next-available-booking', event_metaobject: event %}
+        </div>
+        
+        <!-- Price and Book Now Section -->
+        <div class="workshop-bottom-section">
+          {%- if show_price -%}
+            <div class="workshop-price">
+              {%- if product.compare_at_price > product.price -%}
+                <!-- Discounted Price -->
+                <span class="price-original">{{ product.compare_at_price | money }}</span>
+                <span class="price-current">{{ product.price | money }}</span>
+                {%- assign discount_percentage = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                <span class="price-discount">{{ discount_percentage }}% OFF</span>
+              {%- else -%}
+                <!-- Regular Price -->
+                <span class="price-current">{{ product.price | money }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          
+          <!-- Book Now Button -->
+          <button class="workshop-book-btn" type="button">
+            Book Now
+            <svg class="btn-arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </a>
+  </article>
+{%- else -%}
+  <!-- Placeholder Card -->
+  <article class="workshop-horizontal-card">
+    <div class="workshop-horizontal-image">
+      {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
+    </div>
+    <div class="workshop-horizontal-content">
+      <h3 class="workshop-title">Workshop Title</h3>
+      <p class="workshop-description">Workshop description placeholder text that would normally show here.</p>
+      <div class="workshop-bottom-section">
+        <button class="workshop-book-btn" type="button">
+          Book Now
+          <svg class="btn-arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </article>
+{%- endif -%}
+
+<style>
+.workshop-horizontal-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.workshop-horizontal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.workshop-horizontal-link {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* Left Side: Image */
+.workshop-horizontal-image {
+  position: relative;
+  flex: 0 0 40%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.workshop-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.workshop-horizontal-card:hover .workshop-image {
+  transform: scale(1.05);
+}
+
+.workshop-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.workshop-badge--sold-out {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.workshop-badge--sale {
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+}
+
+/* Right Side: Content */
+.workshop-horizontal-content {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workshop-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.workshop-rating-tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workshop-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.workshop-booking-info {
+  font-size: 14px;
+  color: #555;
+}
+
+.workshop-bottom-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Price Styling */
+.workshop-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-original {
+  font-size: 16px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.price-current {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.price-discount {
+  font-size: 12px;
+  padding: 4px 8px;
+  background: #ef4444;
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Book Now Button */
+.workshop-book-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1a1a;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.workshop-book-btn:hover {
+  background: #333;
+  transform: translateX(2px);
+}
+
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.workshop-book-btn:hover .btn-arrow {
+  transform: translateX(2px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .workshop-horizontal-link {
+    flex-direction: column;
+  }
+  
+  .workshop-horizontal-image {
+    flex: none;
+    min-height: 250px;
+  }
+  
+  .workshop-horizontal-content {
+    padding: 24px;
+    gap: 12px;
+  }
+  
+  .workshop-title {
+    font-size: 20px;
+  }
+  
+  .workshop-description {
+    font-size: 14px;
+  }
+  
+  .workshop-bottom-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .workshop-book-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 480px) {
+  .workshop-horizontal-content {
+    padding: 20px;
+  }
+  
+  .workshop-horizontal-image {
+    min-height: 200px;
+  }
+  
+  .workshop-title {
+    font-size: 18px;
+  }
+}
+</style>
