@@ -221,7 +221,7 @@
   
   {% if collection_url != '' %}
     <!-- Back to Collection Button and Next Event Button -->
-    <div class="back-to-collection-container" style="display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
+    <div class="back-to-collection-container" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
       <a href="{{ collection_url }}" class="back-to-collection-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -318,7 +318,7 @@
     position: relative;
     margin-bottom: 20px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
   }
 
   .back-to-collection-btn {

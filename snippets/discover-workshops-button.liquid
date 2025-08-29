@@ -13,7 +13,7 @@
   
   # Find a different workshop from the same collection
   assign next_workshop_url = collection_url
-  assign button_text = 'Next Workshop'
+  assign button_text = 'See Another Class →'
   
   # Get the collection and find a different product
   assign collection_handle = collection_url | split: '/' | last
@@ -46,26 +46,13 @@
     endif
   endif
   
-  # Determine button text based on location
-  if collection_url contains 'honolulu'
-    assign button_text = 'Next Class'
-  elsif collection_url contains 'nyc' or collection_url contains 'new-york'
-    assign button_text = 'Next NYC'
-  elsif collection_url contains 'irvine'
-    assign button_text = 'Next Irvine'
-  elsif collection_url contains 'san-francisco'
-    assign button_text = 'Next SF'
-  elsif collection_url contains 'virtual'
-    assign button_text = 'Next Virtual'
-  endif
+  # Determine button text - unified language for all locations
+  assign button_text = 'See Another Class →'
 -%}
 
 <div class="discover-workshops-button">
   <a href="{{ next_workshop_url }}" class="discover-btn">
     <span class="discover-btn-text">{{ button_text }}</span>
-    <svg class="discover-btn-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M7 17L17 7M17 7H7M17 7V17"/>
-    </svg>
   </a>
 </div>
 
@@ -77,7 +64,6 @@
 .discover-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   padding: 9px 12px;
   text-decoration: none;
   border-radius: 25px;
@@ -102,26 +88,13 @@
   font-weight: 500;
 }
 
-.discover-btn-arrow {
-  transition: transform 0.3s ease;
-  opacity: 1;
-}
 
-.discover-btn:hover .discover-btn-arrow {
-  transform: translate(2px, -2px);
-}
 
 /* Mobile responsive */
 @media (max-width: 600px) {
   .discover-btn {
     font-size: 13px;
     padding: 9px 10px;
-    gap: 6px;
-  }
-  
-  .discover-btn-arrow {
-    width: 10px;
-    height: 10px;
   }
 }
 </style>
