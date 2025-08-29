@@ -167,22 +167,22 @@
       
       if event_type_val contains 'honolulu'
         assign collection_url = '/collections/honolulu'
-        assign collection_text = 'See All Honolulu Classes'
+        assign collection_text = 'All Honolulu Classes'
       elsif event_type_val contains 'new york' or event_type_val contains 'nyc'
         assign collection_url = '/pages/team-building-events-nyc'
-        assign collection_text = 'See All NYC Classes'
+        assign collection_text = 'All NYC Classes'
       elsif event_type_val contains 'irvine'
         assign collection_url = '/collections/irvine'
-        assign collection_text = 'See All Irvine Classes'
+        assign collection_text = 'All Irvine Classes'
       elsif event_type_val contains 'san francisco' or event_type_val contains 'sf'
         assign collection_url = '/collections/san-francisco'
-        assign collection_text = 'See All San Francisco Classes'
+        assign collection_text = 'All San Francisco Classes'
       elsif event_type_val contains 'virtual'
         assign collection_url = '/collections/virtual'
-        assign collection_text = 'See All Virtual Classes'
+        assign collection_text = 'All Virtual Classes'
       else
         assign collection_url = '/collections/workshops-dynamic'
-        assign collection_text = 'See All Classes'
+        assign collection_text = 'All Classes'
       endif
     endif
   endif
@@ -197,19 +197,19 @@
     
     if product_title_lower contains 'honolulu' or product_handle_lower contains 'honolulu'
       assign collection_url = '/collections/honolulu'
-      assign collection_text = 'See All Honolulu Classes'
+      assign collection_text = 'All Honolulu Classes'
     elsif product_title_lower contains 'new york' or product_title_lower contains 'nyc' or product_handle_lower contains 'new-york' or product_handle_lower contains 'nyc'
       assign collection_url = '/pages/team-building-events-nyc'
-      assign collection_text = 'See All NYC Classes'
+      assign collection_text = 'All NYC Classes'
     elsif product_title_lower contains 'irvine' or product_handle_lower contains 'irvine'
       assign collection_url = '/collections/irvine'
-      assign collection_text = 'See All Irvine Classes'
+      assign collection_text = 'All Irvine Classes'
     elsif product_title_lower contains 'san francisco' or product_title_lower contains 'sf' or product_handle_lower contains 'san-francisco' or product_handle_lower contains 'sf'
       assign collection_url = '/collections/san-francisco'
-      assign collection_text = 'See All San Francisco Classes'
+      assign collection_text = 'All San Francisco Classes'
     elsif product_title_lower contains 'virtual' or product_handle_lower contains 'virtual'
       assign collection_url = '/collections/virtual'
-      assign collection_text = 'See All Virtual Classes'
+      assign collection_text = 'All Virtual Classes'
     endif
   endif
   
