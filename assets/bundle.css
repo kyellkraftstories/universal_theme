@@ -12313,9 +12313,7 @@ input[type='number']::-webkit-inner-spin-button {
 
 .shopify-section-header[dynamic-sticky].scrolled {
   position: sticky;
-  top: calc(
-    -30px - var(--gsc-header-height, 80px) - var(--gsc-desktop-spacing-bottom, 0px)
-  );
+  top: 0;
   -webkit-transform: translateY(0);
           transform: translateY(0);
 }
@@ -12325,12 +12323,8 @@ input[type='number']::-webkit-inner-spin-button {
 }
 
 .shopify-section-header[dynamic-sticky].scrolled[aria-hidden='false'] {
-  -webkit-transform: translateY(
-    calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-  );
-          transform: translateY(
-    calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-  );
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
 }
 
 .header__container {
@@ -13206,14 +13200,14 @@ input[type='number']::-webkit-inner-spin-button {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  -webkit-box-pack: start;
-      -ms-flex-pack: start;
-          justify-content: flex-start;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   width: 100%;
   height: 100%;
   padding: 1rem 5.6rem 1rem 0;
   overflow: hidden;
-  text-align: left;
+  text-align: center;
 }
 
 .drawer-menu__list-title-chevron-wrapper {
@@ -13380,9 +13374,9 @@ input[type='number']::-webkit-inner-spin-button {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  -webkit-box-pack: start;
-      -ms-flex-pack: start;
-          justify-content: flex-start;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
   width: 100%;
   padding: 1.2rem 0;
   text-decoration: none;
@@ -25325,8 +25319,6 @@ product-media-carousel[ready] {
   overflow: visible;
 }
 
-
-
 .navigation-buttons__container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -27924,23 +27916,15 @@ product-media-carousel[ready] {
   }
 
   .shopify-section-header[dynamic-sticky].scrolled[aria-hidden='false'] {
-    -webkit-transform: translateY(
-      calc(49px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-    );
-            transform: translateY(
-      calc(49px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-    );
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
   }
 
   .shopify-section-header[dynamic-sticky]:has(
       .container--full-screen
     ).scrolled[aria-hidden='false'] {
-    -webkit-transform: translateY(
-      calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-    );
-            transform: translateY(
-      calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
-    );
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
   }
 
   .round-style .header {
