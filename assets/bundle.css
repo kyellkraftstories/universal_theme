@@ -25450,6 +25450,18 @@ product-media-carousel[ready] {
   --gsc-button-background-color-100: var(--gsc-button-label-color);
 }
 
+/* Stronger active state specificity to override default styles */
+.navigation-buttons__button .navigation-buttons__button-title.active {
+  background: #333 !important;
+  color: white !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.navigation-buttons__button .navigation-buttons__button-title.active span {
+  color: white !important;
+}
+
 .navigation-buttons__button-count {
   color: var(--gsc-button-label-count-color);
   margin-left: 8px;
