@@ -115,7 +115,7 @@
   .navigation-buttons--sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 80px !important; /* Position below header */
+    top: var(--header-height, 80px) !important; /* Dynamic position below header */
     z-index: 100 !important; /* Lower than header */
     background: rgba(255, 255, 255, 0.95) !important;
     backdrop-filter: blur(10px) !important;
@@ -125,13 +125,6 @@
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
-  }
-  
-  /* Mobile header gap fix */
-  @media (max-width: 768px) {
-    .navigation-buttons--sticky {
-      top: 60px !important; /* Closer to mobile header */
-    }
   }
   
   /* Compact version when sticky */
@@ -322,6 +315,57 @@ document.addEventListener('DOMContentLoaded', function() {
   // Debug: Log when navigation is found
   console.log('Sticky navigation initialized:', stickyNav);
   
+  // Function to update header height variable
+  function updateHeaderHeight() {
+    const header = document.querySelector('.shopify-section-header');
+    if (header) {
+      const headerHeight = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
+      console.log('Header height updated to:', headerHeight + 'px');
+    }
+  }
+  
+  // Initial header height calculation
+  updateHeaderHeight();
+  
+  // Update scroll margin for anchor points
+  function updateScrollMargins() {
+    const header = document.querySelector('.shopify-section-header');
+    const nav = document.getElementById('sticky-navigation');
+    
+    if (header && nav) {
+      const headerHeight = header.getBoundingClientRect().height;
+      const navHeight = nav.getBoundingClientRect().height;
+      const totalOffset = headerHeight + navHeight + 20; // 20px buffer
+      
+      // Update all anchor elements
+      const anchors = ['workshops', 'faq', 'about-studio', 'team-building', 'private-event-form-global', 'contact'];
+      anchors.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.style.scrollMarginTop = totalOffset + 'px';
+        }
+      });
+      
+      console.log('Scroll margins updated to:', totalOffset + 'px');
+    }
+  }
+  
+  // Update header height on window resize
+  let resizeTimeout;
+  window.addEventListener('resize', function() {
+    if (resizeTimeout) {
+      clearTimeout(resizeTimeout);
+    }
+    resizeTimeout = setTimeout(() => {
+      updateHeaderHeight();
+      updateScrollMargins();
+    }, 100);
+  });
+  
+  // Initial scroll margin calculation (delayed to ensure nav is rendered)
+  setTimeout(updateScrollMargins, 100);
+  
   // Check if sticky is supported
   const isStickySupportedTest = () => {
     const testElement = document.createElement('div');
@@ -345,12 +389,14 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // If we've scrolled past the original position and sticky isn't working
       if (scrollY > originalTop && !stickyFallbackActive) {
-        console.log('Activating ultra-compact sticky fallback');
-        const isMobile = window.innerWidth <= 768;
-        const topPosition = isMobile ? '60px' : '80px';
+        console.log('Activating dynamic sticky fallback');
+        
+        // Get current header height
+        const header = document.querySelector('.shopify-section-header');
+        const headerHeight = header ? header.getBoundingClientRect().height : 80;
         
         stickyNav.style.position = 'fixed';
-        stickyNav.style.top = topPosition; // Position below header (responsive)
+        stickyNav.style.top = headerHeight + 'px'; // Dynamic position below header
         stickyNav.style.left = '0';
         stickyNav.style.right = '0';
         stickyNav.style.width = '100%';
@@ -358,8 +404,10 @@ document.addEventListener('DOMContentLoaded', function() {
         stickyNav.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
         stickyFallbackActive = true;
         stickyNav.classList.add('is-stuck');
+        
+        console.log('Navigation positioned at:', headerHeight + 'px from top');
       } else if (scrollY <= originalTop && stickyFallbackActive) {
-        console.log('Deactivating ultra-compact sticky fallback');
+        console.log('Deactivating dynamic sticky fallback');
         stickyNav.style.position = '';
         stickyNav.style.top = '';
         stickyNav.style.left = '';
