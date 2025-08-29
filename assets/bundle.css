@@ -25382,6 +25382,16 @@ product-media-carousel[ready] {
           justify-content: flex-end;
 }
 
+/* Mobile override: force left alignment to prevent first item going off page */
+@media (max-width: 768px) {
+  .navigation-buttons__container--align-center .navigation-buttons__buttons,
+  .navigation-buttons__container--align-right .navigation-buttons__buttons {
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+  }
+}
+
 .navigation-buttons__buttons--with-heading-font {
   font-weight: var(--gsc-headings-font-weight);
   font-family: var(--gsc-headings-font-family);
