@@ -89,15 +89,22 @@
         opacity: 0;
         
         --gsc-transparent-opacity: {{ transparent_opacity }};
-        --gsc-transparent-background: {{ transparent_background_color }};
+        --gsc-transparent-background: rgba(255, 255, 255, 0.95);
         --gsc-transparent-items-color: {{ transparent_items_color }};
-        --gsc-transparent-blur: {{ transparent_blurring }}px;        
+        --gsc-transparent-blur: {{ transparent_blurring }}px;
+        
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;        
       }
 
       .shopify-section-header:not([dynamic-sticky])[transparent-setted] {
         position: sticky;
         top: 0;
         opacity: 1;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
       }
 
       @media {% render 'media-queries', screen: 'md' %} {
@@ -113,6 +120,11 @@
           {% else %}
             top: 20px;
           {% endif %}
+          
+          background: rgba(255, 255, 255, 0.95) !important;
+          backdrop-filter: blur(10px) !important;
+          -webkit-backdrop-filter: blur(10px) !important;
+          border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
         }
       }
     {% endif %}    
