@@ -134,20 +134,20 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
   }
   
-  /* Ultra compact container */
+  /* Ultra compact container with reduced spacing */
   .navigation-buttons--sticky .navigation-buttons__container {
     position: relative !important;
     z-index: 100 !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
     padding-left: 12px !important;
     padding-right: 12px !important;
   }
   
   /* Even more compact when stuck */
   .navigation-buttons--sticky.is-stuck .navigation-buttons__container {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
   }
   
   /* Horizontal scrolling setup */
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function() {
       isStuck = false;
     }
     
-    // Detect active section with improved logic
+    // Detect active section with improved early detection logic
     const sections = [
       { id: 'workshops', element: document.getElementById('workshops') },
       { id: 'faq', element: document.getElementById('faq') },
@@ -255,34 +255,41 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
     
     let activeSection = null;
-    const viewportMiddle = window.innerHeight / 2;
-    let closestSection = null;
-    let closestDistance = Infinity;
+    const triggerOffset = 150; // Trigger when section is 150px from top
     
-    // Find which section is closest to the middle of viewport
+    // Find which section should be active based on scroll position
     sections.forEach(section => {
       if (section.element) {
         const rect = section.element.getBoundingClientRect();
-        const sectionMiddle = rect.top + (rect.height / 2);
-        const distance = Math.abs(sectionMiddle - viewportMiddle);
         
-        // Section is in viewport if any part is visible
-        if (rect.bottom > 0 && rect.top < window.innerHeight) {
-          if (distance < closestDistance) {
-            closestDistance = distance;
-            closestSection = section.id;
-          }
-        }
-        
-        // Special handling for workshops section - make it active if in upper half
-        if (section.id === 'workshops' && rect.top < viewportMiddle && rect.bottom > 100) {
-          activeSection = 'workshops';
+        // Make section active when it's close to the top of viewport
+        // This triggers much earlier than the previous middle-based detection
+        if (rect.top <= triggerOffset && rect.bottom > triggerOffset) {
+          activeSection = section.id;
         }
       }
     });
     
-    // Use closest section if no specific section was set
-    if (!activeSection && closestSection) {
+    // Fallback: if no section is in the trigger zone, find the closest one above
+    if (!activeSection) {
+      let closestSection = null;
+      let smallestDistance = Infinity;
+      
+      sections.forEach(section => {
+        if (section.element) {
+          const rect = section.element.getBoundingClientRect();
+          
+          // If section is above the trigger zone but still visible
+          if (rect.bottom > 0 && rect.top < triggerOffset) {
+            const distance = triggerOffset - rect.top;
+            if (distance < smallestDistance) {
+              smallestDistance = distance;
+              closestSection = section.id;
+            }
+          }
+        }
+      });
+      
       activeSection = closestSection;
     }
     
@@ -307,6 +314,15 @@ document.addEventListener('DOMContentLoaded', function() {
       clearTimeout(scrollTimeout);
     }
     scrollTimeout = setTimeout(handleScroll, 10);
+  });
+  
+  // Add click handlers for immediate active state
+  navButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // Immediately set this button as active
+      navButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+    });
   });
   
   // Initial check
@@ -1069,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 80,
+      "default": 20,
       "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
       "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
     },
