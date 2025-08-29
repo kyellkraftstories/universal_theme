@@ -12314,7 +12314,7 @@ input[type='number']::-webkit-inner-spin-button {
 .shopify-section-header[dynamic-sticky].scrolled {
   position: sticky;
   top: calc(
-    -30px - var(--gsc-header-height) - var(--gsc-desktop-spacing-bottom)
+    -30px - var(--gsc-header-height, 80px) - var(--gsc-desktop-spacing-bottom, 0px)
   );
   -webkit-transform: translateY(0);
           transform: translateY(0);
@@ -12326,10 +12326,10 @@ input[type='number']::-webkit-inner-spin-button {
 
 .shopify-section-header[dynamic-sticky].scrolled[aria-hidden='false'] {
   -webkit-transform: translateY(
-    calc(29px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+    calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
   );
           transform: translateY(
-    calc(29px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+    calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
   );
 }
 
@@ -27923,10 +27923,10 @@ product-media-carousel[ready] {
 
   .shopify-section-header[dynamic-sticky].scrolled[aria-hidden='false'] {
     -webkit-transform: translateY(
-      calc(49px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+      calc(49px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
     );
             transform: translateY(
-      calc(49px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+      calc(49px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
     );
   }
 
@@ -27934,10 +27934,10 @@ product-media-carousel[ready] {
       .container--full-screen
     ).scrolled[aria-hidden='false'] {
     -webkit-transform: translateY(
-      calc(29px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+      calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
     );
             transform: translateY(
-      calc(29px + var(--gsc-header-height) + var(--gsc-desktop-spacing-bottom))
+      calc(29px + var(--gsc-header-height, 80px) + var(--gsc-desktop-spacing-bottom, 0px))
     );
   }
 
