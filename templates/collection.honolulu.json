@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "sub_nav": {
@@ -67,6 +76,7 @@
           "type": "button",
           "settings": {
             "text": "Workshops",
+            "collection": "",
             "link": "#workshops"
           }
         },
@@ -74,6 +84,7 @@
           "type": "button",
           "settings": {
             "text": "FAQ",
+            "collection": "",
             "link": "#faq"
           }
         },
@@ -81,6 +92,7 @@
           "type": "button",
           "settings": {
             "text": "About Studio",
+            "collection": "",
             "link": "#about-studio"
           }
         },
@@ -88,6 +100,7 @@
           "type": "button",
           "settings": {
             "text": "Team Building",
+            "collection": "",
             "link": "#team-building"
           }
         },
@@ -95,6 +108,7 @@
           "type": "button",
           "settings": {
             "text": "Private Events",
+            "collection": "",
             "link": "#private-event-form-global"
           }
         },
@@ -102,95 +116,48 @@
           "type": "button",
           "settings": {
             "text": "Contact",
+            "collection": "",
             "link": "#contact"
           }
         }
       },
       "block_order": [
         "nav_workshops",
-        "nav_faq", 
+        "nav_faq",
         "nav_about",
         "nav_team_building",
         "nav_private",
         "nav_contact"
       ],
       "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
         "desktop_layout": "grid",
         "mobile_layout": "grid",
+        "heading": "Navigation buttons",
+        "heading_size": "h5",
         "content_alignement": "center",
+        "button_font_family": "heading",
+        "heading_font_uppercase": "normal",
         "button_font_size": 14,
         "button_letter_spacing": 0,
+        "button_show_product_count": "caption",
         "border_size": 1,
         "top_and_bottom_spacing": 12,
         "side_spacing": 20,
         "space_between_buttons": 8,
         "button_rounding": 25,
         "button_full_rounded": true,
+        "show_images": "none",
+        "images_size": 120,
+        "overlay_opacity": 20,
         "button_background_color": "#ffffff",
         "button_border_color": "#e0e0e0",
         "button_label_color": "#333333",
-        "color_scheme": "default",
-        "container_size": "medium",
+        "image_overlay_color": "#000000",
         "add_side_paddings": true,
         "section_spacing_top": 20,
         "section_spacing_bottom": 20
-      }
-    },
-    "value_props_benefits": {
-      "type": "team-building-benefits",
-      "blocks": {
-        "benefit_walkns": {
-          "type": "benefit",
-          "settings": {
-            "icon": "checkmark",
-            "title": "Walk-ins Welcome",
-            "description": "Come as you are! No reservations needed for most workshops. Just show up and create—workshops can be attended individually, offering flexibility for your schedule."
-          }
-        },
-        "benefit_hawaii": {
-          "type": "benefit",
-          "settings": {
-            "icon": "star-solid",
-            "title": "Hawaii-Inspired",
-            "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity. Fiber arts, such as weaving and quilting, are also part of the Hawaii-inspired workshop offerings."
-          }
-        },
-        "benefit_everyone": {
-          "type": "benefit",
-          "settings": {
-            "icon": "world",
-            "title": "For Everyone",
-            "description": "Perfect for tourists, locals, families, couples, and team building events. Classes are available for all ages, from keiki to adults."
-          }
-        },
-        "benefit_private": {
-          "type": "benefit",
-          "settings": {
-            "icon": "medal",
-            "title": "Private Lessons and Workshops",
-            "description": "Book private workshops or one-on-one lessons tailored to your needs, focusing on various craft techniques."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_walkns",
-        "benefit_hawaii",
-        "benefit_everyone",
-        "benefit_private"
-      ],
-      "name": "Why Choose Our Studio",
-      "settings": {
-        "subheading": "Why Choose Us",
-        "heading": "What Makes Our Honolulu Studio Special",
-        "description": "<p>Experience the unique blend of creativity, culture, and community that makes KraftStories the perfect place for your next artistic adventure.</p><p>Many workshops are led by local artists who actively contribute to the creative community, bringing their expertise and passion to each session.</p>",
-        "heading_size": "h2",
-        "body_size": "body3",
-        "text_alignment": "center",
-        "color_scheme": "",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
       }
     },
     "video_banner_diHLEh": {
@@ -250,9 +217,204 @@
         "color_scheme": "",
         "top_padding": 36,
         "bottom_padding": 36,
-        "container_size": "medium",
+        "container_size": "small",
         "add_side_paddings": true,
         "use_short_description": true
+      }
+    },
+    "faq_honolulu": {
+      "type": "faq",
+      "blocks": {
+        "faq_types": {
+          "type": "question",
+          "settings": {
+            "title": "What types of craft classes are offered in Honolulu?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>We offer a wide variety of craft classes including fiber arts, resin jewelry making, wooden lei making, mosaic lamp workshops, terrarium building, and more. These classes cater to all skill levels and ages.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_materials": {
+          "type": "question",
+          "settings": {
+            "title": "Do I need to bring my own materials?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Most workshops provide all necessary materials and tools. Specific details are included in each class description. For private lessons, material requirements will be communicated beforehand.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_beginners": {
+          "type": "question",
+          "settings": {
+            "title": "Can beginners join the classes?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Absolutely! Our classes are designed for all skill levels, including beginners. Instructors provide guidance to help you create beautiful projects while learning new techniques.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_families": {
+          "type": "question",
+          "settings": {
+            "title": "Are there classes suitable for children and families?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, many of our workshops welcome keiki (children) and families. Please check the age requirements listed for each class to ensure suitability.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_registration": {
+          "type": "question",
+          "settings": {
+            "title": "How do I register for a class?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>You can register online through our website or contact us directly by phone or email. Some workshops also accept walk-ins, but we recommend booking in advance due to limited space.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_private": {
+          "type": "question",
+          "settings": {
+            "title": "Are private workshops available?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Yes, we offer private lessons and custom workshops tailored to your group's needs. These are perfect for corporate team building, special events, or personalized learning experiences.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_cancellation": {
+          "type": "question",
+          "settings": {
+            "title": "What is the cancellation policy?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>If a class is canceled due to unforeseen circumstances or low enrollment, all registered participants will be notified and receive a full refund.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "faq_location": {
+          "type": "question",
+          "settings": {
+            "title": "Where is the studio located?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "icon_size": 24,
+            "text": "<p>Our Honolulu studio is located in the Chinatown Arts District at 15 N Pauahi St, Honolulu, HI 96817. Detailed directions are available on our website.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "faq_types",
+        "faq_materials",
+        "faq_beginners",
+        "faq_families",
+        "faq_registration",
+        "faq_private",
+        "faq_cancellation",
+        "faq_location"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "medium",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "text": "Answers to most common questions about products, orders, shipments, and payments.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
+    },
+    "value_props_benefits": {
+      "type": "team-building-benefits",
+      "blocks": {
+        "benefit_walkns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "Walk-ins Welcome",
+            "description": "Come as you are! No reservations needed for most workshops. Just show up and create—workshops can be attended individually, offering flexibility for your schedule."
+          }
+        },
+        "benefit_hawaii": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star-solid",
+            "title": "Hawaii-Inspired",
+            "description": "Make your own souvenir with workshops inspired by Hawaiian culture and creativity. Fiber arts, such as weaving and quilting, are also part of the Hawaii-inspired workshop offerings."
+          }
+        },
+        "benefit_everyone": {
+          "type": "benefit",
+          "settings": {
+            "icon": "world",
+            "title": "For Everyone",
+            "description": "Perfect for tourists, locals, families, couples, and team building events. Classes are available for all ages, from keiki to adults."
+          }
+        },
+        "benefit_private": {
+          "type": "benefit",
+          "settings": {
+            "icon": "medal",
+            "title": "Private Lessons and Workshops",
+            "description": "Book private workshops or one-on-one lessons tailored to your needs, focusing on various craft techniques."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_walkns",
+        "benefit_hawaii",
+        "benefit_everyone",
+        "benefit_private"
+      ],
+      "name": "Why Choose Our Studio",
+      "settings": {
+        "subheading": "Why Choose Us",
+        "heading": "What Makes Our Honolulu Studio Special",
+        "description": "<p>Experience the unique blend of creativity, culture, and community that makes KraftStories the perfect place for your next artistic adventure.</p><p>Many workshops are led by local artists who actively contribute to the creative community, bringing their expertise and passion to each session.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "text_alignment": "center",
+        "color_scheme": "",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "category_events_Vm6ThF": {
@@ -304,7 +466,6 @@
         "title": "Book Your Honolulu Private Workshop",
         "heading_size": "h2",
         "subtitle": "Planning a creative event in beautiful Hawaii? Tell us about your group and we will create an amazing Honolulu studio experience.",
-        "subtitle_size": "h3",
         "text": "",
         "body_size": "body2",
         "button_text": "Send Request",
@@ -313,87 +474,6 @@
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
-      }
-    },
-    "faq_honolulu": {
-      "type": "faq",
-      "blocks": {
-        "faq_types": {
-          "type": "question",
-          "settings": {
-            "title": "What types of craft classes are offered in Honolulu?",
-            "text": "<p>We offer a wide variety of craft classes including fiber arts, resin jewelry making, wooden lei making, mosaic lamp workshops, terrarium building, and more. These classes cater to all skill levels and ages.</p>"
-          }
-        },
-        "faq_materials": {
-          "type": "question",
-          "settings": {
-            "title": "Do I need to bring my own materials?",
-            "text": "<p>Most workshops provide all necessary materials and tools. Specific details are included in each class description. For private lessons, material requirements will be communicated beforehand.</p>"
-          }
-        },
-        "faq_beginners": {
-          "type": "question",
-          "settings": {
-            "title": "Can beginners join the classes?",
-            "text": "<p>Absolutely! Our classes are designed for all skill levels, including beginners. Instructors provide guidance to help you create beautiful projects while learning new techniques.</p>"
-          }
-        },
-        "faq_families": {
-          "type": "question",
-          "settings": {
-            "title": "Are there classes suitable for children and families?",
-            "text": "<p>Yes, many of our workshops welcome keiki (children) and families. Please check the age requirements listed for each class to ensure suitability.</p>"
-          }
-        },
-        "faq_registration": {
-          "type": "question",
-          "settings": {
-            "title": "How do I register for a class?",
-            "text": "<p>You can register online through our website or contact us directly by phone or email. Some workshops also accept walk-ins, but we recommend booking in advance due to limited space.</p>"
-          }
-        },
-        "faq_private": {
-          "type": "question",
-          "settings": {
-            "title": "Are private workshops available?",
-            "text": "<p>Yes, we offer private lessons and custom workshops tailored to your group's needs. These are perfect for corporate team building, special events, or personalized learning experiences.</p>"
-          }
-        },
-        "faq_cancellation": {
-          "type": "question",
-          "settings": {
-            "title": "What is the cancellation policy?",
-            "text": "<p>If a class is canceled due to unforeseen circumstances or low enrollment, all registered participants will be notified and receive a full refund.</p>"
-          }
-        },
-        "faq_location": {
-          "type": "question",
-          "settings": {
-            "title": "Where is the studio located?",
-            "text": "<p>Our Honolulu studio is located in the Chinatown Arts District at 15 N Pauahi St, Honolulu, HI 96817. Detailed directions are available on our website.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_types",
-        "faq_materials",
-        "faq_beginners",
-        "faq_families",
-        "faq_registration",
-        "faq_private",
-        "faq_cancellation",
-        "faq_location"
-      ],
-      "settings": {
-        "title": "Frequently Asked Questions",
-        "heading_size": "h2",
-        "body_size": "body3",
-        "color_scheme": "default",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 60
       }
     },
     "studio_info_location": {
