@@ -121,10 +121,17 @@
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
-    transition: all 0.3s ease !important;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
+  }
+  
+  /* Mobile header gap fix */
+  @media (max-width: 768px) {
+    .navigation-buttons--sticky {
+      top: 60px !important; /* Closer to mobile header */
+    }
   }
   
   /* Compact version when sticky */
@@ -134,22 +141,61 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
   }
   
-  /* Make navigation more compact when stuck */
-  .navigation-buttons--sticky.is-stuck .navigation-buttons__container {
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-  }
-  
-  .navigation-buttons--sticky.is-stuck .navigation-buttons__button .navigation-buttons__button-title {
-    padding: 8px 16px !important;
-    font-size: 13px !important;
-    border-radius: 20px !important;
-  }
-  
-  /* Ensure sticky works even with container constraints */
+  /* Ultra compact container */
   .navigation-buttons--sticky .navigation-buttons__container {
     position: relative !important;
     z-index: 100 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  
+  /* Even more compact when stuck */
+  .navigation-buttons--sticky.is-stuck .navigation-buttons__container {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  
+  /* Horizontal scrolling setup */
+  .navigation-buttons--sticky .navigation-buttons__buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE/Edge */
+  }
+  
+  /* Hide scrollbar */
+  .navigation-buttons--sticky .navigation-buttons__buttons::-webkit-scrollbar {
+    display: none !important;
+  }
+  
+  /* Ultra compact buttons */
+  .navigation-buttons--sticky .navigation-buttons__button {
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .navigation-buttons--sticky .navigation-buttons__button .navigation-buttons__button-title {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    border-radius: 16px !important;
+    white-space: nowrap !important;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-weight: 500 !important;
+  }
+  
+  /* Even smaller when stuck */
+  .navigation-buttons--sticky.is-stuck .navigation-buttons__button .navigation-buttons__button-title {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    border-radius: 14px !important;
   }
   
 
@@ -158,24 +204,29 @@
   .navigation-buttons__button .navigation-buttons__button-title.active {
     background: #333 !important;
     color: white !important;
-    border-radius: 25px;
+    transform: scale(1.05) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
   }
   
   .navigation-buttons__button .navigation-buttons__button-title.active span {
     color: white !important;
   }
   
-  /* Smooth hover transitions */
+  /* Ultra smooth hover transitions */
   .navigation-buttons__button .navigation-buttons__button-title {
-    transition: all 0.3s ease;
-    padding: 12px 20px;
-    border-radius: 25px;
-    display: inline-block;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-block !important;
   }
   
   .navigation-buttons__button .navigation-buttons__button-title:hover {
-    background: #f5f5f5;
-    transform: translateY(-1px);
+    background: #f8f9fa !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  }
+  
+  /* Smooth scroll behavior for the horizontal container */
+  .navigation-buttons--sticky .navigation-buttons__buttons {
+    scroll-behavior: smooth !important;
   }
 </style>
 
@@ -294,23 +345,28 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // If we've scrolled past the original position and sticky isn't working
       if (scrollY > originalTop && !stickyFallbackActive) {
-        console.log('Activating compact sticky fallback');
+        console.log('Activating ultra-compact sticky fallback');
+        const isMobile = window.innerWidth <= 768;
+        const topPosition = isMobile ? '60px' : '80px';
+        
         stickyNav.style.position = 'fixed';
-        stickyNav.style.top = '80px'; // Position below header
+        stickyNav.style.top = topPosition; // Position below header (responsive)
         stickyNav.style.left = '0';
         stickyNav.style.right = '0';
         stickyNav.style.width = '100%';
         stickyNav.style.zIndex = '100'; // Lower than header
+        stickyNav.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
         stickyFallbackActive = true;
         stickyNav.classList.add('is-stuck');
       } else if (scrollY <= originalTop && stickyFallbackActive) {
-        console.log('Deactivating compact sticky fallback');
+        console.log('Deactivating ultra-compact sticky fallback');
         stickyNav.style.position = '';
         stickyNav.style.top = '';
         stickyNav.style.left = '';
         stickyNav.style.right = '';
         stickyNav.style.width = '';
         stickyNav.style.zIndex = '';
+        stickyNav.style.transition = '';
         stickyFallbackActive = false;
         stickyNav.classList.remove('is-stuck');
       }
