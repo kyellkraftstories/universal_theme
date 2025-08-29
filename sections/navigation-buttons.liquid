@@ -115,28 +115,44 @@
   .navigation-buttons--sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 0 !important;
-    z-index: 9999 !important;
+    top: 80px !important; /* Position below header */
+    z-index: 100 !important; /* Lower than header */
     background: rgba(255, 255, 255, 0.95) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
     transition: all 0.3s ease !important;
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
   }
   
+  /* Compact version when sticky */
+  .navigation-buttons--sticky.is-stuck {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Make navigation more compact when stuck */
+  .navigation-buttons--sticky.is-stuck .navigation-buttons__container {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  
+  .navigation-buttons--sticky.is-stuck .navigation-buttons__button .navigation-buttons__button-title {
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    border-radius: 20px !important;
+  }
+  
   /* Ensure sticky works even with container constraints */
   .navigation-buttons--sticky .navigation-buttons__container {
     position: relative !important;
-    z-index: 9999 !important;
+    z-index: 100 !important;
   }
   
-  .navigation-buttons--sticky.is-stuck {
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-    background: rgba(255, 255, 255, 0.98);
-  }
+
   
   /* Active state for navigation buttons */
   .navigation-buttons__button .navigation-buttons__button-title.active {
@@ -278,17 +294,17 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // If we've scrolled past the original position and sticky isn't working
       if (scrollY > originalTop && !stickyFallbackActive) {
-        console.log('Activating sticky fallback');
+        console.log('Activating compact sticky fallback');
         stickyNav.style.position = 'fixed';
-        stickyNav.style.top = '0';
+        stickyNav.style.top = '80px'; // Position below header
         stickyNav.style.left = '0';
         stickyNav.style.right = '0';
         stickyNav.style.width = '100%';
-        stickyNav.style.zIndex = '9999';
+        stickyNav.style.zIndex = '100'; // Lower than header
         stickyFallbackActive = true;
         stickyNav.classList.add('is-stuck');
       } else if (scrollY <= originalTop && stickyFallbackActive) {
-        console.log('Deactivating sticky fallback');
+        console.log('Deactivating compact sticky fallback');
         stickyNav.style.position = '';
         stickyNav.style.top = '';
         stickyNav.style.left = '';
