@@ -366,72 +366,28 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initial scroll margin calculation (delayed to ensure nav is rendered)
   setTimeout(updateScrollMargins, 100);
   
-  // Check if sticky is supported
-  const isStickySupportedTest = () => {
-    const testElement = document.createElement('div');
-    testElement.style.position = 'sticky';
-    return testElement.style.position === 'sticky';
-  };
-  
-  const stickySupported = isStickySupportedTest();
-  console.log('Sticky position supported:', stickySupported);
-  
-  // Fallback for browsers that don't support sticky or if it's not working
-  let originalTop = 0;
-  let stickyFallbackActive = false;
-  
+  // Simple sticky navigation - stick right under header
   if (stickyNav) {
-    originalTop = stickyNav.offsetTop;
+    // Get header height and set CSS variable immediately
+    const header = document.querySelector('.shopify-section-header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 80;
+    document.documentElement.style.setProperty('--navigation-sticky-top', headerHeight + 'px');
     
-    // Enhanced scroll handler for sticky fallback
-    function enhancedScrollHandler() {
-      const scrollY = window.scrollY;
-      
-      // If we've scrolled past the original position and sticky isn't working
-      if (scrollY > originalTop && !stickyFallbackActive) {
-        console.log('Activating dynamic sticky fallback');
-        
-        // Get current header height and set CSS variable
+    // Add the simple sticky class
+    stickyNav.classList.add('navigation-buttons--simple-sticky');
+    
+    // Update header height on resize only
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+      if (resizeTimeout) {
+        clearTimeout(resizeTimeout);
+      }
+      resizeTimeout = setTimeout(() => {
         const header = document.querySelector('.shopify-section-header');
         const headerHeight = header ? header.getBoundingClientRect().height : 80;
         document.documentElement.style.setProperty('--navigation-sticky-top', headerHeight + 'px');
-        
-        stickyFallbackActive = true;
-        stickyNav.classList.add('is-stuck');
-        
-        console.log('Navigation positioned at:', headerHeight + 'px from top');
-      } else if (scrollY <= originalTop && stickyFallbackActive) {
-        console.log('Deactivating dynamic sticky fallback');
-        document.documentElement.style.removeProperty('--navigation-sticky-top');
-        stickyFallbackActive = false;
-        stickyNav.classList.remove('is-stuck');
-      }
-      
-      // Call the original scroll handler
-      handleScroll();
-    }
-    
-    // Replace the scroll handler with enhanced version
-    window.removeEventListener('scroll', arguments.callee);
-    window.addEventListener('scroll', function() {
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
-      }
-      scrollTimeout = setTimeout(enhancedScrollHandler, 10);
+      }, 100);
     });
-    
-    // IntersectionObserver as additional fallback
-    const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.boundingClientRect.top <= 0) {
-          entry.target.classList.add('is-stuck');
-        } else {
-          entry.target.classList.remove('is-stuck');
-        }
-      });
-    });
-    
-    observer.observe(stickyNav);
   }
 });
 </script>
