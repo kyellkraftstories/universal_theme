@@ -110,6 +110,121 @@
 
 {% render 'inline-css-minifier', css: css %}
 
+<style>
+  /* Sticky Navigation Styles */
+  .navigation-buttons--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .navigation-buttons--sticky.is-stuck {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Active state for navigation buttons */
+  .navigation-buttons__button .navigation-buttons__button-title.active {
+    background: #333 !important;
+    color: white !important;
+    border-radius: 25px;
+  }
+  
+  .navigation-buttons__button .navigation-buttons__button-title.active span {
+    color: white !important;
+  }
+  
+  /* Smooth hover transitions */
+  .navigation-buttons__button .navigation-buttons__button-title {
+    transition: all 0.3s ease;
+    padding: 12px 20px;
+    border-radius: 25px;
+    display: inline-block;
+  }
+  
+  .navigation-buttons__button .navigation-buttons__button-title:hover {
+    background: #f5f5f5;
+    transform: translateY(-1px);
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const stickyNav = document.getElementById('sticky-navigation');
+  const navButtons = document.querySelectorAll('.navigation-buttons__button .navigation-buttons__button-title');
+  
+  // Track scroll position for sticky behavior
+  let isStuck = false;
+  
+  function handleScroll() {
+    const scrollY = window.scrollY;
+    const navTop = stickyNav.offsetTop;
+    
+    // Add stuck class when scrolled past nav
+    if (scrollY > navTop && !isStuck) {
+      stickyNav.classList.add('is-stuck');
+      isStuck = true;
+    } else if (scrollY <= navTop && isStuck) {
+      stickyNav.classList.remove('is-stuck');
+      isStuck = false;
+    }
+    
+    // Detect active section
+    const sections = [
+      { id: 'workshops', element: document.getElementById('workshops') },
+      { id: 'faq', element: document.getElementById('faq') },
+      { id: 'about-studio', element: document.getElementById('about-studio') },
+      { id: 'team-building', element: document.getElementById('team-building') },
+      { id: 'private-event-form-global', element: document.getElementById('private-event-form-global') },
+      { id: 'contact', element: document.getElementById('contact') }
+    ];
+    
+    let activeSection = null;
+    
+    // Find which section is currently in view
+    sections.forEach(section => {
+      if (section.element) {
+        const rect = section.element.getBoundingClientRect();
+        const navHeight = stickyNav.offsetHeight;
+        
+        // Check if section is in viewport (accounting for sticky nav height)
+        if (rect.top <= navHeight + 50 && rect.bottom >= navHeight + 50) {
+          activeSection = section.id;
+        }
+      }
+    });
+    
+    // Update active button
+    navButtons.forEach(button => {
+      const href = button.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const targetId = href.substring(1);
+        if (targetId === activeSection) {
+          button.classList.add('active');
+        } else {
+          button.classList.remove('active');
+        }
+      }
+    });
+  }
+  
+  // Throttled scroll handler for performance
+  let scrollTimeout;
+  window.addEventListener('scroll', function() {
+    if (scrollTimeout) {
+      clearTimeout(scrollTimeout);
+    }
+    scrollTimeout = setTimeout(handleScroll, 10);
+  });
+  
+  // Initial check
+  handleScroll();
+});
+</script>
+
 {% capture grid %}
   <ul class='navigation-buttons__buttons navigation-buttons__buttons--with-{{ button_font_family }}-font'>
     {%- for block in section.blocks -%}
@@ -287,13 +402,9 @@
   </carousel-component>
 {% endcapture %}
 
-<div class='navigation-buttons section section-{{ section.id }} color-{{ color_scheme }}'>
+<div class='navigation-buttons section section-{{ section.id }} color-{{ color_scheme }} navigation-buttons--sticky' id="sticky-navigation">
   <div class='navigation-buttons__container {% if content_alignement != 'left' %}navigation-buttons__container--align-{{content_alignement}}{% endif %} container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
-    {%- if heading != blank -%}
-      <h2 class='{{ heading_size }} navigation-buttons__title'>
-        {{ heading }}
-      </h2>
-    {%- endif -%}
+    {%- comment -%} Removed heading section for cleaner sticky nav {%- endcomment -%}
 
     <div class='navigation-buttons__desktop-content'>
       {% if desktop_layout == 'grid' %}
