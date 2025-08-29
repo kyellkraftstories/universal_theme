@@ -22,7 +22,7 @@
       "settings": {
         "color_scheme": "primary",
         "enable_background_around_container": false,
-        "container_size": "medium",
+        "container_size": "small",
         "desktop_ratio": 0.4,
         "mobile_ratio": 0.6,
         "shopify_video": "shopify://files/videos/Craft-Classes-Honolulu.mp4",
@@ -174,7 +174,7 @@
       ],
       "settings": {
         "color_scheme": "default",
-        "container_size": "medium",
+        "container_size": "small",
         "content_layout": "left",
         "image_layout": "collage",
         "img_ratio": "1.1",
