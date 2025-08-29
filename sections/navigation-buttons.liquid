@@ -115,14 +115,22 @@
   .navigation-buttons--sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    width: 100%;
+    top: 0 !important;
+    z-index: 9999 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  
+  /* Ensure sticky works even with container constraints */
+  .navigation-buttons--sticky .navigation-buttons__container {
+    position: relative !important;
+    z-index: 9999 !important;
   }
   
   .navigation-buttons--sticky.is-stuck {
@@ -247,8 +255,64 @@ document.addEventListener('DOMContentLoaded', function() {
   // Debug: Log when navigation is found
   console.log('Sticky navigation initialized:', stickyNav);
   
-  // Ensure sticky behavior works on older browsers
+  // Check if sticky is supported
+  const isStickySupportedTest = () => {
+    const testElement = document.createElement('div');
+    testElement.style.position = 'sticky';
+    return testElement.style.position === 'sticky';
+  };
+  
+  const stickySupported = isStickySupportedTest();
+  console.log('Sticky position supported:', stickySupported);
+  
+  // Fallback for browsers that don't support sticky or if it's not working
+  let originalTop = 0;
+  let stickyFallbackActive = false;
+  
   if (stickyNav) {
+    originalTop = stickyNav.offsetTop;
+    
+    // Enhanced scroll handler for sticky fallback
+    function enhancedScrollHandler() {
+      const scrollY = window.scrollY;
+      
+      // If we've scrolled past the original position and sticky isn't working
+      if (scrollY > originalTop && !stickyFallbackActive) {
+        console.log('Activating sticky fallback');
+        stickyNav.style.position = 'fixed';
+        stickyNav.style.top = '0';
+        stickyNav.style.left = '0';
+        stickyNav.style.right = '0';
+        stickyNav.style.width = '100%';
+        stickyNav.style.zIndex = '9999';
+        stickyFallbackActive = true;
+        stickyNav.classList.add('is-stuck');
+      } else if (scrollY <= originalTop && stickyFallbackActive) {
+        console.log('Deactivating sticky fallback');
+        stickyNav.style.position = '';
+        stickyNav.style.top = '';
+        stickyNav.style.left = '';
+        stickyNav.style.right = '';
+        stickyNav.style.width = '';
+        stickyNav.style.zIndex = '';
+        stickyFallbackActive = false;
+        stickyNav.classList.remove('is-stuck');
+      }
+      
+      // Call the original scroll handler
+      handleScroll();
+    }
+    
+    // Replace the scroll handler with enhanced version
+    window.removeEventListener('scroll', arguments.callee);
+    window.addEventListener('scroll', function() {
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+      scrollTimeout = setTimeout(enhancedScrollHandler, 10);
+    });
+    
+    // IntersectionObserver as additional fallback
     const observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.boundingClientRect.top <= 0) {
