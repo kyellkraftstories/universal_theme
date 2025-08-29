@@ -245,7 +245,7 @@
         "subtitle_size": 18,
         "header_spacing": 40,
         "category_spacing": 60,
-        "columns": 3,
+        "columns": 2,
         "grid_gap": 46,
         "color_scheme": "",
         "top_padding": 36,

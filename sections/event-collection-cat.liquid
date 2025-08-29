@@ -7,7 +7,6 @@
   assign options = section.settings
   assign collection = options.collection
   assign color_scheme = options.color_scheme
-  assign layout_style = section.settings.layout_style
 -%}
 
 <div id="workshops" class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}" style="scroll-margin-top: 140px;">
@@ -116,48 +115,40 @@
               {%- endif -%}
             </div>
             
-            <!-- Products Layout for this Category -->
-            {%- if layout_style == 'horizontal' -%}
-              <div class="workshop-horizontal-list">
-                {%- for product in collection.products -%}
-                  {%- assign product_id_str = product.id | append: '' -%}
-                  {%- if category_products_array contains product_id_str -%}
-                    {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
-                  {%- endif -%}
-                {%- endfor -%}
-              </div>
-            {%- else -%}
-              <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-                {%- for product in collection.products -%}
-                  {%- assign product_id_str = product.id | append: '' -%}
-                  {%- if category_products_array contains product_id_str -%}
-                    <div class="workshop-item">
-                      <a href="{{ product.url }}" class="workshop-thumbnail">
-                        <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
-                        <div class="tags">
-                          {% for tag in product.tags %}
-                            <span class="tag">{{ tag }}</span>
-                          {% endfor %}
-                        </div>
-                      </a>
-                      <div class="workshop-content">
-                      {%- assign event_handle = product.metafields.custom.event_handle -%}
-                      {%- if event_handle != blank -%}
-                        {%- assign event = shop.metaobjects.event[event_handle] -%}
-                        {%- if event != blank and event.category.value != blank -%}
-                          <p class="workshop-category">
-                            {%- for category_ref in event.category.value -%}
-                              {%- if category_ref.name != blank -%}
-                                {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
-                              {%- endif -%}
-                            {%- endfor -%}
-                          </p>
+            <!-- Products Grid for this Category -->
+            <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+              {%- for product in collection.products -%}
+                {%- assign product_id_str = product.id | append: '' -%}
+                {%- if category_products_array contains product_id_str -%}
+                  <div class="workshop-item">
+                    <a href="{{ product.url }}" class="workshop-thumbnail">
+                      <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                      <div class="tags">
+                        {% for tag in product.tags %}
+                          <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                      </div>
+                    </a>
+                    <div class="workshop-content">
+                      {%- unless collection.handle == 'honolulu' -%}
+                        {%- assign event_handle = product.metafields.custom.event_handle -%}
+                        {%- if event_handle != blank -%}
+                          {%- assign event = shop.metaobjects.event[event_handle] -%}
+                          {%- if event != blank and event.category.value != blank -%}
+                            <p class="workshop-category">
+                              {%- for category_ref in event.category.value -%}
+                                {%- if category_ref.name != blank -%}
+                                  {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </p>
+                          {%- else -%}
+                            <p class="workshop-category">Event</p>
+                          {%- endif -%}
                         {%- else -%}
                           <p class="workshop-category">Event</p>
                         {%- endif -%}
-                      {%- else -%}
-                        <p class="workshop-category">Event</p>
-                      {%- endif -%}
+                      {%- endunless -%}
                       
                       <h3 class="event-title">
                         <a href="{{ product.url }}">{{ product.title }}</a>
@@ -208,22 +199,23 @@
                       <!-- Next Available Booking -->
                       {% render 'next-available-booking', event_metaobject: event %}
                       
-                      <div class="workshop-price-section">
-                        <a href="{{ product.url }}" class="book-now-btn">
-                          Book Now
-                          <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                          <span class="price-divider"></span>
-                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                        </a>
-                      </div>
+                      {%- unless collection.handle == 'honolulu' -%}
+                        <div class="workshop-price-section">
+                          <a href="{{ product.url }}" class="book-now-btn">
+                            Book Now
+                            <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="price-divider"></span>
+                            <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                          </a>
+                        </div>
+                      {%- endunless -%}
                     </div>
                   </div>
                 {%- endif -%}
               {%- endfor -%}
-              </div>
-            {%- endif -%}
+            </div>
           </div>
         {%- endif -%}
       {%- endfor -%}
@@ -244,22 +236,12 @@
             {%- endif -%}
           </div>
           
-          <!-- Uncategorized Products Layout -->
-          {%- if layout_style == 'horizontal' -%}
-            <div class="workshop-horizontal-list">
-              {%- for product in collection.products -%}
-                {%- assign product_id_str = product.id | append: '' -%}
-                {%- if uncategorized_products contains product_id_str -%}
-                  {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          {%- else -%}
-            <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-              {%- for product in collection.products -%}
-                {%- assign product_id_str = product.id | append: '' -%}
-                {%- if uncategorized_products contains product_id_str -%}
-                  <div class="workshop-item">
+          <!-- Uncategorized Products Grid -->
+          <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+            {%- for product in collection.products -%}
+              {%- assign product_id_str = product.id | append: '' -%}
+              {%- if uncategorized_products contains product_id_str -%}
+                <div class="workshop-item">
                   <a href="{{ product.url }}" class="workshop-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
                     <div class="tags">
@@ -336,22 +318,23 @@
                     <!-- Next Available Booking -->
                     {% render 'next-available-booking', event_metaobject: event %}
                     
-                    <div class="workshop-price-section">
-                      <a href="{{ product.url }}" class="book-now-btn">
-                        Book Now
-                        <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span class="price-divider"></span>
-                        <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                      </a>
-                    </div>
+                    {%- unless collection.handle == 'honolulu' -%}
+                      <div class="workshop-price-section">
+                        <a href="{{ product.url }}" class="book-now-btn">
+                          Book Now
+                          <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="price-divider"></span>
+                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        </a>
+                      </div>
+                    {%- endunless -%}
                   </div>
                 </div>
               {%- endif -%}
             {%- endfor -%}
-            </div>
-          {%- endif -%}
+          </div>
         </div>
       {%- endif -%}
       
@@ -584,6 +567,16 @@
   line-height: 1.4;
 }
 
+/* Improved spacing for better content flow */
+.section-{{ section.id }} .event-rating {
+  margin-bottom: 8px; /* Closer to title */
+}
+
+.section-{{ section.id }} .workshop-description {
+  margin-top: 8px; /* Closer to title */
+  margin-bottom: 20px; /* More space before schedule */
+}
+
 @media (max-width: 768px) {
   .section-{{ section.id }} .workshop-category {
     font-size: 1.1rem;
@@ -636,19 +629,6 @@
       height: 220px;
     }
   }
-  
-  /* Horizontal List Layout */
-  .section-{{ section.id }} .workshop-horizontal-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  
-  @media (max-width: 768px) {
-    .section-{{ section.id }} .workshop-horizontal-list {
-      gap: 1.5rem;
-    }
-  }
   </style>
 
 <!-- Schema markup remains the same as original -->
@@ -688,23 +668,6 @@
       "type": "collection",
       "id": "collection",
       "label": "Event Collection"
-    },
-    {
-      "type": "select",
-      "id": "layout_style",
-      "label": "Layout Style",
-      "options": [
-        {
-          "value": "grid",
-          "label": "Grid Layout"
-        },
-        {
-          "value": "horizontal",
-          "label": "Horizontal Layout"
-        }
-      ],
-      "default": "grid",
-      "info": "Choose between grid cards or horizontal layout (photo left, details right)"
     },
     {
       "type": "header",
@@ -806,8 +769,7 @@
       "max": 4,
       "step": 1,
       "default": 3,
-      "label": "Desktop Columns",
-      "info": "Only applies to grid layout"
+      "label": "Desktop Columns"
     },
     {
       "type": "range",
@@ -817,8 +779,7 @@
       "step": 2,
       "default": 32,
       "unit": "px",
-      "label": "Grid Gap",
-      "info": "Only applies to grid layout"
+      "label": "Grid Gap"
     },
     {
       "type": "select",
