@@ -130,25 +130,11 @@
                       </div>
                     </a>
                     <div class="workshop-content">
-                      {%- unless collection.handle == 'honolulu' -%}
-                        {%- assign event_handle = product.metafields.custom.event_handle -%}
-                        {%- if event_handle != blank -%}
-                          {%- assign event = shop.metaobjects.event[event_handle] -%}
-                          {%- if event != blank and event.category.value != blank -%}
-                            <p class="workshop-category">
-                              {%- for category_ref in event.category.value -%}
-                                {%- if category_ref.name != blank -%}
-                                  {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
-                                {%- endif -%}
-                              {%- endfor -%}
-                            </p>
-                          {%- else -%}
-                            <p class="workshop-category">Event</p>
-                          {%- endif -%}
-                        {%- else -%}
-                          <p class="workshop-category">Event</p>
-                        {%- endif -%}
-                      {%- endunless -%}
+                      {%- comment -%} Categories hidden as requested {%- endcomment -%}
+                      {%- assign event_handle = product.metafields.custom.event_handle -%}
+                      {%- if event_handle != blank -%}
+                        {%- assign event = shop.metaobjects.event[event_handle] -%}
+                      {%- endif -%}
                       
                       <h3 class="event-title">
                         <a href="{{ product.url }}">{{ product.title }}</a>
@@ -199,18 +185,16 @@
                       <!-- Next Available Booking -->
                       {% render 'next-available-booking', event_metaobject: event %}
                       
-                      {%- unless collection.handle == 'honolulu' -%}
-                        <div class="workshop-price-section">
-                          <a href="{{ product.url }}" class="book-now-btn">
-                            Book Now
-                            <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="price-divider"></span>
-                            <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                          </a>
-                        </div>
-                      {%- endunless -%}
+                      <div class="workshop-price-section">
+                        <a href="{{ product.url }}" class="book-now-btn">
+                          Book Now
+                          <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="price-divider"></span>
+                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 {%- endif -%}
@@ -251,22 +235,10 @@
                     </div>
                   </a>
                   <div class="workshop-content">
+                    {%- comment -%} Categories hidden as requested {%- endcomment -%}
                     {%- assign event_handle = product.metafields.custom.event_handle -%}
                     {%- if event_handle != blank -%}
                       {%- assign event = shop.metaobjects.event[event_handle] -%}
-                      {%- if event != blank and event.category.value != blank -%}
-                        <p class="workshop-category">
-                          {%- for category_ref in event.category.value -%}
-                            {%- if category_ref.name != blank -%}
-                              {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
-                            {%- endif -%}
-                          {%- endfor -%}
-                        </p>
-                      {%- else -%}
-                        <p class="workshop-category">Workshop</p>
-                      {%- endif -%}
-                    {%- else -%}
-                      <p class="workshop-category">Workshop</p>
                     {%- endif -%}
                     
                     <h3 class="event-title">
@@ -318,18 +290,16 @@
                     <!-- Next Available Booking -->
                     {% render 'next-available-booking', event_metaobject: event %}
                     
-                    {%- unless collection.handle == 'honolulu' -%}
-                      <div class="workshop-price-section">
-                        <a href="{{ product.url }}" class="book-now-btn">
-                          Book Now
-                          <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                          <span class="price-divider"></span>
-                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                        </a>
-                      </div>
-                    {%- endunless -%}
+                    <div class="workshop-price-section">
+                      <a href="{{ product.url }}" class="book-now-btn">
+                        Book Now
+                        <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="price-divider"></span>
+                        <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               {%- endif -%}
@@ -565,16 +535,6 @@
   margin: 8px 0;
   font-style: italic;
   line-height: 1.4;
-}
-
-/* Improved spacing for better content flow */
-.section-{{ section.id }} .event-rating {
-  margin-bottom: 8px; /* Closer to title */
-}
-
-.section-{{ section.id }} .workshop-description {
-  margin-top: 8px; /* Closer to title */
-  margin-bottom: 20px; /* More space before schedule */
 }
 
 @media (max-width: 768px) {
