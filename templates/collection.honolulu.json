@@ -89,20 +89,20 @@
             "link": "#private-event-form-global"
           }
         },
-        "nav_contact": {
-          "type": "button",
-          "settings": {
-            "text": "Contact",
-            "collection": "",
-            "link": "#contact"
-          }
-        },
         "nav_faq": {
           "type": "button",
           "settings": {
             "text": "FAQ",
             "collection": "",
             "link": "#faq"
+          }
+        },
+        "nav_contact": {
+          "type": "button",
+          "settings": {
+            "text": "Contact",
+            "collection": "",
+            "link": "#contact"
           }
         }
       },
@@ -111,8 +111,8 @@
         "nav_about",
         "nav_team_building",
         "nav_private",
-        "nav_contact",
-        "nav_faq"
+        "nav_faq",
+        "nav_contact"
       ],
       "settings": {
         "color_scheme": "default",
