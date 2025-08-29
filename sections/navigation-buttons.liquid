@@ -115,8 +115,8 @@
   .navigation-buttons--sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: var(--header-height, 80px) !important; /* Dynamic position below header */
-    z-index: 100 !important; /* Lower than header */
+    top: var(--header-height, 80px) !important;
+    z-index: 100 !important;
     background: rgba(255, 255, 255, 0.95) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
@@ -125,6 +125,9 @@
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
   
   /* Compact version when sticky */
@@ -368,13 +371,19 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Simple sticky navigation - stick right under header
   if (stickyNav) {
+    console.log('Sticky nav element found:', stickyNav);
+    
     // Get header height and set CSS variable immediately
     const header = document.querySelector('.shopify-section-header');
     const headerHeight = header ? header.getBoundingClientRect().height : 80;
     document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
     
-    // The element already has navigation-buttons--sticky class
-    // Just ensure it's visible and working
+    console.log('Header height set to:', headerHeight + 'px');
+    console.log('Navigation classes:', stickyNav.className);
+    
+    // Make sure it's visible
+    stickyNav.style.display = 'block';
+    stickyNav.style.visibility = 'visible';
     
     // Update header height on resize only
     let resizeTimeout;
