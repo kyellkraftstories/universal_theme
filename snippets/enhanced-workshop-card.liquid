@@ -11,8 +11,6 @@
 {%- liquid
   assign show_price = show_price | default: false
   assign product = product | default: blank
-  assign hide_category = hide_category | default: false
-  assign hide_book_now = hide_book_now | default: false
 -%}
 
 {%- if product != blank -%}
@@ -40,37 +38,35 @@
       
       <div class="workshop-content">
         <!-- Category from Event Metafields - Using Dynamic Booking Form Pattern -->
-        {%- unless hide_category -%}
-          {%- assign event_handle = product.metafields.custom.event_handle -%}
-          {%- if event_handle != blank -%}
-            {%- assign event = shop.metaobjects.event[event_handle] -%}
-            {%- if event != blank -%}
-              <p class="workshop-category">
-                {%- comment -%} Access category reference field properly {%- endcomment -%}
-                {%- if event.category.value != blank -%}
-                  {%- for category_ref in event.category.value -%}
-                    {%- comment -%} category_ref is the actual Category metaobject, not a GID {%- endcomment -%}
-                    {%- if category_ref.name != blank -%}
-                      {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- elsif event.category != blank -%}
-                  {%- for category_ref in event.category -%}
-                    {%- if category_ref.name != blank -%}
-                      {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- else -%}
-                  Event
-                {%- endif -%}
-              </p>
-            {%- else -%}
-              <p class="workshop-category">Event</p>
-            {%- endif -%}
+        {%- assign event_handle = product.metafields.custom.event_handle -%}
+        {%- if event_handle != blank -%}
+          {%- assign event = shop.metaobjects.event[event_handle] -%}
+          {%- if event != blank -%}
+            <p class="workshop-category">
+              {%- comment -%} Access category reference field properly {%- endcomment -%}
+              {%- if event.category.value != blank -%}
+                {%- for category_ref in event.category.value -%}
+                  {%- comment -%} category_ref is the actual Category metaobject, not a GID {%- endcomment -%}
+                  {%- if category_ref.name != blank -%}
+                    {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- elsif event.category != blank -%}
+                {%- for category_ref in event.category -%}
+                  {%- if category_ref.name != blank -%}
+                    {{ category_ref.name }}{% unless forloop.last %} • {% endunless %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                Event
+              {%- endif -%}
+            </p>
           {%- else -%}
             <p class="workshop-category">Event</p>
           {%- endif -%}
-        {%- endunless -%}
+        {%- else -%}
+          <p class="workshop-category">Event</p>
+        {%- endif -%}
         
         <!-- Debug Info -->
         <div style="font-size: 10px; color: #999; background: #f5f5f5; padding: 4px; margin: 4px 0; border-radius: 3px;">
@@ -157,27 +153,23 @@
             </div>
             
             <!-- Book Now Button -->
-            {%- unless hide_book_now -%}
-              <button class="book-now-btn" type="button">
-                Book Now
-                <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-            {%- endunless -%}
+            <button class="book-now-btn" type="button">
+              Book Now
+              <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
         {%- else -%}
           <!-- Just the Book Now Button -->
-          {%- unless hide_book_now -%}
-            <div class="workshop-price-section">
-              <button class="book-now-btn" type="button">
-                Book Now
-                <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-            </div>
-          {%- endunless -%}
+          <div class="workshop-price-section">
+            <button class="book-now-btn" type="button">
+              Book Now
+              <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
         {%- endif -%}
       </div>
     </a>

@@ -229,9 +229,9 @@
   {%- endfor -%}
 {%- endif -%}
 
-{%- comment -%} Display only TODAY's booking opportunities - simplified {%- endcomment -%}
+{%- comment -%} Display immediate booking opportunities {%- endcomment -%}
 {%- if today_bookable_times != blank -%}
-  {%- comment -%} Show ONLY TODAY's bookable times {%- endcomment -%}
+  {%- comment -%} Priority: Show TODAY's bookable times {%- endcomment -%}
   <div class="today-booking-available">
     <div class="today-badge">Today</div>
     <span class="today-times">{{ today_bookable_times }}</span>
@@ -239,8 +239,26 @@
   </div>
   <div class="session-note">More sessions available throughout the week</div>
 
+{%- elsif runs_tomorrow and tomorrow_times != blank -%}
+  {%- comment -%} Fallback: Show TOMORROW's times when today is too late {%- endcomment -%}
+  <div class="tomorrow-booking-available">
+    <div class="tomorrow-badge">Tomorrow</div>
+    <span class="tomorrow-times">{{ tomorrow_times }}</span>
+    <span class="booking-notice">Next available</span>
+  </div>
+  <div class="session-note">More times available • Check full schedule</div>
+
+{%- elsif runs_today and runs_tomorrow and tomorrow_times != blank -%}
+  {%- comment -%} Today has classes but all too soon - show tomorrow if available {%- endcomment -%}
+  <div class="tomorrow-booking-available">
+    <div class="tomorrow-badge">Tomorrow</div>
+    <span class="tomorrow-times">{{ tomorrow_times }}</span>
+    <span class="booking-notice">Next available</span>
+  </div>
+  <div class="session-note">More times available • Check full schedule</div>
+
 {%- else -%}
-  {%- comment -%} Show "more dates available" when no immediate TODAY bookings {%- endcomment -%}
+  {%- comment -%} Show colorful "more dates available" when no immediate bookings {%- endcomment -%}
   {%- if times_text != blank -%}
     <div class="more-dates-available">
       <div class="calendar-icon">📅</div>
@@ -289,7 +307,35 @@
   font-style: italic;
 }
 
+.tomorrow-booking-available {
+  margin: 8px 0 12px 0;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-radius: 8px;
+  border-left: 4px solid #2196f3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
 
+.tomorrow-badge {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.tomorrow-times {
+  font-weight: 600;
+  color: #0d47a1;
+  flex-grow: 1;
+}
 
 .more-dates-available {
   margin: 8px 0 12px 0;
@@ -352,6 +398,7 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .today-booking-available,
+  .tomorrow-booking-available,
   .more-dates-available {
     /* Keep elements on one line */
     flex-wrap: nowrap;
@@ -360,7 +407,8 @@
     font-size: 0.8em;
   }
   
-  .today-badge {
+  .today-badge,
+  .tomorrow-badge {
     font-size: 0.7em;
     padding: 3px 6px;
     flex-shrink: 0;

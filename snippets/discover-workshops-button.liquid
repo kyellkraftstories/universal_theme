@@ -77,24 +77,25 @@
 .discover-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 9px 12px;
   text-decoration: none;
-  border-radius: 6px;
-  font-size: 13px;
+  border-radius: 25px;
+  font-size: 14px;
   font-weight: 500;
-  background: #f8f9fa;
-  color: #555;
-  border: 1px solid #e0e0e0;
-  transition: all 0.2s ease;
+  background-color: transparent;
+  color: #253230;
+  border: 1px solid #253230;
+  transition: all 0.3s ease;
   white-space: nowrap;
+  box-sizing: border-box;
+  position: relative;
 }
 
 .discover-btn:hover {
-  background: #e9ecef;
-  border-color: #ccc;
-  color: #333;
-  transform: translateY(-1px);
+  background-color: rgba(37, 50, 48, 0.08);
+  color: #253230;
+  border-color: #253230;
 }
 
 .discover-btn-text {
@@ -102,21 +103,20 @@
 }
 
 .discover-btn-arrow {
-  transition: transform 0.2s ease;
-  opacity: 0.6;
-}
-
-.discover-btn:hover .discover-btn-arrow {
-  transform: translate(1px, -1px);
+  transition: transform 0.3s ease;
   opacity: 1;
 }
 
+.discover-btn:hover .discover-btn-arrow {
+  transform: translate(2px, -2px);
+}
+
 /* Mobile responsive */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .discover-btn {
-    font-size: 12px;
-    padding: 5px 10px;
-    gap: 3px;
+    font-size: 13px;
+    padding: 9px 10px;
+    gap: 6px;
   }
   
   .discover-btn-arrow {
