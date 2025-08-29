@@ -1,0 +1,127 @@
+{% comment %}
+  Discover Workshops Button Snippet
+  Helps users discover different workshops based on categories or similar events
+  
+  Usage:
+  {% render 'discover-workshops-button', event_metaobject: event, collection_url: collection_url %}
+{% endcomment %}
+
+{%- liquid
+  assign event = event_metaobject | default: blank
+  assign collection_url = collection_url | default: '/collections/workshops-dynamic'
+  assign current_product = product | default: blank
+  
+  # Find a different workshop from the same collection
+  assign next_workshop_url = collection_url
+  assign button_text = 'Next Workshop'
+  
+  # Get the collection and find a different product
+  assign collection_handle = collection_url | split: '/' | last
+  assign target_collection = collections[collection_handle]
+  
+  if target_collection and target_collection.products.size > 1 and current_product
+    # Find next product that's not the current one
+    assign found_different = false
+    assign current_found = false
+    
+    for collection_product in target_collection.products
+      if collection_product.id == current_product.id
+        assign current_found = true
+      elsif current_found and found_different == false
+        # Found the next different product
+        assign next_workshop_url = collection_product.url
+        assign found_different = true
+        break
+      endif
+    endfor
+    
+    # If we didn't find one after current, get the first different one
+    if found_different == false
+      for collection_product in target_collection.products
+        if collection_product.id != current_product.id
+          assign next_workshop_url = collection_product.url
+          break
+        endif
+      endfor
+    endif
+  endif
+  
+  # Determine button text based on location
+  if collection_url contains 'honolulu'
+    assign button_text = 'Next Class'
+  elsif collection_url contains 'nyc' or collection_url contains 'new-york'
+    assign button_text = 'Next NYC'
+  elsif collection_url contains 'irvine'
+    assign button_text = 'Next Irvine'
+  elsif collection_url contains 'san-francisco'
+    assign button_text = 'Next SF'
+  elsif collection_url contains 'virtual'
+    assign button_text = 'Next Virtual'
+  endif
+-%}
+
+<div class="discover-workshops-button">
+  <a href="{{ next_workshop_url }}" class="discover-btn">
+    <span class="discover-btn-text">{{ button_text }}</span>
+    <svg class="discover-btn-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M7 17L17 7M17 7H7M17 7V17"/>
+    </svg>
+  </a>
+</div>
+
+<style>
+.discover-workshops-button {
+  display: inline-block;
+}
+
+.discover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #f8f9fa;
+  color: #555;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.discover-btn:hover {
+  background: #e9ecef;
+  border-color: #ccc;
+  color: #333;
+  transform: translateY(-1px);
+}
+
+.discover-btn-text {
+  font-weight: 500;
+}
+
+.discover-btn-arrow {
+  transition: transform 0.2s ease;
+  opacity: 0.6;
+}
+
+.discover-btn:hover .discover-btn-arrow {
+  transform: translate(1px, -1px);
+  opacity: 1;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .discover-btn {
+    font-size: 12px;
+    padding: 5px 10px;
+    gap: 3px;
+  }
+  
+  .discover-btn-arrow {
+    width: 10px;
+    height: 10px;
+  }
+}
+</style>
