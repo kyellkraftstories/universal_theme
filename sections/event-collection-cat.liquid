@@ -7,6 +7,7 @@
   assign options = section.settings
   assign collection = options.collection
   assign color_scheme = options.color_scheme
+  assign layout_style = section.settings.layout_style
 -%}
 
 <div id="workshops" class="workshop-list-section section section-{{ section.id }} color-{{ color_scheme }}" style="scroll-margin-top: 140px;">
@@ -115,21 +116,31 @@
               {%- endif -%}
             </div>
             
-            <!-- Products Grid for this Category -->
-            <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-              {%- for product in collection.products -%}
-                {%- assign product_id_str = product.id | append: '' -%}
-                {%- if category_products_array contains product_id_str -%}
-                  <div class="workshop-item">
-                    <a href="{{ product.url }}" class="workshop-thumbnail">
-                      <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
-                      <div class="tags">
-                        {% for tag in product.tags %}
-                          <span class="tag">{{ tag }}</span>
-                        {% endfor %}
-                      </div>
-                    </a>
-                    <div class="workshop-content">
+            <!-- Products Layout for this Category -->
+            {%- if layout_style == 'horizontal' -%}
+              <div class="workshop-horizontal-list">
+                {%- for product in collection.products -%}
+                  {%- assign product_id_str = product.id | append: '' -%}
+                  {%- if category_products_array contains product_id_str -%}
+                    {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+                {%- for product in collection.products -%}
+                  {%- assign product_id_str = product.id | append: '' -%}
+                  {%- if category_products_array contains product_id_str -%}
+                    <div class="workshop-item">
+                      <a href="{{ product.url }}" class="workshop-thumbnail">
+                        <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                        <div class="tags">
+                          {% for tag in product.tags %}
+                            <span class="tag">{{ tag }}</span>
+                          {% endfor %}
+                        </div>
+                      </a>
+                      <div class="workshop-content">
                       {%- assign event_handle = product.metafields.custom.event_handle -%}
                       {%- if event_handle != blank -%}
                         {%- assign event = shop.metaobjects.event[event_handle] -%}
@@ -211,7 +222,8 @@
                   </div>
                 {%- endif -%}
               {%- endfor -%}
-            </div>
+              </div>
+            {%- endif -%}
           </div>
         {%- endif -%}
       {%- endfor -%}
@@ -232,12 +244,22 @@
             {%- endif -%}
           </div>
           
-          <!-- Uncategorized Products Grid -->
-          <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
-            {%- for product in collection.products -%}
-              {%- assign product_id_str = product.id | append: '' -%}
-              {%- if uncategorized_products contains product_id_str -%}
-                <div class="workshop-item">
+          <!-- Uncategorized Products Layout -->
+          {%- if layout_style == 'horizontal' -%}
+            <div class="workshop-horizontal-list">
+              {%- for product in collection.products -%}
+                {%- assign product_id_str = product.id | append: '' -%}
+                {%- if uncategorized_products contains product_id_str -%}
+                  {%- render 'workshop-horizontal-card', product: product, show_price: true -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <div class="workshop-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.grid_gap }}px;">
+              {%- for product in collection.products -%}
+                {%- assign product_id_str = product.id | append: '' -%}
+                {%- if uncategorized_products contains product_id_str -%}
+                  <div class="workshop-item">
                   <a href="{{ product.url }}" class="workshop-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
                     <div class="tags">
@@ -328,7 +350,8 @@
                 </div>
               {%- endif -%}
             {%- endfor -%}
-          </div>
+            </div>
+          {%- endif -%}
         </div>
       {%- endif -%}
       
@@ -613,6 +636,19 @@
       height: 220px;
     }
   }
+  
+  /* Horizontal List Layout */
+  .section-{{ section.id }} .workshop-horizontal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  @media (max-width: 768px) {
+    .section-{{ section.id }} .workshop-horizontal-list {
+      gap: 1.5rem;
+    }
+  }
   </style>
 
 <!-- Schema markup remains the same as original -->
@@ -652,6 +688,23 @@
       "type": "collection",
       "id": "collection",
       "label": "Event Collection"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout Style",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid Layout"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal Layout"
+        }
+      ],
+      "default": "grid",
+      "info": "Choose between grid cards or horizontal layout (photo left, details right)"
     },
     {
       "type": "header",
@@ -753,7 +806,8 @@
       "max": 4,
       "step": 1,
       "default": 3,
-      "label": "Desktop Columns"
+      "label": "Desktop Columns",
+      "info": "Only applies to grid layout"
     },
     {
       "type": "range",
@@ -763,7 +817,8 @@
       "step": 2,
       "default": 32,
       "unit": "px",
-      "label": "Grid Gap"
+      "label": "Grid Gap",
+      "info": "Only applies to grid layout"
     },
     {
       "type": "select",
