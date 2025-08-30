@@ -301,6 +301,26 @@
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
       }
+    },
+    "loox_reviews_irvine": {
+      "type": "collection-loox-reviews",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "header_image": "shopify://shop_images/enjoy-the-memories.png",
+        "heading": "What Our Irvine Workshop Participants Say 🌴",
+        "heading_size": "h2",
+        "description": "<p>Real feedback from our California craft workshop experiences</p>",
+        "body_size": "body3",
+        "limit": 12,
+        "only_photos": false,
+        "aggregated": true,
+        "no_reviews_heading": "Irvine Reviews Coming Soon",
+        "no_reviews_text": "Be the first to share your California workshop experience!",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
     }
   },
   "order": [
@@ -311,6 +331,7 @@
     "category_events_Vm6ThF",
     "corporate_clients_section",
     "newsletter_irvine",
+    "loox_reviews_irvine",
     "private_event_irvine"
   ]
 }

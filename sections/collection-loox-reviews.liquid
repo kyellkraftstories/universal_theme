@@ -1,0 +1,406 @@
+{% comment %}
+  Collection-Specific Loox Reviews Section
+  Shows reviews for all products in the current collection
+{% endcomment %}
+
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign container_size = options.container_size
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign add_side_paddings = options.add_side_paddings
+  assign limit = options.limit | default: 12
+  assign only_photos = options.only_photos
+  assign aggregated = options.aggregated | default: true
+-%}
+
+{%- comment -%} Build product IDs list for collection {%- endcomment -%}
+{%- assign product_ids = '' -%}
+{%- assign products_with_reviews = 0 -%}
+
+{%- for product in collection.products limit: 50 -%}
+  {%- if product.metafields.loox.num_reviews and product.metafields.loox.num_reviews > 0 -%}
+    {%- assign products_with_reviews = products_with_reviews | plus: 1 -%}
+    {%- if product_ids != '' -%}
+      {%- assign product_ids = product_ids | append: ',' -%}
+    {%- endif -%}
+    {%- assign product_ids = product_ids | append: product.id -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="container container--{{ container_size }} section-spacing {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
+    
+    {%- if products_with_reviews > 0 and product_ids != '' -%}
+      
+      <!-- Reviews Header -->
+      <div class="reviews-header" style="text-align: center; margin-bottom: 40px;">
+        {%- if section.settings.header_image != blank -%}
+          <img src="{{ section.settings.header_image | img_url: '200x' }}" 
+               alt="{{ section.settings.header_image.alt | default: 'Customer Reviews' }}" 
+               style="width: 180px; height: auto; margin-bottom: 16px; display: block; margin-left: auto; margin-right: auto;">
+        {%- endif -%}
+        
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size | default: 'h2' }}" style="margin-bottom: 8px;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+        
+        {%- if section.settings.description != blank -%}
+          <div class="rte {{ section.settings.body_size | default: 'body3' }}" style="color: #666; max-width: 600px; margin: 0 auto;">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Collection-Specific Loox Reviews Widget -->
+      <div class="loox-reviews-widget-container">
+        <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+             data-product-ids="{{ product_ids }}"
+             data-shop="{{ shop.permanent_domain }}"
+             data-only-photos="{{ only_photos }}"
+             data-aggregated="{{ aggregated }}" 
+             data-limit="{{ limit }}"
+             data-hide-thumbnails="false"
+             data-maxwidth="1200"
+             data-collection-id="{{ collection.id }}"
+             style="width: 100%; max-width: 1200px; margin: 0 auto;">
+          <!-- Loox will populate this automatically -->
+          <div class="loox-loading" style="text-align: center; padding: 40px;">
+            <p style="color: #999;">Loading reviews...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location-Specific Context -->
+      {%- if collection.handle contains 'honolulu' -%}
+        <div class="location-context" style="text-align: center; margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+          <p style="color: #666; font-style: italic;">Reviews from our Honolulu workshop participants 🌺</p>
+        </div>
+      {%- elsif collection.handle contains 'nyc' or collection.handle contains 'new-york' -%}
+        <div class="location-context" style="text-align: center; margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+          <p style="color: #666; font-style: italic;">Reviews from our NYC workshop participants 🗽</p>
+        </div>
+      {%- elsif collection.handle contains 'irvine' -%}
+        <div class="location-context" style="text-align: center; margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+          <p style="color: #666; font-style: italic;">Reviews from our Irvine workshop participants 🌴</p>
+        </div>
+      {%- elsif collection.handle contains 'virtual' -%}
+        <div class="location-context" style="text-align: center; margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+          <p style="color: #666; font-style: italic;">Reviews from our virtual workshop participants 💻</p>
+        </div>
+      {%- endif -%}
+
+    {%- else -%}
+      <!-- No reviews message -->
+      <div class="no-reviews-message" style="text-align: center; padding: 60px 20px; color: #999;">
+        <h3 class="{{ section.settings.heading_size | default: 'h3' }}">{{ section.settings.no_reviews_heading | default: 'Customer Reviews Coming Soon' }}</h3>
+        <p class="{{ section.settings.body_size | default: 'body3' }}">{{ section.settings.no_reviews_text | default: 'Be the first to share your workshop experience!' }}</p>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<!-- Loox Script Loading -->
+<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
+
+<!-- Collection Reviews Enhancement Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Enhanced collection-specific reviews loading
+  if (window.Loox && typeof window.Loox.init === 'function') {
+    window.Loox.init();
+  } else {
+    // Fallback: wait for Loox to load
+    const checkLoox = setInterval(() => {
+      if (window.Loox && typeof window.Loox.init === 'function') {
+        window.Loox.init();
+        clearInterval(checkLoox);
+      }
+    }, 100);
+    
+    // Clear interval after 10 seconds to prevent infinite checking
+    setTimeout(() => clearInterval(checkLoox), 10000);
+  }
+
+  // Analytics tracking for collection reviews
+  const reviewElements = document.querySelectorAll('.loox-reviews-widget');
+  reviewElements.forEach(element => {
+    element.addEventListener('click', function() {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'review_interaction', {
+          'event_category': 'Reviews',
+          'event_label': 'Collection: {{ collection.handle }}',
+          'value': 1
+        });
+      }
+    });
+  });
+});
+</script>
+
+<style>
+/* Collection Loox Reviews Styling */
+.collection-loox-reviews {
+  padding-top: {{ section_spacing_top }}px;
+  padding-bottom: {{ section_spacing_bottom }}px;
+}
+
+.loox-reviews-widget-container {
+  margin-top: 20px;
+}
+
+.loox-loading {
+  animation: fadeInOut 2s infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .reviews-header img {
+    width: 140px !important;
+  }
+  
+  .reviews-header h2 {
+    font-size: 2rem !important;
+  }
+  
+  .location-context {
+    margin-top: 20px !important;
+    padding: 15px !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Collection Reviews (Loox)",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Display customer reviews for all products in this collection using Loox"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "custom-5",
+          "label": "Custom 5"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large",
+      "label": "Container size"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_image",
+      "label": "Header image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "What Our Customers Say",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ],
+      "default": "h2",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "default": "<p>Real feedback from workshop participants who experienced our hands-on craft sessions</p>",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "Body 1"
+        },
+        {
+          "value": "body2",
+          "label": "Body 2"
+        },
+        {
+          "value": "body3",
+          "label": "Body 3"
+        },
+        {
+          "value": "body4",
+          "label": "Body 4"
+        }
+      ],
+      "default": "body3",
+      "label": "Description size"
+    },
+    {
+      "type": "header",
+      "content": "Reviews Settings"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 6,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "label": "Number of reviews to show"
+    },
+    {
+      "type": "checkbox",
+      "id": "only_photos",
+      "default": false,
+      "label": "Show only reviews with photos"
+    },
+    {
+      "type": "checkbox",
+      "id": "aggregated",
+      "default": true,
+      "label": "Aggregate reviews from all collection products"
+    },
+    {
+      "type": "header",
+      "content": "No Reviews Fallback"
+    },
+    {
+      "type": "text",
+      "id": "no_reviews_heading",
+      "default": "Customer Reviews Coming Soon",
+      "label": "No reviews heading"
+    },
+    {
+      "type": "text",
+      "id": "no_reviews_text",
+      "default": "Be the first to share your workshop experience!",
+      "label": "No reviews text"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Top spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Bottom spacing"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Reviews (Loox)"
+    }
+  ]
+}
+{% endschema %}

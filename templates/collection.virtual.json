@@ -335,6 +335,26 @@
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
       }
+    },
+    "loox_reviews_virtual": {
+      "type": "collection-loox-reviews",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "header_image": "shopify://shop_images/enjoy-the-memories.png",
+        "heading": "What Our Virtual Workshop Participants Say 💻",
+        "heading_size": "h2",
+        "description": "<p>Real feedback from our online craft workshop experiences</p>",
+        "body_size": "body3",
+        "limit": 12,
+        "only_photos": false,
+        "aggregated": true,
+        "no_reviews_heading": "Virtual Reviews Coming Soon",
+        "no_reviews_text": "Be the first to share your virtual workshop experience!",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
     }
   },
   "order": [
@@ -343,6 +363,7 @@
     "main_events",
     "company_logos_virtual",
     "newsletter_virtual",
+    "loox_reviews_virtual",
     "related_pages_virtual",
     "private_event_virtual"
   ]
