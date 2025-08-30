@@ -492,26 +492,27 @@
 .section-{{ section.id }} .button-price-container {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .section-{{ section.id }} .button-price {
   font-size: 15px;
-  opacity: 0.9;
-  line-height: 1.2;
+  color: #000;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .section-{{ section.id }} .button-price--sale {
-  color: #d63384;
+  color: #000;
   font-weight: 700;
-  opacity: 1;
 }
 
 .section-{{ section.id }} .button-price--original {
   text-decoration: line-through;
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
 }
 
 .section-{{ section.id }} .book-now-btn {
@@ -544,8 +545,9 @@
   height: 16px;
   width: 1px;
   background-color: #004c3f;
-  margin: 0 10px;
+  margin: 0 12px;
   opacity: 0.5;
+  align-self: center;
 }
 
 
