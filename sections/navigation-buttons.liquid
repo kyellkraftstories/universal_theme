@@ -337,18 +337,40 @@ document.addEventListener('DOMContentLoaded', function() {
   // Debug: Log when navigation is found
   console.log('Sticky navigation initialized:', stickyNav);
   
-  // Function to update header height variable
+  // Enhanced function to update header height variable
   function updateHeaderHeight() {
     const header = document.querySelector('.shopify-section-header');
     if (header) {
-      const headerHeight = header.getBoundingClientRect().height;
+      // Force a reflow to get accurate height
+      header.style.display = 'block';
+      const headerHeight = header.offsetHeight; // Use offsetHeight instead of getBoundingClientRect
       document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
-      console.log('Header height updated to:', headerHeight + 'px');
+      console.log('🔧 Header height updated to:', headerHeight + 'px');
+      
+      // Also update the sticky navigation element directly
+      const stickyNav = document.querySelector('.navigation-buttons--sticky');
+      if (stickyNav) {
+        stickyNav.style.top = headerHeight + 'px';
+        console.log('🔧 Sticky nav top updated to:', headerHeight + 'px');
+      }
+    } else {
+      console.warn('🔧 Header element not found, using fallback height');
+      document.documentElement.style.setProperty('--header-height', '80px');
     }
   }
   
+  // Multiple initialization attempts for header height
+  function initializeHeaderHeight() {
+    updateHeaderHeight();
+    
+    // Try again after images and fonts load
+    setTimeout(updateHeaderHeight, 500);
+    setTimeout(updateHeaderHeight, 1000);
+    setTimeout(updateHeaderHeight, 2000);
+  }
+  
   // Initial header height calculation
-  updateHeaderHeight();
+  initializeHeaderHeight();
   
   // Update scroll margin for anchor points
   function updateScrollMargins() {
@@ -356,8 +378,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const nav = document.getElementById('sticky-navigation');
     
     if (header && nav) {
-      const headerHeight = header.getBoundingClientRect().height;
-      const navHeight = nav.getBoundingClientRect().height;
+      const headerHeight = header.offsetHeight; // Use offsetHeight for consistency
+      const navHeight = nav.offsetHeight;
       const totalOffset = headerHeight + navHeight + 20; // 20px buffer
       
       // Update all anchor elements
@@ -369,24 +391,42 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
       
-      console.log('Scroll margins updated to:', totalOffset + 'px');
+      console.log('🔧 Scroll margins updated to:', totalOffset + 'px');
     }
   }
   
-  // Update header height on window resize
+  // Update header height on window resize with debouncing
   let resizeTimeout;
   window.addEventListener('resize', function() {
     if (resizeTimeout) {
       clearTimeout(resizeTimeout);
     }
     resizeTimeout = setTimeout(() => {
+      console.log('🔧 Window resized, recalculating heights...');
       updateHeaderHeight();
       updateScrollMargins();
-    }, 100);
+    }, 150);
+  });
+  
+  // Listen for font loading events that might change header height
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      console.log('🔧 Fonts loaded, recalculating header height...');
+      setTimeout(updateHeaderHeight, 100);
+    });
+  }
+  
+  // Listen for image load events
+  window.addEventListener('load', function() {
+    console.log('🔧 Page fully loaded, final header height calculation...');
+    setTimeout(() => {
+      updateHeaderHeight();
+      updateScrollMargins();
+    }, 200);
   });
   
   // Initial scroll margin calculation (delayed to ensure nav is rendered)
-  setTimeout(updateScrollMargins, 100);
+  setTimeout(updateScrollMargins, 500);
   
   // Check if sticky is supported
   const isStickySupportedTest = () => {

@@ -64,15 +64,40 @@
 <div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}" id="reviews">
   <div class="container container--{{ container_size }} section-spacing {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
     
-    <!-- Debug Information (remove in production) -->
+    <!-- Enhanced Debug Information -->
     {%- if section.settings.show_debug -%}
-      <div style="background: #f0f0f0; padding: 15px; margin-bottom: 20px; font-size: 12px; border-radius: 5px;">
-        <strong>Debug Info:</strong><br>
-        Collection: {{ collection.title }} ({{ collection.handle }})<br>
-        Total Products: {{ total_products }}<br>
-        Products with Reviews: {{ products_with_reviews }}<br>
-        Product IDs: {{ product_ids }}<br>
-        Product Details: {{ debug_info }}
+      <div style="background: #f0f0f0; padding: 15px; margin-bottom: 20px; font-size: 12px; border-radius: 5px; font-family: monospace;">
+        <strong>🐛 COLLECTION REVIEWS DEBUG:</strong><br><br>
+        
+        <strong>Collection Info:</strong><br>
+        - Title: {{ collection.title }}<br>
+        - Handle: {{ collection.handle }}<br>
+        - Total Products: {{ collection.products.size }}<br>
+        - Products Found: {{ total_products }}<br>
+        - Products with Reviews: {{ products_with_reviews }}<br><br>
+        
+        <strong>Product Details:</strong><br>
+        {%- for product in collection.products limit: 10 -%}
+          • {{ product.title }} (ID: {{ product.id }})<br>
+          &nbsp;&nbsp;- Loox Reviews: {{ product.metafields.loox.num_reviews | default: 'N/A' }}<br>
+          &nbsp;&nbsp;- Loox Rating: {{ product.metafields.loox.avg_rating | default: 'N/A' }}<br>
+          &nbsp;&nbsp;- All Metafields: 
+          {%- if product.metafields.loox -%}
+            {%- for field in product.metafields.loox -%}
+              {{ field[0] }}:{{ field[1] }} |
+            {%- endfor -%}
+          {%- else -%}
+            None
+          {%- endif -%}<br><br>
+        {%- endfor -%}
+        
+        <strong>Section Settings:</strong><br>
+        - Force Show: {{ section.settings.force_show }}<br>
+        - Show Debug: {{ section.settings.show_debug }}<br>
+        - Limit: {{ section.settings.limit }}<br><br>
+        
+        <strong>Loox Script Status:</strong><br>
+        <div id="loox-debug-status">Checking Loox script...</div>
       </div>
     {%- endif -%}
     
@@ -196,41 +221,106 @@
 <!-- Loox Script Loading -->
 <script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
 
-<!-- Simple Loox Initialization Script -->
+<!-- Enhanced Loox Debug & Initialization Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  console.log('Initializing Loox reviews for collection: {{ collection.handle }}');
+  console.log('🔍 LOOX DEBUG: Initializing reviews for collection: {{ collection.handle }}');
   
-  // Simple approach - just like the working product pages
+  // Enhanced debug function
+  function updateDebugStatus(message) {
+    const debugDiv = document.getElementById('loox-debug-status');
+    if (debugDiv) {
+      debugDiv.innerHTML = message;
+    }
+    console.log('🔍 LOOX DEBUG: ' + message);
+  }
+  
+  updateDebugStatus('Starting Loox initialization...');
+  
+  // Check if Loox script is loaded
+  function checkLooxScript() {
+    updateDebugStatus('Checking if Loox script exists...');
+    const looxScript = document.querySelector('script[src*="loox.io"]');
+    console.log('🔍 LOOX DEBUG: Script element found:', !!looxScript);
+    if (looxScript) {
+      updateDebugStatus('✅ Loox script found in DOM');
+    } else {
+      updateDebugStatus('❌ Loox script NOT found in DOM');
+    }
+  }
+  
+  // Enhanced Loox initialization
   function initLoox() {
-    if (window.Loox && typeof window.Loox.init === 'function') {
-      console.log('Loox found, initializing...');
-      window.Loox.init();
-      return true;
+    updateDebugStatus('Attempting Loox initialization...');
+    
+    // Check window.Loox object
+    if (window.Loox) {
+      console.log('🔍 LOOX DEBUG: window.Loox object:', window.Loox);
+      console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(window.Loox));
+      
+      if (typeof window.Loox.init === 'function') {
+        updateDebugStatus('✅ Loox.init() found, calling...');
+        window.Loox.init();
+        
+        // Check for widgets after init
+        setTimeout(() => {
+          const widgets = document.querySelectorAll('.loox-reviews-widget');
+          const ratings = document.querySelectorAll('.loox-rating');
+          updateDebugStatus(`✅ Init complete. Found ${widgets.length} widgets, ${ratings.length} ratings`);
+          
+          // Check if widgets have content
+          widgets.forEach((widget, index) => {
+            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} content:`, widget.innerHTML.length > 50 ? 'Has content' : 'Empty');
+          });
+        }, 2000);
+        
+        return true;
+      } else {
+        updateDebugStatus('❌ Loox.init() function not found');
+        console.log('🔍 LOOX DEBUG: window.Loox methods:', Object.keys(window.Loox));
+      }
+    } else {
+      updateDebugStatus('❌ window.Loox not found');
     }
     return false;
   }
   
+  // Initial checks
+  checkLooxScript();
+  
   // Try immediate initialization
   if (!initLoox()) {
-    // Wait for Loox to load - simple retry
+    updateDebugStatus('Waiting for Loox to load...');
+    
     let attempts = 0;
+    const maxAttempts = 30;
     const checkLoox = setInterval(() => {
       attempts++;
-      if (initLoox() || attempts > 20) {
+      updateDebugStatus(`Attempt ${attempts}/${maxAttempts}...`);
+      
+      if (initLoox()) {
+        updateDebugStatus('🎉 Loox successfully initialized!');
         clearInterval(checkLoox);
-        if (attempts > 20) {
-          console.warn('Loox failed to load after 20 attempts');
-        }
+      } else if (attempts >= maxAttempts) {
+        updateDebugStatus('💔 Loox failed to load after maximum attempts');
+        clearInterval(checkLoox);
+        
+        // Final diagnostic
+        console.log('🔍 LOOX DEBUG: Final state check:');
+        console.log('- window.Loox:', !!window.Loox);
+        console.log('- Loox script in DOM:', !!document.querySelector('script[src*="loox.io"]'));
+        console.log('- Widgets found:', document.querySelectorAll('.loox-reviews-widget').length);
+        console.log('- Ratings found:', document.querySelectorAll('.loox-rating').length);
       }
-    }, 250);
+    }, 300);
   }
   
   // Analytics tracking
   setTimeout(() => {
-    const reviewElements = document.querySelectorAll('.loox-reviews-widget');
+    const reviewElements = document.querySelectorAll('.loox-reviews-widget, .loox-rating');
     reviewElements.forEach(element => {
       element.addEventListener('click', function() {
+        console.log('🔍 LOOX DEBUG: Review element clicked');
         if (typeof gtag !== 'undefined') {
           gtag('event', 'review_interaction', {
             'event_category': 'Reviews',
@@ -240,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
     });
-  }, 2000);
+  }, 3000);
 });
 </script>
 
