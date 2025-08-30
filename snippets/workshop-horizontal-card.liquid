@@ -19,12 +19,17 @@
       <!-- Left Side: Image -->
       <div class="workshop-horizontal-image">
         {%- if product.featured_image != blank -%}
-          <img src="{{ product.featured_image | img_url: '600x400', crop: 'center' }}" 
+          <img src="{{ product.featured_image | img_url: '1000x667', crop: 'center' }}" 
+               srcset="{{ product.featured_image | img_url: '500x333', crop: 'center' }} 500w,
+                       {{ product.featured_image | img_url: '750x500', crop: 'center' }} 750w,
+                       {{ product.featured_image | img_url: '1000x667', crop: 'center' }} 1000w,
+                       {{ product.featured_image | img_url: '1500x1000', crop: 'center' }} 1500w"
+               sizes="(max-width: 768px) 500px, (max-width: 1024px) 750px, 1000px"
                alt="{{ product.title | escape }}" 
                class="workshop-image"
                loading="lazy"
-               width="600" 
-               height="400">
+               width="1000" 
+               height="667">
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
         {%- endif -%}
