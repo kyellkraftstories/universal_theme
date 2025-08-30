@@ -645,7 +645,7 @@
         "subscribe_block"
       ],
       "settings": {
-        "color_scheme": "default",
+        "color_scheme": "primary",
         "container_size": "medium",
         "desktop_content_alignment": "center",
         "mobile_content_alignment": "center",
