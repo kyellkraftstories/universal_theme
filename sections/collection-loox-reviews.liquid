@@ -3,6 +3,8 @@
   Shows reviews for all products in the current collection
 {% endcomment %}
 
+<!-- 🔍 LOOX SECTION DEBUG: Section is being rendered! Collection: {{ collection.handle | default: 'no-collection' }} -->
+
 {%- liquid
   assign options = section.settings
   assign color_scheme = options.color_scheme
@@ -220,6 +222,12 @@
 
 <!-- Loox Script Loading -->
 <script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
+
+<!-- Basic Section Detection Script -->
+<script>
+console.log('🔍 LOOX SECTION: collection-loox-reviews.liquid is loaded!');
+console.log('🔍 LOOX SECTION: Collection handle: {{ collection.handle | default: "no-collection" }}');
+</script>
 
 <!-- Enhanced Loox Debug & Initialization Script -->
 <script>
