@@ -273,7 +273,7 @@
         "body_size": "body3",
         "text_alignment": "center",
         "color_scheme": "",
-        "container_size": "medium",
+        "container_size": "small",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -300,6 +300,171 @@
         "add_side_paddings": true,
         "section_spacing_top": 40,
         "section_spacing_bottom": 40
+      }
+    },
+    "corporate_clients_section": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_apple": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Apple-logo.png",
+            "image_width": 27,
+            "link": ""
+          }
+        },
+        "logo_google": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/google-logo.png",
+            "image_width": 75,
+            "link": ""
+          }
+        },
+        "logo_microsoft": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-logo.png",
+            "image_width": 67,
+            "link": ""
+          }
+        },
+        "logo_spotify": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/spotify-logo.png",
+            "image_width": 72,
+            "link": ""
+          }
+        },
+        "logo_figma": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/figma-logo.svg",
+            "image_width": 68,
+            "link": ""
+          }
+        },
+        "logo_paypal": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/paypal-logo.png",
+            "image_width": 70,
+            "link": ""
+          }
+        },
+        "logo_crunchbase": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/crunchbase.webp",
+            "image_width": 44,
+            "link": ""
+          }
+        },
+        "logo_wayfair": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/wayfair-logo.png",
+            "image_width": 91,
+            "link": ""
+          }
+        },
+        "logo_cisco": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/cisco-logo.png",
+            "image_width": 59,
+            "link": ""
+          }
+        },
+        "logo_booking": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/booking-logo.png",
+            "image_width": 86,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_apple",
+        "logo_google",
+        "logo_microsoft",
+        "logo_spotify",
+        "logo_figma",
+        "logo_paypal",
+        "logo_crunchbase",
+        "logo_wayfair",
+        "logo_cisco",
+        "logo_booking"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Corporate Clients & Team Building Partners",
+        "heading_size": "h5",
+        "alignment": "center",
+        "desktop_columns": 8,
+        "desktop_space_between_cards": 32,
+        "mobile_space_between_cards": 12,
+        "show_navigation_arrows": "always",
+        "autoplay_mode": "one_at_time",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
+    },
+    "newsletter_honolulu": {
+      "type": "newsletter",
+      "blocks": {
+        "title_block": {
+          "type": "title",
+          "settings": {
+            "title": "Stay Connected with Honolulu Workshops 🌺",
+            "heading_size": "h3"
+          }
+        },
+        "text_block": {
+          "type": "text",
+          "settings": {
+            "text": "Get the latest on Hawaiian-inspired workshops, local events, and island craft ideas delivered to your inbox. Be the first to know about new classes and special Honolulu studio promotions!",
+            "body_size": "body3"
+          }
+        },
+        "subscribe_block": {
+          "type": "subscribe",
+          "settings": {
+            "input_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "title_block",
+        "text_block",
+        "subscribe_block"
+      ],
+      "settings": {
+        "color_scheme": "custom-3",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.2,
+        "mobile_ratio": 1.6,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "desktop_content_position": "align-items: center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 704,
+        "content_spacing": 16,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "solid",
+        "mobile_content_background": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
       }
     },
     "private_event_honolulu": {
@@ -496,162 +661,6 @@
         "add_side_paddings": true,
         "section_spacing_top": 40,
         "section_spacing_bottom": 40
-      }
-    },
-    "corporate_clients_section": {
-      "type": "logo-list",
-      "blocks": {
-        "logo_apple": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/Apple-logo.png",
-            "image_width": 27,
-            "link": ""
-          }
-        },
-        "logo_google": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/google-logo.png",
-            "image_width": 75,
-            "link": ""
-          }
-        },
-        "logo_microsoft": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/microsoft-logo.png",
-            "image_width": 67,
-            "link": ""
-          }
-        },
-        "logo_spotify": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/spotify-logo.png",
-            "image_width": 72,
-            "link": ""
-          }
-        },
-        "logo_figma": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/figma-logo.svg",
-            "image_width": 68,
-            "link": ""
-          }
-        },
-        "logo_paypal": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/paypal-logo.png",
-            "image_width": 70,
-            "link": ""
-          }
-        },
-        "logo_crunchbase": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/crunchbase.webp",
-            "image_width": 44,
-            "link": ""
-          }
-        },
-        "logo_wayfair": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/wayfair-logo.png",
-            "image_width": 91,
-            "link": ""
-          }
-        },
-        "logo_cisco": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/cisco-logo.png",
-            "image_width": 59,
-            "link": ""
-          }
-        },
-        "logo_booking": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/booking-logo.png",
-            "image_width": 86,
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "logo_apple",
-        "logo_google",
-        "logo_microsoft",
-        "logo_spotify",
-        "logo_figma",
-        "logo_paypal",
-        "logo_crunchbase",
-        "logo_wayfair",
-        "logo_cisco",
-        "logo_booking"
-      ],
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "page-width",
-        "desktop_layout": "carousel",
-        "mobile_layout": "carousel",
-        "title": "Corporate Clients & Team Building Partners",
-        "description": "<p>We're proud to partner with companies of all sizes—from startups to Fortune 500 brands—to design memorable corporate events and hands-on team building workshops.</p>",
-        "heading_size": "h5",
-        "alignment": "center",
-        "desktop_columns": 8,
-        "desktop_space_between_cards": 32,
-        "mobile_space_between_cards": 12,
-        "show_navigation_arrows": "always",
-        "autoplay_mode": "one_at_time",
-        "autoplay_interval": 3,
-        "add_side_paddings": true,
-        "section_spacing_top": 40,
-        "section_spacing_bottom": 40
-      }
-    },
-    "newsletter_honolulu": {
-      "type": "newsletter",
-      "blocks": {
-        "title_block": {
-          "type": "title",
-          "settings": {
-            "title": "Stay Connected with Honolulu Workshops 🌺",
-            "heading_size": "h3"
-          }
-        },
-        "text_block": {
-          "type": "text",
-          "settings": {
-            "text": "Get the latest on Hawaiian-inspired workshops, local events, and island craft ideas delivered to your inbox. Be the first to know about new classes and special Honolulu studio promotions!",
-            "body_size": "body3"
-          }
-        },
-        "subscribe_block": {
-          "type": "subscribe",
-          "settings": {
-            "input_style": "solid",
-            "button_style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "title_block",
-        "text_block",
-        "subscribe_block"
-      ],
-      "settings": {
-        "color_scheme": "custom-3",
-        "container_size": "medium",
-        "desktop_content_alignment": "center",
-        "mobile_content_alignment": "center",
-        "add_side_paddings": true,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 60
       }
     }
   },

@@ -104,8 +104,6 @@
       "name": "NYC Workshop Collection",
       "settings": {
         "collection": "new-york",
-        "heading": "Team Building Workshops in Manhattan",
-        "subheading": "Book engaging corporate events and creative workshops in the heart of NYC. Perfect for team building, client entertainment, and employee appreciation.",
         "text_alignment": "center",
         "title_size": 36,
         "subtitle_size": 18,
@@ -258,7 +256,6 @@
         "desktop_layout": "carousel",
         "mobile_layout": "carousel",
         "title": "Corporate Clients & Team Building Partners",
-        "description": "<p>We're proud to partner with companies of all sizes—from startups to Fortune 500 brands—to design memorable corporate events and hands-on team building workshops.</p>",
         "heading_size": "h5",
         "alignment": "center",
         "desktop_columns": 8,
@@ -292,8 +289,7 @@
         "subscribe_block": {
           "type": "subscribe",
           "settings": {
-            "input_style": "solid",
-            "button_style": "solid"
+            "input_style": "solid"
           }
         }
       },
@@ -305,8 +301,6 @@
       "settings": {
         "color_scheme": "custom-3",
         "container_size": "medium",
-        "desktop_content_alignment": "center",
-        "mobile_content_alignment": "center",
         "add_side_paddings": true,
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
