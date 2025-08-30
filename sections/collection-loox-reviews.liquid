@@ -102,80 +102,65 @@
 
       <!-- Collection-Specific Loox Reviews Widget -->
       <div class="loox-reviews-widget-container" style="margin-top: 10px;">
-        {%- comment -%} Simple approach: Use the first product with reviews from the collection {%- endcomment -%}
-        {%- assign first_product_with_reviews = null -%}
+        {%- comment -%} Display reviews from ALL products in collection that have reviews {%- endcomment -%}
+        {%- assign products_with_reviews_found = 0 -%}
         
-        {%- for product in collection.products limit: 50 -%}
-          {%- if product.metafields.loox.num_reviews and product.metafields.loox.num_reviews > 0 -%}
-            {%- assign first_product_with_reviews = product -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        
-        {%- if first_product_with_reviews -%}
-          {%- comment -%} Copy exact structure from working product reviews {%- endcomment -%}
-          <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
-            <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-                 data-product-id="{{ first_product_with_reviews.id }}"
-                 data-shop="{{ shop.permanent_domain }}"
-                 data-only-photos="false"
-                 data-aggregated="false" 
-                 data-limit="8"
-                 data-hide-thumbnails="false"
-                 data-maxwidth="1200"
-                 data-is-sample="true">
-              <!-- Loox will populate this automatically -->
-            </div>
-          </div>
+        {%- comment -%} Create a grid of product review widgets {%- endcomment -%}
+        <div class="collection-reviews-grid" style="display: grid; gap: 30px;">
           
-          <div class="review-context" style="text-align: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          {%- for product in collection.products limit: 10 -%}
+            {%- comment -%} Try to show reviews for each product, regardless of metafield detection {%- endcomment -%}
+            {%- assign products_with_reviews_found = products_with_reviews_found | plus: 1 -%}
+            
+            <div class="product-review-section" style="border-bottom: 1px solid #f0f0f0; padding-bottom: 20px;">
+              
+              {%- comment -%} Product context header {%- endcomment -%}
+              <div class="product-review-header" style="text-align: center; margin-bottom: 15px;">
+                <h4 style="margin: 0 0 5px 0; color: #333; font-size: 1.1em;">{{ product.title }}</h4>
+                <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+              </div>
+              
+              {%- comment -%} Individual product review widget {%- endcomment -%}
+              <div style="width: 100%; max-width: 1000px; margin: 0 auto;">
+                <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+                     data-product-id="{{ product.id }}"
+                     data-shop="{{ shop.permanent_domain }}"
+                     data-only-photos="false"
+                     data-aggregated="false" 
+                     data-limit="3"
+                     data-hide-thumbnails="false"
+                     data-maxwidth="1000"
+                     data-is-sample="true">
+                  <!-- Loox will populate this automatically -->
+                </div>
+              </div>
+              
+            </div>
+            
+            {%- comment -%} Limit to first 5 products to avoid overwhelming the page {%- endcomment -%}
+            {%- if products_with_reviews_found >= 5 -%}
+              {%- break -%}
+            {%- endif -%}
+            
+          {%- endfor -%}
+          
+        </div>
+        
+        {%- if products_with_reviews_found == 0 -%}
+          {%- comment -%} Fallback if no products in collection {%- endcomment -%}
+          <div class="no-products-message" style="text-align: center; padding: 40px;">
+            <p style="color: #999;">No products found in this collection.</p>
+          </div>
+        {%- else -%}
+          {%- comment -%} Summary message {%- endcomment -%}
+          <div class="review-summary" style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
             <p style="color: #666; font-size: 14px; margin: 0;">
-              <strong>Featuring reviews from:</strong> {{ first_product_with_reviews.title }}
-              {%- if collection.products.size > 1 -%}
-                <br><em>Representative of {{ collection.title }} workshop experiences</em>
-              {%- endif -%}
+              <strong>Showing reviews from {{ products_with_reviews_found }} {{ collection.title }} workshops</strong><br>
+              <em>Real experiences from participants in this collection</em>
             </p>
           </div>
-          
-        {%- else -%}
-          {%- comment -%} Fallback: Use first product in collection even without detected reviews {%- endcomment -%}
-          {%- assign fallback_product = collection.products.first -%}
-          
-          {%- if fallback_product -%}
-            <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
-              <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-                   data-product-id="{{ fallback_product.id }}"
-                   data-shop="{{ shop.permanent_domain }}"
-                   data-only-photos="false"
-                   data-aggregated="false" 
-                   data-limit="8"
-                   data-hide-thumbnails="false"
-                   data-maxwidth="1200"
-                   data-is-sample="true">
-                <!-- Loox will populate this automatically -->
-              </div>
-            </div>
-            
-            <div class="review-context" style="text-align: center; margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px;">
-              <p style="color: #856404; font-size: 14px; margin: 0;">
-                <strong>Building our {{ collection.title }} review collection...</strong><br>
-                <em>Be the first to share your workshop experience!</em>
-              </p>
-            </div>
-            
-          {%- else -%}
-            {%- comment -%} Last resort: General store reviews {%- endcomment -%}
-            <div id="looxReviews" data-loox-aggregate style="width: 100%; max-width: 1200px; margin: 0 auto;">
-              <!-- Shows all store reviews as last resort -->
-            </div>
-            
-            <div class="review-context" style="text-align: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
-              <p style="color: #666; font-size: 14px; margin: 0;">
-                <em>Showing reviews from across our workshop collection</em>
-              </p>
-            </div>
-          {%- endif -%}
         {%- endif -%}
+        
       </div>
 
       <!-- Location-Specific Context -->
@@ -270,29 +255,69 @@ document.addEventListener('DOMContentLoaded', function() {
   margin-top: 20px;
 }
 
-/* Simple Loox widget styling */
-.loox-reviews-widget {
-  min-height: 200px;
+/* Collection reviews grid styling */
+.collection-reviews-grid {
+  display: grid;
+  gap: 30px;
 }
 
-#looxReviews {
-  min-height: 200px;
+.product-review-section {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 20px;
+}
+
+.product-review-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.product-review-header h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+/* Loox widget styling */
+.loox-reviews-widget {
+  min-height: 150px;
+}
+
+.loox-rating {
+  margin: 5px 0 10px 0;
 }
 
 /* Ensure Loox widgets are visible */
 .loox-reviews-widget,
-#looxReviews {
+.loox-rating {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
 }
 
-/* Review context styling */
-.review-context {
-  margin-top: 20px;
-  padding: 15px;
+/* Review summary styling */
+.review-summary {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f9fa;
   border-radius: 8px;
   text-align: center;
+  border-left: 4px solid #007bff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .collection-reviews-grid {
+    gap: 20px;
+  }
+  
+  .product-review-section {
+    padding-bottom: 15px;
+  }
+  
+  .product-review-header h4 {
+    font-size: 1em;
+  }
 }
 
 @keyframes fadeInOut {
