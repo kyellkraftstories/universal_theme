@@ -64,7 +64,7 @@
 
 {% render 'inline-css-minifier', css: css %}
 
-<div class='section-{{ section.id }} {% if enable_background_around_container %} section color-{{ color_scheme }} {% endif %}'>
+<div class='section-{{ section.id }} {% if enable_background_around_container %} section color-{{ color_scheme }} {% endif %}' id="newsletter">
   <div class='section-spacing container container--{{ container_size }} {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
     <div class='newsletter {% unless enable_background_around_container %} section color-{{ color_scheme }} {% endunless %}'>
       <div class='newsletter__container {% if mobile_content_background != 'none' %} newsletter__container--mobile-content-with-background {% endif %}'>

@@ -349,6 +349,8 @@
         "limit": 12,
         "only_photos": false,
         "aggregated": true,
+        "force_show": true,
+        "show_debug": true,
         "no_reviews_heading": "Virtual Reviews Coming Soon",
         "no_reviews_text": "Be the first to share your virtual workshop experience!",
         "add_side_paddings": true,

@@ -18,21 +18,66 @@
 {%- comment -%} Build product IDs list for collection {%- endcomment -%}
 {%- assign product_ids = '' -%}
 {%- assign products_with_reviews = 0 -%}
+{%- assign total_products = 0 -%}
+{%- assign debug_info = '' -%}
 
 {%- for product in collection.products limit: 50 -%}
+  {%- assign total_products = total_products | plus: 1 -%}
+  
+  {%- comment -%} More flexible review detection {%- endcomment -%}
+  {%- assign has_reviews = false -%}
+  
+  {%- comment -%} Check Loox metafields in different ways {%- endcomment -%}
   {%- if product.metafields.loox.num_reviews and product.metafields.loox.num_reviews > 0 -%}
+    {%- assign has_reviews = true -%}
+  {%- elsif product.metafields.loox.reviews_count and product.metafields.loox.reviews_count > 0 -%}
+    {%- assign has_reviews = true -%}
+  {%- elsif product.metafields.loox -%}
+    {%- comment -%} Try to detect any Loox data {%- endcomment -%}
+    {%- for loox_field in product.metafields.loox -%}
+      {%- if loox_field[0] contains 'review' and loox_field[1] > 0 -%}
+        {%- assign has_reviews = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  
+  {%- comment -%} Include product if it has reviews OR if we want to show all products for now {%- endcomment -%}
+  {%- if has_reviews -%}
     {%- assign products_with_reviews = products_with_reviews | plus: 1 -%}
     {%- if product_ids != '' -%}
       {%- assign product_ids = product_ids | append: ',' -%}
     {%- endif -%}
     {%- assign product_ids = product_ids | append: product.id -%}
   {%- endif -%}
+  
+  {%- comment -%} Debug info {%- endcomment -%}
+  {%- assign debug_info = debug_info | append: product.title | append: ' (ID:' | append: product.id | append: ', Reviews:' -%}
+  {%- if product.metafields.loox.num_reviews -%}
+    {%- assign debug_info = debug_info | append: product.metafields.loox.num_reviews -%}
+  {%- else -%}
+    {%- assign debug_info = debug_info | append: '?' -%}
+  {%- endif -%}
+  {%- assign debug_info = debug_info | append: ') | ' -%}
 {%- endfor -%}
 
-<div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}">
+<div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}" id="reviews">
   <div class="container container--{{ container_size }} section-spacing {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
     
-    {%- if products_with_reviews > 0 and product_ids != '' -%}
+    <!-- Debug Information (remove in production) -->
+    {%- if section.settings.show_debug -%}
+      <div style="background: #f0f0f0; padding: 15px; margin-bottom: 20px; font-size: 12px; border-radius: 5px;">
+        <strong>Debug Info:</strong><br>
+        Collection: {{ collection.title }} ({{ collection.handle }})<br>
+        Total Products: {{ total_products }}<br>
+        Products with Reviews: {{ products_with_reviews }}<br>
+        Product IDs: {{ product_ids }}<br>
+        Product Details: {{ debug_info }}
+      </div>
+    {%- endif -%}
+    
+    {%- comment -%} Show section if we have products OR if force_show is enabled {%- endcomment -%}
+    {%- if (products_with_reviews > 0 and product_ids != '') or section.settings.force_show or total_products > 0 -%}
       
       <!-- Reviews Header -->
       <div class="reviews-header" style="text-align: center; margin-bottom: 40px;">
@@ -57,21 +102,49 @@
 
       <!-- Collection-Specific Loox Reviews Widget -->
       <div class="loox-reviews-widget-container">
-        <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-             data-product-ids="{{ product_ids }}"
-             data-shop="{{ shop.permanent_domain }}"
-             data-only-photos="{{ only_photos }}"
-             data-aggregated="{{ aggregated }}" 
-             data-limit="{{ limit }}"
-             data-hide-thumbnails="false"
-             data-maxwidth="1200"
-             data-collection-id="{{ collection.id }}"
-             style="width: 100%; max-width: 1200px; margin: 0 auto;">
-          <!-- Loox will populate this automatically -->
-          <div class="loox-loading" style="text-align: center; padding: 40px;">
-            <p style="color: #999;">Loading reviews...</p>
+        {%- if products_with_reviews > 0 and product_ids != '' -%}
+          {%- comment -%} Use product-specific approach when we have review data {%- endcomment -%}
+          <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+               data-product-ids="{{ product_ids }}"
+               data-shop="{{ shop.permanent_domain }}"
+               data-only-photos="{{ only_photos }}"
+               data-aggregated="{{ aggregated }}" 
+               data-limit="{{ limit }}"
+               data-hide-thumbnails="false"
+               data-maxwidth="1200"
+               data-collection-id="{{ collection.id }}"
+               style="width: 100%; max-width: 1200px; margin: 0 auto;">
+            <!-- Loox will populate this automatically -->
+            <div class="loox-loading" style="text-align: center; padding: 40px;">
+              <p style="color: #999;">Loading reviews for {{ products_with_reviews }} products...</p>
+            </div>
           </div>
-        </div>
+        {%- else -%}
+          {%- comment -%} Fallback: Try collection-based approach or all products {%- endcomment -%}
+          {%- assign all_product_ids = '' -%}
+          {%- for product in collection.products limit: 20 -%}
+            {%- if all_product_ids != '' -%}
+              {%- assign all_product_ids = all_product_ids | append: ',' -%}
+            {%- endif -%}
+            {%- assign all_product_ids = all_product_ids | append: product.id -%}
+          {%- endfor -%}
+          
+          <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+               data-product-ids="{{ all_product_ids }}"
+               data-shop="{{ shop.permanent_domain }}"
+               data-only-photos="{{ only_photos }}"
+               data-aggregated="true" 
+               data-limit="{{ limit }}"
+               data-hide-thumbnails="false"
+               data-maxwidth="1200"
+               data-collection-id="{{ collection.id }}"
+               style="width: 100%; max-width: 1200px; margin: 0 auto;">
+            <!-- Loox will populate this automatically -->
+            <div class="loox-loading" style="text-align: center; padding: 40px;">
+              <p style="color: #999;">Loading reviews for collection products...</p>
+            </div>
+          </div>
+        {%- endif -%}
       </div>
 
       <!-- Location-Specific Context -->
@@ -349,6 +422,18 @@ document.addEventListener('DOMContentLoaded', function() {
       "id": "aggregated",
       "default": true,
       "label": "Aggregate reviews from all collection products"
+    },
+    {
+      "type": "checkbox",
+      "id": "force_show",
+      "default": true,
+      "label": "Force show section (even without detected reviews)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_debug",
+      "default": false,
+      "label": "Show debug information"
     },
     {
       "type": "header",

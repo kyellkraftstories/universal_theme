@@ -315,11 +315,103 @@
         "limit": 12,
         "only_photos": false,
         "aggregated": true,
+        "force_show": true,
+        "show_debug": true,
         "no_reviews_heading": "Irvine Reviews Coming Soon",
         "no_reviews_text": "Be the first to share your California workshop experience!",
         "add_side_paddings": true,
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
+      }
+    },
+    "page_navigation": {
+      "type": "navigation-buttons",
+      "blocks": {
+        "nav_workshops": {
+          "type": "button",
+          "settings": {
+            "text": "Workshops",
+            "collection": "",
+            "link": "#workshops"
+          }
+        },
+        "nav_about": {
+          "type": "button",
+          "settings": {
+            "text": "About Our Studio",
+            "collection": "",
+            "link": "#about-studio"
+          }
+        },
+        "nav_team_building": {
+          "type": "button",
+          "settings": {
+            "text": "Team Building",
+            "collection": "",
+            "link": "#team-building"
+          }
+        },
+        "nav_private": {
+          "type": "button",
+          "settings": {
+            "text": "Request Private Events",
+            "collection": "",
+            "link": "#private-event-form-global"
+          }
+        },
+        "nav_faq": {
+          "type": "button",
+          "settings": {
+            "text": "FAQ",
+            "collection": "",
+            "link": "#faq"
+          }
+        },
+        "nav_reviews": {
+          "type": "button",
+          "settings": {
+            "text": "Reviews",
+            "collection": "",
+            "link": "#reviews"
+          }
+        },
+        "nav_newsletter": {
+          "type": "button",
+          "settings": {
+            "text": "Newsletter",
+            "collection": "",
+            "link": "#newsletter"
+          }
+        },
+        "nav_contact": {
+          "type": "button",
+          "settings": {
+            "text": "Contact",
+            "collection": "",
+            "link": "#contact"
+          }
+        }
+      },
+      "block_order": [
+        "nav_workshops",
+        "nav_about",
+        "nav_team_building",
+        "nav_private",
+        "nav_faq",
+        "nav_reviews",
+        "nav_newsletter",
+        "nav_contact"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "grid",
+        "heading": "Navigation buttons",
+        "heading_size": "h5",
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
       }
     }
   },

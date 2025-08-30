@@ -251,6 +251,8 @@ document.addEventListener('DOMContentLoaded', function() {
       { id: 'about-studio', element: document.getElementById('about-studio') },
       { id: 'team-building', element: document.getElementById('team-building') },
       { id: 'private-event-form-global', element: document.getElementById('private-event-form-global') },
+      { id: 'reviews', element: document.getElementById('reviews') },
+      { id: 'newsletter', element: document.getElementById('newsletter') },
       { id: 'contact', element: document.getElementById('contact') }
     ];
     
@@ -359,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const totalOffset = headerHeight + navHeight + 20; // 20px buffer
       
       // Update all anchor elements
-      const anchors = ['workshops', 'faq', 'about-studio', 'team-building', 'private-event-form-global', 'contact'];
+      const anchors = ['workshops', 'faq', 'about-studio', 'team-building', 'private-event-form-global', 'reviews', 'newsletter', 'contact'];
       anchors.forEach(id => {
         const element = document.getElementById(id);
         if (element) {

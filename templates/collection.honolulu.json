@@ -97,6 +97,22 @@
             "link": "#faq"
           }
         },
+        "nav_reviews": {
+          "type": "button",
+          "settings": {
+            "text": "Reviews",
+            "collection": "",
+            "link": "#reviews"
+          }
+        },
+        "nav_newsletter": {
+          "type": "button",
+          "settings": {
+            "text": "Newsletter",
+            "collection": "",
+            "link": "#newsletter"
+          }
+        },
         "nav_contact": {
           "type": "button",
           "settings": {
@@ -112,6 +128,8 @@
         "nav_team_building",
         "nav_private",
         "nav_faq",
+        "nav_reviews",
+        "nav_newsletter",
         "nav_contact"
       ],
       "settings": {
@@ -676,6 +694,8 @@
         "limit": 12,
         "only_photos": false,
         "aggregated": true,
+        "force_show": true,
+        "show_debug": true,
         "no_reviews_heading": "Honolulu Reviews Coming Soon",
         "no_reviews_text": "Be the first to share your island workshop experience!",
         "add_side_paddings": true,
