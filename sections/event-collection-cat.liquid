@@ -123,6 +123,14 @@
                   <div class="workshop-item">
                     <a href="{{ product.url }}" class="workshop-thumbnail">
                       <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                      
+                      <!-- Sale Badge -->
+                      {% if product.compare_at_price > product.price %}
+                        <div class="workshop-sale-badge">
+                          {% render 'badges', name: 'sale', product: product, class: 'workshop-badge' %}
+                        </div>
+                      {% endif %}
+                      
                       <div class="tags">
                         {% for tag in product.tags %}
                           <span class="tag">{{ tag }}</span>
@@ -186,13 +194,21 @@
                       {% render 'next-available-booking', event_metaobject: event %}
                       
                       <div class="workshop-price-section">
+                        <!-- Price Display -->
+                        <div class="workshop-price-display">
+                          {% if product.compare_at_price > product.price %}
+                            <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                            <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                          {% else %}
+                            <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                          {% endif %}
+                        </div>
+                        
                         <a href="{{ product.url }}" class="book-now-btn">
                           Book Now
                           <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                           </svg>
-                          <span class="price-divider"></span>
-                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
                         </a>
                       </div>
                     </div>
@@ -228,6 +244,14 @@
                 <div class="workshop-item">
                   <a href="{{ product.url }}" class="workshop-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                    
+                    <!-- Sale Badge -->
+                    {% if product.compare_at_price > product.price %}
+                      <div class="workshop-sale-badge">
+                        {% render 'badges', name: 'sale', product: product, class: 'workshop-badge' %}
+                      </div>
+                    {% endif %}
+                    
                     <div class="tags">
                       {% for tag in product.tags %}
                         <span class="tag">{{ tag }}</span>
@@ -291,13 +315,21 @@
                     {% render 'next-available-booking', event_metaobject: event %}
                     
                     <div class="workshop-price-section">
+                      <!-- Price Display -->
+                      <div class="workshop-price-display">
+                        {% if product.compare_at_price > product.price %}
+                          <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                          <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                        {% else %}
+                          <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        {% endif %}
+                      </div>
+                      
                       <a href="{{ product.url }}" class="book-now-btn">
                         Book Now
                         <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span class="price-divider"></span>
-                        <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
                       </a>
                     </div>
                   </div>
@@ -438,6 +470,46 @@
   margin-top: 10px;
 }
 
+/* Sale Badge Styles */
+.section-{{ section.id }} .workshop-sale-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+
+.section-{{ section.id }} .workshop-sale-badge .workshop-badge {
+  margin: 0;
+}
+
+/* Price Display Styles */
+.section-{{ section.id }} .workshop-price-display {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-{{ section.id }} .workshop-price {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+}
+
+.section-{{ section.id }} .workshop-price--sale {
+  color: #d63384;
+  font-weight: 700;
+}
+
+.section-{{ section.id }} .workshop-price--original {
+  color: #6c757d;
+  font-weight: 400;
+  text-decoration: line-through;
+  font-size: 1.6rem;
+}
+
 .section-{{ section.id }} .book-now-btn {
   background: transparent;
   color: #004c3f;
@@ -556,6 +628,14 @@
   
   .section-{{ section.id }} .category-subtitle {
     font-size: 16px !important;
+  }
+  
+  .section-{{ section.id }} .workshop-price {
+    font-size: 1.6rem;
+  }
+  
+  .section-{{ section.id }} .workshop-price--original {
+    font-size: 1.4rem;
   }
   }
 
