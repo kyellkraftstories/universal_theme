@@ -1436,18 +1436,32 @@ h3.section-title {
   box-shadow: none;
 }
 
-/* Button Price Styles for Dynamic Booking Form */
-.product-purchase-bar .add-to-cart-btn .btn-price-sale {
-  color: #000;
-  font-weight: 700;
+/* Product Price Display Under Title */
+.product-purchase-bar .product-price-display {
+  margin: 8px 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.product-purchase-bar .add-to-cart-btn .btn-price-original {
+.product-purchase-bar .product-price {
+  font-size: 2.4rem;
+  color: #000;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-purchase-bar .product-price--sale {
+  color: #d63384;
+  font-weight: 800;
+}
+
+.product-purchase-bar .product-price--original {
   text-decoration: line-through;
-  color: #666;
-  font-weight: 400;
-  margin-left: 8px;
-  font-size: 0.9em;
+  font-size: 2.0rem;
+  color: #999;
+  font-weight: 500;
 }
 
 /* Tilting animation for Book Now button */
@@ -1587,6 +1601,14 @@ h3.section-title {
       font-size: 2.2rem !important;
       line-height: 1.4;
       text-align:left;
+    }
+    
+    .product-purchase-bar .product-price {
+      font-size: 2.0rem;
+    }
+    
+    .product-purchase-bar .product-price--original {
+      font-size: 1.8rem;
     }
   }
 
@@ -2207,6 +2229,16 @@ h3.section-title {
           <div class="title-rating-row">
             <h1 class="product-title">{{ product.title }}</h1>
             
+            <!-- Price Display Under Title -->
+            <div class="product-price-display">
+              {% if selected_variant.compare_at_price > selected_variant.price %}
+                <span class="product-price product-price--sale">{{ selected_variant.price | money }}</span>
+                <span class="product-price product-price--original">{{ selected_variant.compare_at_price | money }}</span>
+              {% else %}
+                <span class="product-price">{{ selected_variant.price | money }}</span>
+              {% endif %}
+            </div>
+            
             <!-- Review Stars and Rating -->
             {% comment %} Get Loox review data using proper metafield access {% endcomment %}
             {%- liquid
@@ -2330,17 +2362,7 @@ h3.section-title {
           {% if available == false %}disabled{% endif %}
         >
           <span data-button-text>
-            {%- if available -%}
-              Book Now | 
-              {% if selected_variant.compare_at_price > selected_variant.price %}
-                <span class="btn-price-sale">{{ selected_variant.price | money }}</span>
-                <span class="btn-price-original">{{ selected_variant.compare_at_price | money }}</span>
-              {% else %}
-                {{ selected_variant.price | money }}
-              {% endif %}
-            {%- else -%}
-              {{ sold_out_label }}
-            {%- endif -%}
+            {%- if available -%}Book Now{%- else -%}{{ sold_out_label }}{%- endif -%}
           </span>
           <div class="loading-spinner"></div>
         </button>

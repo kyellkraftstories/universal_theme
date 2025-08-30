@@ -152,6 +152,16 @@
                         <a href="{{ product.url }}">{{ product.title }}</a>
                       </h3>
                       
+                      <!-- Price Display Under Title -->
+                      <div class="workshop-price-display">
+                        {% if product.compare_at_price > product.price %}
+                          <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                          <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                        {% else %}
+                          <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        {% endif %}
+                      </div>
+                      
                       <!-- Loox Native Rating Widget -->
                       {% liquid
                         assign rating_count = product.metafields.loox.avg_rating | plus: 0
@@ -203,15 +213,6 @@
                           <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                           </svg>
-                          <span class="price-divider"></span>
-                          <div class="button-price-container">
-                            {% if product.compare_at_price > product.price %}
-                              <span class="button-price button-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
-                              <span class="button-price button-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
-                            {% else %}
-                              <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                            {% endif %}
-                          </div>
                         </a>
                       </div>
                     </div>
@@ -276,6 +277,16 @@
                       <a href="{{ product.url }}">{{ product.title }}</a>
                     </h3>
                     
+                    <!-- Price Display Under Title -->
+                    <div class="workshop-price-display">
+                      {% if product.compare_at_price > product.price %}
+                        <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                        <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                      {% else %}
+                        <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                      {% endif %}
+                    </div>
+                    
                     <!-- Loox Native Rating Widget -->
                     {% liquid
                       assign rating_count = product.metafields.loox.avg_rating | plus: 0
@@ -327,15 +338,6 @@
                         <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span class="price-divider"></span>
-                        <div class="button-price-container">
-                          {% if product.compare_at_price > product.price %}
-                            <span class="button-price button-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
-                            <span class="button-price button-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
-                          {% else %}
-                            <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
-                          {% endif %}
-                        </div>
                       </a>
                     </div>
                   </div>
@@ -488,31 +490,32 @@
   margin: 0;
 }
 
-/* Button Price Container Styles */
-.section-{{ section.id }} .button-price-container {
+/* Workshop Price Display Under Title */
+.section-{{ section.id }} .workshop-price-display {
+  margin: 8px 0 12px 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.section-{{ section.id }} .button-price {
-  font-size: 15px;
-  color: #000;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.section-{{ section.id }} .button-price--sale {
+.section-{{ section.id }} .workshop-price {
+  font-size: 2.0rem;
   color: #000;
   font-weight: 700;
+  line-height: 1.2;
 }
 
-.section-{{ section.id }} .button-price--original {
+.section-{{ section.id }} .workshop-price--sale {
+  color: #d63384;
+  font-weight: 800;
+}
+
+.section-{{ section.id }} .workshop-price--original {
   text-decoration: line-through;
-  font-size: 14px;
-  color: #666;
-  font-weight: 400;
+  font-size: 1.8rem;
+  color: #999;
+  font-weight: 500;
 }
 
 .section-{{ section.id }} .book-now-btn {
@@ -633,12 +636,12 @@
     font-size: 16px !important;
   }
   
-  .section-{{ section.id }} .button-price {
-    font-size: 14px;
+  .section-{{ section.id }} .workshop-price {
+    font-size: 1.8rem;
   }
   
-  .section-{{ section.id }} .button-price--original {
-    font-size: 12px;
+  .section-{{ section.id }} .workshop-price--original {
+    font-size: 1.6rem;
   }
   }
 
