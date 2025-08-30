@@ -271,8 +271,8 @@
     "newsletter_irvine": {
       "type": "newsletter",
       "blocks": {
-        "heading_block": {
-          "type": "heading",
+        "title_block": {
+          "type": "title",
           "settings": {
             "title": "Join Our Irvine Workshop Community 🌴",
             "heading_size": "h3"
@@ -281,7 +281,7 @@
         "text_block": {
           "type": "text",
           "settings": {
-            "text": "<p>Discover family-friendly workshops, community events, and California-inspired craft ideas. Get notified about weekend classes and special Orange County studio events!</p>",
+            "text": "Discover family-friendly workshops, community events, and California-inspired craft ideas. Get notified about weekend classes and special Orange County studio events!",
             "body_size": "body3"
           }
         },
@@ -294,7 +294,7 @@
         }
       },
       "block_order": [
-        "heading_block",
+        "title_block",
         "text_block",
         "subscribe_block"
       ],

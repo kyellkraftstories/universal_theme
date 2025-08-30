@@ -617,8 +617,8 @@
     "newsletter_honolulu": {
       "type": "newsletter",
       "blocks": {
-        "heading_block": {
-          "type": "heading",
+        "title_block": {
+          "type": "title",
           "settings": {
             "title": "Stay Connected with Honolulu Workshops 🌺",
             "heading_size": "h3"
@@ -627,7 +627,7 @@
         "text_block": {
           "type": "text",
           "settings": {
-            "text": "<p>Get the latest on Hawaiian-inspired workshops, local events, and island craft ideas delivered to your inbox. Be the first to know about new classes and special Honolulu studio promotions!</p>",
+            "text": "Get the latest on Hawaiian-inspired workshops, local events, and island craft ideas delivered to your inbox. Be the first to know about new classes and special Honolulu studio promotions!",
             "body_size": "body3"
           }
         },
@@ -640,7 +640,7 @@
         }
       },
       "block_order": [
-        "heading_block",
+        "title_block",
         "text_block",
         "subscribe_block"
       ],

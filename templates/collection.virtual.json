@@ -295,8 +295,8 @@
     "newsletter_virtual": {
       "type": "newsletter",
       "blocks": {
-        "heading_block": {
-          "type": "heading",
+        "title_block": {
+          "type": "title",
           "settings": {
             "title": "Virtual Workshop Updates 💻",
             "heading_size": "h3"
@@ -305,7 +305,7 @@
         "text_block": {
           "type": "text",
           "settings": {
-            "text": "<p>Stay in the loop with virtual workshop schedules, at-home craft tips, and remote team building ideas. Perfect for global teams and home crafters everywhere!</p>",
+            "text": "Stay in the loop with virtual workshop schedules, at-home craft tips, and remote team building ideas. Perfect for global teams and home crafters everywhere!",
             "body_size": "body3"
           }
         },
@@ -318,7 +318,7 @@
         }
       },
       "block_order": [
-        "heading_block",
+        "title_block",
         "text_block",
         "subscribe_block"
       ],

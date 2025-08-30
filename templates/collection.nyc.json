@@ -275,8 +275,8 @@
     "newsletter_nyc": {
       "type": "newsletter",
       "blocks": {
-        "heading_block": {
-          "type": "heading",
+        "title_block": {
+          "type": "title",
           "settings": {
             "title": "Stay Updated on NYC Workshops 🗽",
             "heading_size": "h3"
@@ -285,7 +285,7 @@
         "text_block": {
           "type": "text",
           "settings": {
-            "text": "<p>Get exclusive access to NYC workshop schedules, corporate team building opportunities, and urban craft events. Perfect for busy New Yorkers who want to stay creative!</p>",
+            "text": "Get exclusive access to NYC workshop schedules, corporate team building opportunities, and urban craft events. Perfect for busy New Yorkers who want to stay creative!",
             "body_size": "body3"
           }
         },
@@ -298,7 +298,7 @@
         }
       },
       "block_order": [
-        "heading_block",
+        "title_block",
         "text_block",
         "subscribe_block"
       ],
