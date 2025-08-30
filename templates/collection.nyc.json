@@ -271,6 +271,46 @@
         "section_spacing_top": 40,
         "section_spacing_bottom": 40
       }
+    },
+    "newsletter_nyc": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_block": {
+          "type": "heading",
+          "settings": {
+            "title": "Stay Updated on NYC Workshops 🗽",
+            "heading_size": "h3"
+          }
+        },
+        "text_block": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get exclusive access to NYC workshop schedules, corporate team building opportunities, and urban craft events. Perfect for busy New Yorkers who want to stay creative!</p>",
+            "body_size": "body3"
+          }
+        },
+        "subscribe_block": {
+          "type": "subscribe",
+          "settings": {
+            "input_style": "solid",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_block",
+        "text_block",
+        "subscribe_block"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
     }
   },
   "order": [
@@ -280,6 +320,7 @@
     "main_events",
     "category_events_corporate",
     "corporate_clients_section",
+    "newsletter_nyc",
     "private_event_nyc"
   ]
 }

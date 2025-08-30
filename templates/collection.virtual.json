@@ -291,6 +291,46 @@
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
       }
+    },
+    "newsletter_virtual": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_block": {
+          "type": "heading",
+          "settings": {
+            "title": "Virtual Workshop Updates 💻",
+            "heading_size": "h3"
+          }
+        },
+        "text_block": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Stay in the loop with virtual workshop schedules, at-home craft tips, and remote team building ideas. Perfect for global teams and home crafters everywhere!</p>",
+            "body_size": "body3"
+          }
+        },
+        "subscribe_block": {
+          "type": "subscribe",
+          "settings": {
+            "input_style": "solid",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_block",
+        "text_block",
+        "subscribe_block"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
     }
   },
   "order": [
@@ -298,6 +338,7 @@
     "images_with_text_virtual",
     "main_events",
     "company_logos_virtual",
+    "newsletter_virtual",
     "related_pages_virtual",
     "private_event_virtual"
   ]
