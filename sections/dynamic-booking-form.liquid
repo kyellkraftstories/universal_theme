@@ -1446,7 +1446,7 @@ h3.section-title {
 }
 
 .product-purchase-bar .product-price {
-  font-size: 2.4rem;
+  font-size: 1.8rem;
   color: #000;
   font-weight: 700;
   line-height: 1.2;
@@ -1459,7 +1459,7 @@ h3.section-title {
 
 .product-purchase-bar .product-price--original {
   text-decoration: line-through;
-  font-size: 2.0rem;
+  font-size: 1.6rem;
   color: #999;
   font-weight: 500;
 }
@@ -1604,11 +1604,11 @@ h3.section-title {
     }
     
     .product-purchase-bar .product-price {
-      font-size: 2.0rem;
+      font-size: 1.6rem;
     }
     
     .product-purchase-bar .product-price--original {
-      font-size: 1.8rem;
+      font-size: 1.4rem;
     }
   }
 
@@ -2229,16 +2229,6 @@ h3.section-title {
           <div class="title-rating-row">
             <h1 class="product-title">{{ product.title }}</h1>
             
-            <!-- Price Display Under Title -->
-            <div class="product-price-display">
-              {% if selected_variant.compare_at_price > selected_variant.price %}
-                <span class="product-price product-price--sale">{{ selected_variant.price | money }}</span>
-                <span class="product-price product-price--original">{{ selected_variant.compare_at_price | money }}</span>
-              {% else %}
-                <span class="product-price">{{ selected_variant.price | money }}</span>
-              {% endif %}
-            </div>
-            
             <!-- Review Stars and Rating -->
             {% comment %} Get Loox review data using proper metafield access {% endcomment %}
             {%- liquid
@@ -2266,6 +2256,16 @@ h3.section-title {
               <div class="new-badge">
                 NEW
               </div>
+            {% endif %}
+          </div>
+          
+          <!-- Price Display Under Title -->
+          <div class="product-price-display">
+            {% if selected_variant.compare_at_price > selected_variant.price %}
+              <span class="product-price product-price--sale">{{ selected_variant.price | money }}</span>
+              <span class="product-price product-price--original">{{ selected_variant.compare_at_price | money }}</span>
+            {% else %}
+              <span class="product-price">{{ selected_variant.price | money }}</span>
             {% endif %}
           </div>
           
