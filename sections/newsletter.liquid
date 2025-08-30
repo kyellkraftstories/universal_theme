@@ -105,10 +105,36 @@
                     </div>
                   {%- when 'subscribe' -%}
                     {%- form 'customer', id: 'DesktopNewsletterSectionForm', class: 'newsletter__form block-{{block.id}}' -%}
+                      {%- liquid
+                        assign newsletter_tags = 'newsletter'
+                        
+                        # Location-based segmentation
+                        if collection.handle == 'honolulu'
+                          assign newsletter_tags = 'newsletter,newsletter-honolulu,newsletter-hawaii'
+                        elsif collection.handle == 'nyc' or collection.handle == 'new-york'
+                          assign newsletter_tags = 'newsletter,newsletter-nyc,newsletter-east-coast'
+                        elsif collection.handle == 'irvine'
+                          assign newsletter_tags = 'newsletter,newsletter-irvine,newsletter-california'
+                        elsif collection.handle == 'virtual'
+                          assign newsletter_tags = 'newsletter,newsletter-virtual,newsletter-online'
+                        elsif template.name == 'page'
+                          if page.handle contains 'team-building'
+                            assign newsletter_tags = 'newsletter,newsletter-corporate,newsletter-team-building'
+                          elsif page.handle contains 'honolulu'
+                            assign newsletter_tags = 'newsletter,newsletter-honolulu,newsletter-hawaii'
+                          elsif page.handle contains 'new-york' or page.handle contains 'nyc'
+                            assign newsletter_tags = 'newsletter,newsletter-nyc,newsletter-east-coast'
+                          elsif page.handle contains 'irvine'
+                            assign newsletter_tags = 'newsletter,newsletter-irvine,newsletter-california'
+                          elsif page.handle contains 'virtual'
+                            assign newsletter_tags = 'newsletter,newsletter-virtual,newsletter-online'
+                          endif
+                        endif
+                      -%}
                       <input
                         name='contact[tags]'
                         type='hidden'
-                        value='newsletter'
+                        value='{{ newsletter_tags }}'
                         id='DesktopNewsletterSectionForm-ContactTagsInput-{{ form.id }}'
                       >
                       <div class='field newsletter__field'>
@@ -201,10 +227,36 @@
                     </div>
                   {%- when 'subscribe' -%}
                     {%- form 'customer', id: 'MobileNewsletterSectionForm', class: 'newsletter__form block-{{block.id}}' -%}
+                      {%- liquid
+                        assign newsletter_tags = 'newsletter'
+                        
+                        # Location-based segmentation
+                        if collection.handle == 'honolulu'
+                          assign newsletter_tags = 'newsletter,newsletter-honolulu,newsletter-hawaii'
+                        elsif collection.handle == 'nyc' or collection.handle == 'new-york'
+                          assign newsletter_tags = 'newsletter,newsletter-nyc,newsletter-east-coast'
+                        elsif collection.handle == 'irvine'
+                          assign newsletter_tags = 'newsletter,newsletter-irvine,newsletter-california'
+                        elsif collection.handle == 'virtual'
+                          assign newsletter_tags = 'newsletter,newsletter-virtual,newsletter-online'
+                        elsif template.name == 'page'
+                          if page.handle contains 'team-building'
+                            assign newsletter_tags = 'newsletter,newsletter-corporate,newsletter-team-building'
+                          elsif page.handle contains 'honolulu'
+                            assign newsletter_tags = 'newsletter,newsletter-honolulu,newsletter-hawaii'
+                          elsif page.handle contains 'new-york' or page.handle contains 'nyc'
+                            assign newsletter_tags = 'newsletter,newsletter-nyc,newsletter-east-coast'
+                          elsif page.handle contains 'irvine'
+                            assign newsletter_tags = 'newsletter,newsletter-irvine,newsletter-california'
+                          elsif page.handle contains 'virtual'
+                            assign newsletter_tags = 'newsletter,newsletter-virtual,newsletter-online'
+                          endif
+                        endif
+                      -%}
                       <input
                         name='contact[tags]'
                         type='hidden'
-                        value='newsletter'
+                        value='{{ newsletter_tags }}'
                         id='MobileNewsletterSectionForm-ContactTagsInput-{{ form.id }}'
                       >
                       <div class='field newsletter__field'>
