@@ -370,13 +370,13 @@
 
       <!-- Success Message -->
       <div id="success-message-global" class="success-message">
-        <h3>🎉 Thank you for your request!</h3>
+        <p class="message-title">🎉 Thank you for your request!</p>
         <p>We've received your private event request and will get back to you within 24 hours with a custom proposal. Check your email for a confirmation.</p>
       </div>
 
       <!-- Error Message -->
       <div id="error-message-global" class="error-message">
-        <h3>⚠️ Something went wrong</h3>
+        <p class="message-title">⚠️ Something went wrong</p>
         <p>Please check all required fields and try again. If the problem persists, contact us directly at hello@kraftstories.com</p>
       </div>
 
@@ -519,7 +519,7 @@ function submitGlobalPrivateEventForm(event) {
       console.error('EmailJS error:', error);
       document.getElementById('error-message-global').style.display = 'block';
       const errorElement = document.getElementById('error-message-global');
-      errorElement.innerHTML = '<h3>⚠️ Something went wrong</h3><p>Failed to send request: ' + (error.text || error.message || 'Unknown error') + '</p><p>Please try again or contact us directly at info@kraftstories.com</p>';
+      errorElement.innerHTML = '<p class="message-title">⚠️ Something went wrong</p><p>Failed to send request: ' + (error.text || error.message || 'Unknown error') + '</p><p>Please try again or contact us directly at info@kraftstories.com</p>';
     })
     .finally(() => {
       submitButton.textContent = "{{ button_text }}";

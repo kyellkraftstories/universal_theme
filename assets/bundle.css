@@ -33168,5 +33168,11 @@ product-media-carousel[ready] {
   }
 }
 
+/* Message title styling for form success/error messages */
+.message-title {
+  font-weight: 600;
+  font-size: 1.2em;
+  margin-bottom: 0.5rem !important;
+}
 
 /*# sourceMappingURL=bundle.css.map*/
