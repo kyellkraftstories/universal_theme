@@ -5,6 +5,7 @@
   assign section_spacing_bottom = options.section_spacing_bottom
   assign color_scheme = options.color_scheme
   assign title = options.title
+  assign description = options.description
   assign alignment = options.alignment
   assign container_size = options.container_size
 
@@ -267,9 +268,14 @@
 {% endcapture %}
 
 {% capture heading %}
-  {%- if title != blank -%}
+  {%- if title != blank or description != blank -%}
         <div class='container__header logo-list__header {% if alignment == 'center' %} logo-list__header--center {% elsif alignment == 'right' %} logo-list__header--right {% endif %}'>
-          <h2 class='logo-list__title {{ heading_size }}'>{{ title }}</h2>
+          {%- if title != blank -%}
+            <h2 class='logo-list__title {{ heading_size }}'>{{ title }}</h2>
+          {%- endif -%}
+          {%- if description != blank -%}
+            <div class='logo-list__description body3'>{{ description }}</div>
+          {%- endif -%}
         </div>
       {%- endif -%}
 {% endcapture %}
@@ -277,7 +283,7 @@
 <div class='logo-list__desktop-content'>
   <div class='logo-list section section-{{ section.id }} color-{{ color_scheme }}'>
     <div class='logo-list__container container container--{{ container_size }} section-spacing  {% if show_navigation_arrows == 'on_hover' %}logo-list__container--with-navigation-on-hover{% endif %} container--with-aside-paddings'>
-      {%- if title != blank -%}
+      {%- if title != blank or description != blank -%}
         {{ heading }}
       {%- endif -%}
 
@@ -293,7 +299,7 @@
 <div class='logo-list__mobile-content'>
   <div class='logo-list section section-{{ section.id }} color-{{ color_scheme }}'>
     <div class='logo-list__container container container--{{ container_size }} section-spacing container--with-aside-paddings'>
-      {%- if title != blank -%}
+      {%- if title != blank or description != blank -%}
         {{ heading }}
       {%- endif -%}
 
@@ -427,6 +433,12 @@
       "id": "title",
       "label": "t:sections.logo_list.title_label",
       "default": "Logo list"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": ""
     },
     {
       "type": "select",
