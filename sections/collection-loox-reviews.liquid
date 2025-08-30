@@ -102,22 +102,61 @@
 
       <!-- Collection-Specific Loox Reviews Widget -->
       <div class="loox-reviews-widget-container">
-        {%- comment -%} Use Loox aggregate widget for collection reviews {%- endcomment -%}
-        {%- assign all_product_ids = '' -%}
-        {%- for product in collection.products limit: 30 -%}
-          {%- if all_product_ids != '' -%}
-            {%- assign all_product_ids = all_product_ids | append: ',' -%}
-          {%- endif -%}
-          {%- assign all_product_ids = all_product_ids | append: product.id -%}
-        {%- endfor -%}
+        {%- comment -%} Create individual review widgets for products with reviews {%- endcomment -%}
+        {%- assign reviews_displayed = 0 -%}
         
-        {%- comment -%} Standard Loox aggregate widget - simplest approach {%- endcomment -%}
-        <div id="looxReviews" data-loox-aggregate style="width: 100%; max-width: 1200px; margin: 0 auto;">
-          <!-- Loox will populate this automatically -->
-          <div class="loox-loading" style="text-align: center; padding: 40px;">
-            <p style="color: #999;">Loading {{ collection.title }} reviews...</p>
+        {%- if products_with_reviews > 0 and product_ids != '' -%}
+          {%- comment -%} Display reviews from products that have reviews {%- endcomment -%}
+          {%- for product in collection.products limit: 20 -%}
+            {%- if product.metafields.loox.num_reviews and product.metafields.loox.num_reviews > 0 -%}
+              {%- assign reviews_displayed = reviews_displayed | plus: 1 -%}
+              
+              <div class="collection-product-reviews" data-product-id="{{ product.id }}">
+                {%- comment -%} Individual product review widget {%- endcomment -%}
+                <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+                     data-product-id="{{ product.id }}"
+                     data-shop="{{ shop.permanent_domain }}"
+                     data-only-photos="false"
+                     data-aggregated="false" 
+                     data-limit="6"
+                     data-hide-thumbnails="false"
+                     data-maxwidth="1200"
+                     data-is-sample="false"
+                     style="margin-bottom: 30px;">
+                  <!-- Loox will populate this automatically -->
+                </div>
+              </div>
+              
+              {%- if reviews_displayed >= 5 -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          
+          {%- if reviews_displayed == 0 -%}
+            <div class="no-reviews-message" style="text-align: center; padding: 40px;">
+              <p style="color: #999;">No reviews available yet for {{ collection.title }} workshops.</p>
+              <p style="color: #666; font-size: 14px;">Be the first to share your experience!</p>
+            </div>
+          {%- endif -%}
+          
+        {%- else -%}
+          {%- comment -%} Fallback: Show general store reviews or message {%- endcomment -%}
+          <div class="fallback-reviews">
+            <div id="looxReviews" data-loox-aggregate style="width: 100%; max-width: 1200px; margin: 0 auto;">
+              <!-- Shows all store reviews as fallback -->
+              <div class="loox-loading" style="text-align: center; padding: 40px;">
+                <p style="color: #999;">Loading customer reviews...</p>
+              </div>
+            </div>
+            
+            <div class="fallback-notice" style="text-align: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+              <p style="color: #666; font-size: 14px; margin: 0;">
+                <em>Note: Showing reviews from across our workshop collection while we gather {{ collection.title }}-specific feedback.</em>
+              </p>
+            </div>
           </div>
-        </div>
+        {%- endif -%}
       </div>
 
       <!-- Location-Specific Context -->
@@ -184,6 +223,19 @@ document.addEventListener('DOMContentLoaded', function() {
         if (el.dispatchEvent) {
           el.dispatchEvent(new Event('loox:refresh'));
         }
+      });
+      
+      // Special handling for collection product reviews
+      const collectionReviews = document.querySelectorAll('.collection-product-reviews .loox-reviews-widget');
+      console.log(`Found ${collectionReviews.length} collection-specific review widgets`);
+      
+      collectionReviews.forEach((widget, index) => {
+        setTimeout(() => {
+          if (window.Loox && typeof window.Loox.init === 'function') {
+            window.Loox.init();
+          }
+          console.log(`Initialized review widget ${index + 1}/${collectionReviews.length}`);
+        }, index * 100); // Stagger initialization
       });
     }
     
@@ -261,13 +313,26 @@ window.addEventListener('load', function() {
   margin-top: 20px;
 }
 
+/* Collection-specific review styling */
+.collection-product-reviews {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 20px;
+}
+
+.collection-product-reviews:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
 /* Loox widget styling */
 #looxReviews {
   min-height: 200px;
 }
 
 .loox-reviews-widget {
-  min-height: 200px;
+  min-height: 150px;
 }
 
 .loox-loading {
@@ -287,6 +352,23 @@ window.addEventListener('load', function() {
 .loox-reviews-widget:not(:empty) + .loox-loading,
 #looxReviews:not(:empty) .loox-loading {
   display: none;
+}
+
+/* Style for fallback notice */
+.fallback-notice {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+/* No reviews message styling */
+.no-reviews-message {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
 }
 
 @keyframes fadeInOut {
