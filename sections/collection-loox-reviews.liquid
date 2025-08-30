@@ -102,49 +102,22 @@
 
       <!-- Collection-Specific Loox Reviews Widget -->
       <div class="loox-reviews-widget-container">
-        {%- if products_with_reviews > 0 and product_ids != '' -%}
-          {%- comment -%} Use product-specific approach when we have review data {%- endcomment -%}
-          <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-               data-product-ids="{{ product_ids }}"
-               data-shop="{{ shop.permanent_domain }}"
-               data-only-photos="{{ only_photos }}"
-               data-aggregated="{{ aggregated }}" 
-               data-limit="{{ limit }}"
-               data-hide-thumbnails="false"
-               data-maxwidth="1200"
-               data-collection-id="{{ collection.id }}"
-               style="width: 100%; max-width: 1200px; margin: 0 auto;">
-            <!-- Loox will populate this automatically -->
-            <div class="loox-loading" style="text-align: center; padding: 40px;">
-              <p style="color: #999;">Loading reviews for {{ products_with_reviews }} products...</p>
-            </div>
+        {%- comment -%} Use Loox aggregate widget for collection reviews {%- endcomment -%}
+        {%- assign all_product_ids = '' -%}
+        {%- for product in collection.products limit: 30 -%}
+          {%- if all_product_ids != '' -%}
+            {%- assign all_product_ids = all_product_ids | append: ',' -%}
+          {%- endif -%}
+          {%- assign all_product_ids = all_product_ids | append: product.id -%}
+        {%- endfor -%}
+        
+        {%- comment -%} Standard Loox aggregate widget - simplest approach {%- endcomment -%}
+        <div id="looxReviews" data-loox-aggregate style="width: 100%; max-width: 1200px; margin: 0 auto;">
+          <!-- Loox will populate this automatically -->
+          <div class="loox-loading" style="text-align: center; padding: 40px;">
+            <p style="color: #999;">Loading {{ collection.title }} reviews...</p>
           </div>
-        {%- else -%}
-          {%- comment -%} Fallback: Try collection-based approach or all products {%- endcomment -%}
-          {%- assign all_product_ids = '' -%}
-          {%- for product in collection.products limit: 20 -%}
-            {%- if all_product_ids != '' -%}
-              {%- assign all_product_ids = all_product_ids | append: ',' -%}
-            {%- endif -%}
-            {%- assign all_product_ids = all_product_ids | append: product.id -%}
-          {%- endfor -%}
-          
-          <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-               data-product-ids="{{ all_product_ids }}"
-               data-shop="{{ shop.permanent_domain }}"
-               data-only-photos="{{ only_photos }}"
-               data-aggregated="true" 
-               data-limit="{{ limit }}"
-               data-hide-thumbnails="false"
-               data-maxwidth="1200"
-               data-collection-id="{{ collection.id }}"
-               style="width: 100%; max-width: 1200px; margin: 0 auto;">
-            <!-- Loox will populate this automatically -->
-            <div class="loox-loading" style="text-align: center; padding: 40px;">
-              <p style="color: #999;">Loading reviews for collection products...</p>
-            </div>
-          </div>
-        {%- endif -%}
+        </div>
       </div>
 
       <!-- Location-Specific Context -->
@@ -183,35 +156,97 @@
 <!-- Collection Reviews Enhancement Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  // Enhanced collection-specific reviews loading
-  if (window.Loox && typeof window.Loox.init === 'function') {
-    window.Loox.init();
-  } else {
-    // Fallback: wait for Loox to load
-    const checkLoox = setInterval(() => {
-      if (window.Loox && typeof window.Loox.init === 'function') {
-        window.Loox.init();
-        clearInterval(checkLoox);
-      }
-    }, 100);
+  console.log('Initializing Loox reviews for collection: {{ collection.handle }}');
+  
+  // Multiple initialization approaches for better compatibility
+  function initializeLoox() {
+    console.log('Attempting to initialize Loox...');
     
-    // Clear interval after 10 seconds to prevent infinite checking
-    setTimeout(() => clearInterval(checkLoox), 10000);
+    // Method 1: Standard Loox initialization
+    if (window.Loox && typeof window.Loox.init === 'function') {
+      console.log('Loox found, initializing...');
+      window.Loox.init();
+      return true;
+    }
+    
+    // Method 2: Force refresh Loox widgets
+    if (window.Loox && typeof window.Loox.refresh === 'function') {
+      console.log('Refreshing Loox widgets...');
+      window.Loox.refresh();
+      return true;
+    }
+    
+    // Method 3: Trigger Loox events manually
+    const looxElements = document.querySelectorAll('[data-loox-aggregate], .loox-reviews-widget');
+    if (looxElements.length > 0) {
+      console.log(`Found ${looxElements.length} Loox elements, triggering events...`);
+      looxElements.forEach(el => {
+        if (el.dispatchEvent) {
+          el.dispatchEvent(new Event('loox:refresh'));
+        }
+      });
+    }
+    
+    return false;
+  }
+  
+  // Try immediate initialization
+  if (!initializeLoox()) {
+    console.log('Loox not ready, waiting...');
+    
+    // Wait for Loox to load with multiple retry attempts
+    let attempts = 0;
+    const maxAttempts = 50;
+    const checkLoox = setInterval(() => {
+      attempts++;
+      console.log(`Loox check attempt ${attempts}/${maxAttempts}`);
+      
+      if (initializeLoox()) {
+        console.log('Loox successfully initialized!');
+        clearInterval(checkLoox);
+      } else if (attempts >= maxAttempts) {
+        console.warn('Loox failed to initialize after maximum attempts');
+        clearInterval(checkLoox);
+        
+        // Show fallback message
+        const loadingElements = document.querySelectorAll('.loox-loading');
+        loadingElements.forEach(el => {
+          el.innerHTML = '<p style="color: #999;">Reviews temporarily unavailable. Please refresh the page.</p>';
+        });
+      }
+    }, 200);
   }
 
   // Analytics tracking for collection reviews
-  const reviewElements = document.querySelectorAll('.loox-reviews-widget');
-  reviewElements.forEach(element => {
-    element.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'review_interaction', {
-          'event_category': 'Reviews',
-          'event_label': 'Collection: {{ collection.handle }}',
-          'value': 1
-        });
-      }
+  setTimeout(() => {
+    const reviewElements = document.querySelectorAll('.loox-reviews-widget, [data-loox-aggregate]');
+    reviewElements.forEach(element => {
+      element.addEventListener('click', function() {
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'review_interaction', {
+            'event_category': 'Reviews',
+            'event_label': 'Collection: {{ collection.handle }}',
+            'value': 1
+          });
+        }
+      });
     });
-  });
+  }, 2000);
+});
+
+// Additional fallback: Listen for Loox script load
+window.addEventListener('load', function() {
+  setTimeout(() => {
+    if (window.Loox) {
+      console.log('Loox detected on window load, reinitializing...');
+      if (typeof window.Loox.init === 'function') {
+        window.Loox.init();
+      }
+      if (typeof window.Loox.refresh === 'function') {
+        window.Loox.refresh();
+      }
+    }
+  }, 1000);
 });
 </script>
 
@@ -226,8 +261,32 @@ document.addEventListener('DOMContentLoaded', function() {
   margin-top: 20px;
 }
 
+/* Loox widget styling */
+#looxReviews {
+  min-height: 200px;
+}
+
+.loox-reviews-widget {
+  min-height: 200px;
+}
+
 .loox-loading {
   animation: fadeInOut 2s infinite;
+  transition: opacity 0.3s ease;
+}
+
+/* Ensure Loox widgets are visible */
+[data-loox-aggregate],
+.loox-reviews-widget {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Hide loading message when Loox content appears */
+.loox-reviews-widget:not(:empty) + .loox-loading,
+#looxReviews:not(:empty) .loox-loading {
+  display: none;
 }
 
 @keyframes fadeInOut {
