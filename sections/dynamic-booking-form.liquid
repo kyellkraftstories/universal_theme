@@ -1434,7 +1434,20 @@ h3.section-title {
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
-  }
+}
+
+/* Button Price Styles for Dynamic Booking Form */
+.product-purchase-bar .add-to-cart-btn .btn-price-sale {
+  color: #d63384;
+  font-weight: 700;
+}
+
+.product-purchase-bar .add-to-cart-btn .btn-price-original {
+  text-decoration: line-through;
+  opacity: 0.8;
+  margin-left: 6px;
+  font-size: 0.9em;
+}
 
 /* Tilting animation for Book Now button */
 @keyframes tilt {
@@ -2316,7 +2329,17 @@ h3.section-title {
           {% if available == false %}disabled{% endif %}
         >
           <span data-button-text>
-            {%- if available -%}Book Now | {{ selected_variant.price | money }}{%- else -%}{{ sold_out_label }}{%- endif -%}
+            {%- if available -%}
+              Book Now | 
+              {% if selected_variant.compare_at_price > selected_variant.price %}
+                <span class="btn-price-sale">{{ selected_variant.price | money }}</span>
+                <span class="btn-price-original">{{ selected_variant.compare_at_price | money }}</span>
+              {% else %}
+                {{ selected_variant.price | money }}
+              {% endif %}
+            {%- else -%}
+              {{ sold_out_label }}
+            {%- endif -%}
           </span>
           <div class="loading-spinner"></div>
         </button>
