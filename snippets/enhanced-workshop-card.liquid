@@ -18,12 +18,17 @@
     <a href="{{ product.url }}" class="workshop-link" style="text-decoration: none; color: inherit;">
       <div class="workshop-thumbnail">
         {%- if product.featured_image != blank -%}
-          <img src="{{ product.featured_image | img_url: '400x300', crop: 'center' }}" 
+          <img src="{{ product.featured_image | img_url: '800x600', crop: 'center' }}" 
+               srcset="{{ product.featured_image | img_url: '400x300', crop: 'center' }} 400w,
+                       {{ product.featured_image | img_url: '600x450', crop: 'center' }} 600w,
+                       {{ product.featured_image | img_url: '800x600', crop: 'center' }} 800w,
+                       {{ product.featured_image | img_url: '1200x900', crop: 'center' }} 1200w"
+               sizes="(max-width: 768px) 400px, (max-width: 1024px) 600px, 800px"
                alt="{{ product.title | escape }}" 
                class="workshop-image"
                loading="lazy"
-               width="400" 
-               height="300">
+               width="800" 
+               height="600">
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag: 'workshop-image placeholder-svg' }}
         {%- endif -%}
