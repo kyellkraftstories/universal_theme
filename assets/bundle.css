@@ -2319,7 +2319,7 @@ h6,
 .body-color .rte,
 .mobile-body-color,
 .body-color {
-  color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity)) !important;
+  color: rgba(var(--gsc-text-color), 1) !important;
 }
 
 .body0 {
@@ -25571,7 +25571,7 @@ product-media-carousel[ready] {
   .mobile-body-color .rte,
   .desktop-body-color,
   .mobile-body-color {
-    color: rgba(var(--gsc-text-color), var(--gsc-body-font-opacity)) !important;
+    color: rgba(var(--gsc-text-color), 1) !important;
   }
   .page__title + .page__content {
     margin: 4.8rem 0 0;
