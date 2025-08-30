@@ -123,6 +123,18 @@
                   <div class="workshop-item">
                     <a href="{{ product.url }}" class="workshop-thumbnail">
                       <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                      
+                      <!-- Sale Badge -->
+                      {% if product.compare_at_price > product.price %}
+                        <div class="workshop-sale-badge">
+                          {% assign savings = product.compare_at_price | minus: product.price %}
+                          {% assign percentage = savings | times: 100.0 | divided_by: product.compare_at_price | round %}
+                          <div class="workshop-badge product-badge product-badge--sale">
+                            SALE {{ percentage }}% OFF
+                          </div>
+                        </div>
+                      {% endif %}
+                      
                       <div class="tags">
                         {% for tag in product.tags %}
                           <span class="tag">{{ tag }}</span>
@@ -151,6 +163,16 @@
                       <h3 class="event-title">
                         <a href="{{ product.url }}">{{ product.title }}</a>
                       </h3>
+                      
+                      <!-- Price Display Under Title -->
+                      <div class="workshop-price-display">
+                        {% if product.compare_at_price > product.price %}
+                          <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                          <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                        {% else %}
+                          <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        {% endif %}
+                      </div>
                       
                       <!-- Loox Native Rating Widget -->
                       {% liquid
@@ -203,8 +225,6 @@
                           <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                           </svg>
-                          <span class="price-divider"></span>
-                          <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
                         </a>
                       </div>
                     </div>
@@ -240,6 +260,18 @@
                 <div class="workshop-item">
                   <a href="{{ product.url }}" class="workshop-thumbnail">
                     <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" class="workshop-image">
+                    
+                    <!-- Sale Badge -->
+                    {% if product.compare_at_price > product.price %}
+                      <div class="workshop-sale-badge">
+                        {% assign savings = product.compare_at_price | minus: product.price %}
+                        {% assign percentage = savings | times: 100.0 | divided_by: product.compare_at_price | round %}
+                        <div class="workshop-badge product-badge product-badge--sale">
+                          SALE {{ percentage }}% OFF
+                        </div>
+                      </div>
+                    {% endif %}
+                    
                     <div class="tags">
                       {% for tag in product.tags %}
                         <span class="tag">{{ tag }}</span>
@@ -268,6 +300,16 @@
                     <h3 class="event-title">
                       <a href="{{ product.url }}">{{ product.title }}</a>
                     </h3>
+                    
+                    <!-- Price Display Under Title -->
+                    <div class="workshop-price-display">
+                      {% if product.compare_at_price > product.price %}
+                        <span class="workshop-price workshop-price--sale">{{ product.price | money_without_trailing_zeros }}</span>
+                        <span class="workshop-price workshop-price--original">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                      {% else %}
+                        <span class="workshop-price">{{ product.price | money_without_trailing_zeros }}</span>
+                      {% endif %}
+                    </div>
                     
                     <!-- Loox Native Rating Widget -->
                     {% liquid
@@ -320,8 +362,6 @@
                         <svg class="arrow-icon" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span class="price-divider"></span>
-                        <span class="button-price">{{ product.price | money_without_trailing_zeros }}</span>
                       </a>
                     </div>
                   </div>
