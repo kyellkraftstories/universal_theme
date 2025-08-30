@@ -47,12 +47,15 @@
   endif
   
   # Determine button text - unified language for all locations
-  assign button_text = 'See Another Class →'
+  assign button_text = 'See Another Class'
 -%}
 
 <div class="discover-workshops-button">
   <a href="{{ next_workshop_url }}" class="discover-btn">
     <span class="discover-btn-text">{{ button_text }}</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12H19M12 5l7 7-7 7"/>
+    </svg>
   </a>
 </div>
 
@@ -64,6 +67,7 @@
 .discover-btn {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 9px 12px;
   text-decoration: none;
   border-radius: 25px;
@@ -81,6 +85,14 @@
 .discover-btn:hover {
   background-color: rgba(37, 50, 48, 0.08);
   color: #253230;
+}
+
+.discover-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.discover-btn:hover svg {
+  transform: translateX(2px);
 }
 
 .discover-btn-text {
