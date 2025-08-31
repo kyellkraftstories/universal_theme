@@ -454,16 +454,17 @@ document.addEventListener('DOMContentLoaded', function() {
         } else if (attempts >= maxAttempts) {
           updateDebugStatus('💔 Loox failed to load after maximum attempts');
           clearInterval(checkLoox);
-        
-        // Final diagnostic
-        console.log('🔍 LOOX DEBUG: Final state check:');
-        console.log('- window.Loox:', !!window.Loox);
-        console.log('- Loox script in DOM:', !!document.querySelector('script[src*="loox.io"]'));
-        console.log('- Widgets found:', document.querySelectorAll('.loox-reviews-widget').length);
-        console.log('- Ratings found:', document.querySelectorAll('.loox-rating').length);
-      }
-    }, 300);
-  }
+          
+          // Final diagnostic
+          console.log('🔍 LOOX DEBUG: Final state check:');
+          console.log('- window.Loox:', !!window.Loox);
+          console.log('- Loox script in DOM:', !!document.querySelector('script[src*="loox.io"]'));
+          console.log('- Widgets found:', document.querySelectorAll('.loox-reviews-widget').length);
+          console.log('- Ratings found:', document.querySelectorAll('.loox-rating').length);
+        }
+      }, 500);
+    }
+  }, 1000);
   
   // Analytics tracking
   setTimeout(() => {
