@@ -195,23 +195,53 @@
         {%- endif -%}
         
         {%- if products_with_reviews_count > 0 -%}
-          {%- comment -%} 🎯 OFFICIAL LOOX AGGREGATED WIDGET - EXACT copy from working reviews page {%- endcomment -%}
-          <div class="shopify-app-block" data-app-id="5c3b337f-fd14-4df5-b1d6-80ec13e6e28e">
-            <div class="loox-agg-section loox-reviews-aggregated-widget" 
-                 data-only-photos="false"
-                 data-hide-thumbnails="false"
-                 data-product-handle=""
-                 data-aggregated="true"
-                 data-limit="40"
-                 data-maxwidth="1000"
-                 data-is-sample="true"
-                 style="width: 100%; max-width: 1200px; margin: 0 auto; min-height: 400px;">
-              <!-- Official Loox aggregated reviews will load here -->
-              <div style="text-align: center; padding: 60px 20px; color: #666;">
-                <p>🌺 Loading Honolulu workshop reviews...</p>
-                <small>Showing reviews from {{ products_with_reviews_count }} workshops</small>
-              </div>
-            </div>
+          {%- comment -%} 🌟 SIMPLE LOOX RATINGS - Individual product ratings {%- endcomment -%}
+          <div class="collection-reviews-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 20px;">
+            
+            {%- for product in collection.products -%}
+              {%- assign has_reviews = product.metafields.loox.num_reviews | default: 0 -%}
+              {%- if has_reviews > 0 -%}
+                <div class="collection-review-item" style="padding: 25px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid #f0f0f0;">
+                  
+                  <!-- Product Info -->
+                  <div class="review-product-info" style="margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.1em; font-weight: 600; color: #333;">
+                      <a href="{{ product.url }}" style="color: inherit; text-decoration: none;">
+                        {{ product.title }}
+                      </a>
+                    </h4>
+                    
+                    <!-- Loox Rating Widget -->
+                    <div class="loox-rating" 
+                         data-id="{{ product.id }}" 
+                         data-rating="{{ product.metafields.loox.avg_rating }}" 
+                         data-raters="{{ product.metafields.loox.num_reviews }}"
+                         style="margin: 10px 0;">
+                    </div>
+                    
+                    <p style="color: #666; font-size: 14px; margin: 5px 0 0 0;">
+                      {{ product.metafields.loox.num_reviews }} review{{ product.metafields.loox.num_reviews | pluralize: '', 's' }}
+                    </p>
+                  </div>
+                  
+                  <!-- Individual Product Reviews Widget -->
+                  <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
+                       data-product-id="{{ product.id }}"
+                       data-shop="{{ shop.permanent_domain }}"
+                       data-only-photos="false"
+                       data-aggregated="false" 
+                       data-limit="3"
+                       data-hide-thumbnails="false"
+                       data-maxwidth="400"
+                       data-is-sample="true"
+                       style="min-height: 150px;">
+                    <!-- Loox will populate individual product reviews here -->
+                  </div>
+                  
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            
           </div>
           
           {%- comment -%} Collection summary {%- endcomment -%}
@@ -291,16 +321,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (widgetDebug) {
-      const aggWidgets = document.querySelectorAll('.loox-agg-section, .loox-reviews-aggregated-widget');
-      const appBlocks = document.querySelectorAll('.shopify-app-block[data-app-id="5c3b337f-fd14-4df5-b1d6-80ec13e6e28e"]');
       const widgets = document.querySelectorAll('.loox-reviews-widget');
       const ratings = document.querySelectorAll('.loox-rating');
-      widgetDebug.innerHTML = `Found ${aggWidgets.length} aggregated widgets, ${appBlocks.length} app blocks, ${widgets.length} individual widgets, ${ratings.length} rating widgets<br>`;
+      widgetDebug.innerHTML = `Found ${widgets.length} review widgets, ${ratings.length} rating widgets<br>`;
       
-      aggWidgets.forEach((widget, index) => {
-        const hasContent = widget.innerHTML.length > 300;
-        const hasReviews = widget.querySelector('.loox-review') || widget.innerHTML.includes('review');
-        widgetDebug.innerHTML += `Agg Widget ${index + 1}: Has content: ${hasContent}, Has reviews: ${hasReviews}<br>`;
+      ratings.forEach((rating, index) => {
+        const productId = rating.getAttribute('data-id');
+        const ratingValue = rating.getAttribute('data-rating');
+        const reviewCount = rating.getAttribute('data-raters');
+        widgetDebug.innerHTML += `Rating ${index + 1}: Product ${productId} - ${ratingValue}★ (${reviewCount} reviews)<br>`;
       });
     }
   }
@@ -490,80 +519,28 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(tryLooxInit, 1000);
   });
   
-  // Custom collection filtering for Loox aggregated reviews
-  function applyCollectionFilter() {
-    const collectionHandles = '{{ collection_product_handles }}'.split(',').filter(h => h.trim());
+  // Simple Loox initialization for individual product widgets
+  setTimeout(() => {
     {%- if section.settings.show_debug -%}
-      console.log('🔍 LOOX FILTER: Collection handles:', collectionHandles);
+      console.log('🔍 LOOX DEBUG: Starting simple Loox initialization');
     {%- endif -%}
     
-    if (collectionHandles.length === 0) {
-      {%- if section.settings.show_debug -%}
-        console.log('🔍 LOOX FILTER: No collection handles to filter by');
-      {%- endif -%}
-      return;
-    }
+    // Standard Loox initialization
+    tryLooxInit();
     
-    // Wait for Loox reviews to load, then filter them
+    // Additional refresh for widget loading
     setTimeout(() => {
-      // Look for various Loox review selectors
-      const reviewSelectors = [
-        '.loox-agg-section .loox-review',
-        '.loox-reviews-aggregated-widget .loox-review', 
-        '.shopify-app-block .loox-review',
-        '[data-product-handle]',
-        '.review-item',
-        '.loox-review-card'
-      ];
-      
-      let reviewElements = [];
-      reviewSelectors.forEach(selector => {
-        const elements = document.querySelectorAll(selector);
-        reviewElements = [...reviewElements, ...elements];
-      });
-      
-      let filteredCount = 0;
-      let hiddenCount = 0;
-      let totalFound = reviewElements.length;
-      
+      const widgets = document.querySelectorAll('.loox-reviews-widget');
       {%- if section.settings.show_debug -%}
-        console.log(`🔍 LOOX FILTER: Found ${totalFound} review elements to check`);
+        console.log(`🔍 LOOX DEBUG: Final check - found ${widgets.length} widgets`);
       {%- endif -%}
       
-      reviewElements.forEach(review => {
-        const productHandle = review.getAttribute('data-product-handle') || 
-                            review.querySelector('[data-product-handle]')?.getAttribute('data-product-handle') ||
-                            review.dataset?.productHandle;
-        
-        if (productHandle && collectionHandles.includes(productHandle)) {
-          review.style.display = '';
-          filteredCount++;
-        } else if (productHandle) {
-          review.style.display = 'none';
-          hiddenCount++;
-        }
-        // If no product handle found, leave as is (might be loading or different structure)
-      });
-      
-      {%- if section.settings.show_debug -%}
-        console.log(`🔍 LOOX FILTER: Total: ${totalFound}, Showed: ${filteredCount}, Hid: ${hiddenCount}`);
-      {%- endif -%}
+      // Simple resize trigger to refresh widgets
+      window.dispatchEvent(new Event('resize'));
       
       updateFrontendDebug();
     }, 2000);
-  }
-  
-  // Apply filtering after Loox loads
-  setTimeout(() => {
-    {%- if section.settings.show_debug -%}
-      console.log('🔍 LOOX DEBUG: Starting aggregated widget setup');
-    {%- endif -%}
-    tryLooxInit();
-    applyCollectionFilter();
-    
-    // Reapply filter after additional time for slow loading
-    setTimeout(applyCollectionFilter, 3000);
-  }, 2000);
+  }, 1000);
   
   // Analytics tracking
   setTimeout(() => {
