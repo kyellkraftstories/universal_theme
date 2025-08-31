@@ -367,7 +367,14 @@
             "link": "#faq"
           }
         },
-
+        "nav_reviews": {
+          "type": "button",
+          "settings": {
+            "text": "Reviews",
+            "collection": "",
+            "link": "#reviews"
+          }
+        },
         "nav_newsletter": {
           "type": "button",
           "settings": {
@@ -391,6 +398,7 @@
         "nav_team_building",
         "nav_private",
         "nav_faq",
+        "nav_reviews",
         "nav_newsletter",
         "nav_contact"
       ],

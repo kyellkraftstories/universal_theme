@@ -63,7 +63,7 @@
   {%- assign debug_info = debug_info | append: ') | ' -%}
 {%- endfor -%}
 
-<div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}" id="reviews" style="display: none;">
+<div class="collection-loox-reviews section section-{{ section.id }} color-{{ color_scheme }}" id="reviews">
   <div class="container container--{{ container_size }} section-spacing {% if add_side_paddings %}container--with-aside-paddings{% endif %}">
     
     <!-- Enhanced Debug Information -->
@@ -127,66 +127,74 @@
         {%- endif -%}
       </div>
 
-      <!-- Collection-Specific Loox Reviews Widget -->
+      <!-- Collection-Specific Individual Product Reviews -->
       <div class="loox-reviews-widget-container" style="margin-top: 10px;">
-        {%- comment -%} Display reviews from ALL products in collection that have reviews {%- endcomment -%}
-        {%- assign products_with_reviews_found = 0 -%}
+        {%- comment -%} Display individual review widgets for each product in collection {%- endcomment -%}
+        {%- assign products_displayed = 0 -%}
         
-        {%- comment -%} Create a grid of product review widgets {%- endcomment -%}
-        <div class="collection-reviews-grid" style="display: grid; gap: 30px;">
+        <div class="collection-reviews-container">
           
-          {%- for product in collection.products limit: 10 -%}
-            {%- comment -%} Try to show reviews for each product, regardless of metafield detection {%- endcomment -%}
-            {%- assign products_with_reviews_found = products_with_reviews_found | plus: 1 -%}
+          {%- for product in collection.products limit: 8 -%}
+            {%- assign products_displayed = products_displayed | plus: 1 -%}
             
-            <div class="product-review-section" style="border-bottom: 1px solid #f0f0f0; padding-bottom: 20px;">
+            <div class="individual-product-reviews" data-product-id="{{ product.id }}" style="margin-bottom: 40px;">
               
-              {%- comment -%} Product context header {%- endcomment -%}
-              <div class="product-review-header" style="text-align: center; margin-bottom: 15px;">
-                <h4 style="margin: 0 0 5px 0; color: #333; font-size: 1.1em;">{{ product.title }}</h4>
-                <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+              {%- comment -%} Product header with title and rating {%- endcomment -%}
+              <div class="product-review-header" style="text-align: center; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="margin: 0 0 10px 0; color: #333; font-size: 1.2em; font-weight: 600;">{{ product.title }}</h3>
+                
+                {%- comment -%} Loox star rating widget {%- endcomment -%}
+                <div class="loox-rating" 
+                     data-id="{{ product.id }}" 
+                     data-rating="{{ product.metafields.loox.avg_rating }}" 
+                     data-raters="{{ product.metafields.loox.num_reviews }}"
+                     style="margin: 10px 0;">
+                </div>
+                
+                {%- comment -%} Product link {%- endcomment -%}
+                <a href="{{ product.url }}" style="color: #007bff; text-decoration: none; font-size: 0.9em;">
+                  View Workshop Details →
+                </a>
               </div>
               
-              {%- comment -%} Individual product review widget {%- endcomment -%}
-              <div style="width: 100%; max-width: 1000px; margin: 0 auto;">
+              {%- comment -%} Individual Loox review carousel for this product {%- endcomment -%}
+              <div class="product-reviews-carousel" style="width: 100%; max-width: 1000px; margin: 0 auto;">
                 <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
                      data-product-id="{{ product.id }}"
                      data-shop="{{ shop.permanent_domain }}"
                      data-only-photos="false"
                      data-aggregated="false" 
-                     data-limit="3"
+                     data-limit="4"
                      data-hide-thumbnails="false"
                      data-maxwidth="1000"
-                     data-is-sample="true">
-                  <!-- Loox will populate this automatically -->
+                     data-is-sample="true"
+                     style="min-height: 200px;">
+                  <!-- Loox will populate this with product-specific reviews -->
+                  <div class="loading-placeholder" style="text-align: center; padding: 40px; color: #999;">
+                    Loading reviews for {{ product.title }}...
+                  </div>
                 </div>
               </div>
               
             </div>
             
-            {%- comment -%} Limit to first 5 products to avoid overwhelming the page {%- endcomment -%}
-            {%- if products_with_reviews_found >= 5 -%}
-              {%- break -%}
-            {%- endif -%}
+            {%- comment -%} Add separator between products (except last one) {%- endcomment -%}
+            {%- unless forloop.last -%}
+              <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+            {%- endunless -%}
             
           {%- endfor -%}
           
         </div>
         
-        {%- if products_with_reviews_found == 0 -%}
-          {%- comment -%} Fallback if no products in collection {%- endcomment -%}
-          <div class="no-products-message" style="text-align: center; padding: 40px;">
-            <p style="color: #999;">No products found in this collection.</p>
-          </div>
-        {%- else -%}
-          {%- comment -%} Summary message {%- endcomment -%}
-          <div class="review-summary" style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
-            <p style="color: #666; font-size: 14px; margin: 0;">
-              <strong>Showing reviews from {{ products_with_reviews_found }} {{ collection.title }} workshops</strong><br>
-              <em>Real experiences from participants in this collection</em>
-            </p>
-          </div>
-        {%- endif -%}
+        {%- comment -%} Collection summary {%- endcomment -%}
+        <div class="collection-review-summary" style="text-align: center; margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; border: 1px solid #dee2e6;">
+          <h4 style="margin: 0 0 10px 0; color: #333; font-size: 1.1em;">{{ collection.title }} Workshop Reviews</h4>
+          <p style="color: #666; font-size: 14px; margin: 0; line-height: 1.5;">
+            <strong>{{ products_displayed }} workshops featured</strong> • Real experiences from our {{ collection.title | downcase }} participants<br>
+            <em>Each review carousel shows authentic feedback for that specific workshop</em>
+          </p>
+        </div>
         
       </div>
 
