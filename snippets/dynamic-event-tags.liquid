@@ -13,7 +13,7 @@
 {%- if event != blank and event.tags != blank -%}
   {%- comment -%} Filter out location-based tags {%- endcomment -%}
   {%- assign filtered_tags = '' | split: ',' -%}
-  {%- assign location_tags_to_hide = 'honolulu workshops,nyc workshops,new york workshops,irvine workshops,virtual workshops,location,city' | split: ',' -%}
+  {%- assign location_tags_to_hide = 'honolulu workshops,honolulu workshop,nyc workshops,nyc workshop,new york workshops,new york workshop,irvine workshops,irvine workshop,virtual workshops,virtual workshop,location,city' | split: ',' -%}
   
   {%- for tag in event.tags -%}
     {%- if tag != blank -%}

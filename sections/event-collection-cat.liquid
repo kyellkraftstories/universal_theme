@@ -144,7 +144,7 @@
                       {% endif %}
                       
                       <div class="tags">
-                        {% assign location_tags_to_hide = 'honolulu workshops,nyc workshops,new york workshops,irvine workshops,virtual workshops,location,city' | split: ',' %}
+                        {% assign location_tags_to_hide = 'honolulu workshops,honolulu workshop,nyc workshops,nyc workshop,new york workshops,new york workshop,irvine workshops,irvine workshop,virtual workshops,virtual workshop,location,city' | split: ',' %}
                         {% for tag in product.tags %}
                           {% assign tag_lower = tag | downcase | strip %}
                           {% assign should_hide = false %}
