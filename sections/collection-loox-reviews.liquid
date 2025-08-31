@@ -277,8 +277,7 @@
   </div>
 </div>
 
-<!-- Loox Script Loading -->
-<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
+<!-- Loox Script Loading - Removed to prevent conflicts (main theme loads it) -->
 
 <!-- Basic Section Detection Script -->
 <script>
@@ -345,34 +344,79 @@ document.addEventListener('DOMContentLoaded', function() {
   function initLoox() {
     updateDebugStatus('Attempting Loox initialization...');
     
-    // Check window.Loox object
-    if (window.Loox) {
-      console.log('🔍 LOOX DEBUG: window.Loox object:', window.Loox);
-      console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(window.Loox));
+    // Check for multiple possible Loox objects
+    const looxObj = window.Loox || window.loox || window.LooxTheme;
+    
+    if (looxObj) {
+      console.log('🔍 LOOX DEBUG: Loox object found:', looxObj);
+      console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(looxObj));
       
-      if (typeof window.Loox.init === 'function') {
+      // Try multiple initialization methods
+      let initialized = false;
+      
+      if (typeof looxObj.init === 'function') {
         updateDebugStatus('✅ Loox.init() found, calling...');
-        window.Loox.init();
-        
-        // Check for widgets after init
+        looxObj.init();
+        initialized = true;
+      } else if (typeof looxObj.initialize === 'function') {
+        updateDebugStatus('✅ Loox.initialize() found, calling...');
+        looxObj.initialize();
+        initialized = true;
+      } else if (typeof looxObj.refresh === 'function') {
+        updateDebugStatus('✅ Loox.refresh() found, calling...');
+        looxObj.refresh();
+        initialized = true;
+      }
+      
+      if (initialized) {
+        // Force immediate widget processing
         setTimeout(() => {
           const widgets = document.querySelectorAll('.loox-reviews-widget');
           const ratings = document.querySelectorAll('.loox-rating');
-          updateDebugStatus(`✅ Init complete. Found ${widgets.length} widgets, ${ratings.length} ratings`);
           
-          // Check if widgets have content
+          updateDebugStatus(`✅ Init attempt complete. Found ${widgets.length} widgets, ${ratings.length} ratings`);
+          
+          // Force widget refresh by triggering resize event
+          window.dispatchEvent(new Event('resize'));
+          
+          // Try to manually trigger widget loading
           widgets.forEach((widget, index) => {
-            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} content:`, widget.innerHTML.length > 50 ? 'Has content' : 'Empty');
+            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} HTML length:`, widget.innerHTML.length);
+            
+            // Try triggering custom events that Loox might listen for
+            const events = ['loox:refresh', 'loox:load', 'DOMContentLoaded', 'load'];
+            events.forEach(eventName => {
+              try {
+                const event = new CustomEvent(eventName, { detail: { widget: widget } });
+                widget.dispatchEvent(event);
+                document.dispatchEvent(event);
+              } catch (e) {
+                // Silent fail
+              }
+            });
           });
-        }, 2000);
+          
+          // Additional check after 3 seconds
+          setTimeout(() => {
+            const updatedWidgets = document.querySelectorAll('.loox-reviews-widget');
+            let loadedCount = 0;
+            updatedWidgets.forEach((widget, index) => {
+              const hasContent = widget.innerHTML.length > 100 || widget.querySelector('.loox-review') || widget.querySelector('[data-loox-review]');
+              if (hasContent) loadedCount++;
+              console.log(`🔍 LOOX DEBUG: Widget ${index + 1} status:`, hasContent ? '✅ Loaded' : '⏳ Still loading');
+            });
+            updateDebugStatus(`📊 Final status: ${loadedCount}/${updatedWidgets.length} widgets loaded content`);
+          }, 3000);
+          
+        }, 1000);
         
         return true;
       } else {
-        updateDebugStatus('❌ Loox.init() function not found');
-        console.log('🔍 LOOX DEBUG: window.Loox methods:', Object.keys(window.Loox));
+        updateDebugStatus('❌ No Loox initialization methods found');
+        console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(looxObj));
       }
     } else {
-      updateDebugStatus('❌ window.Loox not found');
+      updateDebugStatus('❌ No Loox object found (checked window.Loox, window.loox, window.LooxTheme)');
     }
     return false;
   }
