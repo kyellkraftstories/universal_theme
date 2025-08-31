@@ -144,8 +144,19 @@
                       {% endif %}
                       
                       <div class="tags">
+                        {% assign location_tags_to_hide = 'honolulu workshops,nyc workshops,new york workshops,irvine workshops,virtual workshops,location,city' | split: ',' %}
                         {% for tag in product.tags %}
-                          <span class="tag">{{ tag }}</span>
+                          {% assign tag_lower = tag | downcase | strip %}
+                          {% assign should_hide = false %}
+                          {% for hide_tag in location_tags_to_hide %}
+                            {% if tag_lower contains hide_tag %}
+                              {% assign should_hide = true %}
+                              {% break %}
+                            {% endif %}
+                          {% endfor %}
+                          {% unless should_hide %}
+                            <span class="tag">{{ tag }}</span>
+                          {% endunless %}
                         {% endfor %}
                       </div>
                     </a>
@@ -289,8 +300,19 @@
                     {% endif %}
                     
                     <div class="tags">
+                      {% assign location_tags_to_hide = 'honolulu workshops,nyc workshops,new york workshops,irvine workshops,virtual workshops,location,city' | split: ',' %}
                       {% for tag in product.tags %}
-                        <span class="tag">{{ tag }}</span>
+                        {% assign tag_lower = tag | downcase | strip %}
+                        {% assign should_hide = false %}
+                        {% for hide_tag in location_tags_to_hide %}
+                          {% if tag_lower contains hide_tag %}
+                            {% assign should_hide = true %}
+                            {% break %}
+                          {% endif %}
+                        {% endfor %}
+                        {% unless should_hide %}
+                          <span class="tag">{{ tag }}</span>
+                        {% endunless %}
                       {% endfor %}
                     </div>
                   </a>
