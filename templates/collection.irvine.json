@@ -392,12 +392,8 @@
       },
       "block_order": [
         "nav_workshops",
-        "nav_about",
-        "nav_team_building",
-        "nav_private",
-        "nav_faq",
         "nav_newsletter",
-        "nav_contact"
+        "nav_private"
       ],
       "settings": {
         "color_scheme": "default",
@@ -406,9 +402,28 @@
         "mobile_layout": "grid",
         "heading": "Navigation buttons",
         "heading_size": "h5",
+        "content_alignement": "center",
+        "button_font_family": "heading",
+        "heading_font_uppercase": "normal",
+        "button_font_size": 14,
+        "button_letter_spacing": 0,
+        "button_show_product_count": "caption",
+        "border_size": 1,
+        "top_and_bottom_spacing": 12,
+        "side_spacing": 20,
+        "space_between_buttons": 8,
+        "button_rounding": 25,
+        "button_full_rounded": true,
+        "show_images": "none",
+        "images_size": 120,
+        "overlay_opacity": 20,
+        "button_background_color": "#ffffff",
+        "button_border_color": "#e0e0e0",
+        "button_label_color": "#333333",
+        "image_overlay_color": "#000000",
         "add_side_paddings": true,
-        "section_spacing_top": 40,
-        "section_spacing_bottom": 40
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
       }
     }
   },
