@@ -172,7 +172,10 @@
         
         <div class="collection-reviews-container">
           
-          {%- for product in collection.products limit: 8 -%}
+          {%- comment -%} TEST: Display only products with reviews for testing {%- endcomment -%}
+        {%- for product in collection.products limit: 8 -%}
+          {%- assign product_review_count = product.metafields.loox.num_reviews | default: 0 -%}
+          {%- if product_review_count > 0 -%}
             {%- assign products_displayed = products_displayed | plus: 1 -%}
             
             <div class="individual-product-reviews" data-product-id="{{ product.id }}" style="margin-bottom: 40px; border: 2px dashed #007bff; padding: 15px; background: #f0f8ff;">
@@ -245,7 +248,8 @@
               <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
             {%- endunless -%}
             
-          {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
           
         </div>
         
