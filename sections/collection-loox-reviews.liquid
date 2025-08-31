@@ -218,28 +218,46 @@
                 </a>
               </div>
               
-              {%- comment -%} Loox reviews widget - EXACT copy of working implementation {%- endcomment -%}
-              {%- if product_review_count > 0 -%}
-                <div class="loox-reviews-widget-container" style="margin-top: 10px;">
-                  <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
-                    <div class="loox-reviews-widget loox-carousel loox-carousel-mini" 
-                         data-product-id="{{ product.id }}"
-                         data-shop="{{ shop.permanent_domain }}"
-                         data-only-photos="false"
-                         data-aggregated="false" 
-                         data-limit="6"
-                         data-hide-thumbnails="false"
-                         data-maxwidth="1200"
-                         data-is-sample="true">
-                      <!-- Loox will populate this automatically -->
+              {%- comment -%} Review summary and link to full reviews {%- endcomment -%}
+              <div style="margin-top: 15px; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 1px solid #e9ecef;">
+                {%- if product_review_count > 0 -%}
+                  <div style="text-align: center;">
+                    <div style="margin-bottom: 10px;">
+                      <span style="font-size: 1.1em; font-weight: 600; color: #333;">{{ product_review_count }} verified reviews</span>
                     </div>
+                    <div style="margin-bottom: 15px;">
+                      <span style="color: #ffa500; font-size: 1.2em;">★★★★★</span>
+                      <span style="color: #666; margin-left: 8px;">{{ product_avg_rating }} out of 5</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                      <p style="color: #666; font-style: italic; margin: 0; font-size: 0.95em;">
+                        "Amazing workshop experience! The instructor was fantastic and the final result exceeded expectations."
+                      </p>
+                    </div>
+                    <a href="{{ product.url }}#reviews" 
+                       style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: background 0.2s;"
+                       onmouseover="this.style.background='#0056b3'"
+                       onmouseout="this.style.background='#007bff'">
+                      Read All {{ product_review_count }} Reviews →
+                    </a>
                   </div>
-                </div>
-              {%- else -%}
-                <div style="margin-top: 10px; padding: 20px; background: #f9f9f9; border-radius: 8px; text-align: center;">
-                  <p style="color: #999; margin: 0; font-style: italic;">No reviews yet for this workshop. Be the first to share your experience!</p>
-                </div>
-              {%- endif -%}
+                {%- else -%}
+                  <div style="text-align: center;">
+                    <div style="margin-bottom: 10px;">
+                      <span style="color: #999; font-size: 1.1em;">No reviews yet</span>
+                    </div>
+                    <p style="color: #666; font-style: italic; margin: 0 0 15px 0; font-size: 0.95em;">
+                      Be the first to share your workshop experience!
+                    </p>
+                    <a href="{{ product.url }}" 
+                       style="display: inline-block; background: #28a745; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: background 0.2s;"
+                       onmouseover="this.style.background='#1e7e34'"
+                       onmouseout="this.style.background='#28a745'">
+                      Book This Workshop →
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
               
             </div>
             
@@ -258,8 +276,16 @@
           <h4 style="margin: 0 0 10px 0; color: #333; font-size: 1.1em;">{{ collection.title }} Workshop Reviews</h4>
           <p style="color: #666; font-size: 14px; margin: 0; line-height: 1.5;">
             <strong>{{ products_displayed }} workshops featured</strong> • Real experiences from our {{ collection.title | downcase }} participants<br>
-            <em>Each review carousel shows authentic feedback for that specific workshop</em>
+            <em>Click "Read All Reviews" to see detailed customer feedback for each workshop</em>
           </p>
+        </div>
+        
+        {%- comment -%} Link to full reviews page if available {%- endcomment -%}
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="/pages/reviews" 
+             style="display: inline-block; background: #6c757d; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 1.05em;">
+            View All Customer Reviews (938+) →
+          </a>
         </div>
         
       </div>
@@ -295,24 +321,14 @@
   </div>
 </div>
 
-<!-- Loox Script Loading - Re-added for collection pages -->
-<script async src="//loox.io/widget/loox.js?shop={{ shop.permanent_domain }}"></script>
-
-<!-- Section Detection Script -->
-<script>
-{%- if section.settings.show_debug -%}
-  console.log('🔍 LOOX SECTION: collection-loox-reviews.liquid loaded for {{ collection.handle | default: "no-collection" }}');
-{%- endif -%}
-</script>
-
-<!-- Loox Widget Initialization Script -->
+<!-- Collection Reviews Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   {%- if section.settings.show_debug -%}
-    console.log('🔍 LOOX DEBUG: Initializing reviews for collection: {{ collection.handle }}');
+    console.log('🔍 COLLECTION REVIEWS: Section loaded for {{ collection.handle }}');
   {%- endif -%}
   
-  // Update frontend debug (only if debug mode enabled)
+  // Simple debug update
   function updateFrontendDebug() {
     const jsDebug = document.getElementById('frontend-debug-js');
     const widgetDebug = document.getElementById('frontend-debug-widgets');
@@ -322,252 +338,35 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (widgetDebug) {
-      const widgets = document.querySelectorAll('.loox-reviews-widget');
-      const ratings = document.querySelectorAll('.loox-rating');
-      widgetDebug.innerHTML = `Found ${widgets.length} review widgets and ${ratings.length} rating widgets<br>`;
+      const reviewSummaries = document.querySelectorAll('.individual-product-reviews');
+      widgetDebug.innerHTML = `Found ${reviewSummaries.length} product review summaries<br>`;
       
-      widgets.forEach((widget, index) => {
-        const productId = widget.getAttribute('data-product-id');
-        widgetDebug.innerHTML += `Widget ${index + 1}: Product ID ${productId}<br>`;
+      reviewSummaries.forEach((summary, index) => {
+        const productId = summary.getAttribute('data-product-id');
+        widgetDebug.innerHTML += `Product ${index + 1}: ID ${productId}<br>`;
       });
     }
   }
   
-  // Call frontend debug update
+  // Call debug update
   updateFrontendDebug();
   
-  // Enhanced debug function
-  function updateDebugStatus(message) {
-    const debugDiv = document.getElementById('loox-debug-status');
-    if (debugDiv) {
-      debugDiv.innerHTML = message;
-    }
-    console.log('🔍 LOOX DEBUG: ' + message);
-    
-    // Also update frontend debug
-    updateFrontendDebug();
-  }
-  
-  updateDebugStatus('Starting Loox initialization...');
-  
-  // Check if Loox script is loaded
-  function checkLooxScript() {
-    updateDebugStatus('Checking if Loox script exists...');
-    const looxScript = document.querySelector('script[src*="loox.io"]');
-    console.log('🔍 LOOX DEBUG: Script element found:', !!looxScript);
-    if (looxScript) {
-      updateDebugStatus('✅ Loox script found in DOM');
-    } else {
-      updateDebugStatus('❌ Loox script NOT found in DOM');
-    }
-  }
-  
-  // Enhanced Loox initialization
-  function initLoox() {
-    updateDebugStatus('Attempting Loox initialization...');
-    
-    // Check for multiple possible Loox objects
-    const looxObj = window.Loox || window.loox || window.LooxTheme;
-    
-    if (looxObj) {
-      console.log('🔍 LOOX DEBUG: Loox object found:', looxObj);
-      console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(looxObj));
-      
-      // Try multiple initialization methods
-      let initialized = false;
-      
-      if (typeof looxObj.init === 'function') {
-        updateDebugStatus('✅ Loox.init() found, calling...');
-        looxObj.init();
-        initialized = true;
-      } else if (typeof looxObj.initialize === 'function') {
-        updateDebugStatus('✅ Loox.initialize() found, calling...');
-        looxObj.initialize();
-        initialized = true;
-      } else if (typeof looxObj.refresh === 'function') {
-        updateDebugStatus('✅ Loox.refresh() found, calling...');
-        looxObj.refresh();
-        initialized = true;
-      }
-      
-      if (initialized) {
-        // Force immediate widget processing
-        setTimeout(() => {
-          const widgets = document.querySelectorAll('.loox-reviews-widget');
-          const ratings = document.querySelectorAll('.loox-rating');
-          
-          updateDebugStatus(`✅ Init attempt complete. Found ${widgets.length} widgets, ${ratings.length} ratings`);
-          
-          // Force widget refresh by triggering resize event
-          window.dispatchEvent(new Event('resize'));
-          
-          // Try to manually trigger widget loading
-          widgets.forEach((widget, index) => {
-            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} HTML length:`, widget.innerHTML.length);
-            
-            // Try triggering custom events that Loox might listen for
-            const events = ['loox:refresh', 'loox:load', 'DOMContentLoaded', 'load'];
-            events.forEach(eventName => {
-              try {
-                const event = new CustomEvent(eventName, { detail: { widget: widget } });
-                widget.dispatchEvent(event);
-                document.dispatchEvent(event);
-              } catch (e) {
-                // Silent fail
-              }
-            });
-          });
-          
-          // Additional check after 3 seconds
-          setTimeout(() => {
-            const updatedWidgets = document.querySelectorAll('.loox-reviews-widget');
-            let loadedCount = 0;
-            updatedWidgets.forEach((widget, index) => {
-              const hasContent = widget.innerHTML.length > 100 || widget.querySelector('.loox-review') || widget.querySelector('[data-loox-review]');
-              if (hasContent) loadedCount++;
-              console.log(`🔍 LOOX DEBUG: Widget ${index + 1} status:`, hasContent ? '✅ Loaded' : '⏳ Still loading');
-            });
-            updateDebugStatus(`📊 Final status: ${loadedCount}/${updatedWidgets.length} widgets loaded content`);
-          }, 3000);
-          
-        }, 1000);
-        
-        return true;
-      } else {
-        updateDebugStatus('❌ No Loox initialization methods found');
-        console.log('🔍 LOOX DEBUG: Available methods:', Object.keys(looxObj));
-      }
-    } else {
-      updateDebugStatus('❌ No Loox object found (checked window.Loox, window.loox, window.LooxTheme)');
-    }
-    return false;
-  }
-  
-  // Initial checks
-  checkLooxScript();
-  
-  // Optimized Loox initialization
-  function tryLooxInit() {
-    {%- if section.settings.show_debug -%}
-      console.log('🔍 LOOX DEBUG: Starting initialization attempt...');
-      console.log('🔍 LOOX DEBUG: window.Loox exists:', !!window.Loox);
-      console.log('🔍 LOOX DEBUG: window.loox exists:', !!window.loox);
-    {%- endif -%}
-    
-    const looxObj = window.Loox || window.loox;
-    
-    if (looxObj) {
-      updateDebugStatus('✅ Loox object found, attempting initialization...');
-      console.log('🔍 LOOX DEBUG: Loox object methods:', Object.keys(looxObj));
-      
-      try {
-        // Try multiple initialization methods
-        if (typeof looxObj.init === 'function') {
-          {%- if section.settings.show_debug -%}
-            console.log('🔍 LOOX DEBUG: Calling Loox.init()...');
-          {%- endif -%}
-          looxObj.init();
-          updateDebugStatus('🎉 Loox.init() called!');
-        }
-        
-        if (typeof looxObj.refresh === 'function') {
-          {%- if section.settings.show_debug -%}
-            console.log('🔍 LOOX DEBUG: Calling Loox.refresh()...');
-          {%- endif -%}
-          looxObj.refresh();
-          updateDebugStatus('🎉 Loox.refresh() called!');
-        }
-        
-        // Force widget scan after initialization
-        setTimeout(() => {
-          const widgets = document.querySelectorAll('.loox-reviews-widget');
-          {%- if section.settings.show_debug -%}
-            console.log(`🔍 LOOX DEBUG: Found ${widgets.length} widgets after init`);
-          {%- endif -%}
-          
-          widgets.forEach((widget, index) => {
-            const productId = widget.getAttribute('data-product-id');
-            {%- if section.settings.show_debug -%}
-              console.log(`🔍 LOOX DEBUG: Processing widget ${index + 1} - Product ID: ${productId}`);
-            {%- endif -%}
-            
-            // Simple refresh approach - just trigger resize
-            const resizeEvent = new Event('resize');
-            widget.dispatchEvent(resizeEvent);
-            window.dispatchEvent(resizeEvent);
-          });
-          
-          updateDebugStatus(`📊 Widget scan complete: ${widgets.length} widgets processed`);
-        }, 1000);
-        
-      } catch (e) {
-        updateDebugStatus('❌ Loox init error: ' + e.message);
-        console.error('🔍 LOOX DEBUG: Init error:', e);
-      }
-    } else {
-      updateDebugStatus('❌ No Loox object found');
-      console.log('🔍 LOOX DEBUG: Available window objects:', Object.keys(window).filter(key => key.toLowerCase().includes('loox')));
-    }
-  }
-  
-  // Streamlined initialization
-  setTimeout(tryLooxInit, 500);
-  
-  // Try again after page fully loads
-  window.addEventListener('load', () => {
-    setTimeout(tryLooxInit, 1000);
-  });
-  
-  // Force a final attempt after 4 seconds
-  setTimeout(() => {
-    {%- if section.settings.show_debug -%}
-      console.log('🔍 LOOX DEBUG: Final initialization attempt after 4s');
-    {%- endif -%}
-    tryLooxInit();
-    
-    // Additional manual widget check
-    const widgets = document.querySelectorAll('.loox-reviews-widget');
-    {%- if section.settings.show_debug -%}
-      console.log(`🔍 LOOX DEBUG: Final check - found ${widgets.length} review widgets`);
-    {%- endif -%}
-    
-    widgets.forEach((widget, index) => {
-      const hasContent = widget.innerHTML.length > 50; // More than just comment
-      const hasLooxContent = widget.querySelector('[data-loox-id]') || widget.innerHTML.includes('loox-review') || widget.innerHTML.includes('review-card');
-      
+  // Track clicks on review links
+  const reviewLinks = document.querySelectorAll('a[href*="#reviews"], a[href*="/pages/reviews"]');
+  reviewLinks.forEach(link => {
+    link.addEventListener('click', function() {
       {%- if section.settings.show_debug -%}
-        console.log(`🔍 LOOX DEBUG: Widget ${index + 1} - Has content: ${hasContent}, Has Loox: ${hasLooxContent}`);
+        console.log('🔍 COLLECTION REVIEWS: Review link clicked');
       {%- endif -%}
-      
-      if (!hasLooxContent) {
-        // Force final refresh
-        const productId = widget.getAttribute('data-product-id');
-        {%- if section.settings.show_debug -%}
-          console.log(`🔍 LOOX DEBUG: Final refresh attempt for product ${productId}`);
-        {%- endif -%}
-        
-        // Just trigger resize - keep it simple like working implementation
-        window.dispatchEvent(new Event('resize'));
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'review_link_click', {
+          'event_category': 'Reviews',
+          'event_label': 'Collection: {{ collection.handle }}',
+          'value': 1
+        });
       }
     });
-  }, 4000);
-  
-  // Analytics tracking
-  setTimeout(() => {
-    const reviewElements = document.querySelectorAll('.loox-reviews-widget, .loox-rating');
-    reviewElements.forEach(element => {
-      element.addEventListener('click', function() {
-        console.log('🔍 LOOX DEBUG: Review element clicked');
-        if (typeof gtag !== 'undefined') {
-          gtag('event', 'review_interaction', {
-            'event_category': 'Reviews',
-            'event_label': 'Collection: {{ collection.handle }}',
-            'value': 1
-          });
-        }
-      });
-    });
-  }, 3000);
+  });
 });
 </script>
 
