@@ -265,13 +265,14 @@
         </div>
       {%- endif -%}
 
-    {%- else -%}
+    {%- comment -%} else and endif removed for debugging {%- endcomment -%}
+    {%- comment -%} 
       <!-- No reviews message -->
       <div class="no-reviews-message" style="text-align: center; padding: 60px 20px; color: #999;">
         <h3 class="{{ section.settings.heading_size | default: 'h3' }}">{{ section.settings.no_reviews_heading | default: 'Customer Reviews Coming Soon' }}</h3>
         <p class="{{ section.settings.body_size | default: 'body3' }}">{{ section.settings.no_reviews_text | default: 'Be the first to share your workshop experience!' }}</p>
       </div>
-    {%- comment -%} endif removed for debugging {%- endcomment -%}
+    {%- endcomment -%}
 
   </div>
 </div>
