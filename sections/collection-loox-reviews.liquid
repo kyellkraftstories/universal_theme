@@ -423,48 +423,76 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initial checks
   checkLooxScript();
   
-  // Simplified initialization approach
-  setTimeout(() => {
-    if (window.Loox) {
-      updateDebugStatus('✅ Loox found, calling init...');
+  // Multiple initialization attempts with different methods
+  function tryLooxInit() {
+    console.log('🔍 LOOX DEBUG: Starting initialization attempt...');
+    console.log('🔍 LOOX DEBUG: window.Loox exists:', !!window.Loox);
+    console.log('🔍 LOOX DEBUG: window.loox exists:', !!window.loox);
+    
+    const looxObj = window.Loox || window.loox;
+    
+    if (looxObj) {
+      updateDebugStatus('✅ Loox object found, attempting initialization...');
+      console.log('🔍 LOOX DEBUG: Loox object methods:', Object.keys(looxObj));
+      
       try {
-        window.Loox.init();
-        updateDebugStatus('🎉 Loox init called successfully!');
+        // Try multiple initialization methods
+        if (typeof looxObj.init === 'function') {
+          console.log('🔍 LOOX DEBUG: Calling Loox.init()...');
+          looxObj.init();
+          updateDebugStatus('🎉 Loox.init() called!');
+        }
+        
+        if (typeof looxObj.refresh === 'function') {
+          console.log('🔍 LOOX DEBUG: Calling Loox.refresh()...');
+          looxObj.refresh();
+          updateDebugStatus('🎉 Loox.refresh() called!');
+        }
+        
+        // Force widget scan after 2 seconds
+        setTimeout(() => {
+          const widgets = document.querySelectorAll('.loox-reviews-widget');
+          console.log(`🔍 LOOX DEBUG: Found ${widgets.length} widgets after init`);
+          
+          widgets.forEach((widget, index) => {
+            const productId = widget.getAttribute('data-product-id');
+            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} - Product ID: ${productId}`);
+            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} - HTML length: ${widget.innerHTML.length}`);
+            console.log(`🔍 LOOX DEBUG: Widget ${index + 1} - Has review content:`, widget.innerHTML.includes('loox-review') || widget.innerHTML.includes('review-content'));
+            
+            // Try to manually trigger widget loading
+            widget.setAttribute('data-force-refresh', 'true');
+            
+            // Dispatch resize event on widget
+            const resizeEvent = new Event('resize');
+            widget.dispatchEvent(resizeEvent);
+          });
+          
+          updateDebugStatus(`📊 Widget check complete: ${widgets.length} widgets processed`);
+        }, 2000);
+        
       } catch (e) {
         updateDebugStatus('❌ Loox init error: ' + e.message);
+        console.error('🔍 LOOX DEBUG: Init error:', e);
       }
     } else {
-      updateDebugStatus('⏳ Loox not ready, will retry...');
-      
-      let attempts = 0;
-      const maxAttempts = 20;
-      const checkLoox = setInterval(() => {
-        attempts++;
-        updateDebugStatus(`Attempt ${attempts}/${maxAttempts}...`);
-        
-        if (window.Loox) {
-          updateDebugStatus('✅ Loox found, calling init...');
-          try {
-            window.Loox.init();
-            updateDebugStatus('🎉 Loox init called successfully!');
-          } catch (e) {
-            updateDebugStatus('❌ Loox init error: ' + e.message);
-          }
-          clearInterval(checkLoox);
-        } else if (attempts >= maxAttempts) {
-          updateDebugStatus('💔 Loox failed to load after maximum attempts');
-          clearInterval(checkLoox);
-          
-          // Final diagnostic
-          console.log('🔍 LOOX DEBUG: Final state check:');
-          console.log('- window.Loox:', !!window.Loox);
-          console.log('- Loox script in DOM:', !!document.querySelector('script[src*="loox.io"]'));
-          console.log('- Widgets found:', document.querySelectorAll('.loox-reviews-widget').length);
-          console.log('- Ratings found:', document.querySelectorAll('.loox-rating').length);
-        }
-      }, 500);
+      updateDebugStatus('❌ No Loox object found');
+      console.log('🔍 LOOX DEBUG: Available window objects:', Object.keys(window).filter(key => key.toLowerCase().includes('loox')));
     }
-  }, 1000);
+  }
+  
+  // Try initialization immediately
+  setTimeout(tryLooxInit, 1000);
+  
+  // Try again after page load
+  window.addEventListener('load', () => {
+    setTimeout(tryLooxInit, 2000);
+  });
+  
+  // Also try when hash changes (in case that triggers something)
+  window.addEventListener('hashchange', () => {
+    setTimeout(tryLooxInit, 1000);
+  });
   
   // Analytics tracking
   setTimeout(() => {
