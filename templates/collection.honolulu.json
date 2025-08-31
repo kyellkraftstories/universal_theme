@@ -16,6 +16,59 @@
         "active_item_id": "honolulu"
       }
     },
+    "collection_banner": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_cbQQhq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/candlehonolulu1.webp"
+          }
+        },
+        "image_iPpkcQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
+          }
+        },
+        "image_XY4JNx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/MossWallArtWorkshop-03.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_cbQQhq",
+        "image_iPpkcQ",
+        "image_XY4JNx"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.1",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Craft Classes in Honolulu",
+        "heading_size": "h1",
+        "body": "<p>Discover the best craft classes in Honolulu that blend creativity, culture, and community. Whether you're a tourist, local, family, or artist, our hands-on workshops inspired by Hawaii's creative spirit offer something for everyone.</p><p>We offer a variety of craft workshops throughout the year, including Saturday sessions with interactive projects designed to enhance your skills and creativity.</p><p>Registration is now open for upcoming craft classes, sessions, and workshops. Many of these classes also provide opportunities for students to create pieces they can sell, supporting their artistic journey.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 560,
+        "first_button_text": "Contact Us",
+        "first_button_link": "/pages/contact",
+        "first_button_style": "outline",
+        "call_button_text": "Call us",
+        "call_button_phone": "(650) 200-3809",
+        "call_button_style": "link",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 30
+      }
+    },
     "video_banner_diHLEh": {
       "type": "video-banner",
       "name": "t:sections.video_banner.name",
@@ -97,7 +150,6 @@
             "link": "#faq"
           }
         },
-
         "nav_newsletter": {
           "type": "button",
           "settings": {
@@ -153,59 +205,6 @@
         "add_side_paddings": true,
         "section_spacing_top": 20,
         "section_spacing_bottom": 20
-      }
-    },
-    "collection_banner": {
-      "type": "images-with-text",
-      "blocks": {
-        "image_cbQQhq": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/candlehonolulu1.webp"
-          }
-        },
-        "image_iPpkcQ": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Kraftstories_honolulu_craft_studio_interiod.png"
-          }
-        },
-        "image_XY4JNx": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/MossWallArtWorkshop-03.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "image_cbQQhq",
-        "image_iPpkcQ",
-        "image_XY4JNx"
-      ],
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_layout": "left",
-        "image_layout": "collage",
-        "img_ratio": "1.1",
-        "rotate_images": false,
-        "icon": "none",
-        "subheading": "",
-        "heading": "Craft Classes in Honolulu",
-        "heading_size": "h1",
-        "body": "<p>Discover the best craft classes in Honolulu that blend creativity, culture, and community. Whether you're a tourist, local, family, or artist, our hands-on workshops inspired by Hawaii's creative spirit offer something for everyone.</p><p>We offer a variety of craft workshops throughout the year, including Saturday sessions with interactive projects designed to enhance your skills and creativity.</p><p>Registration is now open for upcoming craft classes, sessions, and workshops. Many of these classes also provide opportunities for students to create pieces they can sell, supporting their artistic journey.</p>",
-        "body_size": "body3",
-        "content_alignment": "left",
-        "desktop_content_width": 560,
-        "first_button_text": "Contact Us",
-        "first_button_link": "/pages/contact",
-        "first_button_style": "outline",
-        "call_button_text": "Call us",
-        "call_button_phone": "(650) 200-3809",
-        "call_button_style": "link",
-        "add_side_paddings": true,
-        "section_spacing_top": 50,
-        "section_spacing_bottom": 30
       }
     },
     "main_events": {
@@ -427,6 +426,26 @@
         "section_spacing_bottom": 40
       }
     },
+    "category_events_Vm6ThF": {
+      "type": "category-events",
+      "disabled": true,
+      "name": "Category Events",
+      "settings": {
+        "collection": "honolulu",
+        "selected_category": "Social & Fun",
+        "subheading": "",
+        "columns": 3,
+        "max_events": 6,
+        "grid_gap": 32,
+        "use_short_description": true,
+        "show_view_all": false,
+        "color_scheme": "default",
+        "top_padding": 36,
+        "bottom_padding": 36,
+        "container_size": "large",
+        "add_side_paddings": true
+      }
+    },
     "newsletter_honolulu": {
       "type": "newsletter",
       "blocks": {
@@ -631,26 +650,6 @@
         "section_spacing_bottom": 60
       }
     },
-    "category_events_Vm6ThF": {
-      "type": "category-events",
-      "disabled": true,
-      "name": "Category Events",
-      "settings": {
-        "collection": "honolulu",
-        "selected_category": "Social & Fun",
-        "subheading": "",
-        "columns": 3,
-        "max_events": 6,
-        "grid_gap": 32,
-        "use_short_description": true,
-        "show_view_all": false,
-        "color_scheme": "default",
-        "top_padding": 36,
-        "bottom_padding": 36,
-        "container_size": "large",
-        "add_side_paddings": true
-      }
-    },
     "studio_info_location": {
       "type": "location-contact",
       "name": "Studio Location & Info",
@@ -676,8 +675,8 @@
   },
   "order": [
     "sub_nav",
-    "video_banner_diHLEh",
     "collection_banner",
+    "video_banner_diHLEh",
     "page_navigation",
     "main_events",
     "value_props_benefits",
