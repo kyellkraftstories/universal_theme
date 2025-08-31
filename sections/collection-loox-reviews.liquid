@@ -218,20 +218,26 @@
                 </a>
               </div>
               
-              {%- comment -%} Loox reviews widget - only show if product has reviews {%- endcomment -%}
+              {%- comment -%} Loox reviews widget - using official app block structure {%- endcomment -%}
               {%- if product_review_count > 0 -%}
                 <div class="loox-reviews-widget-container" style="margin-top: 10px;">
                   <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
-                    <div class="loox-reviews-widget loox-carousel" 
+                    {%- comment -%} Using the same structure as official Loox app blocks {%- endcomment -%}
+                    <div class="loox-reviews-dynamic-widget" 
                          data-product-id="{{ product.id }}"
-                         data-shop="{{ shop.permanent_domain }}"
+                         data-shop-domain="{{ shop.permanent_domain }}"
                          data-only-photos="false"
                          data-aggregated="false" 
                          data-limit="6"
                          data-hide-thumbnails="false"
                          data-maxwidth="1200"
+                         data-is-sample="true"
                          style="min-height: 200px; background: #f9f9f9; border-radius: 8px; padding: 20px;">
-                      <p style="text-align: center; color: #666; margin: 60px 0;">Loading {{ product_review_count }} reviews...</p>
+                      <div style="text-align: center; color: #666; margin: 60px 0;">
+                        <div class="loading-spinner" style="margin-bottom: 15px;">⏳</div>
+                        <p>Loading {{ product_review_count }} reviews for {{ product.title }}...</p>
+                        <small style="color: #999;">If reviews don't load, the Loox app may need configuration for this product.</small>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -322,7 +328,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (widgetDebug) {
-      const widgets = document.querySelectorAll('.loox-reviews-widget');
+      const widgets = document.querySelectorAll('.loox-reviews-dynamic-widget, .loox-reviews-widget');
       const ratings = document.querySelectorAll('.loox-rating');
       widgetDebug.innerHTML = `Found ${widgets.length} review widgets and ${ratings.length} rating widgets<br>`;
       
@@ -480,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Force widget scan after initialization
         setTimeout(() => {
-          const widgets = document.querySelectorAll('.loox-reviews-widget');
+          const widgets = document.querySelectorAll('.loox-reviews-dynamic-widget, .loox-reviews-widget');
           {%- if section.settings.show_debug -%}
             console.log(`🔍 LOOX DEBUG: Found ${widgets.length} widgets after init`);
           {%- endif -%}
@@ -491,13 +497,26 @@ document.addEventListener('DOMContentLoaded', function() {
               console.log(`🔍 LOOX DEBUG: Processing widget ${index + 1} - Product ID: ${productId}`);
             {%- endif -%}
             
-            // Force widget refresh
+            // Force widget refresh with multiple approaches
             widget.setAttribute('data-force-refresh', 'true');
+            widget.setAttribute('data-loox-initialized', 'false');
             
-            // Trigger refresh events
-            const resizeEvent = new Event('resize');
-            widget.dispatchEvent(resizeEvent);
-            window.dispatchEvent(resizeEvent);
+            // Trigger multiple refresh events
+            const events = ['resize', 'DOMContentLoaded', 'load'];
+            events.forEach(eventType => {
+              const event = new Event(eventType);
+              widget.dispatchEvent(event);
+              window.dispatchEvent(event);
+            });
+            
+            // Try triggering custom Loox events
+            try {
+              const looxRefresh = new CustomEvent('loox:refresh', { detail: { productId: productId } });
+              document.dispatchEvent(looxRefresh);
+              widget.dispatchEvent(looxRefresh);
+            } catch (e) {
+              // Silent fail
+            }
           });
           
           updateDebugStatus(`📊 Widget scan complete: ${widgets.length} widgets processed`);
@@ -527,6 +546,41 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log('🔍 LOOX DEBUG: Final initialization attempt after 4s');
     {%- endif -%}
     tryLooxInit();
+    
+    // Additional manual widget check
+    const widgets = document.querySelectorAll('.loox-reviews-dynamic-widget');
+    {%- if section.settings.show_debug -%}
+      console.log(`🔍 LOOX DEBUG: Final check - found ${widgets.length} dynamic widgets`);
+    {%- endif -%}
+    
+    widgets.forEach((widget, index) => {
+      const hasContent = widget.innerHTML.length > 300; // More than just our loading message
+      const hasLooxContent = widget.querySelector('[data-loox-id]') || widget.innerHTML.includes('loox-review');
+      
+      {%- if section.settings.show_debug -%}
+        console.log(`🔍 LOOX DEBUG: Widget ${index + 1} - Has content: ${hasContent}, Has Loox: ${hasLooxContent}`);
+      {%- endif -%}
+      
+      if (!hasLooxContent) {
+        // Try one more manual initialization
+        const productId = widget.getAttribute('data-product-id');
+        {%- if section.settings.show_debug -%}
+          console.log(`🔍 LOOX DEBUG: Manually triggering for product ${productId}`);
+        {%- endif -%}
+        
+        // Add common Loox class names that might trigger initialization
+        widget.classList.add('loox-reviews-widget', 'loox-carousel', 'loox-dynamic-section');
+        
+        // Dispatch a custom event that Loox might listen for
+        const initEvent = new CustomEvent('LooxWidgetInit', { 
+          detail: { 
+            productId: productId,
+            widget: widget
+          } 
+        });
+        document.dispatchEvent(initEvent);
+      }
+    });
   }, 4000);
   
   // Analytics tracking
