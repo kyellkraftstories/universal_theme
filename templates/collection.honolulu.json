@@ -97,14 +97,7 @@
             "link": "#faq"
           }
         },
-        "nav_reviews": {
-          "type": "button",
-          "settings": {
-            "text": "Reviews",
-            "collection": "",
-            "link": "#reviews"
-          }
-        },
+
         "nav_newsletter": {
           "type": "button",
           "settings": {
@@ -128,7 +121,6 @@
         "nav_team_building",
         "nav_private",
         "nav_faq",
-        "nav_reviews",
         "nav_newsletter",
         "nav_contact"
       ],
@@ -685,17 +677,16 @@
   "order": [
     "sub_nav",
     "video_banner_diHLEh",
-    "page_navigation",
     "collection_banner",
+    "page_navigation",
     "main_events",
     "value_props_benefits",
     "team_building_promo_HUpDP7",
     "corporate_clients_section",
+    "category_events_Vm6ThF",
     "newsletter_honolulu",
     "private_event_honolulu",
     "faq_honolulu",
-    "category_events_Vm6ThF",
-
     "studio_info_location"
   ]
 }
