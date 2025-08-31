@@ -195,18 +195,23 @@
         {%- endif -%}
         
         {%- if products_with_reviews_count > 0 -%}
-          {%- comment -%} 🎯 OFFICIAL LOOX AGGREGATED WIDGET - Same as /pages/reviews {%- endcomment -%}
-          <div class="loox-agg-section" 
-               data-only-photos="false"
-               data-hide-thumbnails="false"
-               data-product-handle=""
-               data-aggregated="true"
-               data-limit="40"
-               data-maxwidth="1200"
-               data-is-sample="true"
-               data-collection-filter="{{ collection_product_handles }}"
-               style="width: 100%; max-width: 1200px; margin: 0 auto;">
-            <!-- Official Loox aggregated reviews will load here -->
+          {%- comment -%} 🎯 OFFICIAL LOOX AGGREGATED WIDGET - EXACT copy from working reviews page {%- endcomment -%}
+          <div class="shopify-app-block" data-app-id="5c3b337f-fd14-4df5-b1d6-80ec13e6e28e">
+            <div class="loox-agg-section loox-reviews-aggregated-widget" 
+                 data-only-photos="false"
+                 data-hide-thumbnails="false"
+                 data-product-handle=""
+                 data-aggregated="true"
+                 data-limit="40"
+                 data-maxwidth="1000"
+                 data-is-sample="true"
+                 style="width: 100%; max-width: 1200px; margin: 0 auto; min-height: 400px;">
+              <!-- Official Loox aggregated reviews will load here -->
+              <div style="text-align: center; padding: 60px 20px; color: #666;">
+                <p>🌺 Loading Honolulu workshop reviews...</p>
+                <small>Showing reviews from {{ products_with_reviews_count }} workshops</small>
+              </div>
+            </div>
           </div>
           
           {%- comment -%} Collection summary {%- endcomment -%}
@@ -286,14 +291,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (widgetDebug) {
-      const aggWidgets = document.querySelectorAll('.loox-agg-section');
+      const aggWidgets = document.querySelectorAll('.loox-agg-section, .loox-reviews-aggregated-widget');
+      const appBlocks = document.querySelectorAll('.shopify-app-block[data-app-id="5c3b337f-fd14-4df5-b1d6-80ec13e6e28e"]');
       const widgets = document.querySelectorAll('.loox-reviews-widget');
       const ratings = document.querySelectorAll('.loox-rating');
-      widgetDebug.innerHTML = `Found ${aggWidgets.length} aggregated widgets, ${widgets.length} individual widgets, ${ratings.length} rating widgets<br>`;
+      widgetDebug.innerHTML = `Found ${aggWidgets.length} aggregated widgets, ${appBlocks.length} app blocks, ${widgets.length} individual widgets, ${ratings.length} rating widgets<br>`;
       
       aggWidgets.forEach((widget, index) => {
-        const collectionFilter = widget.getAttribute('data-collection-filter');
-        widgetDebug.innerHTML += `Agg Widget ${index + 1}: Collection filter: ${collectionFilter ? collectionFilter.substring(0, 100) + '...' : 'None'}<br>`;
+        const hasContent = widget.innerHTML.length > 300;
+        const hasReviews = widget.querySelector('.loox-review') || widget.innerHTML.includes('review');
+        widgetDebug.innerHTML += `Agg Widget ${index + 1}: Has content: ${hasContent}, Has reviews: ${hasReviews}<br>`;
       });
     }
   }
@@ -485,20 +492,48 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Custom collection filtering for Loox aggregated reviews
   function applyCollectionFilter() {
-    const collectionHandles = '{{ collection_product_handles }}'.split(',');
+    const collectionHandles = '{{ collection_product_handles }}'.split(',').filter(h => h.trim());
     {%- if section.settings.show_debug -%}
       console.log('🔍 LOOX FILTER: Collection handles:', collectionHandles);
     {%- endif -%}
     
+    if (collectionHandles.length === 0) {
+      {%- if section.settings.show_debug -%}
+        console.log('🔍 LOOX FILTER: No collection handles to filter by');
+      {%- endif -%}
+      return;
+    }
+    
     // Wait for Loox reviews to load, then filter them
     setTimeout(() => {
-      const reviewElements = document.querySelectorAll('.loox-agg-section .loox-review, .loox-agg-section [data-product-handle]');
+      // Look for various Loox review selectors
+      const reviewSelectors = [
+        '.loox-agg-section .loox-review',
+        '.loox-reviews-aggregated-widget .loox-review', 
+        '.shopify-app-block .loox-review',
+        '[data-product-handle]',
+        '.review-item',
+        '.loox-review-card'
+      ];
+      
+      let reviewElements = [];
+      reviewSelectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        reviewElements = [...reviewElements, ...elements];
+      });
+      
       let filteredCount = 0;
       let hiddenCount = 0;
+      let totalFound = reviewElements.length;
+      
+      {%- if section.settings.show_debug -%}
+        console.log(`🔍 LOOX FILTER: Found ${totalFound} review elements to check`);
+      {%- endif -%}
       
       reviewElements.forEach(review => {
         const productHandle = review.getAttribute('data-product-handle') || 
-                            review.querySelector('[data-product-handle]')?.getAttribute('data-product-handle');
+                            review.querySelector('[data-product-handle]')?.getAttribute('data-product-handle') ||
+                            review.dataset?.productHandle;
         
         if (productHandle && collectionHandles.includes(productHandle)) {
           review.style.display = '';
@@ -507,10 +542,11 @@ document.addEventListener('DOMContentLoaded', function() {
           review.style.display = 'none';
           hiddenCount++;
         }
+        // If no product handle found, leave as is (might be loading or different structure)
       });
       
       {%- if section.settings.show_debug -%}
-        console.log(`🔍 LOOX FILTER: Showed ${filteredCount} reviews, hid ${hiddenCount} reviews`);
+        console.log(`🔍 LOOX FILTER: Total: ${totalFound}, Showed: ${filteredCount}, Hid: ${hiddenCount}`);
       {%- endif -%}
       
       updateFrontendDebug();
