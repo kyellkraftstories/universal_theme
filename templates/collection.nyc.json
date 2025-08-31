@@ -100,14 +100,19 @@
       }
     },
     "main_events": {
-      "type": "event-collection",
+      "type": "event-collection-cat",
       "name": "NYC Workshop Collection",
       "settings": {
         "collection": "new-york",
+        "show_category_description": true,
+        "show_uncategorized": true,
+        "uncategorized_title": "More Workshops",
+        "uncategorized_description": "Additional creative experiences we offer",
         "text_alignment": "center",
         "title_size": 36,
         "subtitle_size": 18,
         "header_spacing": 40,
+        "category_spacing": 60,
         "columns": 2,
         "grid_gap": 46,
         "color_scheme": "",
@@ -393,13 +398,12 @@
   "order": [
     "sub_nav",
     "collection_banner",
-    "page_navigation",
     "video_banner_NYC",
+    "page_navigation",
     "main_events",
     "category_events_corporate",
     "corporate_clients_section",
     "newsletter_nyc",
-
     "private_event_nyc"
   ]
 }

@@ -100,14 +100,19 @@
       }
     },
     "main_events": {
-      "type": "event-collection",
+      "type": "event-collection-cat",
       "name": "Workshop Collection",
       "settings": {
         "collection": "irvine",
+        "show_category_description": true,
+        "show_uncategorized": true,
+        "uncategorized_title": "More Workshops",
+        "uncategorized_description": "Additional creative experiences we offer",
         "text_alignment": "center",
         "title_size": 36,
         "subtitle_size": 18,
         "header_spacing": 40,
+        "category_spacing": 60,
         "columns": 3,
         "grid_gap": 32,
         "color_scheme": "",
@@ -411,11 +416,11 @@
     "sub_nav",
     "collection_banner",
     "video_banner_diHLEh",
+    "page_navigation",
     "main_events",
     "category_events_Vm6ThF",
     "corporate_clients_section",
     "newsletter_irvine",
-
     "private_event_irvine"
   ]
 }

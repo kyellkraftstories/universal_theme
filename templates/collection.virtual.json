@@ -80,10 +80,19 @@
       }
     },
     "main_events": {
-      "type": "event-collection",
+      "type": "event-collection-cat",
       "name": "Virtual Workshop Collection",
       "settings": {
         "collection": "virtual",
+        "show_category_description": true,
+        "show_uncategorized": true,
+        "uncategorized_title": "More Workshops",
+        "uncategorized_description": "Additional creative experiences we offer",
+        "text_alignment": "center",
+        "title_size": 36,
+        "subtitle_size": 18,
+        "header_spacing": 40,
+        "category_spacing": 60,
         "columns": 3,
         "grid_gap": 32,
         "color_scheme": "",
@@ -335,15 +344,60 @@
         "section_spacing_top": 60,
         "section_spacing_bottom": 60
       }
+    },
+    "page_navigation": {
+      "type": "navigation-buttons",
+      "blocks": {
+        "nav_workshops": {
+          "type": "button",
+          "settings": {
+            "text": "Workshops",
+            "collection": "",
+            "link": "#workshops"
+          }
+        },
+        "nav_private": {
+          "type": "button",
+          "settings": {
+            "text": "Request Private Events",
+            "collection": "",
+            "link": "#private-event-form-global"
+          }
+        },
+        "nav_newsletter": {
+          "type": "button",
+          "settings": {
+            "text": "Newsletter",
+            "collection": "",
+            "link": "#newsletter"
+          }
+        }
+      },
+      "block_order": [
+        "nav_workshops",
+        "nav_private",
+        "nav_newsletter"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "grid",
+        "heading": "Navigation buttons",
+        "heading_size": "h5",
+        "add_side_paddings": true,
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40
+      }
     }
   },
   "order": [
     "sub_nav",
     "images_with_text_virtual",
+    "page_navigation",
     "main_events",
     "company_logos_virtual",
     "newsletter_virtual",
-
     "related_pages_virtual",
     "private_event_virtual"
   ]
