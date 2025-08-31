@@ -277,11 +277,6 @@
           "custom_js": ""
         }
       },
-      "14826766009936288847": {
-        "type": "shopify://apps/discounty/blocks/sdk/d65eb522-0d94-499f-9831-d4b3301f5340",
-        "disabled": false,
-        "settings": {}
-      },
       "8882555360308167327": {
         "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/schema-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
         "disabled": false,
@@ -306,14 +301,9 @@
         "disabled": false,
         "settings": {}
       },
-      "6143736321357441667": {
-        "type": "shopify://apps/tidio-live-chat-chatbots/blocks/app-embed/1002274d-fb18-4939-98f6-5f05a8deeadc",
-        "disabled": true,
-        "settings": {}
-      },
-      "7953047552468621288": {
-        "type": "shopify://apps/navigo/blocks/app-embed/857321f0-0d5b-44fd-b2d8-80b529b52cb1",
-        "disabled": true,
+      "18131037017812181619": {
+        "type": "shopify://apps/mailchimp-email-sms/blocks/mailchimp_for_shopify_script/e3b67dce-fd41-4b61-b3cf-961c12344cde",
+        "disabled": false,
         "settings": {}
       }
     }
