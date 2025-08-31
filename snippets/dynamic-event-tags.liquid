@@ -11,12 +11,35 @@
 {%- endcomment -%}
 
 {%- if event != blank and event.tags != blank -%}
-  {%- if show_separator -%}
-    <span class="rating-separator">•</span>
-  {%- endif -%}
+  {%- comment -%} Filter out location-based tags {%- endcomment -%}
+  {%- assign filtered_tags = '' | split: ',' -%}
+  {%- assign location_tags_to_hide = 'honolulu workshops,nyc workshops,new york workshops,irvine workshops,virtual workshops,location,city' | split: ',' -%}
   
   {%- for tag in event.tags -%}
     {%- if tag != blank -%}
+      {%- assign tag_name_lower = tag.name | downcase | strip -%}
+      {%- assign should_hide = false -%}
+      
+      {%- comment -%} Check if this tag should be hidden {%- endcomment -%}
+      {%- for hide_tag in location_tags_to_hide -%}
+        {%- if tag_name_lower contains hide_tag -%}
+          {%- assign should_hide = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- unless should_hide -%}
+        {%- assign filtered_tags = filtered_tags | append: tag -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- if filtered_tags.size > 0 -%}
+    {%- if show_separator -%}
+      <span class="rating-separator">•</span>
+    {%- endif -%}
+    
+    {%- for tag in filtered_tags -%}
       <span class="event-tag" 
             style="background-color: {{ tag.background_color | default: '#f9fafb' }}; 
                    color: {{ tag.text_color | default: '#6b7280' }}; 
@@ -49,6 +72,6 @@
         
         {{ tag.name }}
       </span>
-    {%- endif -%}
-  {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
 {%- endif -%}
