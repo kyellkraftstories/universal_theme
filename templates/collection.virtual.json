@@ -79,6 +79,70 @@
         "section_spacing_bottom": 30
       }
     },
+    "page_navigation": {
+      "type": "navigation-buttons",
+      "blocks": {
+        "nav_workshops": {
+          "type": "button",
+          "settings": {
+            "text": "Workshops",
+            "collection": "",
+            "link": "#workshops"
+          }
+        },
+        "nav_private": {
+          "type": "button",
+          "settings": {
+            "text": "Request Private Events",
+            "collection": "",
+            "link": "#private-event-form-global"
+          }
+        },
+        "nav_newsletter": {
+          "type": "button",
+          "settings": {
+            "text": "Newsletter",
+            "collection": "",
+            "link": "#newsletter"
+          }
+        }
+      },
+      "block_order": [
+        "nav_workshops",
+        "nav_private",
+        "nav_newsletter"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "grid",
+        "heading": "Navigation buttons",
+        "heading_size": "h5",
+        "content_alignement": "center",
+        "button_font_family": "heading",
+        "heading_font_uppercase": "normal",
+        "button_font_size": 14,
+        "button_letter_spacing": 0,
+        "button_show_product_count": "caption",
+        "border_size": 1,
+        "top_and_bottom_spacing": 12,
+        "side_spacing": 20,
+        "space_between_buttons": 8,
+        "button_rounding": 25,
+        "button_full_rounded": true,
+        "show_images": "none",
+        "images_size": 120,
+        "overlay_opacity": 20,
+        "button_background_color": "#ffffff",
+        "button_border_color": "#e0e0e0",
+        "button_label_color": "#333333",
+        "image_overlay_color": "#000000",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
     "main_events": {
       "type": "event-collection-cat",
       "name": "Virtual Workshop Collection",
@@ -219,6 +283,56 @@
         "section_spacing_bottom": 40
       }
     },
+    "newsletter_virtual": {
+      "type": "newsletter",
+      "blocks": {
+        "title_block": {
+          "type": "title",
+          "settings": {
+            "title": "Virtual Workshop Updates 💻",
+            "heading_size": "h3"
+          }
+        },
+        "text_block": {
+          "type": "text",
+          "settings": {
+            "text": "Stay in the loop with virtual workshop schedules, at-home craft tips, and remote team building ideas. Perfect for global teams and home crafters everywhere!",
+            "body_size": "body3"
+          }
+        },
+        "subscribe_block": {
+          "type": "subscribe",
+          "settings": {
+            "input_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "title_block",
+        "text_block",
+        "subscribe_block"
+      ],
+      "settings": {
+        "color_scheme": "custom-3",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.2,
+        "mobile_ratio": 1.6,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "desktop_content_position": "align-items: center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 704,
+        "content_spacing": 16,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "solid",
+        "mobile_content_background": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 60,
+        "section_spacing_bottom": 60
+      }
+    },
     "related_pages_virtual": {
       "type": "info-cards",
       "blocks": {
@@ -300,113 +414,16 @@
       "type": "private-event-request",
       "settings": {
         "title": "Plan Your Virtual Private Workshop",
+        "heading_size": "h2",
         "subtitle": "Want to book a virtual team building event? Tell us about your group and we will create an engaging online workshop experience for your team.",
+        "text": "",
+        "body_size": "body2",
+        "button_text": "Send Request",
         "color_scheme": "default",
         "container_size": "medium",
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
-      }
-    },
-    "newsletter_virtual": {
-      "type": "newsletter",
-      "blocks": {
-        "title_block": {
-          "type": "title",
-          "settings": {
-            "title": "Virtual Workshop Updates 💻",
-            "heading_size": "h3"
-          }
-        },
-        "text_block": {
-          "type": "text",
-          "settings": {
-            "text": "Stay in the loop with virtual workshop schedules, at-home craft tips, and remote team building ideas. Perfect for global teams and home crafters everywhere!",
-            "body_size": "body3"
-          }
-        },
-        "subscribe_block": {
-          "type": "subscribe",
-          "settings": {
-            "input_style": "solid"
-          }
-        }
-      },
-      "block_order": [
-        "title_block",
-        "text_block",
-        "subscribe_block"
-      ],
-      "settings": {
-        "color_scheme": "custom-3",
-        "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 60
-      }
-    },
-    "page_navigation": {
-      "type": "navigation-buttons",
-      "blocks": {
-        "nav_workshops": {
-          "type": "button",
-          "settings": {
-            "text": "Workshops",
-            "collection": "",
-            "link": "#workshops"
-          }
-        },
-        "nav_private": {
-          "type": "button",
-          "settings": {
-            "text": "Request Private Events",
-            "collection": "",
-            "link": "#private-event-form-global"
-          }
-        },
-        "nav_newsletter": {
-          "type": "button",
-          "settings": {
-            "text": "Newsletter",
-            "collection": "",
-            "link": "#newsletter"
-          }
-        }
-      },
-      "block_order": [
-        "nav_workshops",
-        "nav_newsletter",
-        "nav_private"
-      ],
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "medium",
-        "desktop_layout": "grid",
-        "mobile_layout": "grid",
-        "heading": "Navigation buttons",
-        "heading_size": "h5",
-        "content_alignement": "center",
-        "button_font_family": "heading",
-        "heading_font_uppercase": "normal",
-        "button_font_size": 14,
-        "button_letter_spacing": 0,
-        "button_show_product_count": "caption",
-        "border_size": 1,
-        "top_and_bottom_spacing": 12,
-        "side_spacing": 20,
-        "space_between_buttons": 8,
-        "button_rounding": 25,
-        "button_full_rounded": true,
-        "show_images": "none",
-        "images_size": 120,
-        "overlay_opacity": 20,
-        "button_background_color": "#ffffff",
-        "button_border_color": "#e0e0e0",
-        "button_label_color": "#333333",
-        "image_overlay_color": "#000000",
-        "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 20
       }
     }
   },
