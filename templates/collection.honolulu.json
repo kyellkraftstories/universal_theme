@@ -118,6 +118,22 @@
             "link": "#workshops"
           }
         },
+        "nav_contact": {
+          "type": "button",
+          "settings": {
+            "text": "Contact",
+            "collection": "",
+            "link": "#contact"
+          }
+        },
+        "nav_private": {
+          "type": "button",
+          "settings": {
+            "text": "Request Private Events",
+            "collection": "",
+            "link": "#private-event-form-global"
+          }
+        },
         "nav_about": {
           "type": "button",
           "settings": {
@@ -132,14 +148,6 @@
             "text": "Team Building",
             "collection": "",
             "link": "#team-building"
-          }
-        },
-        "nav_private": {
-          "type": "button",
-          "settings": {
-            "text": "Request Private Events",
-            "collection": "",
-            "link": "#private-event-form-global"
           }
         },
         "nav_faq": {
@@ -157,24 +165,16 @@
             "collection": "",
             "link": "#newsletter"
           }
-        },
-        "nav_contact": {
-          "type": "button",
-          "settings": {
-            "text": "Contact",
-            "collection": "",
-            "link": "#contact"
-          }
         }
       },
       "block_order": [
         "nav_workshops",
+        "nav_contact",
+        "nav_private",
         "nav_about",
         "nav_team_building",
-        "nav_private",
         "nav_faq",
-        "nav_newsletter",
-        "nav_contact"
+        "nav_newsletter"
       ],
       "settings": {
         "color_scheme": "default",
