@@ -137,7 +137,8 @@
   assign today = 'now' | date: '%s'
   assign event_dates = ''
   for i in (1..30)
-    assign future_timestamp = today | plus: i | times: 86400
+    assign days_to_add = i | times: 86400
+    assign future_timestamp = today | plus: days_to_add
     assign future_date = future_timestamp | date: '%Y-%m-%d'
     assign day_of_week = future_timestamp | date: '%w'
     # Only add events for weekdays and weekends (skip some random days)
