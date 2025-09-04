@@ -147,6 +147,12 @@
         "custom_liquid": "{% render 'product-event-schema' %}"
       }
     },
+    "product_review_schema": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'enhanced-review-schema', product_name: product.title, page_type: 'workshop' %}"
+      }
+    },
     "17513163403e1ce268": {
       "type": "apps",
       "blocks": {
@@ -180,6 +186,7 @@
     "media_gallery_with_product_HF7zMA",
     "dynamic_booking_form_gVTmJA",
     "product_event_schema",
+    "product_review_schema",
     "17513163403e1ce268"
   ]
 }
