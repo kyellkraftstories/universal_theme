@@ -1059,7 +1059,8 @@
 
 
 <!-- Include Enhanced Review Schema for SEO Boost -->
-{% render 'enhanced-review-schema', 
+{% comment %} Disabled fake review schema {% endcomment %}
+{% comment %} render 'enhanced-review-schema', 
    reviews: section.blocks,
    product_name: section.settings.title,
    page_type: 'workshop',

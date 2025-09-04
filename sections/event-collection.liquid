@@ -712,7 +712,8 @@
   {%- endif -%}
   
   <!-- Enhanced Review Schema for Social Proof (Business focus, no Event schema) -->
-  {% render 'enhanced-review-schema', 
+  {% comment %} Disabled fake review schema {% endcomment %}
+  {% comment %} render 'enhanced-review-schema', 
      product_name: collection.title,
      page_type: 'workshop',
      location: collection_handle,

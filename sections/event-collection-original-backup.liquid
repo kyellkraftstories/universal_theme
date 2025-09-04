@@ -737,7 +737,8 @@
   {% render 'corporate-team-building-schema', location: collection_handle, service_area_miles: 25 %}
   
   <!-- Enhanced Review Schema for Social Proof -->
-  {% render 'enhanced-review-schema', 
+  {% comment %} Disabled fake review schema {% endcomment %}
+  {% comment %} render 'enhanced-review-schema', 
      product_name: collection.title,
      page_type: 'workshop',
      location: collection_handle,
