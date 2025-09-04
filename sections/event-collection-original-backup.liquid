@@ -746,13 +746,15 @@
      enable_business_schema: true %}
   
   <!-- Promotional Offer Schema for Gift Certificates & Corporate Deals -->
-  {% render 'promotional-offer-schema', 
+  {% comment %} Disabled fake review promotional schema {% endcomment %}
+  {% comment %} render 'promotional-offer-schema', 
      offer_type: 'gift_certificate',
      location: collection_handle,
      discount_percent: 0,
      valid_until: '2024-12-31' %}
      
-  {% render 'promotional-offer-schema', 
+  {% comment %} Disabled fake review promotional schema {% endcomment %}
+  {% comment %} render 'promotional-offer-schema', 
      offer_type: 'corporate',
      location: collection_handle,
      discount_percent: 20,
