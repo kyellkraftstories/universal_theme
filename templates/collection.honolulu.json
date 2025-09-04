@@ -54,7 +54,7 @@
         "subheading": "",
         "heading": "Craft Classes in Honolulu",
         "heading_size": "h1",
-        "body": "<p>Discover the best craft classes in Honolulu that blend creativity, culture, and community. Whether you're a tourist, local, family, or artist, our hands-on workshops inspired by Hawaii's creative spirit offer something for everyone.</p><p>We offer a variety of craft workshops throughout the year, including Saturday sessions with interactive projects designed to enhance your skills and creativity.</p><p>Registration is now open for upcoming craft classes, sessions, and workshops. Many of these classes also provide opportunities for students to create pieces they can sell, supporting their artistic journey.<br/><br/>Address: <a href=\"https://maps.app.goo.gl/GsVUNmJ2DkKpLpLr5\" target=\"_blank\" title=\"https://maps.app.goo.gl/GsVUNmJ2DkKpLpLr5\">15 N Pauahi St, Honolulu HI 96817</a></p>",
+        "body": "<p>Discover the best craft classes in Honolulu that blend creativity, culture, and community. Whether you're a tourist, local, family, or artist, our hands-on workshops inspired by Hawaii's creative spirit offer something for everyone.</p><p>We offer a variety of craft workshops throughout the year, including Saturday sessions with interactive projects designed to enhance your skills and creativity.</p><p>Registration is now open for upcoming craft classes, sessions, and workshops. Many of these classes also provide opportunities for students to create pieces they can sell, supporting their artistic journey.<br/><br/><strong>Address</strong>: <a href=\"https://maps.app.goo.gl/GsVUNmJ2DkKpLpLr5\" target=\"_blank\" title=\"https://maps.app.goo.gl/GsVUNmJ2DkKpLpLr5\">15 N Pauahi St, Honolulu HI 96817</a></p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 560,
@@ -118,12 +118,12 @@
             "link": "#workshops"
           }
         },
-        "nav_about": {
+        "nav_private": {
           "type": "button",
           "settings": {
-            "text": "About Our Studio",
+            "text": "Request Private Events",
             "collection": "",
-            "link": "#about-studio"
+            "link": "#private-event-form-global"
           }
         },
         "nav_team_building": {
@@ -134,16 +134,26 @@
             "link": "#team-building"
           }
         },
-        "nav_private": {
+        "nav_contact": {
           "type": "button",
           "settings": {
-            "text": "Request Private Events",
+            "text": "Contact",
             "collection": "",
-            "link": "#private-event-form-global"
+            "link": "#contact"
+          }
+        },
+        "nav_about": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "text": "About Our Studio",
+            "collection": "",
+            "link": "#about-studio"
           }
         },
         "nav_faq": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "text": "FAQ",
             "collection": "",
@@ -152,29 +162,22 @@
         },
         "nav_newsletter": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "text": "Newsletter",
             "collection": "",
             "link": "#newsletter"
           }
-        },
-        "nav_contact": {
-          "type": "button",
-          "settings": {
-            "text": "Contact",
-            "collection": "",
-            "link": "#contact"
-          }
         }
       },
       "block_order": [
         "nav_workshops",
-        "nav_about",
-        "nav_team_building",
         "nav_private",
+        "nav_team_building",
+        "nav_contact",
+        "nav_about",
         "nav_faq",
-        "nav_newsletter",
-        "nav_contact"
+        "nav_newsletter"
       ],
       "settings": {
         "color_scheme": "default",
