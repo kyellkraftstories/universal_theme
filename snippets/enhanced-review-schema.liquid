@@ -43,7 +43,8 @@
 -%}
 
 <!-- Enhanced Review & Business Schema for Maximum SEO Impact -->
-{% if enable_business_schema %}
+{% comment %} Disable business schema to avoid duplication with other schemas {% endcomment %}
+{% if false %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

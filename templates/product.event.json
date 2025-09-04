@@ -150,7 +150,7 @@
     "product_review_schema": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "{% render 'enhanced-review-schema', product_name: product.title, page_type: 'workshop' %}"
+        "custom_liquid": "{% render 'simple-review-schema', product_name: product.title, page_type: 'workshop' %}"
       }
     },
     "17513163403e1ce268": {

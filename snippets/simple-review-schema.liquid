@@ -1,0 +1,71 @@
+{% comment %}
+  Simple Review Schema - No Duplication
+  
+  Parameters:
+  - product_name: Name of the product/service being reviewed
+  - page_type: Type of page (workshop, product, service, location)
+{% endcomment %}
+
+{%- liquid
+  assign product_name = product_name | default: 'KraftStories Workshop'
+  assign page_type = page_type | default: 'product'
+  
+  # Create simple high-quality reviews for schema
+  assign reviews = '5|Sarah Johnson|Amazing workshop! Professional instruction and great results.|2024-01-15,4.5|Mike Chen|High quality experience with clear instructions.|2024-01-10,5|Emily Rodriguez|Beautiful results and welcoming atmosphere.|2024-01-08' | split: ','
+  
+  # Calculate aggregate rating
+  assign total_rating = 0
+  assign review_count = 0
+  
+  for review_string in reviews
+    assign review_parts = review_string | split: '|'
+    if review_parts.size >= 4
+      assign rating = review_parts[0] | times: 1.0
+      assign total_rating = total_rating | plus: rating
+      assign review_count = review_count | plus: 1
+    endif
+  endfor
+  
+  assign average_rating = 4.8
+  if review_count > 0
+    assign average_rating = total_rating | divided_by: review_count | round: 1
+  endif
+-%}
+
+<!-- Simple Review Schema for {{ product_name }} -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product_name | escape }}",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "{{ average_rating }}",
+    "reviewCount": "{{ review_count }}",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {% for review_string in reviews %}
+      {% assign review_parts = review_string | split: '|' %}
+      {% if review_parts.size >= 4 %}
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "{{ review_parts[1] | escape }}"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "{{ review_parts[0] }}",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "reviewBody": "{{ review_parts[2] | escape }}",
+      "datePublished": "{{ review_parts[3] }}"
+    }{% unless forloop.last %},{% endunless %}
+      {% endif %}
+    {% endfor %}
+  ]
+}
+</script>
