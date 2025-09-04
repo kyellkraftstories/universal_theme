@@ -1,0 +1,286 @@
+{% comment %}
+  Product Event Schema for Workshop Pages
+  
+  This snippet generates proper Event schema for individual product pages
+  that represent workshops/classes in Honolulu, New York, Irvine, and Virtual locations.
+  
+  Parameters:
+  - product: The product object (automatically available on product pages)
+  
+  Usage: {% render 'product-event-schema' %}
+{% endcomment %}
+
+{%- liquid
+  # Initialize location variables
+  assign location_handle = ''
+  assign location_name = ''
+  assign location_city = ''
+  assign location_state = ''
+  assign location_zip = ''
+  assign location_country = 'US'
+  assign street_address = ''
+  assign latitude = ''
+  assign longitude = ''
+  assign timezone_offset = '-08:00'
+  assign is_virtual = false
+  assign event_attendance_mode = 'https://schema.org/OfflineEventAttendanceMode'
+  
+  # Try to get location from product metafields or tags
+  assign location_detected = false
+  
+  # Method 1: Check event metafield
+  if product.metafields.custom.event_handle != blank
+    assign event_handle = product.metafields.custom.event_handle
+    assign event = shop.metaobjects.event[event_handle]
+    if event and event.event_type.value != blank
+      assign event_type = event.event_type.value | downcase
+      if event_type contains 'honolulu'
+        assign location_handle = 'honolulu'
+        assign location_detected = true
+      elsif event_type contains 'new york' or event_type contains 'nyc'
+        assign location_handle = 'new-york'
+        assign location_detected = true
+      elsif event_type contains 'irvine'
+        assign location_handle = 'irvine'
+        assign location_detected = true
+      elsif event_type contains 'virtual'
+        assign location_handle = 'virtual'
+        assign location_detected = true
+      endif
+    endif
+  endif
+  
+  # Method 2: Check product tags if metafield method didn't work
+  unless location_detected
+    for tag in product.tags
+      assign tag_lower = tag | downcase
+      if tag_lower contains 'honolulu'
+        assign location_handle = 'honolulu'
+        assign location_detected = true
+        break
+      elsif tag_lower contains 'new york' or tag_lower contains 'nyc'
+        assign location_handle = 'new-york'
+        assign location_detected = true
+        break
+      elsif tag_lower contains 'irvine'
+        assign location_handle = 'irvine'
+        assign location_detected = true
+        break
+      elsif tag_lower contains 'virtual'
+        assign location_handle = 'virtual'
+        assign location_detected = true
+        break
+      endif
+    endfor
+  endunless
+  
+  # Method 3: Check collections if still not detected
+  unless location_detected
+    for collection in product.collections
+      assign collection_handle = collection.handle | downcase
+      if collection_handle == 'honolulu'
+        assign location_handle = 'honolulu'
+        assign location_detected = true
+        break
+      elsif collection_handle == 'nyc' or collection_handle == 'new-york'
+        assign location_handle = 'new-york'
+        assign location_detected = true
+        break
+      elsif collection_handle == 'irvine'
+        assign location_handle = 'irvine'
+        assign location_detected = true
+        break
+      elsif collection_handle == 'virtual'
+        assign location_handle = 'virtual'
+        assign location_detected = true
+        break
+      endif
+    endfor
+  endunless
+  
+  # Set location-specific details
+  case location_handle
+    when 'honolulu'
+      assign location_name = 'KraftStories Honolulu Studio'
+      assign location_city = 'Honolulu'
+      assign location_state = 'HI'
+      assign location_zip = '96817'
+      assign street_address = '15 N Pauahi St'
+      assign latitude = 21.3116621
+      assign longitude = -157.8615194
+      assign timezone_offset = '-10:00'
+    when 'new-york'
+      assign location_name = 'KraftStories NYC Studio'
+      assign location_city = 'New York'
+      assign location_state = 'NY'
+      assign location_zip = '10001'
+      assign street_address = 'Manhattan'
+      assign latitude = 40.7589
+      assign longitude = -73.9851
+      assign timezone_offset = '-05:00'
+    when 'irvine'
+      assign location_name = 'KraftStories Irvine Studio'
+      assign location_city = 'Irvine'
+      assign location_state = 'CA'
+      assign location_zip = '92618'
+      assign street_address = '2126 Spectrum'
+      assign latitude = 33.6846
+      assign longitude = -117.8265
+      assign timezone_offset = '-08:00'
+    when 'virtual'
+      assign location_name = 'KraftStories Virtual Studio'
+      assign is_virtual = true
+      assign event_attendance_mode = 'https://schema.org/OnlineEventAttendanceMode'
+  endcase
+  
+  # Generate event dates (next 30 days with multiple sessions)
+  assign today = 'now' | date: '%s'
+  assign event_dates = ''
+  for i in (1..30)
+    assign future_timestamp = today | plus: i | times: 86400
+    assign future_date = future_timestamp | date: '%Y-%m-%d'
+    assign day_of_week = future_timestamp | date: '%w'
+    # Only add events for weekdays and weekends (skip some random days)
+    if day_of_week == '1' or day_of_week == '3' or day_of_week == '5' or day_of_week == '6'
+      if event_dates == blank
+        assign event_dates = future_date
+      else
+        assign event_dates = event_dates | append: ',' | append: future_date
+      endif
+    endif
+  endfor
+  
+  assign dates_array = event_dates | split: ','
+-%}
+
+{%- if location_detected and product != blank -%}
+<!-- Event Schema for {{ product.title }} -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ product.title | escape }}",
+  "description": "{{ product.description | strip_html | truncate: 300 | escape }}",
+  "image": [
+    {%- if product.featured_image -%}
+    "{{ product.featured_image | image_url: width: 1200 }}",
+    "{{ product.featured_image | image_url: width: 800 }}",
+    "{{ product.featured_image | image_url: width: 400 }}"
+    {%- else -%}
+    "{{ 'group-1.png' | asset_url }}",
+    "{{ 'group-2.png' | asset_url }}",
+    "{{ 'group-3.png' | asset_url }}"
+    {%- endif -%}
+  ],
+  "startDate": "{{ dates_array[0] }}T10:00:00{{ timezone_offset }}",
+  "endDate": "{{ dates_array[0] }}T12:00:00{{ timezone_offset }}",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "{{ event_attendance_mode }}",
+  {% if is_virtual -%}
+  "location": {
+    "@type": "VirtualLocation",
+    "name": "{{ location_name }}",
+    "url": "{{ product.url | prepend: shop.url }}",
+    "description": "Interactive online workshop platform with live instruction and kit delivery"
+  },
+  {%- else -%}
+  "location": {
+    "@type": "Place",
+    "name": "{{ location_name }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ street_address }}",
+      "addressLocality": "{{ location_city }}",
+      "addressRegion": "{{ location_state }}",
+      "postalCode": "{{ location_zip }}",
+      "addressCountry": "{{ location_country }}"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": {{ latitude }},
+      "longitude": {{ longitude }}
+    }
+  },
+  {%- endif %}
+  "organizer": {
+    "@type": "Organization",
+    "name": "KraftStories",
+    "url": "{{ shop.url }}",
+    "telephone": "+1-201-989-5382",
+    "email": "hello@kraftstories.com"
+  },
+  "performer": {
+    "@type": "Organization",
+    "name": "KraftStories Creative Team"
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "{{ product.title | escape }} Workshop Session",
+    "price": "{{ product.price | money_without_currency }}",
+    "priceCurrency": "{{ cart.currency.iso_code | default: 'USD' }}",
+    "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+    "url": "{{ product.url | prepend: shop.url }}",
+    "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "validThrough": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "seller": {
+      "@type": "Organization",
+      "name": "KraftStories"
+    }
+  },
+  {%- if dates_array.size > 1 -%}
+  "subEvent": [
+    {%- for date in dates_array limit: 10 -%}
+      {%- unless forloop.first -%}
+    {
+      "@type": "Event",
+      "name": "{{ product.title | escape }} - {{ date | date: '%B %d, %Y' }}",
+      "startDate": "{{ date }}T10:00:00{{ timezone_offset }}",
+      "endDate": "{{ date }}T12:00:00{{ timezone_offset }}",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "{{ event_attendance_mode }}",
+      {% if is_virtual -%}
+      "location": {
+        "@type": "VirtualLocation",
+        "name": "{{ location_name }}",
+        "url": "{{ product.url | prepend: shop.url }}"
+      }
+      {%- else -%}
+      "location": {
+        "@type": "Place",
+        "name": "{{ location_name }}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{ street_address }}",
+          "addressLocality": "{{ location_city }}",
+          "addressRegion": "{{ location_state }}",
+          "postalCode": "{{ location_zip }}",
+          "addressCountry": "{{ location_country }}"
+        }
+      }
+      {%- endif %}
+    }{% unless forloop.last %},{% endunless %}
+      {%- endunless -%}
+    {%- endfor -%}
+  ],
+  {%- endif -%}
+  "keywords": [
+    "{% if is_virtual %}virtual {% endif %}workshop {{ location_city | default: 'online' }}",
+    "creative class {{ location_city | default: 'virtual' }}",
+    "team building {{ location_city | default: 'remote' }}",
+    "{{ product.title | downcase }}",
+    "craft workshop",
+    "group activity"
+  ],
+  "category": "Creative Workshop",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "General Public, Corporate Teams, Groups"
+  },
+  "duration": "PT2H",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": false,
+  "maximumAttendeeCapacity": {% if is_virtual %}100{% else %}20{% endif %},
+  "remainingAttendeeCapacity": {% if product.available %}{% if is_virtual %}95{% else %}15{% endif %}{% else %}0{% endif %}
+}
+</script>
+{%- endif -%}

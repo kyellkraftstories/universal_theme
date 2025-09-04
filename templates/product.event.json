@@ -141,6 +141,17 @@
         "google_maps_api_key": ""
       }
     },
+    "product_event_schema": {
+      "type": "apps",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "{% render 'product-event-schema' %}",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
     "17513163403e1ce268": {
       "type": "apps",
       "blocks": {
@@ -173,6 +184,7 @@
     "main",
     "media_gallery_with_product_HF7zMA",
     "dynamic_booking_form_gVTmJA",
+    "product_event_schema",
     "17513163403e1ce268"
   ]
 }

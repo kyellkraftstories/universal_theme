@@ -214,92 +214,41 @@
 }
 </script>
 
-<!-- 4. Date-specific Activity Schema for "This Weekend" searches -->
+<!-- 4. Activity Schema for "This Weekend" searches (Non-Event Type to avoid conflicts) -->
 {%- assign weekend_timestamp = 'now' | date: '%s' | plus: 432000 -%}
 {%- assign weekend_date = weekend_timestamp | date: '%Y-%m-%d' -%}
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "Service",
   "name": "Weekend Creative Workshop Activities",
-  "startDate": "{{ weekend_date }}T{% if location == 'honolulu' %}09:00{% else %}10:00{% endif %}:00-{% if location == 'honolulu' %}10:00{% elsif location == 'nyc' %}05:00{% else %}08:00{% endif %}",
-  "endDate": "{{ weekend_date }}T{% if location == 'honolulu' %}16:00{% else %}18:00{% endif %}:00-{% if location == 'honolulu' %}10:00{% elsif location == 'nyc' %}05:00{% else %}08:00{% endif %}",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "description": "Join us for weekend workshop sessions - perfect weekend activity for couples, families, and friends",
   "image": [
     "{{ 'group-1.png' | asset_url }}",
     "{{ 'group-2.png' | asset_url }}",
     "{{ 'group-3.png' | asset_url }}"
   ],
-  "location": {
-    "@type": "Place",
-    {% if location == 'honolulu' %}
-    "name": "KraftStories Honolulu Studio",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "15 N Pauahi St",
-      "addressLocality": "Honolulu",
-      "addressRegion": "HI",
-      "postalCode": "96817",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 21.3116621,
-      "longitude": -157.8615194
-    }
-    {% elsif location == 'nyc' %}
-    "name": "KraftStories NYC Studio",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Manhattan",
-      "addressLocality": "New York",
-      "addressRegion": "NY",
-      "postalCode": "10001",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 40.7589,
-      "longitude": -73.9851
-    }
-    {% elsif location == 'irvine' %}
-    "name": "KraftStories Irvine Studio",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "2126 Spectrum",
-      "addressLocality": "Irvine",
-      "addressRegion": "CA",
-      "postalCode": "92618",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.6846,
-      "longitude": -117.8265
-    }
-    {% else %}
-    "name": "KraftStories Creative Workshops",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Multiple Locations",
-      "addressRegion": "US",
-      "addressCountry": "US"
-    }
-    {% endif %}
-  },
-  "organizer": {
+  "provider": {
     "@type": "Organization",
     "name": "KraftStories",
     "url": "https://kraftstories.com",
     "telephone": "+1-201-989-5382",
     "email": "hello@kraftstories.com"
   },
-  "performer": {
-    "@type": "Organization",
-    "name": "KraftStories Creative Team"
+  "serviceType": "Creative Workshop",
+  "category": "Arts & Crafts Education",
+  "areaServed": {
+    "@type": "Place",
+    {% if location == 'honolulu' %}
+    "name": "Honolulu, Hawaii"
+    {% elsif location == 'nyc' %}
+    "name": "New York City, New York"
+    {% elsif location == 'irvine' %}
+    "name": "Irvine, California"
+    {% else %}
+    "name": "Multiple Locations"
+    {% endif %}
   },
   "offers": {
     "@type": "Offer",
@@ -307,8 +256,7 @@
     "price": "{% if location == 'honolulu' %}79{% elsif location == 'nyc' %}89{% elsif location == 'irvine' %}75{% else %}79{% endif %}",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
-    "url": "https://kraftstories.com{% if location %}/collections/{{ location }}{% endif %}",
-    "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%SZ' }}"
+    "url": "https://kraftstories.com{% if location %}/collections/{{ location }}{% endif %}"
   },
   "keywords": [
     "weekend activities {{ location }}",

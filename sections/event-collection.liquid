@@ -693,7 +693,7 @@
   }
   </style>
 
-<!-- Schema markup remains the same as original -->
+<!-- Collection Schema for SEO (Business and Review Focus) -->
 {%- if collection != blank and collection.products.size > 0 -%}
   {%- assign collection_handle = collection.handle -%}
   {%- assign is_honolulu = false -%}
@@ -711,13 +711,18 @@
     {%- assign is_virtual = true -%}
   {%- endif -%}
   
-  <!-- Enhanced Review Schema for Social Proof -->
+  <!-- Enhanced Review Schema for Social Proof (Business focus, no Event schema) -->
   {% render 'enhanced-review-schema', 
      product_name: collection.title,
      page_type: 'workshop',
      location: collection_handle,
      enable_aggregate: true,
      enable_business_schema: true %}
+  
+  <!-- SEO Enhancement Schemas for Collection Discovery -->
+  {% render 'seo-enhancement-schemas', 
+     page_type: 'workshop',
+     location: collection_handle %}
 {%- endif -%}
 
 {% schema %}
