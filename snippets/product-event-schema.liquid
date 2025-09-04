@@ -234,6 +234,13 @@
   endfor
   
   assign dates_array = event_dates | split: ','
+  
+  # Fallback date if no dates generated
+  if dates_array[0] == blank
+    assign tomorrow = 'now' | date: '%s' | plus: 86400
+    assign fallback_date = tomorrow | date: '%Y-%m-%d'
+    assign dates_array = fallback_date | split: ','
+  endif
 -%}
 
 {%- if location_detected and product != blank -%}
@@ -243,7 +250,7 @@
   "@context": "https://schema.org",
   "@type": "Event",
   "name": "{{ product.title | escape }}",
-  "description": "{{ product.description | strip_html | truncate: 300 | escape }}",
+  "description": "{% if product.description != blank %}{{ product.description | strip_html | truncate: 300 | escape }}{% else %}Join us for an exciting {{ product.title | escape }} in {{ location_city | default: 'our studio' }}. A hands-on creative workshop perfect for individuals, families, and groups looking for a unique and memorable experience.{% endif %}",
   "image": [
     {%- if product.featured_image -%}
     "{{ product.featured_image | image_url: width: 1200 }}",
