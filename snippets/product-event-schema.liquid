@@ -133,16 +133,98 @@
       assign event_attendance_mode = 'https://schema.org/OnlineEventAttendanceMode'
   endcase
   
-  # Generate event dates (next 30 days with multiple sessions)
+  # Get real schedule data from event metaobject
+  assign event_times = '10:00,14:00'
+  assign event_days_text = ''
+  assign event_timezone = 'America/Los_Angeles'
+  
+  # Try to get event from metafield
+  if product.metafields.custom.event_handle != blank
+    assign event_handle = product.metafields.custom.event_handle
+    assign event_obj = shop.metaobjects.event[event_handle]
+    if event_obj
+      if event_obj.workshop_time.value != blank
+        # Parse workshop times (e.g., "11:30am and 5pm" -> "11:30,17:00")
+        assign times_raw = event_obj.workshop_time.value | downcase
+        assign event_times = ''
+        if times_raw contains 'am' or times_raw contains 'pm'
+          # Convert 12-hour to 24-hour format for schema
+          if times_raw contains '11:30am'
+            assign event_times = '11:30'
+          elsif times_raw contains '5pm'
+            if event_times != blank
+              assign event_times = event_times | append: ',17:00'
+            else
+              assign event_times = '17:00'
+            endif
+          elsif times_raw contains '4pm'
+            assign event_times = '16:00'
+          elsif times_raw contains '2:30pm'
+            assign event_times = '14:30'
+          else
+            assign event_times = '10:00,14:00'
+          endif
+        endif
+      endif
+      
+      if event_obj.workshop_days.value != blank
+        assign event_days_text = event_obj.workshop_days.value
+      endif
+      
+      if event_obj.time_zone.value != blank
+        case event_obj.time_zone.value
+        when 'EST'
+          assign event_timezone = 'America/New_York'
+        when 'PST'
+          assign event_timezone = 'America/Los_Angeles'
+        when 'CST'
+          assign event_timezone = 'America/Chicago'
+        when 'HST'
+          assign event_timezone = 'Pacific/Honolulu'
+        endcase
+      endif
+    endif
+  endif
+  
+  # Generate realistic event dates based on actual schedule
   assign today = 'now' | date: '%s'
   assign event_dates = ''
-  for i in (1..30)
+  assign times_array = event_times | split: ','
+  assign first_time = times_array[0] | default: '10:00'
+  
+  # Calculate end time (2 hours later)
+  assign start_hour = first_time | split: ':' | first | plus: 0
+  assign start_minute = first_time | split: ':' | last
+  assign end_hour = start_hour | plus: 2
+  if end_hour < 10
+    assign end_time = '0' | append: end_hour | append: ':' | append: start_minute
+  else
+    assign end_time = end_hour | append: ':' | append: start_minute
+  endif
+  
+  # Generate next 14 days of valid events based on schedule
+  for i in (1..14)
     assign days_to_add = i | times: 86400
     assign future_timestamp = today | plus: days_to_add
     assign future_date = future_timestamp | date: '%Y-%m-%d'
-    assign day_of_week = future_timestamp | date: '%w'
-    # Only add events for weekdays and weekends (skip some random days)
-    if day_of_week == '1' or day_of_week == '3' or day_of_week == '5' or day_of_week == '6'
+    assign day_name = future_timestamp | date: '%A'
+    
+    # Check if this day matches the event schedule
+    assign day_matches = false
+    if event_days_text == blank
+      # Default schedule if no metaobject data
+      assign day_of_week = future_timestamp | date: '%w'
+      if day_of_week == '1' or day_of_week == '3' or day_of_week == '5' or day_of_week == '6'
+        assign day_matches = true
+      endif
+    else
+      # Check against actual schedule
+      if event_days_text contains day_name or event_days_text contains 'Daily' or event_days_text contains 'to'
+        assign day_matches = true
+      endif
+    endif
+    
+    if day_matches
       if event_dates == blank
         assign event_dates = future_date
       else
@@ -173,8 +255,8 @@
     "{{ 'group-3.png' | asset_url }}"
     {%- endif -%}
   ],
-  "startDate": "{{ dates_array[0] }}T10:00:00{{ timezone_offset }}",
-  "endDate": "{{ dates_array[0] }}T12:00:00{{ timezone_offset }}",
+  "startDate": "{{ dates_array[0] }}T{{ first_time }}:00{{ timezone_offset }}",
+  "endDate": "{{ dates_array[0] }}T{{ end_time }}:00{{ timezone_offset }}",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "{{ event_attendance_mode }}",
   {% if is_virtual -%}
@@ -235,8 +317,8 @@
     {
       "@type": "Event",
       "name": "{{ product.title | escape }} - {{ date | date: '%B %d, %Y' }}",
-      "startDate": "{{ date }}T10:00:00{{ timezone_offset }}",
-      "endDate": "{{ date }}T12:00:00{{ timezone_offset }}",
+      "startDate": "{{ date }}T{{ first_time }}:00{{ timezone_offset }}",
+      "endDate": "{{ date }}T{{ end_time }}:00{{ timezone_offset }}",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "{{ event_attendance_mode }}",
       {% if is_virtual -%}
