@@ -150,7 +150,7 @@
     "product_review_schema": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "{% render 'loox-review-schema', product_name: product.title, page_type: 'workshop' %}"
+        "custom_liquid": "{% comment %} Disabled - Using Loox inject app {% endcomment %}"
       }
     },
     "17513163403e1ce268": {

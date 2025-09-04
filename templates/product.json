@@ -525,7 +525,7 @@
     "product_review_schema": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "{% render 'loox-review-schema', product_name: product.title, page_type: 'product' %}"
+        "custom_liquid": "{% comment %} Disabled - Using Loox inject app {% endcomment %}"
       }
     }
   },
