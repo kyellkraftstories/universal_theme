@@ -142,15 +142,14 @@
       }
     },
     "product_event_schema": {
-      "type": "custom-liquid",
+      "type": "apps",
       "settings": {
-        "custom_liquid": "{% render 'product-event-schema' %}"
-      }
-    },
-    "product_review_schema": {
-      "type": "custom-liquid",
-      "settings": {
-        "custom_liquid": "{% comment %} Disabled - Using Loox inject app {% endcomment %}"
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "{% render 'product-event-schema' %}",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
       }
     },
     "17513163403e1ce268": {
@@ -158,7 +157,6 @@
       "blocks": {
         "loox_reviews_loox_dynamic_section_FEnCwn": {
           "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "disabled": true,
           "settings": {
             "only_photos": false,
             "aggregated": false,
