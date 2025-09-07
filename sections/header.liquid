@@ -1301,29 +1301,19 @@
   // Header hide on scroll functionality
   class HeaderScrollBehavior {
     constructor() {
-      this.header = document.querySelector('.shopify-section-header');
+      this.header = document.querySelector('header-component');
       this.enableHideOnScroll = {{ section.settings.enable_hide_on_scroll | json }};
       this.lastScrollY = window.scrollY;
       this.scrollThreshold = 100; // Hide after scrolling 100px
       this.hideThreshold = 200; // Hide completely after 200px
       this.isHidden = false;
       
-      console.log('HeaderScrollBehavior initialized:', {
-        header: !!this.header,
-        enableHideOnScroll: this.enableHideOnScroll,
-        headerElement: this.header
-      });
-      
       if (this.header) {
         this.init();
-      } else {
-        console.error('Header element not found!');
       }
     }
     
     init() {
-      console.log('Initializing header scroll behavior...');
-      
       // Add transition for smooth hide/show
       this.header.style.transition = 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out';
       this.header.style.position = 'fixed';
@@ -1343,34 +1333,22 @@
           ticking = true;
         }
       });
-      
-      console.log('Header scroll behavior initialized successfully');
     }
     
     handleScroll() {
       const currentScrollY = window.scrollY;
       const scrollDirection = currentScrollY > this.lastScrollY ? 'down' : 'up';
       
-      console.log('Scroll event:', {
-        currentScrollY,
-        scrollDirection,
-        isHidden: this.isHidden,
-        threshold: this.scrollThreshold
-      });
-      
       // Show header when at top
       if (currentScrollY < 50) {
-        console.log('Showing header - at top');
         this.showHeader();
       }
       // Hide header when scrolling down past threshold
       else if (scrollDirection === 'down' && currentScrollY > this.scrollThreshold && !this.isHidden) {
-        console.log('Hiding header - scrolling down');
         this.hideHeader();
       }
       // Show header when scrolling up
       else if (scrollDirection === 'up' && this.isHidden) {
-        console.log('Showing header - scrolling up');
         this.showHeader();
       }
       
@@ -1378,19 +1356,15 @@
     }
     
     hideHeader() {
-      console.log('Hiding header...');
       this.header.style.transform = 'translateY(-100%)';
       this.header.style.opacity = '0';
       this.isHidden = true;
-      console.log('Header hidden');
     }
     
     showHeader() {
-      console.log('Showing header...');
       this.header.style.transform = 'translateY(0)';
       this.header.style.opacity = '1';
       this.isHidden = false;
-      console.log('Header shown');
     }
   }
   
