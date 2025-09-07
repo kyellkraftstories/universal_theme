@@ -310,6 +310,41 @@
           }
       {% endcase %}
     {% endfor %}
+    
+    /* Minimal header mode */
+    {% if section.settings.enable_minimal_mode %}
+      .shopify-section-header {
+        --gsc-desktop-spacing-top: {{desktop_spacing_top | divided_by: 2}}px;
+        --gsc-desktop-spacing-bottom: {{desktop_spacing_bottom | divided_by: 2}}px;
+        --gsc-mobile-spacing-top: {{mobile_spacing_top | divided_by: 2}}px;
+        --gsc-mobile-spacing-bottom: {{mobile_spacing_bottom | divided_by: 2}}px;
+      }
+      
+      .header__inner {
+        padding-top: calc(var(--gsc-desktop-spacing-top) * 0.5);
+        padding-bottom: calc(var(--gsc-desktop-spacing-bottom) * 0.5);
+      }
+      
+      @media (max-width: 768px) {
+        .header__inner {
+          padding-top: calc(var(--gsc-mobile-spacing-top) * 0.5);
+          padding-bottom: calc(var(--gsc-mobile-spacing-bottom) * 0.5);
+        }
+      }
+      
+      .header__logo {
+        max-height: 40px;
+      }
+      
+      .header__menu-item {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+      }
+      
+      .header__icon {
+        padding: 0.5rem;
+      }
+    {% endif %}
   {% endstyle %}
 {%- endcapture -%}
 
@@ -1391,6 +1426,20 @@
       ],
       "default": "none",
       "label": "t:sections.header.enable_sticky.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scroll_hide",
+      "default": false,
+      "label": "Hide header on scroll down",
+      "info": "Automatically hide header when scrolling down and show when scrolling up"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_minimal_mode",
+      "default": false,
+      "label": "Minimal header mode",
+      "info": "Reduce header padding and make it more compact"
     },
     {
       "type": "checkbox",
@@ -3165,3 +3214,51 @@
   ]
 }
 {% endschema %}
+
+{%- if section.settings.enable_scroll_hide -%}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const header = document.querySelector('.shopify-section-header');
+  if (!header) return;
+  
+  let lastScrollY = window.scrollY;
+  let isHidden = false;
+  let ticking = false;
+  
+  function updateHeader() {
+    const scrollY = window.scrollY;
+    const scrollDifference = scrollY - lastScrollY;
+    const threshold = 10; // Minimum scroll distance to trigger hide/show
+    
+    // Only hide if scrolling down and past a certain point
+    if (scrollDifference > threshold && scrollY > 100) {
+      if (!isHidden) {
+        header.style.transform = 'translateY(-100%)';
+        header.style.transition = 'transform 0.3s ease-in-out';
+        isHidden = true;
+      }
+    }
+    // Show if scrolling up or at the top
+    else if (scrollDifference < -threshold || scrollY <= 100) {
+      if (isHidden) {
+        header.style.transform = 'translateY(0)';
+        header.style.transition = 'transform 0.3s ease-in-out';
+        isHidden = false;
+      }
+    }
+    
+    lastScrollY = scrollY;
+    ticking = false;
+  }
+  
+  function requestTick() {
+    if (!ticking) {
+      requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  }
+  
+  window.addEventListener('scroll', requestTick, { passive: true });
+});
+</script>
+{%- endif -%}
