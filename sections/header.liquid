@@ -1297,6 +1297,80 @@
 
 {% render 'save-section-data-in-global-scope', section: section %}
 
+<script>
+  // Header hide on scroll functionality
+  class HeaderScrollBehavior {
+    constructor() {
+      this.header = document.querySelector('.shopify-section-header');
+      this.enableHideOnScroll = {{ section.settings.enable_hide_on_scroll | json }};
+      this.lastScrollY = window.scrollY;
+      this.scrollThreshold = 100; // Hide after scrolling 100px
+      this.hideThreshold = 200; // Hide completely after 200px
+      this.isHidden = false;
+      
+      if (this.header && this.enableHideOnScroll) {
+        this.init();
+      }
+    }
+    
+    init() {
+      // Add transition for smooth hide/show
+      this.header.style.transition = 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out';
+      
+      // Throttle scroll event for better performance
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            this.handleScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    }
+    
+    handleScroll() {
+      const currentScrollY = window.scrollY;
+      const scrollDirection = currentScrollY > this.lastScrollY ? 'down' : 'up';
+      
+      // Show header when at top
+      if (currentScrollY < 50) {
+        this.showHeader();
+      }
+      // Hide header when scrolling down past threshold
+      else if (scrollDirection === 'down' && currentScrollY > this.scrollThreshold && !this.isHidden) {
+        this.hideHeader();
+      }
+      // Show header when scrolling up
+      else if (scrollDirection === 'up' && this.isHidden) {
+        this.showHeader();
+      }
+      
+      this.lastScrollY = currentScrollY;
+    }
+    
+    hideHeader() {
+      this.header.style.transform = 'translateY(-100%)';
+      this.header.style.opacity = '0';
+      this.isHidden = true;
+    }
+    
+    showHeader() {
+      this.header.style.transform = 'translateY(0)';
+      this.header.style.opacity = '1';
+      this.isHidden = false;
+    }
+  }
+  
+  // Initialize when DOM is loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new HeaderScrollBehavior());
+  } else {
+    new HeaderScrollBehavior();
+  }
+</script>
+
 {% schema %}
 {
   "name": "t:sections.header.name",
@@ -1391,6 +1465,13 @@
       ],
       "default": "none",
       "label": "t:sections.header.enable_sticky.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hide_on_scroll",
+      "default": false,
+      "label": "Hide header on scroll down",
+      "info": "Automatically hide header when scrolling down and show when scrolling up"
     },
     {
       "type": "checkbox",
