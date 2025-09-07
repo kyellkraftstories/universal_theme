@@ -549,9 +549,9 @@
 }
 
 .section-{{ section.id }} .book-now-btn {
-  background: transparent;
-  color: #004c3f;
-  padding: 8px 16px;
+  background: #004c3f;
+  color: #ffffff;
+  padding: 12px 24px;
   border: 1px solid #004c3f;
   border-radius: 50px;
   font-size: 16px;
@@ -564,14 +564,16 @@
   text-align: center;
   margin-bottom: 8px;
   position: relative;
+  box-shadow: 0 2px 8px rgba(0, 76, 63, 0.2);
 }
 
 .section-{{ section.id }} .book-now-btn .arrow-icon {
-  margin-left: 6px;
-  margin-right: 6px;
+  margin-left: 8px;
+  margin-right: 0;
   position: relative;
   left: 0;
-  transition: left 0.3s ease;
+  transition: all 0.3s ease;
+  transform: translateX(0);
 }
 
 .section-{{ section.id }} .price-divider {
@@ -586,12 +588,16 @@
 
 
 .section-{{ section.id }} .book-now-btn:hover {
+  background: #003b31;
   border-color: #003b31;
-  color: #003b31;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 76, 63, 0.3);
 }
 
 .section-{{ section.id }} .book-now-btn:hover .arrow-icon {
-  left: 4px;
+  transform: translateX(4px);
+  left: 0;
 }
 
 /* Travel Tags Styles */
