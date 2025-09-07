@@ -187,7 +187,7 @@
       "settings": {
         "color_scheme": "primary",
         "container_size": "large",
-        "enable_sticky": "static",
+        "enable_sticky": "dynamic",
         "enable_shadow": false,
         "enable_border": false,
         "enable_transparent": false,
