@@ -32,7 +32,7 @@
           assign breadcrumb_title = 'Honolulu Workshops'
         elsif event_type_val contains 'new york' or event_type_val contains 'nyc'
           assign breadcrumb_collection = collections['nyc']
-          assign breadcrumb_url = '/collections/nyc'
+          assign breadcrumb_url = '/collections/new-york'
           assign breadcrumb_title = 'NYC Workshops'
         elsif event_type_val contains 'irvine'
           assign breadcrumb_collection = collections['irvine']
@@ -81,7 +81,7 @@
       assign product_handle_lower = product.handle | downcase
       
       if product_title_lower contains 'nyc' or product_title_lower contains 'new york' or product_handle_lower contains 'nyc'
-        assign breadcrumb_url = '/collections/nyc'
+        assign breadcrumb_url = '/collections/new-york'
         assign breadcrumb_title = 'NYC Workshops'
       elsif product_title_lower contains 'virtual' or product_handle_lower contains 'virtual'
         assign breadcrumb_url = '/collections/virtual'

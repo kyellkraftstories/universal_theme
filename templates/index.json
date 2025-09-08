@@ -69,7 +69,7 @@
           "type": "category",
           "settings": {
             "category_name": "NEW YORK CLASSES",
-            "category_link": "/collections/nyc",
+            "category_link": "/collections/new-york",
             "category_color": "#f44336"
           }
         },
@@ -109,7 +109,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/TurkishMosaicLampWorkshopIn-PersonHawaii-383.jpg",
-            "link": "/collections/nyc",
+            "link": "/collections/new-york",
             "alt": "New York in-person workshops"
           }
         }
