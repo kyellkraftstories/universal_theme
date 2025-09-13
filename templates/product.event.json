@@ -142,14 +142,9 @@
       }
     },
     "product_event_schema": {
-      "type": "apps",
+      "type": "custom-liquid",
       "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "custom_liquid": "{% render 'product-event-schema' %}",
-        "add_side_paddings": false,
-        "section_spacing_top": 0,
-        "section_spacing_bottom": 0
+        "custom_liquid": "{% render 'product-event-schema' %}"
       }
     },
     "17513163403e1ce268": {
