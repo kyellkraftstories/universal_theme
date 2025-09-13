@@ -2616,20 +2616,21 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
           "@type": "QuantitativeValue",
           "minValue": 1,
           "maxValue": 3,
-          "unitText": "business day"
+          "unitCode": "DAY"
         },
         "transitTime": {
           "@type": "QuantitativeValue",
           "minValue": 5,
           "maxValue": 7,
-          "unitText": "business day"
+          "unitCode": "DAY"
         }
       }
     },
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",
       "returnPolicyCategory": "https://schema.org/ReturnFeesCustomerResponsibility",
-      "merchantReturnDays": 30
+      "merchantReturnDays": 30,
+      "applicableCountry": "US"
     }
   },
   "aggregateRating": {

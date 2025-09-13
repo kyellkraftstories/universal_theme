@@ -17,9 +17,9 @@
   assign enable_aggregate = enable_aggregate | default: true
   assign enable_business_schema = enable_business_schema | default: true
   
+  # Only use real reviews - no fake data
   if reviews == blank
-    # Create sample high-quality reviews for schema if none provided
-    assign reviews = '5|Sarah Johnson|Amazing terrarium workshop! The instructor was so knowledgeable and patient. Our team had a blast and everyone walked away with beautiful creations. Perfect for team building!|2024-01-15||Corporate Team Building Workshop,4.5|Mike Chen|Great experience overall. The supplies were high quality and the instructions were clear. Would definitely recommend for a fun date night activity.|2024-01-10||Date Night Activity,5|Emily Rodriguez|Absolutely loved this class! I learned so much about plants and came home with the most gorgeous terrarium. The studio atmosphere was so welcoming and creative.|2024-01-08||Individual Workshop,5|David Thompson|Booked this for our company retreat and it was a huge hit! Everyone from our CEO to interns enjoyed it. Great way to bond as a team while learning something new.|2024-01-05||Corporate Event,4.5|Jessica Williams|Such a therapeutic and rewarding experience. The instructor taught us about different plant care techniques. My terrarium is still thriving 3 months later!|2024-01-03||Wellness Workshop' | split: ','
+    assign reviews = ''
   endif
   
   # Calculate aggregate rating
@@ -80,6 +80,20 @@
     "longitude": -73.9851
   },
   {% elsif location == 'irvine' %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2126 Spectrum",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA",
+    "postalCode": "92618",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6846,
+    "longitude": -117.8265
+  },
+  {% else %}
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "2126 Spectrum",
@@ -239,25 +253,25 @@
     "{{ 'group-2.png' | asset_url }}",
     "{{ 'group-3.png' | asset_url }}"
   ],
-  "brand": {
-    "@type": "Organization",
-    "name": "{{ organization_name }}",
-    "url": "{{ shop.url }}"
-  },
   {% if page_type == 'workshop' %}
   "provider": {
     "@type": "Organization",
     "name": "{{ organization_name }}",
     "url": "{{ shop.url }}"
   },
-  "courseMode": "{% if location == 'virtual' %}Online{% else %}In-person{% endif %}",
   "educationalLevel": "Beginner to Intermediate",
   "audience": {
     "@type": "Audience",
     "audienceType": "Corporate Teams, Couples, Individuals, Groups"
   },
+  "courseMode": "{% if location == 'virtual' %}Online{% else %}In-person{% endif %}",
+  {% else %}
+  "brand": {
+    "@type": "Organization",
+    "name": "{{ organization_name }}",
+    "url": "{{ shop.url }}"
+  },
   {% endif %}
-  "category": "{% if page_type == 'workshop' %}Creative Education{% elsif page_type == 'service' %}Creative Services{% else %}Arts & Crafts{% endif %}",
   "keywords": "{% if page_type == 'workshop' %}team building, creative workshops, corporate events, date night activities, group activities, art classes{% elsif page_type == 'service' %}corporate team building, private events, creative services, workshop facilitation{% else %}craft kits, DIY projects, terrarium supplies, mosaic kits{% endif %}",
   {% if enable_aggregate and review_count > 0 %}
   "aggregateRating": {
