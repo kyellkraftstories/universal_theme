@@ -201,9 +201,11 @@
 </accordeon-container>
 
 {%- comment -%}
-FAQ Schema - Individual Questions to avoid FAQPage duplicates
+FAQ Schema - Only render for the first FAQ section to avoid duplicates
 Using WebPage with individual Questions instead of FAQPage to prevent conflicts
 {%- endcomment -%}
+{%- unless faq_schema_rendered -%}
+  {%- assign faq_schema_rendered = true -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,6 +230,7 @@ Using WebPage with individual Questions instead of FAQPage to prevent conflicts
   ]
 }
 </script>
+{%- endunless -%}
 
 {% render 'save-section-data-in-global-scope', section: section %}
 
