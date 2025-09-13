@@ -334,15 +334,10 @@
   },
   {%- endif %}
   "organizer": {
-    "@type": "Organization",
-    "name": "KraftStories",
-    "url": "{{ shop.url }}",
-    "telephone": "+1-201-989-5382",
-    "email": "hello@kraftstories.com"
+    "@id": "#kraftstories-org"
   },
   "performer": {
-    "@type": "Organization",
-    "name": "KraftStories Creative Team"
+    "@id": "#kraftstories-creative-team"
   },
   "offers": {
     "@type": "Offer",
@@ -382,16 +377,10 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "{{ event_attendance_mode }}",
       "organizer": {
-        "@type": "Organization",
-        "name": "KraftStories",
-        "url": "{{ shop.url }}",
-        "telephone": "+1-201-989-5382",
-        "email": "hello@kraftstories.com"
+        "@id": "#kraftstories-org"
       },
       "performer": {
-        "@type": "Organization",
-        "name": "KraftStories Creative Team",
-        "url": "{{ shop.url }}"
+        "@id": "#kraftstories-creative-team"
       },
       "offers": {
         "@type": "Offer",
@@ -444,7 +433,23 @@
   "inLanguage": "en-US",
   "isAccessibleForFree": false,
   "maximumAttendeeCapacity": {% if is_virtual %}100{% else %}20{% endif %},
-  "remainingAttendeeCapacity": {% if product.available %}{% if is_virtual %}95{% else %}15{% endif %}{% else %}0{% endif %}
+  "remainingAttendeeCapacity": {% if product.available %}{% if is_virtual %}95{% else %}15{% endif %}{% else %}0{% endif %},
+  "@graph": [
+    {
+      "@id": "#kraftstories-org",
+      "@type": "Organization",
+      "name": "KraftStories",
+      "url": "{{ shop.url }}",
+      "telephone": "+1-201-989-5382",
+      "email": "hello@kraftstories.com"
+    },
+    {
+      "@id": "#kraftstories-creative-team",
+      "@type": "Organization",
+      "name": "KraftStories Creative Team",
+      "url": "{{ shop.url }}"
+    }
+  ]
 }
 </script>
 {%- endif -%}
