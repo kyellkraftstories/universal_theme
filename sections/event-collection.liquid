@@ -727,10 +727,12 @@
      enable_aggregate: true,
      enable_business_schema: true {% endcomment %}
   
-  <!-- SEO Enhancement Schemas for Collection Discovery -->
+  <!-- SEO Enhancement Schemas for Collection Discovery - DISABLED TO PREVENT DUPLICATE SCHEMAS -->
+  {% comment %} 
   {% render 'seo-enhancement-schemas', 
      page_type: 'workshop',
      location: collection_handle %}
+  {% endcomment %}
 {%- endif -%}
 
 {% schema %}
