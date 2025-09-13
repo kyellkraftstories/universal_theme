@@ -143,7 +143,9 @@
             class='product-card__link'
             href='{{ product.url }}'
             aria-label='{{ product.title | strip_html | escape }}'
-          ></a>
+          >
+            <span class="sr-only">{{ product.title | strip_html | escape }}</span>
+          </a>
           {%- if show_mobile_carousel == true and images.size > 1 -%}
             <carousel-component
               class='carousel product-card__carousel'
@@ -385,7 +387,9 @@
                 data-id='{{ forloop.index }}'
                 data-product-media-tabs-item
                 href='{% if img.attached_to_variant? %} {{ img.variants[0].url }} {% else %} {{ product.url }} {% endif %}'
-              ></a>
+              >
+                <span class="sr-only">{{ product.title | strip_html | escape }}</span>
+              </a>
             {%- endfor -%}
           </product-media-tabs>
         {%- endif -%}
@@ -808,7 +812,9 @@
       <a
         class='product-card__link'
         aria-label='{{ product.title | strip_html | escape }}'
-      ></a>
+      >
+        <span class="sr-only">{{ product.title | strip_html | escape }}</span>
+      </a>
 
       {%- assign placeholder_class = 'placeholder-image product-card__img product-card__img--visible shape__target-image' -%}
 
