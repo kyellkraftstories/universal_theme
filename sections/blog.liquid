@@ -67,7 +67,7 @@
         {% if show_title or show_rss_icon %}
           <h1 class='articles__title h5'>
             {%- if show_title -%}
-              {{ blog.title }}
+              {{ blog.title }} | KraftStories Blog
             {%- endif -%}
             {%- if show_rss_icon -%}
               <a class='unstyled-link' href='{{ shop.url }}{{ blog.url }}.atom' aria-label='RSS'>

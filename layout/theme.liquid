@@ -10,6 +10,12 @@
     <title>
       {%- if template.name == 'index' -%}
         KraftStories | Creative Workshop & Team Building Event Booking Platform
+      {%- elsif template.name == 'blog' -%}
+        {{ blog.title }} | KraftStories Blog
+        {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- elsif template.name == 'product' -%}
+        {{ product.title }} | KraftStories
       {%- else -%}
         {{ page_title }}
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
