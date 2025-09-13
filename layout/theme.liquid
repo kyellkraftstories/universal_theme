@@ -91,6 +91,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {% include 'google-analytics4' %}
     {% endif %}
     
+    {%- comment -%}
+    Main Organization Schema - Only render on non-product pages
+    Product pages have their own Event schema with Organization references
+    {%- endcomment -%}
+    {%- unless template.name == 'product' -%}
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,6 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
+    {%- endunless -%}
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
