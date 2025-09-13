@@ -186,7 +186,7 @@
       endif
       
       if event_obj.workshop_days.value != blank
-        assign event_days_text = event_obj.workshop_days.value
+        assign event_days_text = event_obj.workshop_days.value | join: ', '
       endif
       
       if event_obj.time_zone.value != blank
@@ -243,7 +243,7 @@
     
     # Check if this day matches the event schedule
     assign day_matches = false
-    if event_days_text == blank
+    if event_days_text == blank or event_days_text contains 'MetaobjectListDrop'
       # Default schedule if no metaobject data (Mon, Wed, Fri, Sat)
       assign day_of_week = future_timestamp | date: '%w'
       if day_of_week == '1' or day_of_week == '3' or day_of_week == '5' or day_of_week == '6'
