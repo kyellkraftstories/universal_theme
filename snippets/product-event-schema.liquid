@@ -192,14 +192,27 @@
   assign times_array = event_times | split: ','
   assign first_time = times_array[0] | default: '10:00'
   
-  # Calculate end time (2 hours later)
+  # Calculate end time (2 hours later) - ensure valid time format
   assign start_hour = first_time | split: ':' | first | plus: 0
   assign start_minute = first_time | split: ':' | last
   assign end_hour = start_hour | plus: 2
+  
+  # Ensure valid time format (HH:MM)
   if end_hour < 10
-    assign end_time = '0' | append: end_hour | append: ':' | append: start_minute
+    assign end_time = '0' | append: end_hour | append: ':00'
+  elsif end_hour < 24
+    assign end_time = end_hour | append: ':00'
   else
-    assign end_time = end_hour | append: ':' | append: start_minute
+    assign end_time = '23:00'
+  endif
+  
+  # Ensure start time is also valid
+  if start_hour < 10
+    assign first_time = '0' | append: start_hour | append: ':00'
+  elsif start_hour < 24
+    assign first_time = start_hour | append: ':00'
+  else
+    assign first_time = '10:00'
   endif
   
   # Generate next 14 days of valid events based on schedule
@@ -324,10 +337,44 @@
     {
       "@type": "Event",
       "name": "{{ product.title | escape }} - {{ date | date: '%B %d, %Y' }}",
+      "description": "{% if product.description != blank %}{{ product.description | strip_html | truncate: 300 | escape }}{% else %}Join us for an exciting {{ product.title | escape }} in {{ location_city | default: 'our studio' }}. A hands-on creative workshop perfect for individuals, families, and groups looking for a unique and memorable experience.{% endif %}",
+      "image": [
+        {%- if product.featured_image -%}
+        "{{ product.featured_image | image_url: width: 1200 }}",
+        "{{ product.featured_image | image_url: width: 800 }}",
+        "{{ product.featured_image | image_url: width: 400 }}"
+        {%- else -%}
+        "{{ 'group-1.png' | asset_url }}",
+        "{{ 'group-2.png' | asset_url }}",
+        "{{ 'group-3.png' | asset_url }}"
+        {%- endif -%}
+      ],
       "startDate": "{{ date }}T{{ first_time }}:00{{ timezone_offset }}",
       "endDate": "{{ date }}T{{ end_time }}:00{{ timezone_offset }}",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "{{ event_attendance_mode }}",
+      "organizer": {
+        "@type": "Organization",
+        "name": "KraftStories",
+        "url": "{{ shop.url }}",
+        "telephone": "+1-201-989-5382",
+        "email": "hello@kraftstories.com"
+      },
+      "performer": {
+        "@type": "Organization",
+        "name": "KraftStories Creative Team",
+        "url": "{{ shop.url }}"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "{{ product.title | escape }} Workshop Session",
+        "price": "{{ product.price | money_without_currency }}",
+        "priceCurrency": "{{ cart.currency.iso_code | default: 'USD' }}",
+        "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+        "url": "{{ product.url | prepend: shop.url }}",
+        "validFrom": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+        "validThrough": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%dT%H:%M:%SZ' }}"
+      },
       {% if is_virtual -%}
       "location": {
         "@type": "VirtualLocation",

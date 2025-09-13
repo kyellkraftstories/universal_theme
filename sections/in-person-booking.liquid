@@ -1159,8 +1159,8 @@
   "name": "{{ section.settings.event_title | escape }}",
   "description": "{{ section.settings.concept_text | strip_html | escape }}",
   "image": "{{ section.settings.concept_image | img_url: 'master' }}",
-  "startDate": "2023-01-01T09:00:00-05:00",
-  "endDate": "2023-12-31T21:00:00-05:00",
+  "startDate": "{{ 'now' | date: '%Y-%m-%d' }}T09:00:00-05:00",
+  "endDate": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}T21:00:00-05:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
