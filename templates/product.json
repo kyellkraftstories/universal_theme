@@ -517,12 +517,6 @@
         "section_spacing_bottom": 48
       }
     },
-    "product_event_schema": {
-      "type": "custom-liquid",
-      "settings": {
-        "custom_liquid": "{% render 'product-event-schema' %}"
-      }
-    },
     "product_review_schema": {
       "type": "custom-liquid",
       "settings": {
