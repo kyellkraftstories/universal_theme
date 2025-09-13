@@ -98,6 +98,24 @@
     endfor
   endunless
   
+  # Method 4: Check product handle as final fallback
+  unless location_detected
+    assign product_handle = product.handle | downcase
+    if product_handle contains 'honolulu'
+      assign location_handle = 'honolulu'
+      assign location_detected = true
+    elsif product_handle contains 'nyc' or product_handle contains 'new-york'
+      assign location_handle = 'new-york'
+      assign location_detected = true
+    elsif product_handle contains 'irvine'
+      assign location_handle = 'irvine'
+      assign location_detected = true
+    elsif product_handle contains 'virtual'
+      assign location_handle = 'virtual'
+      assign location_detected = true
+    endif
+  endunless
+  
   # Set location-specific details
   case location_handle
   when 'honolulu'
@@ -255,6 +273,11 @@
     assign dates_array = fallback_date | split: ','
   endif
 -%}
+
+<!-- DEBUG: Product handle: {{ product.handle }} -->
+<!-- DEBUG: Location detected: {{ location_detected }} -->
+<!-- DEBUG: Location handle: {{ location_handle }} -->
+<!-- DEBUG: Product tags: {{ product.tags | join: ', ' }} -->
 
 {%- if location_detected and product != blank -%}
 <!-- Event Schema for {{ product.title }} -->
