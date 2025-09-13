@@ -279,6 +279,10 @@
 <!-- DEBUG: Location detected: {{ location_detected }} -->
 <!-- DEBUG: Location handle: {{ location_handle }} -->
 <!-- DEBUG: Product tags: {{ product.tags | join: ', ' }} -->
+<!-- DEBUG: Event days text: {{ event_days_text }} -->
+<!-- DEBUG: Event times: {{ event_times }} -->
+<!-- DEBUG: Dates array size: {{ dates_array.size }} -->
+<!-- DEBUG: First 5 dates: {{ dates_array | slice: 0, 5 | join: ', ' }} -->
 
 {%- if location_detected and product != blank -%}
 <!-- Event Schema for {{ product.title }} -->
