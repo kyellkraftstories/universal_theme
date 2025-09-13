@@ -564,8 +564,7 @@
       "sku": {{ product.selected_or_first_available_variant.sku | json }},
     {%- endif %}
     "brand": {
-      "@type": "Organization",
-      "name": "KraftStories"
+      "@id": "#kraftstories-org"
     },
     "offers": [
       {%- for variant in product.variants -%}
