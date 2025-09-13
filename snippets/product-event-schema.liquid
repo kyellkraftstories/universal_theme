@@ -233,8 +233,9 @@
     assign first_time = '10:00'
   endif
   
-  # Generate next 14 days of valid events based on schedule
-  for i in (1..14)
+  # Generate next 90 days (3 months) of valid events based on schedule
+  # This provides more comprehensive event data for better SEO and user experience
+  for i in (1..90)
     assign days_to_add = i | times: 86400
     assign future_timestamp = today | plus: days_to_add
     assign future_date = future_timestamp | date: '%Y-%m-%d'
@@ -243,13 +244,13 @@
     # Check if this day matches the event schedule
     assign day_matches = false
     if event_days_text == blank
-      # Default schedule if no metaobject data
+      # Default schedule if no metaobject data (Mon, Wed, Fri, Sat)
       assign day_of_week = future_timestamp | date: '%w'
       if day_of_week == '1' or day_of_week == '3' or day_of_week == '5' or day_of_week == '6'
         assign day_matches = true
       endif
     else
-      # Check against actual schedule
+      # Check against actual schedule from metaobject
       if event_days_text contains day_name or event_days_text contains 'Daily' or event_days_text contains 'to'
         assign day_matches = true
       endif
@@ -355,7 +356,7 @@
   },
   {%- if dates_array.size > 1 -%}
   "subEvent": [
-    {%- for date in dates_array limit: 10 -%}
+    {%- for date in dates_array limit: 30 -%}
       {%- unless forloop.first -%}
     {
       "@type": "Event",
