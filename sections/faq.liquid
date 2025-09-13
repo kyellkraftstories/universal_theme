@@ -201,9 +201,10 @@
 </accordeon-container>
 
 {%- comment -%}
-FAQ Schema - Only render for the first FAQ section to avoid duplicates
-Using WebPage with individual Questions instead of FAQPage to prevent conflicts
+FAQ Schema - DISABLED TO PREVENT DUPLICATE SCHEMAS
+Only main Organization schema from theme.liquid should be rendered
 {%- endcomment -%}
+{%- comment -%}
 {%- unless faq_schema_rendered -%}
   {%- assign faq_schema_rendered = true -%}
 <script type="application/ld+json">
@@ -231,6 +232,7 @@ Using WebPage with individual Questions instead of FAQPage to prevent conflicts
 }
 </script>
 {%- endunless -%}
+{%- endcomment -%}
 
 {% render 'save-section-data-in-global-scope', section: section %}
 
