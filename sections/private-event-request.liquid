@@ -210,6 +210,51 @@
         font-size: 1.2rem;
       }
     }
+    
+    /* Response Indicator Styles */
+    .response-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: rgba(40, 167, 69, 0.1);
+      border: 1px solid rgba(40, 167, 69, 0.2);
+      border-radius: 25px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #28a745;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    .response-text {
+      font-size: 1.3rem;
+      color: #28a745;
+      font-weight: 500;
+    }
+    
+    @keyframes pulse {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
   {% endstyle %}
 {% endcapture %}
 
@@ -225,6 +270,12 @@
         {%- if text != blank -%}
           <div class="private-event-form__text {{ body_size }}">{{ text }}</div>
         {%- endif -%}
+        
+        <!-- Quick Response Indicator -->
+        <div class="response-indicator">
+          <div class="online-dot"></div>
+          <span class="response-text">We typically reply within 1 hour during business hours</span>
+        </div>
       </div>
 
       <form id='PrivateEventFormGlobal' class='private-event-form__form'>
