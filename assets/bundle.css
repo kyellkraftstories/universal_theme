@@ -1141,6 +1141,55 @@ body,
   --gsc-large-portrait-image-ratio: calc((3 / 2) * 100%);
   --gsc-landscape-image-ratio: calc((3 / 4) * 100%);
   --gsc-narrow-landscape-image-ratio: calc((0.565 / 1) * 100%);
+  
+  /* Mobile image ratio overrides - reduce height by 30% */
+  --gsc-mobile-square-image-ratio: calc((1 / 1.43) * 100%);
+  --gsc-mobile-portrait-image-ratio: calc((4 / 3) * 70%);
+  --gsc-mobile-large-portrait-image-ratio: calc((3 / 2) * 67%);
+  --gsc-mobile-landscape-image-ratio: calc((3 / 4) * 70%);
+  --gsc-mobile-narrow-landscape-image-ratio: calc((0.565 / 1) * 70%);
+}
+
+/* CRITICAL: Mobile product media height fixes - apply immediately after variables */
+@media (max-width: 767px) {
+  /* Target all possible shape variants within mobile product media */
+  [data-product-mobile-media] .shape,
+  .product-mobile-media .shape,
+  .product-media-carousel-mobile .shape {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
+  
+  /* Specific shape overrides */
+  [data-product-mobile-media] .shape--square,
+  .product-mobile-media .shape--square,
+  .product-media-carousel-mobile .shape--square {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
+  
+  [data-product-mobile-media] .shape--portrait,
+  .product-mobile-media .shape--portrait,
+  .product-media-carousel-mobile .shape--portrait {
+    padding-bottom: var(--gsc-mobile-portrait-image-ratio) !important;
+  }
+  
+  [data-product-mobile-media] .shape--landscape,
+  .product-mobile-media .shape--landscape,
+  .product-media-carousel-mobile .shape--landscape {
+    padding-bottom: var(--gsc-mobile-landscape-image-ratio) !important;
+  }
+  
+  [data-product-mobile-media] .shape--nature,
+  .product-mobile-media .shape--nature,
+  .product-media-carousel-mobile .shape--nature {
+    padding-bottom: var(--gsc-mobile-narrow-landscape-image-ratio) !important;
+  }
+  
+  /* Fallback for any missed variants */
+  [data-product-mobile-media] .shape[class*="shape--"],
+  .product-mobile-media .shape[class*="shape--"],
+  .product-media-carousel-mobile .shape[class*="shape--"] {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
 
   /* icons */
 
@@ -3569,6 +3618,38 @@ input:focus-visible + .color-swatch {
   width: 100%;
   -o-object-fit: var(--gsc-shape-fill-mode);
      object-fit: var(--gsc-shape-fill-mode);
+}
+
+/* Mobile overrides for product media heights - reduce by 30% */
+@media (max-width: 767px) {
+  .product-mobile-media .shape--square {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
+  
+  .product-mobile-media .shape--portrait {
+    padding-bottom: var(--gsc-mobile-portrait-image-ratio) !important;
+  }
+  
+  .product-mobile-media .shape--portrait-xl {
+    padding-bottom: var(--gsc-mobile-large-portrait-image-ratio) !important;
+  }
+  
+  .product-mobile-media .shape--landscape {
+    padding-bottom: var(--gsc-mobile-landscape-image-ratio) !important;
+  }
+  
+  .product-mobile-media .shape--nature {
+    padding-bottom: var(--gsc-mobile-narrow-landscape-image-ratio) !important;
+  }
+  
+  .product-mobile-media .shape--default {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
+  
+  /* Also target any shape class within product mobile media more broadly */
+  .product-mobile-media .shape[class*="shape--"] {
+    padding-bottom: var(--gsc-mobile-square-image-ratio) !important;
+  }
 }
 
 .logo-img {
