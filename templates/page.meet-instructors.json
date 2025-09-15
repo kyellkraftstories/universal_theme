@@ -1,1 +1,161 @@
-{"sections":{"page":{"type":"page","disabled":true,"settings":{"color_scheme":"default","container_size":"large","show_heading":true,"add_side_paddings":true,"section_spacing_top":96,"section_spacing_bottom":96}},"spacer_NL3Hz7":{"type":"spacer","settings":{"color_scheme":"default","container_size":"full-screen","desktop_height":22,"mobile_height":40,"show_separator":false}},"rich_text_zGyaPR":{"type":"rich-text","blocks":{"icon_gbUf7j":{"type":"icon","settings":{"icon":"none","icon_size":48}},"heading_eJwrnj":{"type":"heading","settings":{"title":"Expert Workshop Hosts","heading_size":"h1"}},"text_Rdbggy":{"type":"text","settings":{"text":"<p>We are a small group of people but passionate of people who have a lot of experience on virtual and in-person team building events for corporates. <\/p>","text_2":"","text_3":"","body_size":"body2"}},"buttons_HBmYa3":{"type":"buttons","settings":{"btn_text":"See Workshops","btn_url":"shopify:\/\/pages\/virtual-team-building-events","btn_style":"solid","extra_btn_text":"","extra_btn_url":"shopify:\/\/pages\/virtual-team-building-events","extra_btn_style":"solid"}}},"block_order":["icon_gbUf7j","heading_eJwrnj","text_Rdbggy","buttons_HBmYa3"],"settings":{"color_scheme":"white","enable_background_around_container":false,"container_size":"page-width","content_align":"left","add_side_paddings":true,"section_spacing_top":30,"section_spacing_bottom":30}},"image_slider_MCPQDx":{"type":"image-slider","blocks":{"slide_H8eNQR":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/IMG_0881.heic","subheading":"Virtual & In-Person Workshop Host","heading":"Nur Gokdogan","heading_size":"h2","body":"<p>Hi there! I'm Nur, and it's great to meet you. For over six years, I've been teaching a variety of virtual and in-person team-building workshops for both corporate teams and individuals.<\/p><p>As a designer, I blend art, innovation, and aesthetics, viewing the world through a creative lens. My love for travel and literature enriches my perspective, helping me lead workshops that turn imagination into reality. I've had the pleasure of collaborating with Forbes 500 companies, guiding thousands of people to make a meaningful impact through immersive experiences.<\/p><p>One of my greatest passions is creating terrariums. I've been making them for years, and it’s become a true joy for me. There’s something magical about designing these miniature ecosystems and watching them thrive.<\/p><p>I'm also a trained instructor, experienced in leading both small and large groups. My workshops are all about blending cultures and creativity to offer unique and inspiring design experiences. I invite you to join me on this journey of creativity and discovery.<\/p>","body_size":"body2","button_text":"See my workshops","button_link":"shopify:\/\/pages\/virtual-team-building-events","button_style":"solid"}},"slide_qNNQFX":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/team-building-workshop-instructors-tugce.jpg","subheading":"In-Person Workshop in NYC","heading":"Tugce Ozer","heading_size":"h2","body":"<p>Hi there! I'm Tugce, and I'm excited to connect with you. I've been working as a gardener for many years and have a deep love for everything green and growing. In addition to my gardening expertise, I teach a variety of in-person workshops for individuals and corporate groups in NYC and New Jersey.<\/p><p>One of my specialties is preparing exquisite wine and cheese boards for guests. I believe that a beautifully arranged board can turn any gathering into a memorable event. My goal is to create a relaxed atmosphere where people can unwind, learn something new, and enjoy an occasion that will be remembered for a long time.<\/p><p>I invite you to join me in my workshops where we combine the art of gardening with the joy of creating delightful culinary experiences. Let's make your next event special together!<\/p>","body_size":"body2","button_text":"See my workshops","button_link":"shopify:\/\/pages\/team-building-events-nyc","button_style":"solid"}},"slide_fGXitE":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/team-building-workshop-host-halil.jpg","subheading":"In-Person Workshop Host","heading":"Halil","heading_size":"h2","body":"<p>Hello! I'm Halil, and it's a pleasure to meet you. With years of experience in corporate education, I specialize in leading team-building workshops that foster creativity and collaboration.<\/p><p>I have a deep appreciation for nature, particularly plants and terrariums, and I regularly hold workshops to share my knowledge and enthusiasm for these topics. My passion for art, especially mosaic history and the creation of Turkish mosaic lamps, also plays a significant role in my life. I love teaching these skills to others, helping them discover their own creativity.<\/p><p>My workshops are designed to create an atmosphere that encourages teamwork, inspires creativity, and leaves lasting memories. Join me in one of my sessions, and let's create something beautiful and unforgettable together!<\/p>","body_size":"body2","button_text":"See my workshops","button_link":"shopify:\/\/pages\/team-building-events-nyc","button_style":"solid"}}},"block_order":["slide_H8eNQR","slide_qNNQFX","slide_fGXitE"],"settings":{"color_scheme":"custom-1","container_size":"large","slider_type":"vertical-text","content_alignment":"left","content_max_width":528,"image_position":"left","desktop_img_ratio":1.3,"mobile_img_ratio":1.4,"rotate_images":false,"add_side_paddings":true,"section_spacing_top":48,"section_spacing_bottom":48}}},"order":["page","spacer_NL3Hz7","rich_text_zGyaPR","image_slider_MCPQDx"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "spacer_NL3Hz7": {
+      "type": "spacer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 22,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    },
+    "rich_text_zGyaPR": {
+      "type": "rich-text",
+      "blocks": {
+        "icon_gbUf7j": {
+          "type": "icon",
+          "settings": {
+            "icon": "none",
+            "icon_size": 48
+          }
+        },
+        "heading_eJwrnj": {
+          "type": "heading",
+          "settings": {
+            "title": "Expert Workshop Hosts",
+            "heading_size": "h1"
+          }
+        },
+        "text_Rdbggy": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are a small but passionate team, with extensive experience in organizing both virtual and in-person corporate team-building events </p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body2"
+          }
+        },
+        "buttons_HBmYa3": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "See Workshops",
+            "btn_url": "shopify://pages/virtual-team-building-events",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "shopify://pages/virtual-team-building-events",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "icon_gbUf7j",
+        "heading_eJwrnj",
+        "text_Rdbggy",
+        "buttons_HBmYa3"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 30,
+        "section_spacing_bottom": 30
+      }
+    },
+    "image_slider_MCPQDx": {
+      "type": "image-slider",
+      "blocks": {
+        "slide_H8eNQR": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0881.heic",
+            "subheading": "Virtual & In-Person Workshop Host",
+            "heading": "Nur Gokdogan",
+            "heading_size": "h2",
+            "body": "<p>Hi there! I'm Nur, and it's great to meet you. For over six years, I've been teaching a variety of virtual and in-person team-building workshops for both corporate teams and individuals.</p><p>As a designer, I blend art, innovation, and aesthetics, viewing the world through a creative lens. My love for travel and literature enriches my perspective, helping me lead workshops that turn imagination into reality. I've had the pleasure of collaborating with Forbes 500 companies, guiding thousands of people to make a meaningful impact through immersive experiences.</p><p>One of my greatest passions is creating terrariums. I've been making them for years, and it’s become a true joy for me. There’s something magical about designing these miniature ecosystems and watching them thrive.</p><p>I'm also a trained instructor, experienced in leading both small and large groups. My workshops are all about blending cultures and creativity to offer unique and inspiring design experiences. I invite you to join me on this journey of creativity and discovery.</p>",
+            "body_size": "body2",
+            "button_text": "See my workshops",
+            "button_link": "shopify://pages/virtual-team-building-events",
+            "button_style": "solid"
+          }
+        },
+        "slide_qNNQFX": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/team-building-workshop-instructors-tugce.jpg",
+            "subheading": "In-Person Workshop in NYC",
+            "heading": "Tugce Ozer",
+            "heading_size": "h2",
+            "body": "<p>Hi there! I'm Tugce, and I'm excited to connect with you. I've been working as a gardener for many years and have a deep love for everything green and growing. In addition to my gardening expertise, I teach a variety of in-person workshops for individuals and corporate groups in NYC and New Jersey.</p><p>One of my specialties is preparing exquisite wine and cheese boards for guests. I believe that a beautifully arranged board can turn any gathering into a memorable event. My goal is to create a relaxed atmosphere where people can unwind, learn something new, and enjoy an occasion that will be remembered for a long time.</p><p>I invite you to join me in my workshops where we combine the art of gardening with the joy of creating delightful culinary experiences. Let's make your next event special together!</p>",
+            "body_size": "body2",
+            "button_text": "See my workshops",
+            "button_link": "shopify://pages/team-building-events-nyc",
+            "button_style": "solid"
+          }
+        },
+        "slide_fGXitE": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/team-building-workshop-host-halil.jpg",
+            "subheading": "In-Person Workshop Host",
+            "heading": "Halil",
+            "heading_size": "h2",
+            "body": "<p>Hello! I'm Halil, and it's a pleasure to meet you. With years of experience in corporate education, I specialize in leading team-building workshops that foster creativity and collaboration.</p><p>I have a deep appreciation for nature, particularly plants and terrariums, and I regularly hold workshops to share my knowledge and enthusiasm for these topics. My passion for art, especially mosaic history and the creation of Turkish mosaic lamps, also plays a significant role in my life. I love teaching these skills to others, helping them discover their own creativity.</p><p>My workshops are designed to create an atmosphere that encourages teamwork, inspires creativity, and leaves lasting memories. Join me in one of my sessions, and let's create something beautiful and unforgettable together!</p>",
+            "body_size": "body2",
+            "button_text": "See my workshops",
+            "button_link": "shopify://pages/team-building-events-nyc",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "slide_H8eNQR",
+        "slide_qNNQFX",
+        "slide_fGXitE"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "container_size": "large",
+        "slider_type": "vertical-text",
+        "content_alignment": "left",
+        "content_max_width": 528,
+        "image_position": "left",
+        "desktop_img_ratio": 1.3,
+        "mobile_img_ratio": 1.4,
+        "rotate_images": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "spacer_NL3Hz7",
+    "rich_text_zGyaPR",
+    "image_slider_MCPQDx"
+  ]
+}
