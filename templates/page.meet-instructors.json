@@ -88,31 +88,31 @@
     "image_slider_MCPQDx": {
       "type": "image-slider",
       "blocks": {
-        "slide_H8eNQR": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/IMG_0881.heic",
-            "subheading": "Virtual & In-Person Workshop Host",
-            "heading": "Nur Gokdogan",
-            "heading_size": "h2",
-            "body": "<p>Hi there! I'm Nur, and it's great to meet you. For over six years, I've been teaching a variety of virtual and in-person team-building workshops for both corporate teams and individuals.</p><p>As a designer, I blend art, innovation, and aesthetics, viewing the world through a creative lens. My love for travel and literature enriches my perspective, helping me lead workshops that turn imagination into reality. I've had the pleasure of collaborating with Forbes 500 companies, guiding thousands of people to make a meaningful impact through immersive experiences.</p><p>One of my greatest passions is creating terrariums. I've been making them for years, and it’s become a true joy for me. There’s something magical about designing these miniature ecosystems and watching them thrive.</p><p>I'm also a trained instructor, experienced in leading both small and large groups. My workshops are all about blending cultures and creativity to offer unique and inspiring design experiences. I invite you to join me on this journey of creativity and discovery.</p>",
-            "body_size": "body2",
-            "button_text": "See my workshops",
-            "button_link": "shopify://pages/virtual-team-building-events",
-            "button_style": "solid"
-          }
-        },
         "slide_qNNQFX": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/WOrkshop_host.jpg",
             "subheading": "In-Person Workshop in Hawaii",
-            "heading": "Chiara Giordano",
+            "heading": "Chiara G.",
             "heading_size": "h2",
             "body": "<p>Ciao! My name is Chiara, and I am so happy you are here :)Former fine dining Pastry Chef, my passion for creativity bloomed in the craft world a few years ago, while trying to work on a piece of sugar in the Hawaiian humidity. Struggling, I said to myself: “I wish this could be just glass”. A couple of years later, here I am, playing with glass pieces, creating beautiful mosaic patterns with you. Nothing makes me happier than having fun while sharing my passion with our guests; it is the most rewarding part of this job. I like to tell stories in my classes and learning about yours, too. Can’t wait to get crafty together!</p>",
             "body_size": "body2",
             "button_text": "See my workshops",
             "button_link": "shopify://collections/honolulu",
+            "button_style": "solid"
+          }
+        },
+        "slide_H8eNQR": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0881.heic",
+            "subheading": "Virtual & In-Person Workshop Host",
+            "heading": "Nur G.",
+            "heading_size": "h2",
+            "body": "<p>Hi there! I'm Nur, and it's great to meet you. For over six years, I've been teaching a variety of virtual and in-person team-building workshops for both corporate teams and individuals.</p><p>As a designer, I blend art, innovation, and aesthetics, viewing the world through a creative lens. My love for travel and literature enriches my perspective, helping me lead workshops that turn imagination into reality. I've had the pleasure of collaborating with Forbes 500 companies, guiding thousands of people to make a meaningful impact through immersive experiences.</p><p>One of my greatest passions is creating terrariums. I've been making them for years, and it’s become a true joy for me. There’s something magical about designing these miniature ecosystems and watching them thrive.</p><p>I'm also a trained instructor, experienced in leading both small and large groups. My workshops are all about blending cultures and creativity to offer unique and inspiring design experiences. I invite you to join me on this journey of creativity and discovery.</p>",
+            "body_size": "body2",
+            "button_text": "See my workshops",
+            "button_link": "shopify://pages/virtual-team-building-events",
             "button_style": "solid"
           }
         },
@@ -132,8 +132,8 @@
         }
       },
       "block_order": [
-        "slide_H8eNQR",
         "slide_qNNQFX",
+        "slide_H8eNQR",
         "slide_fGXitE"
       ],
       "settings": {
