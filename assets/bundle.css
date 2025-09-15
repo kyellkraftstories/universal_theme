@@ -1142,16 +1142,25 @@ body,
   --gsc-landscape-image-ratio: calc((3 / 4) * 100%);
   --gsc-narrow-landscape-image-ratio: calc((0.565 / 1) * 100%);
   
-  /* Mobile image ratio overrides - reduce height by 30% */
-  --gsc-mobile-square-image-ratio: calc((1 / 1.43) * 100%);
-  --gsc-mobile-portrait-image-ratio: calc((4 / 3) * 70%);
-  --gsc-mobile-large-portrait-image-ratio: calc((3 / 2) * 67%);
-  --gsc-mobile-landscape-image-ratio: calc((3 / 4) * 70%);
-  --gsc-mobile-narrow-landscape-image-ratio: calc((0.565 / 1) * 70%);
+  /* Mobile image ratio overrides - reduce height by 50% */
+  --gsc-mobile-square-image-ratio: calc((1 / 2) * 100%);
+  --gsc-mobile-portrait-image-ratio: calc((4 / 3) * 50%);
+  --gsc-mobile-large-portrait-image-ratio: calc((3 / 2) * 50%);
+  --gsc-mobile-landscape-image-ratio: calc((3 / 4) * 50%);
+  --gsc-mobile-narrow-landscape-image-ratio: calc((0.565 / 1) * 50%);
 }
 
-/* CRITICAL: Mobile product media height fixes - apply immediately after variables */
+/* CRITICAL: Fix fundamental issue - show mobile media on mobile devices */
 @media (max-width: 767px) {
+  /* FUNDAMENTAL FIX: Show mobile media and hide desktop media on mobile */
+  .product-mobile-media {
+    display: block !important;
+  }
+  
+  .product-desktop-media {
+    display: none !important;
+  }
+  
   /* Target all possible shape variants within mobile product media */
   [data-product-mobile-media] .shape,
   .product-mobile-media .shape,
