@@ -224,7 +224,7 @@
         "subtitle_size": 18,
         "header_spacing": 40,
         "category_spacing": 60,
-        "columns": 2,
+        "columns": 3,
         "grid_gap": 46,
         "color_scheme": "",
         "top_padding": 36,
@@ -688,6 +688,7 @@
     "category_events_Vm6ThF",
     "newsletter_honolulu",
     "private_event_honolulu",
+    "faq_honolulu",
     "studio_info_location"
   ]
 }
