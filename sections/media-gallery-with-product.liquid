@@ -1035,6 +1035,21 @@
     transform: translateZ(0) !important;
   }
 
+  /* MOBILE OVERRIDE: Make vertical orientation half height on mobile */
+  @media (max-width: 767px) {
+    .media-gallery-container[data-orientation="vertical"] {
+      height: 225px !important; /* Half of 450px */
+      max-height: 225px !important;
+      min-height: 225px !important;
+    }
+
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block {
+      height: 225px !important; /* Half of 450px */
+      max-height: 225px !important;
+      min-height: 225px !important;
+    }
+  }
+
   .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block.featured-image {
     grid-column: auto !important;
     grid-row: auto !important;
@@ -1051,6 +1066,15 @@
     max-width: none !important;
     -webkit-backface-visibility: hidden !important;
     backface-visibility: hidden !important;
+  }
+
+  /* MOBILE OVERRIDE: Make vertical orientation images half height on mobile */
+  @media (max-width: 767px) {
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-image-block img {
+      height: 225px !important; /* Half of 450px */
+      max-height: 225px !important;
+      min-height: 225px !important;
+    }
   }
 
   /* Special handling for videos to maintain aspect ratio */
@@ -1075,6 +1099,22 @@
     height: 100% !important;
     max-height: 450px !important;
     width: auto !important;
+  }
+
+  /* MOBILE OVERRIDE: Make vertical orientation videos half height on mobile */
+  @media (max-width: 767px) {
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-video-container {
+      max-height: 225px !important; /* Half of 450px */
+    }
+
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-video,
+    .media-gallery-container[data-orientation="vertical"] .media-gallery-external-video {
+      max-height: 225px !important; /* Half of 450px */
+    }
+
+    .media-gallery-container[data-orientation="vertical"] .video-block {
+      max-height: 225px !important; /* Half of 450px */
+    }
   }
 
   /* Hide scrollbar but keep functionality */
