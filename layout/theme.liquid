@@ -15,8 +15,8 @@
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
         {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- elsif template.name == 'product' -%}
-        {%- if product.seo.title != blank -%}
-          {{ product.seo.title }}
+        {%- if page_title contains product.title and page_title != product.title -%}
+          {{ page_title }}
         {%- else -%}
           {{ product.title }} | KraftStories
         {%- endif -%}
@@ -29,8 +29,6 @@
 
     {%- if template.name == 'index' -%}
       <meta name='description' content='Book engaging team building workshops and creative events for your company. Virtual & in-person terrarium, mosaic lamp, and craft workshops. Trusted by Google, Disney, Airtable. Schedule your event today!'>
-    {%- elsif template.name == 'product' and product.seo.description != blank -%}
-      <meta name='description' content='{{ product.seo.description | escape }}'>
     {%- elsif page_description -%}
       <meta name='description' content='{{ page_description | escape }}'>
     {%- endif -%}

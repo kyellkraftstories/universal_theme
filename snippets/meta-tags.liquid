@@ -60,13 +60,13 @@
   Template specific overides
 {% endcomment %}
 {%- if template.name == 'product' -%}
-  {%- if product.seo.title != blank -%}
-    {%- assign og_title = product.seo.title | strip_html -%}
+  {%- if page_title contains product.title and page_title != product.title -%}
+    {%- assign og_title = page_title | strip_html -%}
   {%- else -%}
     {%- assign og_title = product.title | strip_html -%}
   {%- endif -%}
-  {%- if product.seo.description != blank -%}
-    {%- assign og_description = product.seo.description | strip_html -%}
+  {%- if page_description != blank -%}
+    {%- assign og_description = page_description | strip_html -%}
   {%- else -%}
     {%- assign og_description = product.description | strip_html | truncate: 160 -%}
   {%- endif -%}
