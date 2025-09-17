@@ -60,11 +60,7 @@
   Template specific overides
 {% endcomment %}
 {%- if template.name == 'product' -%}
-  {%- if page_title contains product.title and page_title != product.title -%}
-    {%- assign og_title = page_title | strip_html -%}
-  {%- else -%}
-    {%- assign og_title = product.title | strip_html -%}
-  {%- endif -%}
+  {%- assign og_title = page_title | strip_html -%}
   {%- if page_description != blank -%}
     {%- assign og_description = page_description | strip_html -%}
   {%- else -%}

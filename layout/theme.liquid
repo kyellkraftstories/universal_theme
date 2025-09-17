@@ -15,11 +15,7 @@
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
         {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- elsif template.name == 'product' -%}
-        {%- if page_title contains product.title and page_title != product.title -%}
-          {{ page_title }}
-        {%- else -%}
-          {{ product.title }} | KraftStories
-        {%- endif -%}
+        {{ page_title }}
       {%- else -%}
         {{ page_title }}
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
