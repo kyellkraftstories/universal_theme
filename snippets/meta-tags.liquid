@@ -60,7 +60,16 @@
   Template specific overides
 {% endcomment %}
 {%- if template.name == 'product' -%}
-  {%- assign og_title = product.title | strip_html -%}
+  {%- if product.seo.title != blank -%}
+    {%- assign og_title = product.seo.title | strip_html -%}
+  {%- else -%}
+    {%- assign og_title = product.title | strip_html -%}
+  {%- endif -%}
+  {%- if product.seo.description != blank -%}
+    {%- assign og_description = product.seo.description | strip_html -%}
+  {%- else -%}
+    {%- assign og_description = product.description | strip_html | truncate: 160 -%}
+  {%- endif -%}
   {%- assign og_type = 'product' -%}
   {%- capture og_image_tags -%}
     {%- for image in product.images limit: 3 -%}
