@@ -240,7 +240,9 @@
         el.classList.add('location-detected');
       });
 
+      // DISABLED: Auto title modification to prevent overriding SEO titles
       // Update page title if it's a generic workshop page (but not collection pages or main booking platform)
+      /*
       if (document.title.includes('Workshop') && 
           !document.title.includes(locationConfig.name) && 
           !document.title.includes('Booking Platform') &&
@@ -248,6 +250,7 @@
           !window.location.pathname.includes('/collections/')) {
         document.title = document.title.replace('Workshop', `${locationConfig.name} Workshop`);
       }
+      */
 
       // Show a welcome message
       this.showWelcomeMessage();
