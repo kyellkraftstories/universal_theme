@@ -98,6 +98,9 @@
 {%- elsif template.name == 'collection' -%}
   {%- assign og_title = collection.title | strip_html -%}
   {%- assign og_type = 'product.group' -%}
+  {%- if collection.description != blank -%}
+    {%- assign og_description = collection.description | strip_html | truncate: 160 -%}
+  {%- endif -%}
   {%- if collection.image -%}
     {%- capture og_image_tags -%}
       <meta property="og:image" content="http:{{ collection.image | img_url: '1200x630' }}">
