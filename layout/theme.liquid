@@ -15,7 +15,12 @@
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
         {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- elsif template.name == 'product' -%}
-        {{ page_title }}
+        {%- assign seo_title = product.metafields.global.title_tag -%}
+        {%- if seo_title != blank -%}
+          {{ seo_title }}
+        {%- else -%}
+          {{ page_title }}
+        {%- endif -%}
       {%- else -%}
         {{ page_title }}
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -25,6 +30,13 @@
 
     {%- if template.name == 'index' -%}
       <meta name='description' content='Book engaging team building workshops and creative events for your company. Virtual & in-person terrarium, mosaic lamp, and craft workshops. Trusted by Google, Disney, Airtable. Schedule your event today!'>
+    {%- elsif template.name == 'product' -%}
+      {%- assign seo_description = product.metafields.global.description_tag -%}
+      {%- if seo_description != blank -%}
+        <meta name='description' content='{{ seo_description | escape }}'>
+      {%- elsif page_description -%}
+        <meta name='description' content='{{ page_description | escape }}'>
+      {%- endif -%}
     {%- elsif page_description -%}
       <meta name='description' content='{{ page_description | escape }}'>
     {%- endif -%}
