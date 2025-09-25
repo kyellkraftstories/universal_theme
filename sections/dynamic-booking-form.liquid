@@ -844,6 +844,10 @@ h3.section-title {
   margin-bottom: 8px;
 }
 
+.schedule-data-hidden {
+  display: none;
+}
+
 /* Second Row Layout - Booking Controls */
 .booking-controls-second-row {
   margin: 24px 0;
@@ -976,7 +980,6 @@ h3.section-title {
   opacity: 0;
   transform: scale(0.8);
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .variant-option-card.selected .variant-card-checkmark {
@@ -1646,7 +1649,7 @@ h3.section-title {
 }
 
 .product-purchase-bar .add-to-cart-btn {
-  padding: 15px 30px;
+  padding: 15px 50px;
   border-radius: 30px;
   font-size: 1.3rem;
   font-weight: 600;
@@ -1656,7 +1659,7 @@ h3.section-title {
   background-color: #fcc12b;
   color: #212529;
   width: max-content;
-  margin-left:15px;
+  margin-left: 15px;
 }
 
 .product-purchase-bar .add-to-cart-btn:hover {
@@ -2285,7 +2288,7 @@ h3.section-title {
     
 
     <!-- Product Purchase Bar (Spans across both columns) -->
-    <div class="product-purchase-bar{% if product.variants.size > 1 %} has-variants{% endif %}" style="grid-column:1/-1;">
+    <div class="product-purchase-bar{% if product.variants.size > 1 %} has-variants{% endif %}">
       {% if section.settings.show_product_title != false %}
                 <div class="title-with-tag-column">
           <!-- Event Tag on Top -->
@@ -2304,7 +2307,7 @@ h3.section-title {
               endif
             -%}
             <div class="event-tag-top">
-              <div class="event-type" style="background: {{ bg_color }};">
+              <div class="event-type" data-bg-color="{{ bg_color }}">
                 {%- render 'event-icons', event_type: event.event_type.value -%}
                 <span>{{ event.event_type.value }}</span>
               </div>
@@ -2418,7 +2421,7 @@ h3.section-title {
                   {%- endfor -%}
                 {%- endif -%}
 
-                <span class="schedule-data-hidden" data-days="{{ days_text }}" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}" style="display: none;"></span>
+                <span class="schedule-data-hidden" data-days="{{ days_text }}" data-times="{{ parsed_times }}" data-timezone="{{ timezone }}"></span>
                 
                 <div id="upcoming-pills-{{ event.handle }}" class="pills-list">
                   <div class="calculating-pills">📅 Loading upcoming dates...</div>
@@ -4094,6 +4097,14 @@ function selectVariantCard(variantId, element) {
 
 // Initialize variant selector with image cards on page load
 document.addEventListener('DOMContentLoaded', function() {
+  // Handle dynamic background colors for event types
+  const eventTypeElements = document.querySelectorAll('.event-type[data-bg-color]');
+  eventTypeElements.forEach(element => {
+    const bgColor = element.getAttribute('data-bg-color');
+    if (bgColor) {
+      element.style.background = bgColor;
+    }
+  });
   // Set up variant cards with keyboard navigation
   const variantCards = document.querySelectorAll('.variant-option-card');
   variantCards.forEach(card => {
