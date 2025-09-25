@@ -871,31 +871,28 @@ h3.section-title {
 .variant-option-card {
   border: 2px solid #e5e5e5;
   border-radius: 16px;
-  padding: 16px;
+  padding: 0;
   cursor: pointer;
   transition: all 0.3s ease;
   background: white;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   text-align: center;
   min-width: 160px;
   flex: 0 0 auto;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
 }
 
 .variant-option-card:hover {
   border-color: #007bff;
-  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .variant-option-card.selected {
   border-color: #007bff;
   background: #f8f9ff;
-  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
-  transform: translateY(-2px);
 }
 
 .variant-option-card[data-variant-available="false"] {
@@ -910,13 +907,13 @@ h3.section-title {
 }
 
 .variant-card-image {
-  width: 100px;
-  height: 100px;
-  border-radius: 12px;
+  width: 100%;
+  height: 120px;
+  border-radius: 0;
   overflow: hidden;
-  margin-bottom: 12px;
-  border: 2px solid #eee;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 0;
+  border: none;
+  flex: 1;
 }
 
 .variant-card-image img {
@@ -934,7 +931,9 @@ h3.section-title {
 }
 
 .variant-card-info {
-  flex: 1;
+  padding: 12px 16px 16px 16px;
+  background: white;
+  flex-shrink: 0;
 }
 
 .variant-card-title {
@@ -964,10 +963,10 @@ h3.section-title {
 
 .variant-card-checkmark {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 20px;
-  height: 20px;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
   background: #007bff;
   border-radius: 50%;
   display: flex;
@@ -977,6 +976,7 @@ h3.section-title {
   opacity: 0;
   transform: scale(0.8);
   transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .variant-option-card.selected .variant-card-checkmark {
@@ -1000,12 +1000,16 @@ h3.section-title {
   
   .variant-option-card {
     min-width: 140px;
-    padding: 12px;
+    padding: 0;
   }
   
   .variant-card-image {
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    height: 100px;
+  }
+  
+  .variant-card-info {
+    padding: 10px 12px 12px 12px;
   }
   
   .variant-card-title {
@@ -1033,12 +1037,16 @@ h3.section-title {
   
   .variant-option-card {
     min-width: 120px;
-    padding: 10px;
+    padding: 0;
   }
   
   .variant-card-image {
-    width: 70px;
-    height: 70px;
+    width: 100%;
+    height: 80px;
+  }
+  
+  .variant-card-info {
+    padding: 8px 10px 10px 10px;
   }
   
   .quantity-book-controls {
