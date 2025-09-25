@@ -844,10 +844,9 @@ h3.section-title {
   margin-bottom: 8px;
 }
 
-/* Booking Controls Below Title - Outside Product Purchase Bar */
-.booking-controls-below-title {
+/* Second Row Layout - Booking Controls */
+.booking-controls-second-row {
   margin: 24px 0;
-  grid-column: 1 / -1; /* Span across all columns like product-purchase-bar */
 }
 
 /* Variant Selector with Images - Horizontal Layout */
@@ -1021,7 +1020,7 @@ h3.section-title {
 }
 
 @media (max-width: 480px) {
-  .booking-controls-below-title {
+  .booking-controls-second-row {
     margin: 20px 0;
   }
   
@@ -2394,89 +2393,87 @@ h3.section-title {
           
         </div>
           {% endif %}
-        </div>
-    
-    <!-- Booking Controls - Outside Product Purchase Bar -->
-    {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-      <input type="hidden" name="id" value="{{ selected_variant.id }}" data-product-form-variant>
-      
-      <!-- Booking Controls Row - Below Title -->
-      <div class="booking-controls-below-title">
+      {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ selected_variant.id }}" data-product-form-variant>
         
-        <!-- Variant Selector with Images -->
-        {% if product.variants.size > 1 %}
-          <div class="variant-selector-with-images">
-            <h4 class="variant-selector-title">Choose Your Option</h4>
-            <div class="variant-options-row">
-              {% for variant in product.variants %}
-                <div class="variant-option-card {% if variant.id == selected_variant.id %}selected{% endif %}" 
-                     data-variant-id="{{ variant.id }}" 
-                     data-variant-price="{{ variant.price }}"
-                     data-variant-available="{{ variant.available }}"
-                     data-variant-title="{{ variant.title | escape }}"
-                     onclick="selectVariantCard({{ variant.id }}, this)"
-                     role="button"
-                     aria-label="Select {{ variant.title | escape }} for {{ variant.price | money }}">
-                  {% if variant.image %}
-                    <div class="variant-card-image">
-                      <img src="{{ variant.image | image_url: width: 120 }}" 
-                           alt="{{ variant.title | escape }}"
-                           loading="lazy">
+        <!-- Booking Controls Row - Second Row Layout -->
+        <div class="booking-controls-second-row">
+          
+          <!-- Variant Selector with Images -->
+          {% if product.variants.size > 1 %}
+            <div class="variant-selector-with-images">
+              <h4 class="variant-selector-title">Choose Your Option</h4>
+              <div class="variant-options-row">
+                {% for variant in product.variants %}
+                  <div class="variant-option-card {% if variant.id == selected_variant.id %}selected{% endif %}" 
+                       data-variant-id="{{ variant.id }}" 
+                       data-variant-price="{{ variant.price }}"
+                       data-variant-available="{{ variant.available }}"
+                       data-variant-title="{{ variant.title | escape }}"
+                       onclick="selectVariantCard({{ variant.id }}, this)"
+                       role="button"
+                       aria-label="Select {{ variant.title | escape }} for {{ variant.price | money }}">
+                    {% if variant.image %}
+                      <div class="variant-card-image">
+                        <img src="{{ variant.image | image_url: width: 120 }}" 
+                             alt="{{ variant.title | escape }}"
+                             loading="lazy">
+                      </div>
+                    {% else %}
+                      <div class="variant-card-image variant-image-placeholder">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="3" y="3" width="18" height="18" rx="2" stroke="#ccc" stroke-width="2" fill="#f8f9fa"/>
+                          <circle cx="8.5" cy="8.5" r="1.5" fill="#ccc"/>
+                          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    {% endif %}
+                    <div class="variant-card-info">
+                      <div class="variant-card-title">{{ variant.title }}</div>
+                      <div class="variant-card-price">{{ variant.price | money }}</div>
+                      {% unless variant.available %}
+                        <div class="variant-unavailable">Sold Out</div>
+                      {% endunless %}
                     </div>
-                  {% else %}
-                    <div class="variant-card-image variant-image-placeholder">
-                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#ccc" stroke-width="2" fill="#f8f9fa"/>
-                        <circle cx="8.5" cy="8.5" r="1.5" fill="#ccc"/>
-                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <div class="variant-card-checkmark">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.6667 5L7.5 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                       </svg>
                     </div>
-                  {% endif %}
-                  <div class="variant-card-info">
-                    <div class="variant-card-title">{{ variant.title }}</div>
-                    <div class="variant-card-price">{{ variant.price | money }}</div>
-                    {% unless variant.available %}
-                      <div class="variant-unavailable">Sold Out</div>
-                    {% endunless %}
                   </div>
-                  <div class="variant-card-checkmark">
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M16.6667 5L7.5 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-                </div>
-              {% endfor %}
-            </div>
-          </div>
-        {% endif %}
-        
-        <!-- Quantity and Book Controls Row -->
-        <div class="quantity-book-controls">
-          {% if section.settings.show_quantity_selector != false %}
-            <div class="quantity-selector">
-              <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1, this)">-</button>
-              <div class="quantity-display">
-                <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input" onchange="updateQuantityDisplay(this.value)">
-                <span class="quantity-label" id="quantity-label-{{ product.id }}">person</span>
+                {% endfor %}
               </div>
-              <button type="button" class="quantity-btn plus" onclick="updateQuantity(1, this)">+</button>
             </div>
           {% endif %}
           
-          <button
-            type="submit"
-            name="add"
-            class="add-to-cart-btn"
-            {% if available == false %}disabled{% endif %}
-          >
-            <span data-button-text>
-              {%- if available -%}Book Now{%- else -%}{{ sold_out_label }}{%- endif -%}
-            </span>
-            <div class="loading-spinner"></div>
-          </button>
+          <!-- Quantity and Book Controls Row -->
+          <div class="quantity-book-controls">
+            {% if section.settings.show_quantity_selector != false %}
+              <div class="quantity-selector">
+                <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1, this)">-</button>
+                <div class="quantity-display">
+                  <input type="number" id="quantity-{{ product.id }}" name="quantity" value="1" min="1" class="quantity-input" onchange="updateQuantityDisplay(this.value)">
+                  <span class="quantity-label" id="quantity-label-{{ product.id }}">person</span>
+                </div>
+                <button type="button" class="quantity-btn plus" onclick="updateQuantity(1, this)">+</button>
+              </div>
+            {% endif %}
+            
+            <button
+              type="submit"
+              name="add"
+              class="add-to-cart-btn"
+              {% if available == false %}disabled{% endif %}
+            >
+              <span data-button-text>
+                {%- if available -%}Book Now{%- else -%}{{ sold_out_label }}{%- endif -%}
+              </span>
+              <div class="loading-spinner"></div>
+            </button>
+          </div>
         </div>
-      </div>
-    {%- endform -%}
+      {%- endform -%}
+        </div>
 
     <!-- Left Column - Event Details -->
       <div class="event-details">
