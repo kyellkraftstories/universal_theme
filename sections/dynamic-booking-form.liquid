@@ -928,6 +928,7 @@ h3.section-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 0;
 }
 
 .variant-image-placeholder {
@@ -1002,17 +1003,21 @@ h3.section-title {
 /* Responsive Design for Second Row Layout */
 @media (max-width: 768px) {
   .variant-options-row {
-    justify-content: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
   
   .variant-option-card {
-    min-width: 140px;
+    flex: 1;
+    min-width: 0;
+    max-width: calc(50% - 6px);
     padding: 0;
   }
   
   .variant-card-image {
     width: 100%;
     height: 100px;
+    object-fit: cover;
   }
   
   .variant-card-info {
@@ -1040,20 +1045,40 @@ h3.section-title {
   
   .variant-options-row {
     gap: 8px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
   
   .variant-option-card {
-    min-width: 120px;
+    flex: 1;
+    min-width: 0;
+    max-width: calc(50% - 4px);
     padding: 0;
   }
   
   .variant-card-image {
     width: 100%;
-    height: 80px;
+    height: 90px;
+    object-fit: cover;
+  }
+  
+  .variant-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   
   .variant-card-info {
     padding: 8px 10px 10px 10px;
+  }
+  
+  .variant-card-title {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  
+  .variant-card-price {
+    font-size: 14px;
   }
   
   .quantity-book-controls {
