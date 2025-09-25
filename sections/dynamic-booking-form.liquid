@@ -870,8 +870,8 @@ h3.section-title {
 
 .variant-option-card {
   border: 2px solid #e5e5e5;
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 16px;
+  padding: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
   background: white;
@@ -880,20 +880,22 @@ h3.section-title {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  min-width: 120px;
+  min-width: 160px;
   flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 .variant-option-card:hover {
   border-color: #007bff;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+  transform: translateY(-3px);
 }
 
 .variant-option-card.selected {
   border-color: #007bff;
   background: #f8f9ff;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
+  transform: translateY(-2px);
 }
 
 .variant-option-card[data-variant-available="false"] {
@@ -908,12 +910,13 @@ h3.section-title {
 }
 
 .variant-card-image {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 8px;
-  border: 1px solid #eee;
+  margin-bottom: 12px;
+  border: 2px solid #eee;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .variant-card-image img {
@@ -935,18 +938,18 @@ h3.section-title {
 }
 
 .variant-card-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: #333;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   line-height: 1.3;
 }
 
 .variant-card-price {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #007bff;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .variant-unavailable {
@@ -996,21 +999,21 @@ h3.section-title {
   }
   
   .variant-option-card {
-    min-width: 100px;
-    padding: 10px;
+    min-width: 140px;
+    padding: 12px;
   }
   
   .variant-card-image {
-    width: 50px;
-    height: 50px;
+    width: 80px;
+    height: 80px;
   }
   
   .variant-card-title {
-    font-size: 12px;
+    font-size: 14px;
   }
   
   .variant-card-price {
-    font-size: 13px;
+    font-size: 15px;
   }
   
   .quantity-book-controls {
@@ -1029,8 +1032,13 @@ h3.section-title {
   }
   
   .variant-option-card {
-    min-width: 90px;
-    padding: 8px;
+    min-width: 120px;
+    padding: 10px;
+  }
+  
+  .variant-card-image {
+    width: 70px;
+    height: 70px;
   }
   
   .quantity-book-controls {
@@ -1531,6 +1539,14 @@ h3.section-title {
 /* Full width when variants are present and stacked */
 .product-purchase-bar.has-variants .product-form {
   width: 100%;
+}
+
+/* Ensure proper horizontal layout when no variants */
+.product-purchase-bar:not(.has-variants) .product-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
 }
 
 .product-purchase-bar .quantity-selector {
