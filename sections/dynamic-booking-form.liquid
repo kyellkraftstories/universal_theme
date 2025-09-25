@@ -2172,10 +2172,12 @@ h3.section-title {
 }
 
 .date-pill.today {
-  background: linear-gradient(135deg, #4caf50, #45a049);
-  color: white;
-  font-weight: 600;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  background: rgba(76, 175, 80, 0.1);
+  color: #2e7d32;
+  font-weight: 500;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+  padding: 6px 12px;
+  gap: 6px;
 }
 
 .date-pill.tomorrow {
@@ -2204,12 +2206,13 @@ h3.section-title {
 
 .today .pill-date {
   font-size: 16px;
-  text-transform: uppercase;
+  text-transform: none;
+  font-weight: 500;
 }
 
 .today .pill-time {
-  opacity: 0.9;
-  font-weight: 500;
+  opacity: 0.8;
+  font-weight: 400;
 }
 
 .tomorrow .pill-time {
@@ -4207,14 +4210,25 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
       return false;
     });
     
-    availableTodayTimes.forEach(time => {
+    // Create a single "Join us today" message with all available times
+    if (availableTodayTimes.length > 0) {
+      let timeText = '';
+      if (availableTodayTimes.length === 1) {
+        timeText = availableTodayTimes[0];
+      } else if (availableTodayTimes.length === 2) {
+        timeText = `${availableTodayTimes[0]} or ${availableTodayTimes[1]}`;
+      } else {
+        // For more than 2 times, use comma separation with "or" for the last one
+        timeText = availableTodayTimes.slice(0, -1).join(', ') + ' or ' + availableTodayTimes[availableTodayTimes.length - 1];
+      }
+      
       html += `
         <div class="date-pill today">
-          <span class="pill-date">Today</span>
-          <span class="pill-time">${time}</span>
+          <span class="pill-date">Join us today at</span>
+          <span class="pill-time">${timeText}</span>
         </div>
       `;
-    });
+    }
   }
   
   
