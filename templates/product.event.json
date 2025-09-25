@@ -115,9 +115,9 @@
       "settings": {
         "container_size": "medium",
         "add_side_paddings": false,
+        "mobile_side_padding": 20,
         "top_padding": 10,
         "bottom_padding": 10,
-        "video_first": true,
         "image_orientation": "vertical",
         "desktop_columns": 4,
         "mobile_columns": 2,
@@ -133,9 +133,10 @@
         "event_handle": "",
         "container_size": "medium",
         "add_side_paddings": true,
+        "mobile_side_padding": 20,
         "custom_booking_code": "",
-        "color_scheme": "",
-        "private_booking_style": "style2",
+        "color_scheme": "default",
+        "private_booking_style": "style3",
         "show_next_class": true,
         "enable_location_detection": true,
         "google_maps_api_key": ""
@@ -144,7 +145,12 @@
     "product_event_schema": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "{% render 'product-event-schema' %}"
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "{% render 'product-event-schema' %}",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "17513163403e1ce268": {
