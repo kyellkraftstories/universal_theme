@@ -1325,6 +1325,19 @@ h3.section-title {
   box-sizing: border-box;
 }
 
+/* Style 3 - Light Theme */
+.private-booking-card-v3 {
+  max-width: 520px;
+  margin: 0 auto 20px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .private-event-title-internal {
   text-align: center;
   margin-bottom: 28px;
@@ -1338,6 +1351,12 @@ h3.section-title {
   border-bottom: 1.5px dashed #798598;
   padding-bottom: 13px;
   letter-spacing: -0.02em;
+}
+
+/* Light theme title styling */
+.private-booking-card-v3 .private-event-title-internal h2 {
+  color: #2d3748; /* Dark title text for light theme */
+  border-bottom: 1.5px dashed #cbd5e0;
 }
 
 .team-size-selector {
@@ -1362,6 +1381,12 @@ h3.section-title {
   background-position: right center;
 }
 
+/* Light theme dropdown styling */
+.private-booking-card-v3 .team-size-selector select {
+  color: #2d3748;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%232d3748' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
 .form-fields-v2 {
   display: flex;
       flex-direction: column;
@@ -1380,6 +1405,21 @@ h3.section-title {
   transition: all 0.2s ease;
       width: 100%;
   box-sizing: border-box;
+}
+
+/* Light theme form fields */
+.private-booking-card-v3 .form-fields-v2 input,
+.private-booking-card-v3 .form-fields-v2 textarea {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  color: #2d3748;
+}
+
+.private-booking-card-v3 .form-fields-v2 input:focus,
+.private-booking-card-v3 .form-fields-v2 textarea:focus {
+  border-color: #4299e1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
 }
 
 .form-fields-v2 input::placeholder,
@@ -1416,6 +1456,18 @@ h3.section-title {
 
 .quote-button-v2:hover {
   background: #1A202C;
+}
+
+/* Light theme button */
+.private-booking-card-v3 .quote-button-v2 {
+  background: #4299e1;
+  color: white;
+}
+
+.private-booking-card-v3 .quote-button-v2:hover {
+  background: #3182ce;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
 }
 
 .contact-buttons-external {
@@ -1485,6 +1537,17 @@ h3.section-title {
   font-weight: 500;
   font-size: 15px;
   }
+
+/* Light theme success message */
+.private-booking-card-v3 .success-message-style2 {
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  color: #22543d;
+}
+
+.private-booking-card-v3 .success-message-style2 p {
+  color: #22543d;
+}
 
 /* Product Purchase Bar Styles */
 .product-purchase-bar {
@@ -1857,7 +1920,8 @@ h3.section-title {
 
 /* Small Mobile Devices - Prevent Private Event Form Overflow */
 @media (max-width: 480px) {
-  .private-booking-card-v2 {
+  .private-booking-card-v2,
+  .private-booking-card-v3 {
     max-width: 100%;
     margin: 0 10px 20px 10px;
     padding: 16px;
@@ -1880,7 +1944,8 @@ h3.section-title {
 }
 
 @media (max-width: 360px) {
-  .private-booking-card-v2 {
+  .private-booking-card-v2,
+  .private-booking-card-v3 {
     margin: 0 5px 20px 5px;
     padding: 12px;
   }
@@ -2929,6 +2994,46 @@ h3.section-title {
             </div>
 
           </div>
+
+      <!-- Alternative Private Booking Form - Style 3 (Light Theme) -->
+      {% elsif section.settings.private_booking_style == 'style3' %}
+      
+      <div class="private-booking-card-v3" data-price-per-person="{{ price_per_person }}">
+
+        <div class="private-event-title-internal">
+          <h2>Request Private Event</h2>
+          
+          <!-- Quick Response Indicator -->
+          <div class="response-indicator response-indicator--light">
+            <div class="online-dot"></div>
+            <span class="response-text">We typically reply within 1 hour - 24/7 support team</span>
+          </div>
+        </div>
+
+        <div class="team-size-selector">
+          <select id="private_participant_count_style3" name="participant_count" onchange="calculatePrivateTotalStyle3()">
+            {% for i in (1..100) %}
+              <option value="{{ i }}" {% if i == 10 %}selected{% endif %}>{{ i }} people</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-fields-v2">
+          <input type="text" id="private_name_style3" name="name" placeholder="Enter your name" required>
+          <input type="email" id="private_email_style3" name="email" placeholder="Enter your email" required>
+          <textarea id="private_message_style3" name="message" placeholder="Preferred dates, special requests, accessibility needs, or any other details (optional)" rows="3" required></textarea>
+        </div>
+
+        <button type="button" class="quote-button-v2" onclick="submitFormStyle3(this)">
+          Get Instant Quote
+        </button>
+
+        <div class="success-message-style2" style="display: none;">
+          <div class="success-icon">✓</div>
+          <p>Awesome! We'll send you a custom quote within 2 hours!</p>
+        </div>
+
+      </div>
       
       <!-- Contact Buttons - Outside Container -->
       <div class="contact-buttons-external">
@@ -3662,6 +3767,13 @@ function calculatePrivateTotalStyle2() {
   console.log(`Style 2: Selected ${participantCount} participants`);
 }
 
+// Functions for Style 3 Private Booking (Light Theme)
+function calculatePrivateTotalStyle3() {
+  const participantCount = parseInt(document.getElementById("private_participant_count_style3").value) || 0;
+  // This is a simplified version since Style 3 focuses on getting quotes rather than showing prices
+  console.log(`Style 3: Selected ${participantCount} participants`);
+}
+
 function submitFormStyle2(button) {
   // Get the form data
   const participantCount = document.getElementById("private_participant_count_style2").value;
@@ -3805,6 +3917,160 @@ function submitFormStyle2(button) {
       document.getElementById("private_name_style2").value = "";
       document.getElementById("private_email_style2").value = "";
       document.getElementById("private_message_style2").value = "";
+    })
+    .catch((error) => {
+      console.error('Email error:', error);
+      alert("Failed to send booking request. Please try again later.");
+    })
+    .finally(() => {
+      submitButton.textContent = "Get Instant Quote";
+      submitButton.disabled = false;
+    });
+}
+
+function submitFormStyle3(button) {
+  // Get the form data
+  const participantCount = document.getElementById("private_participant_count_style3").value;
+  const name = document.getElementById("private_name_style3").value;
+  const email = document.getElementById("private_email_style3").value;
+  const message = document.getElementById("private_message_style3").value || "No additional message provided.";
+  
+  if (!email || !name || !message) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  
+  const eventPageLink = window.location.href;
+  const pricePerPerson = parseFloat(basePrice);
+  const estimatedTotal = (participantCount * pricePerPerson).toFixed(2);
+  
+  // Get event title from the page
+  const eventTitle = document.querySelector('h1')?.textContent || 'Dynamic Event';
+  const eventFormat = "Private Team Event"; // Style 3 is specifically for private events
+  
+  // Get dynamic location from event type
+  let locationDetails = "Private event - location to be determined";
+  const eventTypeElement = document.querySelector('.event-type span');
+  if (eventTypeElement) {
+    const eventType = eventTypeElement.textContent.toLowerCase();
+    if (eventType.includes('honolulu')) {
+      locationDetails = "Private event - Honolulu, Hawaii";
+    } else if (eventType.includes('new york')) {
+      locationDetails = "Private event - New York, NY";
+    } else if (eventType.includes('virtual')) {
+      locationDetails = "Private event - Virtual/Online";
+    } else if (eventType.includes('san francisco')) {
+      locationDetails = "Private event - San Francisco, CA";
+    }
+  }
+  
+  // Get the current product's image dynamically
+  let productImage = null;
+  
+  // Method 1: Try to get from Shopify product object
+  if (typeof window.Shopify !== 'undefined' && window.Shopify.product) {
+    productImage = window.Shopify.product.featured_image;
+    console.log('Dynamic Booking Form Style3 - Found image from Shopify.product:', productImage);
+  }
+  
+  // Method 2: Try to get from product data attribute if available
+  if (!productImage) {
+    const productElement = document.querySelector('[data-product-id]') || 
+                          document.querySelector('[data-product-handle]') ||
+                          document.querySelector('.product-form');
+    
+    if (productElement) {
+      const productId = productElement.dataset.productId || 
+                       productElement.dataset.productHandle ||
+                       window.location.pathname.split('/').pop();
+      
+      if (productId) {
+        // Try to get product data from Shopify
+        fetch(`/products/${productId}.js`)
+          .then(response => response.json())
+          .then(product => {
+            if (product.featured_image) {
+              productImage = product.featured_image;
+              console.log('Dynamic Booking Form Style3 - Found image from product API:', productImage);
+            }
+          })
+          .catch(error => console.log('Could not fetch product data:', error));
+      }
+    }
+  }
+  
+  // Method 3: Try to get from meta tags
+  if (!productImage) {
+    const metaImage = document.querySelector('meta[property="og:image"]')?.content ||
+                     document.querySelector('meta[name="twitter:image"]')?.content;
+    if (metaImage) {
+      productImage = metaImage;
+      console.log('Dynamic Booking Form Style3 - Found image from meta tag:', productImage);
+    }
+  }
+  
+  // Fallback to Turkish Mosaic Lamp image if nothing found
+  if (!productImage) {
+    productImage = 'https://kraftstories.com/cdn/shop/files/TurkishMosaicLampWorkshopIn-PersonHawaii-256_large.jpg?v=1754217171';
+    console.log('Dynamic Booking Form Style3 - Using fallback image');
+  }
+  
+  console.log('Dynamic Booking Form Style3 - Final product image:', productImage);
+  
+  // Prepare the email template parameters
+  const templateParams = {
+    to_email: "info@kraftstories.com",
+    from_email: email,
+    customer_name: name,
+    event_title: eventTitle,
+    event_format: eventFormat,
+    event_date: "To be scheduled",
+    event_time: "To be scheduled",
+    participant_count: participantCount,
+    total_amount: `$${estimatedTotal} (estimated)`,
+    location_details: locationDetails,
+    optional_message: message,
+    event_page_link: eventPageLink,
+    event_image: productImage
+  };
+  
+  const submitButton = button;
+  submitButton.textContent = "Sending...";
+  submitButton.disabled = true;
+  
+  // Send email to company
+  emailjs
+    .send("service_u73j0v4", "template_wm8mibh", templateParams)
+    .then(() => {
+      // Send confirmation email to customer
+      const customerTemplateParams = {
+        to_email: email,
+        from_email: "info@kraftstories.com",
+        customer_name: name,
+        event_title: eventTitle,
+        event_format: eventFormat,
+        event_date: "To be scheduled",
+        event_time: "To be scheduled",
+        participant_count: participantCount,
+        total_amount: `$${estimatedTotal} (estimated)`,
+        location_details: locationDetails,
+        event_page_link: eventPageLink,
+        event_image: productImage,
+        optional_message: message
+      };
+      
+      return emailjs.send("service_u73j0v4", "customer_confirmation", customerTemplateParams);
+    })
+    .then(() => {
+      // Show success message
+      const successMessage = document.querySelector(".private-booking-card-v3 .success-message-style2");
+      successMessage.style.display = "block";
+      triggerConfetti();
+      
+      // Clear form
+      document.getElementById("private_name_style3").value = "";
+      document.getElementById("private_email_style3").value = "";
+      document.getElementById("private_message_style3").value = "";
     })
     .catch((error) => {
       console.error('Email error:', error);
@@ -4382,7 +4648,11 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
           "value": "style2",
-          "label": "Style 2 - Modern Card"
+          "label": "Style 2 - Modern Card (Dark)"
+        },
+        {
+          "value": "style3",
+          "label": "Style 3 - Modern Card (Light)"
         }
       ],
       "default": "style1"
