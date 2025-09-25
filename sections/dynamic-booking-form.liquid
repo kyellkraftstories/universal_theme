@@ -1608,6 +1608,44 @@ h3.section-title {
   color: #22543d;
 }
 
+/* Perfect circle online dot styling */
+.online-dot {
+  width: 10px !important;
+  height: 10px !important;
+  background-color: #28a745 !important;
+  border-radius: 50% !important;
+  animation: perfect-pulse 2s infinite !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+
+/* Enhanced pulse animation for perfect circle */
+@keyframes perfect-pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Dark theme online dot */
+.response-indicator--dark .online-dot {
+  background-color: #ffc107 !important;
+}
+
+/* Light theme online dot */
+.response-indicator--light .online-dot {
+  background-color: #28a745 !important;
+}
+
 /* Product Purchase Bar Styles */
 .product-purchase-bar {
   display: flex;
