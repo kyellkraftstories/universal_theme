@@ -844,6 +844,160 @@ h3.section-title {
   margin-bottom: 8px;
 }
 
+/* Variant Selector Styles */
+.variant-selector-container {
+  margin: 20px 0;
+}
+
+.variant-selector-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.variant-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.variant-option {
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.variant-option:hover {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.variant-option.selected {
+  border-color: #007bff;
+  background: #f8f9ff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.variant-option[data-variant-available="false"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.variant-option[data-variant-available="false"]:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.variant-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid #eee;
+}
+
+.variant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.variant-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 1px dashed #ccc;
+}
+
+.variant-info {
+  flex: 1;
+}
+
+.variant-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.variant-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 8px;
+}
+
+.variant-unavailable {
+  font-size: 12px;
+  color: #dc3545;
+  font-weight: 600;
+  background: #fff5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #f5c6cb;
+}
+
+.variant-checkmark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: #007bff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.variant-option.selected .variant-checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 768px) {
+  .variant-selector-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  
+  .variant-option {
+    padding: 12px;
+  }
+  
+  .variant-image {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 8px;
+  }
+  
+  .variant-title {
+    font-size: 13px;
+  }
+  
+  .variant-price {
+    font-size: 14px;
+  }
+}
+
 .quantity-price-container {
   display: flex;
   justify-content: space-between;
@@ -2195,6 +2349,55 @@ h3.section-title {
           {% endif %}
       {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
         <input type="hidden" name="id" value="{{ selected_variant.id }}" data-product-form-variant>
+        
+        <!-- Variant Selector -->
+        {% if product.variants.size > 1 %}
+          <div class="variant-selector-container">
+            <h4 class="variant-selector-title">Choose Your Option</h4>
+            <div class="variant-selector-grid">
+              {% for variant in product.variants %}
+                <div class="variant-option {% if variant.id == selected_variant.id %}selected{% endif %}" 
+                     data-variant-id="{{ variant.id }}" 
+                     data-variant-price="{{ variant.price }}"
+                     data-variant-available="{{ variant.available }}"
+                     data-variant-title="{{ variant.title | escape }}"
+                     onclick="selectVariant({{ variant.id }}, this)"
+                     role="button"
+                     aria-label="Select {{ variant.title | escape }} for {{ variant.price | money }}">
+                  {% if variant.image %}
+                    <div class="variant-image">
+                      <img src="{{ variant.image | image_url: width: 150 }}" 
+                           alt="{{ variant.title | escape }}"
+                           loading="lazy">
+                    </div>
+                  {% else %}
+                    <!-- Fallback for variants without images -->
+                    <div class="variant-image variant-image-placeholder">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#ccc" stroke-width="2" fill="#f8f9fa"/>
+                        <circle cx="8.5" cy="8.5" r="1.5" fill="#ccc"/>
+                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  {% endif %}
+                  <div class="variant-info">
+                    <div class="variant-title">{{ variant.title }}</div>
+                    <div class="variant-price">{{ variant.price | money }}</div>
+                    {% unless variant.available %}
+                      <div class="variant-unavailable">Sold Out</div>
+                    {% endunless %}
+                  </div>
+                  <div class="variant-checkmark">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16.6667 5L7.5 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        
         {% if section.settings.show_quantity_selector != false %}
           <div class="quantity-selector">
             <button type="button" class="quantity-btn minus" onclick="updateQuantity(-1, this)">-</button>
@@ -3714,6 +3917,118 @@ function updateQuantityDisplay(quantity) {
   
   console.log('Display updated:', numericQuantity, '→', quantityLabel.textContent);
 }
+
+// Variant Selection Function
+function selectVariant(variantId, element) {
+  // Check if variant is available
+  const isAvailable = element.getAttribute('data-variant-available') === 'true';
+  if (!isAvailable) {
+    return; // Don't allow selection of unavailable variants
+  }
+  
+  // Remove selected class from all variants
+  document.querySelectorAll('.variant-option').forEach(option => {
+    option.classList.remove('selected');
+  });
+  
+  // Add selected class to clicked variant
+  element.classList.add('selected');
+  
+  // Update hidden input with selected variant ID
+  const variantInput = document.querySelector('input[name="id"][data-product-form-variant]');
+  if (variantInput) {
+    variantInput.value = variantId;
+  }
+  
+  // Update any price displays if needed
+  const variantPrice = element.getAttribute('data-variant-price');
+  if (variantPrice) {
+    // Update price displays throughout the form
+    const priceElements = document.querySelectorAll('.product-price');
+    priceElements.forEach(priceEl => {
+      if (!priceEl.classList.contains('product-price--original')) {
+        // Format price for display
+        const formattedPrice = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD'
+        }).format(variantPrice / 100);
+        priceEl.textContent = formattedPrice;
+      }
+    });
+  }
+  
+  // Update URL without page reload for better navigation
+  const currentUrl = new URL(window.location);
+  currentUrl.searchParams.set('variant', variantId);
+  window.history.replaceState({}, '', currentUrl);
+  
+  // Trigger any existing variant change events for theme compatibility
+  const form = document.querySelector('.product-form');
+  if (form) {
+    const changeEvent = new CustomEvent('variant:change', {
+      detail: { 
+        variantId: variantId, 
+        price: variantPrice,
+        available: isAvailable,
+        title: element.getAttribute('data-variant-title')
+      }
+    });
+    form.dispatchEvent(changeEvent);
+  }
+  
+  // Update button availability
+  const addToCartBtn = document.querySelector('.add-to-cart-btn');
+  if (addToCartBtn) {
+    addToCartBtn.disabled = !isAvailable;
+    const buttonText = addToCartBtn.querySelector('[data-button-text]');
+    if (buttonText) {
+      buttonText.textContent = isAvailable ? 'Book Now' : 'Sold Out';
+    }
+  }
+  
+  // Update any Buy It Now buttons with new variant ID
+  const buyItNowBtns = document.querySelectorAll('[data-variant-id]');
+  buyItNowBtns.forEach(btn => {
+    btn.setAttribute('data-variant-id', variantId);
+  });
+  
+  // Trigger analytics event if available
+  if (typeof gtag === 'function') {
+    gtag('event', 'variant_selected', {
+      'event_category': 'ecommerce',
+      'event_label': element.getAttribute('data-variant-title'),
+      'value': variantPrice / 100
+    });
+  }
+  
+  console.log('Variant selected:', variantId, 'Available:', isAvailable, 'Price:', variantPrice);
+}
+
+// Initialize variant selector on page load
+document.addEventListener('DOMContentLoaded', function() {
+  // Set up keyboard navigation for variant selector
+  const variantOptions = document.querySelectorAll('.variant-option');
+  variantOptions.forEach(option => {
+    // Add keyboard support
+    option.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const variantId = this.getAttribute('data-variant-id');
+        selectVariant(variantId, this);
+      }
+    });
+    
+    // Make focusable
+    option.setAttribute('tabindex', '0');
+  });
+  
+  // Ensure initial variant is properly selected
+  const selectedVariant = document.querySelector('.variant-option.selected');
+  if (selectedVariant) {
+    const variantId = selectedVariant.getAttribute('data-variant-id');
+    console.log('Initial variant selected:', variantId);
+  }
+});
 
 // Force initialization when page loads
 window.addEventListener('load', function() {
