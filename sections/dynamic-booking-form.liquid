@@ -1855,11 +1855,19 @@ h3.section-title {
     }
     
 
-    .product-purchase-bar .product-form {
+    .product-purchase-bar.has-variants .product-form {
       flex-direction: column;
       align-items: stretch;
       gap: 15px;
       width: 100%;
+    }
+    
+    /* Keep horizontal layout for no-variants on mobile */
+    .product-purchase-bar:not(.has-variants) .product-form {
+      flex-direction: row;
+      align-items: center;
+      gap: 15px;
+      width: max-content;
     }
 
     .product-purchase-bar .quantity-selector {
@@ -1868,11 +1876,17 @@ h3.section-title {
       align-self: center;
     }
 
-    .product-purchase-bar .add-to-cart-btn {
+    .product-purchase-bar.has-variants .add-to-cart-btn {
       min-width: 0;
       width: 100%;
       margin-left: 0;
       order: 2;
+    }
+    
+    /* Keep button normal width when no variants */
+    .product-purchase-bar:not(.has-variants) .add-to-cart-btn {
+      width: auto;
+      min-width: 120px;
     }
 
     .title-with-tag-column {
