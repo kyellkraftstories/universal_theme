@@ -3874,19 +3874,16 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
   
   const timesDisplay = times.join(', ');
   
-  // Check for Today/Tomorrow availability
+  // Check for Today availability
   const today = new Date();
-  const tomorrow = new Date(today.getTime() + 86400000);
   const dayMap = {
     'Sunday': 0, 'Monday': 1, 'Tuesday': 2, 'Wednesday': 3,
     'Thursday': 4, 'Friday': 5, 'Saturday': 6
   };
   
   const todayDayName = Object.keys(dayMap).find(key => dayMap[key] === today.getDay());
-  const tomorrowDayName = Object.keys(dayMap).find(key => dayMap[key] === tomorrow.getDay());
   
   const todayAvailable = dayNames.includes(todayDayName);
-  const tomorrowAvailable = dayNames.includes(tomorrowDayName);
   
   // Check if today's times are still available (2-hour lead time)
   const twoHoursFromNow = new Date(today.getTime() + (2 * 60 * 60 * 1000));
@@ -3950,17 +3947,6 @@ function calculateUpcomingDatesForEvent(container, daysText, parsedTimes, timezo
     });
   }
   
-  // Add Tomorrow pill if available
-  if (tomorrowAvailable) {
-    times.forEach(time => {
-      html += `
-        <div class="date-pill tomorrow">
-          <span class="pill-date">Tomorrow</span>
-          <span class="pill-time">${time}</span>
-        </div>
-      `;
-    });
-  }
   
   container.innerHTML = html;
 }
