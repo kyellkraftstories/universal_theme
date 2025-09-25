@@ -1934,10 +1934,16 @@ h3.section-title {
 
 /* Small Mobile Devices - Prevent Private Event Form Overflow */
 @media (max-width: 480px) {
+  .booking-form-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  
   .private-booking-card-v2,
   .private-booking-card-v3 {
-    max-width: 100%;
-    margin: 0 10px 20px 10px;
+    max-width: calc(100% - 20px);
+    margin: 0 auto 20px auto;
     padding: 16px;
   }
   
@@ -1958,9 +1964,16 @@ h3.section-title {
 }
 
 @media (max-width: 360px) {
+  .booking-form-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  
   .private-booking-card-v2,
   .private-booking-card-v3 {
-    margin: 0 5px 20px 5px;
+    max-width: calc(100% - 10px);
+    margin: 0 auto 20px auto;
     padding: 12px;
   }
   
