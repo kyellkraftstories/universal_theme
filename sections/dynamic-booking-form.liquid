@@ -996,7 +996,7 @@ h3.section-title {
 .quantity-book-controls {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 20px;
   flex-wrap: wrap;
   width: 100%;
@@ -1087,10 +1087,12 @@ h3.section-title {
     flex-direction: column;
     gap: 12px;
     width: 100%;
+    align-items: center;
   }
   
-  .add-to-cart-btn {
-    width: 100%;
+  .quantity-book-controls .add-to-cart-btn {
+    width: 100% !important;
+    margin-left: 0 !important;
   }
 }
 
@@ -1723,7 +1725,7 @@ h3.section-title {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 15px;
   width: 100%;
 }
@@ -1965,7 +1967,7 @@ h3.section-title {
     
     /* Keep horizontal layout for no-variants on mobile */
     .product-purchase-bar:not(.has-variants) .product-form {
-      flex-direction: row;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 15px;
