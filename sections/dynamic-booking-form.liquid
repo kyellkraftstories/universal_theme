@@ -1466,14 +1466,20 @@ h3.section-title {
 /* Product Purchase Bar Styles */
 .product-purchase-bar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
   padding: 15px 0;
   background-color: transparent;
   border-radius: 120px;
   margin-bottom: 10px;
   width: auto;
   grid-column: 1 / -1; /* Span across all columns */
+}
+
+/* Only stack vertically when variants are present */
+.product-purchase-bar.has-variants {
+  flex-direction: column;
+  align-items: flex-start;
   gap: 20px;
 }
 
@@ -1519,6 +1525,11 @@ h3.section-title {
   display: flex;
   align-items: center;
   flex-direction: row;
+  width: max-content;
+}
+
+/* Full width when variants are present and stacked */
+.product-purchase-bar.has-variants .product-form {
   width: 100%;
 }
 
@@ -2250,7 +2261,7 @@ h3.section-title {
     
 
     <!-- Product Purchase Bar (Spans across both columns) -->
-    <div class="product-purchase-bar" style="grid-column:1/-1;">
+    <div class="product-purchase-bar{% if product.variants.size > 1 %} has-variants{% endif %}" style="grid-column:1/-1;">
       {% if section.settings.show_product_title != false %}
                 <div class="title-with-tag-column">
           <!-- Event Tag on Top -->
