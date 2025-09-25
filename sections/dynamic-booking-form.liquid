@@ -367,7 +367,11 @@ document.addEventListener('DOMContentLoaded', function() {
     box-shadow: none;
     margin-bottom: 20px;
     width: 100%;
-    max-width: none;
+    max-width: 600px;
+  }
+
+  .booking-form.private {
+    margin-top: 30px;
   }
 
 #public_event_date {
@@ -1311,7 +1315,7 @@ h3.section-title {
 
 /* Style 2 - New Dark Theme (matches user image) */
 .private-booking-card-v2 {
-  max-width: 380px;
+  max-width: 480px;
   margin: 0 auto 20px auto;
   background: #4A5568;
   border-radius: 16px;
@@ -3134,7 +3138,7 @@ h3.section-title {
         <!-- Private Booking Form -->
       {% assign price_per_person = product.selected_or_first_available_variant.price | money_without_currency | default: 99 %}
       {% if section.settings.private_booking_style == 'style1' or section.settings.private_booking_style == blank %}
-        <div class="booking-form private" style="margin-top: 30px;" data-price-per-person="{{ price_per_person }}">
+        <div class="booking-form private" data-price-per-person="{{ price_per_person }}">
         <h2 class="booking-title" onclick="togglePrivateBookingForm()">
           <span class="private-icon-wrapper">
             <svg id="private-icon" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 508.19 407.23">
