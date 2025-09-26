@@ -2891,7 +2891,8 @@ h3.section-title {
           {% endif %}
           
           {% if section.settings.show_next_class and has_schedule %}
-            {% render 'next-class-calculator', event: event %}
+            {% comment %} Temporarily disabled due to asset loading issue {% endcomment %}
+            {% comment %} render 'next-class-calculator', event: event {% endcomment %}
             
 
           {% endif %}
