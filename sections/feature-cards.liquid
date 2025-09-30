@@ -52,6 +52,9 @@
       background-position: center;
       background-repeat: no-repeat;
       color: var(--card-title-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .section-{{section.id}} .feature-card.has-image {
@@ -72,6 +75,10 @@
     .section-{{section.id}} .feature-card .card-content {
       position: relative;
       z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .section-{{section.id}} .icon {
@@ -100,15 +107,24 @@
 
     .section-{{section.id}} .card-title {
       margin-bottom: 12px;
-      font-size: 1.25rem;
       line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
     .section-{{section.id}} .card-description {
       opacity: 0.9;
       color: var(--card-description-color);
-      font-size: 0.95rem;
       line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      flex: 1;
     }
 
     .section-{{section.id}} .feature-card.has-image .card-title {
@@ -206,6 +222,13 @@
         height: 250px;
       }
 
+      .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(1) .card-description,
+      .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(2) .card-description,
+      .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(3) .card-description,
+      .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(4) .card-description {
+        -webkit-line-clamp: 3;
+      }
+
       .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(5) {
         grid-column: 3;
         grid-row: 1 / 3;
@@ -213,6 +236,10 @@
         align-items: flex-end;
         width: 300px;
         height: 600px;
+      }
+
+      .section-{{section.id}} .features-grid.cards-5 .feature-card:nth-child(5) .card-description {
+        -webkit-line-clamp: 6;
       }
 
       .section-{{section.id}} .features-grid.cards-6 {
@@ -239,12 +266,10 @@
 
       .section-{{section.id}} .card-title {
         margin-bottom: 16px;
-        font-size: 1.375rem;
       }
 
       .section-{{section.id}} .card-description {
         line-height: 1.6;
-        font-size: 1rem;
       }
 
       .section-{{section.id}} .cta-button {
