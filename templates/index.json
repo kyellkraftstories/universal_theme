@@ -163,8 +163,8 @@
             "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
             "icon_background_color": "#9bcadf",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body6"
+            "card_heading_size": "h5",
+            "card_body_size": "body2"
           }
         },
         "feature_card_BRpHJR": {
@@ -179,8 +179,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#9e8fe9",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body5"
+            "card_heading_size": "h5",
+            "card_body_size": "body2"
           }
         },
         "feature_card_xHdTzz": {
@@ -188,14 +188,15 @@
           "settings": {
             "title": "Promote Team Bonding & Morale",
             "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
-            "background_color": "",
-            "title_color": "",
+            "background_color": "#dbc497",
+            "title_color": "#ffffff",
             "description_color": "",
             "icon": "🚀",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dbc497",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body5"
+            "card_heading_size": "h5",
+            "card_body_size": "body4"
           }
         },
         "feature_card_Y88tUn": {
@@ -248,8 +249,8 @@
         "show_arrow": true,
         "enable_background_around_container": false,
         "add_side_paddings": true,
-        "section_spacing_top": 33,
-        "section_spacing_bottom": 49
+        "section_spacing_top": 100,
+        "section_spacing_bottom": 100
       }
     },
     "featured_collection_cDBXYR": {
