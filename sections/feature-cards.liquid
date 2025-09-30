@@ -6,6 +6,7 @@
   assign section_spacing_bottom = options.section_spacing_bottom
   assign container_size = options.container_size
   assign title = options.title
+  assign heading_size = options.heading_size
   assign button_text = options.button_text
   assign button_link = options.button_link
   assign button_color = options.button_color
@@ -265,7 +266,7 @@
     
     <div class="feature-cards-content">
       {%- if title != blank -%}
-        <h2 class='section__title h5'>{{ title }}</h2>
+        <h2 class='section__title {{ heading_size }}'>{{ title }}</h2>
       {%- endif -%}
       
       <div class="features-grid cards-{{ section.blocks.size }}">
@@ -294,11 +295,11 @@
               {%- endif -%}
               
               {%- if block.settings.title != blank -%}
-                <h3 class="card-title">{{ block.settings.title }}</h3>
+                <h3 class="card-title {{ block.settings.card_heading_size }}">{{ block.settings.title }}</h3>
               {%- endif -%}
               
               {%- if block.settings.description != blank -%}
-                <div class="card-description">{{ block.settings.description }}</div>
+                <div class="card-description {{ block.settings.card_body_size }} rte">{{ block.settings.description }}</div>
               {%- endif -%}
             </div>
           </div>
@@ -393,6 +394,50 @@
       "id": "title",
       "label": "Section Title",
       "default": "<p>Our Features</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "display1",
+          "label": "t:sections.general_section_settings.display_size_1_option"
+        },
+        {
+          "value": "display2",
+          "label": "t:sections.general_section_settings.display_size_2_option"
+        },
+        {
+          "value": "display3",
+          "label": "t:sections.general_section_settings.display_size_3_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "text",
@@ -519,6 +564,74 @@
           "id": "icon_color",
           "label": "Icon Color",
           "info": "Leave empty for default"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "select",
+          "id": "card_heading_size",
+          "label": "Card Title Size",
+          "options": [
+            {
+              "value": "h3",
+              "label": "t:sections.general_section_settings.heading_size_3_option"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.general_section_settings.heading_size_4_option"
+            },
+            {
+              "value": "h5",
+              "label": "t:sections.general_section_settings.heading_size_5_option"
+            },
+            {
+              "value": "h6",
+              "label": "t:sections.general_section_settings.heading_size_6_option"
+            },
+            {
+              "value": "caption1",
+              "label": "t:sections.general_section_settings.caption_size_1_option"
+            },
+            {
+              "value": "caption2",
+              "label": "t:sections.general_section_settings.caption_size_2_option"
+            }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "select",
+          "id": "card_body_size",
+          "label": "Card Description Size",
+          "options": [
+            {
+              "value": "body1",
+              "label": "t:sections.general_section_settings.body_size_1_option"
+            },
+            {
+              "value": "body2",
+              "label": "t:sections.general_section_settings.body_size_2_option"
+            },
+            {
+              "value": "body3",
+              "label": "t:sections.general_section_settings.body_size_3_option"
+            },
+            {
+              "value": "body4",
+              "label": "t:sections.general_section_settings.body_size_4_option"
+            },
+            {
+              "value": "body5",
+              "label": "t:sections.general_section_settings.body_size_5_option"
+            },
+            {
+              "value": "body6",
+              "label": "t:sections.general_section_settings.body_size_6_option"
+            }
+          ],
+          "default": "body3"
         }
       ]
     }
