@@ -148,49 +148,26 @@
         "slide_duration": 0
       }
     },
-    "feature_cards_zQX9DT": {
+    "feature_cards_7Kig7R": {
       "type": "feature-cards",
       "blocks": {
-        "feature_card_LpYAJj": {
+        "feature_card_GgAPnD": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
-            "title_color": "",
-            "description_color": "",
-            "icon": "✓",
-            "icon_background_color": "",
-            "icon_color": ""
-          }
-        },
-        "feature_card_Gnbje9": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
-            "title_color": "",
-            "description_color": "",
-            "icon": "✓",
-            "icon_background_color": "",
-            "icon_color": ""
-          }
-        },
-        "feature_card_3hgJfa": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Feature One",
-            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
-            "background_color": "",
-            "title_color": "",
+            "title": "Effortless Setup & Cleanup",
+            "description": "<p>Our all-in-one kits keep everything organized and simple, no matter the group size.</p>",
+            "background_color": "#e3f0f6",
+            "background_image": "shopify://shop_images/calendar_check_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_2.png",
+            "title_color": "#000000",
             "description_color": "",
             "icon": "✨",
             "icon_background_color": "",
-            "icon_color": ""
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
           }
         },
-        "feature_card_XCqPNf": {
+        "feature_card_BRpHJR": {
           "type": "feature_card",
           "settings": {
             "title": "Feature Two",
@@ -200,10 +177,12 @@
             "description_color": "",
             "icon": "🎯",
             "icon_background_color": "",
-            "icon_color": ""
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
           }
         },
-        "feature_card_UANWJm": {
+        "feature_card_xHdTzz": {
           "type": "feature_card",
           "settings": {
             "title": "Feature Three",
@@ -213,22 +192,55 @@
             "description_color": "",
             "icon": "🚀",
             "icon_background_color": "",
-            "icon_color": ""
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_Y88tUn": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_C4Fxca": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
           }
         }
       },
       "block_order": [
-        "feature_card_LpYAJj",
-        "feature_card_Gnbje9",
-        "feature_card_3hgJfa",
-        "feature_card_XCqPNf",
-        "feature_card_UANWJm"
+        "feature_card_GgAPnD",
+        "feature_card_BRpHJR",
+        "feature_card_xHdTzz",
+        "feature_card_Y88tUn",
+        "feature_card_C4Fxca"
       ],
       "name": "Feature Cards",
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "title": "<p>Why Choose our Workshop</p>",
+        "title": "<p>Our Features</p>",
+        "heading_size": "h5",
         "button_text": "Learn More",
         "button_link": "",
         "button_color": "#48bb78",
@@ -358,7 +370,7 @@
   "order": [
     "hero_booking",
     "location_categories",
-    "feature_cards_zQX9DT",
+    "feature_cards_7Kig7R",
     "featured_collection_cDBXYR",
     "featured_workshops",
     "featured_collection_d3kCRr",
