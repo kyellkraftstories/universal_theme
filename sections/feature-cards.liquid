@@ -44,7 +44,7 @@
 
     .section-{{section.id}} .feature-card {
       padding: 20px 16px;
-      border-radius: 16px;
+      border-radius: 24px;
       position: relative;
       background-color: var(--card-bg-color);
       background-image: var(--card-bg-image);
@@ -69,7 +69,7 @@
       right: 0;
       bottom: 0;
       background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%);
-      border-radius: 20px;
+      border-radius: 24px;
     }
 
     .section-{{section.id}} .feature-card .card-content {
@@ -113,11 +113,12 @@
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
+      color: var(--card-title-color) !important;
     }
 
     .section-{{section.id}} .card-description {
       opacity: 0.9;
-      color: var(--card-description-color);
+      color: var(--card-description-color) !important;
       line-height: 1.5;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -128,11 +129,11 @@
     }
 
     .section-{{section.id}} .feature-card.has-image .card-title {
-      color: var(--title-color-with-image);
+      color: var(--title-color-with-image) !important;
     }
 
     .section-{{section.id}} .feature-card.has-image .card-description {
-      color: var(--title-color-with-image);
+      color: var(--title-color-with-image) !important;
     }
 
     .section-{{section.id}} .cta-button {
@@ -254,7 +255,7 @@
 
       .section-{{section.id}} .feature-card {
         padding: 24px 20px;
-        border-radius: 16px;
+        border-radius: 28px;
       }
 
       .section-{{section.id}} .icon {
