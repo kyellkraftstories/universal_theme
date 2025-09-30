@@ -179,23 +179,23 @@
             "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#9e8fe9",
             "icon_color": "",
-            "card_heading_size": "h6",
+            "card_heading_size": "caption2",
             "card_body_size": "body5"
           }
         },
         "feature_card_xHdTzz": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Three",
-            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
+            "title": "Promote Team Bonding & Morale",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
             "background_color": "",
             "title_color": "",
             "description_color": "",
             "icon": "🚀",
             "icon_background_color": "",
             "icon_color": "",
-            "card_heading_size": "h4",
-            "card_body_size": "body3"
+            "card_heading_size": "caption2",
+            "card_body_size": "body5"
           }
         },
         "feature_card_Y88tUn": {
@@ -248,8 +248,8 @@
         "show_arrow": true,
         "enable_background_around_container": false,
         "add_side_paddings": true,
-        "section_spacing_top": 96,
-        "section_spacing_bottom": 96
+        "section_spacing_top": 33,
+        "section_spacing_bottom": 49
       }
     },
     "featured_collection_cDBXYR": {
