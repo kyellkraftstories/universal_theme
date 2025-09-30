@@ -1,0 +1,21 @@
+{%- comment -%}
+  Auto-include Feature Cards based on template or page type
+  Usage: {% render 'auto-feature-cards' %}
+{%- endcomment -%}
+
+{%- case template.name -%}
+  
+  {%- when 'collection' -%}
+    {%- if collection.handle == 'gifts-under-100' -%}
+      {% section 'feature-cards' %}
+    {%- endif -%}
+    
+  {%- when 'product' -%}
+    {% section 'feature-cards' %}
+    
+  {%- when 'page' -%}
+    {%- if page.handle contains 'workshop' -%}
+      {% section 'feature-cards' %}
+    {%- endif -%}
+    
+{%- endcase -%}
