@@ -163,8 +163,8 @@
             "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
             "icon_background_color": "#9bcadf",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body6"
+            "card_heading_size": "h5",
+            "card_body_size": "body2"
           }
         },
         "feature_card_BRpHJR": {
@@ -179,8 +179,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#9e8fe9",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body5"
+            "card_heading_size": "h5",
+            "card_body_size": "body2"
           }
         },
         "feature_card_xHdTzz": {
@@ -188,26 +188,28 @@
           "settings": {
             "title": "Promote Team Bonding & Morale",
             "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
-            "background_color": "",
-            "title_color": "",
+            "background_color": "#ede7db",
+            "title_color": "#ffffff",
             "description_color": "",
             "icon": "🚀",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dbc497",
             "icon_color": "",
-            "card_heading_size": "caption2",
-            "card_body_size": "body5"
+            "card_heading_size": "h5",
+            "card_body_size": "body4"
           }
         },
         "feature_card_Y88tUn": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
+            "title": "Social Connection",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
+            "background_color": "#fbc9de",
             "title_color": "",
             "description_color": "",
             "icon": "✓",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dc85a9",
             "icon_color": "",
             "card_heading_size": "h4",
             "card_body_size": "body3"
@@ -216,11 +218,12 @@
         "feature_card_C4Fxca": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "title": "Dedicated Planner",
+            "description": "<p>A planner is assigned to your event to coordinate every detail.</p>",
             "background_color": "",
-            "title_color": "",
-            "description_color": "",
+            "background_image": "shopify://shop_images/Rectangle_42.png",
+            "title_color": "#ffffff",
+            "description_color": "#ffffff",
             "icon": "✓",
             "icon_background_color": "",
             "icon_color": "",
@@ -248,8 +251,8 @@
         "show_arrow": true,
         "enable_background_around_container": false,
         "add_side_paddings": true,
-        "section_spacing_top": 33,
-        "section_spacing_bottom": 49
+        "section_spacing_top": 100,
+        "section_spacing_bottom": 100
       }
     },
     "featured_collection_cDBXYR": {
