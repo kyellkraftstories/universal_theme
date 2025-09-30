@@ -161,7 +161,7 @@
             "description_color": "",
             "icon": "✨",
             "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
-            "icon_background_color": "",
+            "icon_background_color": "#9bcadf",
             "icon_color": "",
             "card_heading_size": "caption2",
             "card_body_size": "body6"
@@ -170,16 +170,17 @@
         "feature_card_BRpHJR": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Two",
-            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
-            "background_color": "",
+            "title": "Flexible Time Frame",
+            "description": "<p>Events run **2–3 hours**, perfect for both daytime or after-work gatherings.</p>",
+            "background_color": "#bec0f4",
             "title_color": "",
             "description_color": "",
             "icon": "🎯",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#9e8fe9",
             "icon_color": "",
-            "card_heading_size": "h4",
-            "card_body_size": "body3"
+            "card_heading_size": "h6",
+            "card_body_size": "body5"
           }
         },
         "feature_card_xHdTzz": {
@@ -239,8 +240,8 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "title": "<p>Our Features</p>",
-        "heading_size": "h5",
+        "title": "<p>Why Choose Our Workshops</p>",
+        "heading_size": "h1",
         "button_text": "Learn More",
         "button_link": "",
         "button_color": "#48bb78",
