@@ -28,6 +28,11 @@
       margin: 0 auto;
     }
 
+    .section-{{section.id}} .section__title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
     .section-{{section.id}} .features-grid {
       display: grid;
       gap: 20px;
@@ -115,8 +120,6 @@
       padding: 14px 28px;
       border: none;
       border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -153,6 +156,10 @@
 
     /* Desktop breakpoint */
     @media (min-width: 1024px) {
+      .section-{{section.id}} .section__title {
+        margin-bottom: 60px;
+      }
+
       .section-{{section.id}} .features-grid {
         gap: 24px;
         margin-bottom: 50px;
@@ -232,7 +239,6 @@
 
       .section-{{section.id}} .cta-button {
         padding: 16px 32px;
-        font-size: 1.125rem;
       }
     }
   {% endstyle %}
@@ -245,9 +251,7 @@
     
     <div class="feature-cards-content">
       {%- if title != blank -%}
-        <div class='container__header feature-cards__header'>
-          <{{ heading_size }} class='{{ heading_size }}'>{{ title }}</{{ heading_size }}>
-        </div>
+        <h2 class='section__title {{ heading_size }}'>{{ title }}</h2>
       {%- endif -%}
       
       <div class="features-grid cards-{{ section.blocks.size }}">
@@ -418,7 +422,7 @@
           "label": "t:sections.general_section_settings.heading_size_6_option"
         }
       ],
-      "default": "h5"
+      "default": "display3"
     },
     {
       "type": "text",
