@@ -134,7 +134,7 @@
         "headline_color": "#333333",
         "heading_tag": "h1",
         "headline_1": "Creative Workshops & Team Building Events",
-        "headline_2": "Creative Workshops & Team Building Events", 
+        "headline_2": "Creative Workshops & Team Building Events",
         "headline_3": "Creative Workshops & Team Building Events",
         "headline_4": "Creative Workshops & Team Building Events",
         "subtitle": "Join hands-on workshops in Virtual, NYC, Honolulu, and Irvine. Perfect for corporate team building, private events, and group activities.",
@@ -146,6 +146,97 @@
         "secondary_button_icon": "calendar",
         "slider_background": "light-gray",
         "slide_duration": 0
+      }
+    },
+    "feature_cards_zQX9DT": {
+      "type": "feature-cards",
+      "blocks": {
+        "feature_card_LpYAJj": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": ""
+          }
+        },
+        "feature_card_Gnbje9": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": ""
+          }
+        },
+        "feature_card_3hgJfa": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature One",
+            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✨",
+            "icon_background_color": "",
+            "icon_color": ""
+          }
+        },
+        "feature_card_XCqPNf": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Two",
+            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🎯",
+            "icon_background_color": "",
+            "icon_color": ""
+          }
+        },
+        "feature_card_UANWJm": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Three",
+            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🚀",
+            "icon_background_color": "",
+            "icon_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_LpYAJj",
+        "feature_card_Gnbje9",
+        "feature_card_3hgJfa",
+        "feature_card_XCqPNf",
+        "feature_card_UANWJm"
+      ],
+      "name": "Feature Cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "<p>Why Choose Our Wrokshops</p>",
+        "button_text": "Learn More",
+        "button_link": "",
+        "button_color": "#48bb78",
+        "show_arrow": true,
+        "enable_background_around_container": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
       }
     },
     "featured_collection_cDBXYR": {
@@ -267,6 +358,7 @@
   "order": [
     "hero_booking",
     "location_categories",
+    "feature_cards_zQX9DT",
     "featured_collection_cDBXYR",
     "featured_workshops",
     "featured_collection_d3kCRr",
