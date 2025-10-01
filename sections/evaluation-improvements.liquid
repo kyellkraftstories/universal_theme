@@ -1,0 +1,1606 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+  assign heading = options.heading
+  assign heading_size = options.heading_size
+  assign description = options.description
+  assign description_size = options.description_size
+  assign subheading = options.subheading
+  assign subheading_size = options.subheading_size
+  assign strategies_heading = options.strategies_heading
+  assign strategies_heading_size = options.strategies_heading_size
+  assign column_layout = options.column_layout
+  assign enable_background_around_container = options.enable_background_around_container
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --heading-color: {{ section.settings.heading_color | default: '#1a1a1a' }};
+        --description-color: {{ section.settings.description_color | default: '#666666' }};
+        --subheading-color: {{ section.settings.subheading_color | default: '#1a1a1a' }};
+        --strategies-heading-color: {{ section.settings.strategies_heading_color | default: '#333' }};
+        --closing-text-color: {{ section.settings.closing_text_color | default: '#666' }};
+    }
+    
+    /* Evaluation and Improvements Section Styles */
+    .section-{{section.id}} .evaluation-improvements-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header Styles */
+    .section-{{section.id}} .evaluation-improvements__header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__heading {
+      margin: 0 0 20px 0;
+      line-height: 1.3;
+      color: var(--heading-color);
+    }
+
+    .section-{{section.id}} .evaluation-improvements__description {
+      line-height: 1.6;
+      color: var(--description-color);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__description p {
+      margin: 0;
+    }
+
+    /* Images Section - Mobile First */
+    .section-{{section.id}} .evaluation-improvements__images {
+      margin-bottom: 50px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__carousel {
+      position: relative;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__images-container {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__images-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__image-item {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: #ccc;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__indicator.active {
+      background: #333;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__indicator:hover {
+      background: #666;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    /* Content Section */
+    .section-{{section.id}} .evaluation-improvements__content {
+      margin-top: 50px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__subheading {
+      margin: 0 0 30px 0;
+      line-height: 1.4;
+      text-align: left;
+      color: var(--subheading-color);
+    }
+
+    /* Steps Layout - Mobile First (Single Column) */
+    .section-{{section.id}} .evaluation-improvements__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-icon {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      background-color: var(--icon-bg-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-icon img {
+      width: 24px;
+      height: 24px;
+      filter: brightness(0) invert(1);
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-content {
+      flex: 1;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-title {
+      margin: 0 0 8px 0;
+      color: var(--step-title-color) !important;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-description {
+      line-height: 1.6;
+      color: var(--step-description-color) !important;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__step-description p {
+      margin: 0;
+    }
+
+    /* Strategy Items Section - Mobile first with horizontal layout */
+    .section-{{section.id}} .evaluation-improvements__strategies {
+      margin: 50px 0;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategies-heading {
+      margin: 0 0 30px 0;
+      color: var(--strategies-heading-color);
+      text-align: left;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategies-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-item {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-image {
+      flex-shrink: 0;
+      width: 94.19px;
+      height: 94.19px;
+      border-radius: 6.54px;
+      overflow: hidden;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-content {
+      flex: 1;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-heading {
+      margin: 0 0 6px 0;
+      color: var(--strategy-heading-color) !important;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-description {
+      line-height: 1.6;
+      color: var(--strategy-description-color) !important;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__strategy-description p {
+      margin: 0;
+    }
+
+    /* Closing text styles */
+    .section-{{section.id}} .evaluation-improvements__closing {
+      margin-top: 50px;
+      text-align: center;
+      color: var(--closing-text-color);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__closing p {
+      margin: 0;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 767px) {
+      .section-{{section.id}} .evaluation-improvements-content {
+        padding: 0;
+      }
+
+      /* Force vertical stacking on mobile */
+      .section-{{section.id}} .evaluation-improvements__strategy-item {
+        gap: 12px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__strategy-image {
+        width: 94.19px;
+        height: 94.19px;
+        border-radius: 6.54px;
+      }
+    }
+
+    /* Tablet breakpoint */
+    @media (min-width: 768px) {
+      .section-{{section.id}} .evaluation-improvements__header {
+        margin-bottom: 60px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__carousel-indicators {
+        display: none;
+      }
+
+      /* Images - 2x2 Grid on Tablet */
+      .section-{{section.id}} .evaluation-improvements__images-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        overflow: visible;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__image-item {
+        flex: 1;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__image {
+        height: 220px;
+      }
+
+      /* Tablet and up: strategy items side-by-side (image left, text right) */
+      .section-{{section.id}} .evaluation-improvements__strategy-item {
+        flex-direction: row;
+        gap: 20px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__strategy-image {
+        width: 144px;
+        height: 144px;
+        border-radius: 12px;
+      }
+    }
+
+    /* Desktop breakpoint */
+    @media (min-width: 1024px) {
+      /* Images - Flexible Grid for up to 4 images */
+      .section-{{section.id}} .evaluation-improvements__images-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__image {
+        height: 300px;
+      }
+
+      /* Desktop: strategy items in 2-column grid with image left, text right */
+      .section-{{section.id}} .evaluation-improvements__strategies-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 32px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__strategy-item {
+        gap: 24px;
+      }
+
+      /* Two Column Layout for Steps */
+      .section-{{section.id}} .evaluation-improvements__steps--two-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 60px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      /* Single Column Layout (Centered) */
+      .section-{{section.id}} .evaluation-improvements__steps--one-column {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__step-icon {
+        width: 60px;
+        height: 60px;
+      }
+
+      .section-{{section.id}} .evaluation-improvements__step-icon img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    /* Handle specific image counts */
+    @media (min-width: 768px) {
+      /* 3 images - 2 on top, 1 centered below */
+      .section-{{section.id}} .evaluation-improvements__images-container[data-image-count="3"] {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-{{section.id}} .evaluation-improvements__images-container[data-image-count="3"] .evaluation-improvements__image-item:nth-child(3) {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        margin: 0 auto;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      /* 3 images - all in one row */
+      .section-{{section.id}} .evaluation-improvements__images-container[data-image-count="3"] {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section-{{section.id}} .evaluation-improvements__images-container[data-image-count="3"] .evaluation-improvements__image-item:nth-child(3) {
+        grid-column: auto;
+        max-width: none;
+        margin: 0;
+      }
+
+      /* 4 images - 2x2 grid */
+      .section-{{section.id}} .evaluation-improvements__images-container[data-image-count="4"] {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='section section-{{ section.id }} color-{{ color_scheme }} {% if enable_background_around_container %}section--enable-background-around-container{% endif %}'>
+  <div class='container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    
+    <div class="evaluation-improvements-content">
+      
+      {%- comment -%} Header Content {%- endcomment -%}
+      <div class="evaluation-improvements__header">
+        {%- if heading != blank -%}
+          <h2 class="evaluation-improvements__heading {{ heading_size }}">{{ heading }}</h2>
+        {%- endif -%}
+        
+        {%- if description != blank -%}
+          <div class="evaluation-improvements__description {{ description_size }} body-color body-font-weight-from-global-settings rte">
+            {{ description }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Images Section {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- assign image_blocks = section.blocks | where: 'type', 'image' -%}
+        {%- if image_blocks.size > 0 -%}
+          <div class="evaluation-improvements__images">
+            <div class="evaluation-improvements__carousel" data-image-count="{{ image_blocks.size }}">
+              <div class="evaluation-improvements__images-container" id="carousel-{{ section.id }}" data-image-count="{{ image_blocks.size }}">
+                {%- for block in image_blocks limit: 4 -%}
+                  {%- if block.settings.image != blank -%}
+                    <div class="evaluation-improvements__image-item" {{ block.shopify_attributes }}>
+                      <img
+                        src="{{ block.settings.image | image_url: width: 600 }}"
+                        alt="{{ block.settings.image.alt | default: block.settings.alt_text | escape }}"
+                        width="{{ block.settings.image.width }}"
+                        height="{{ block.settings.image.height }}"
+                        loading="lazy"
+                        class="evaluation-improvements__image"
+                      >
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              
+              {%- comment -%} Carousel indicators for mobile {%- endcomment -%}
+              {%- if image_blocks.size > 1 -%}
+                <div class="evaluation-improvements__carousel-indicators">
+                  {%- for block in image_blocks limit: 4 -%}
+                    <button 
+                      class="evaluation-improvements__indicator{% if forloop.first %} active{% endif %}"
+                      data-slide="{{ forloop.index0 }}"
+                      aria-label="Go to slide {{ forloop.index }}"
+                    ></button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- comment -%} Content Steps Section {%- endcomment -%}
+      {%- assign content_blocks = section.blocks | where: 'type', 'content_item' -%}
+      {%- if content_blocks.size > 0 -%}
+        <div class="evaluation-improvements__content">
+          {%- if subheading != blank -%}
+            <h3 class="evaluation-improvements__subheading {{ subheading_size }}">{{ subheading }}</h3>
+          {%- endif -%}
+          
+          <div class="evaluation-improvements__steps evaluation-improvements__steps--{{ column_layout }}">
+            {%- for block in content_blocks limit: 6 -%}
+              <div class="evaluation-improvements__step" 
+                   style="--icon-bg-color: {{ block.settings.icon_bg_color | default: '#1a1a1a' }};
+                         --step-title-color: {{ block.settings.title_color | default: '#1a1a1a' }};
+                         --step-description-color: {{ block.settings.description_color | default: '#666666' }};"
+                   {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  <div class="evaluation-improvements__step-icon">
+                    <img
+                      src="{{ block.settings.icon | image_url: width: 80 }}"
+                      alt="{{ block.settings.icon.alt | escape }}"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                    >
+                  </div>
+                {%- endif -%}
+                
+                <div class="evaluation-improvements__step-content">
+                  {%- if block.settings.title != blank -%}
+                    <h4 class="evaluation-improvements__step-title {{ block.settings.step_title_size }}">{{ block.settings.title }}</h4>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="evaluation-improvements__step-description {{ block.settings.step_description_size }} body-color body-font-weight-from-global-settings rte">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Strategy Items Section {%- endcomment -%}
+      {%- assign strategy_blocks = section.blocks | where: 'type', 'strategy_item' -%}
+      {%- if strategy_blocks.size > 0 -%}
+        <div class="evaluation-improvements__strategies">
+          {%- if strategies_heading != blank -%}
+            <h3 class="evaluation-improvements__strategies-heading {{ strategies_heading_size }}">{{ strategies_heading }}</h3>
+          {%- endif -%}
+          
+          <div class="evaluation-improvements__strategies-grid">
+            {%- for block in strategy_blocks limit: 6 -%}
+              <div class="evaluation-improvements__strategy-item" 
+                   style="--strategy-heading-color: {{ block.settings.heading_color | default: '#1a1a1a' }};
+                          --strategy-description-color: {{ block.settings.description_color | default: '#666666' }};"
+                   {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <div class="evaluation-improvements__strategy-image">
+                    <img
+                      src="{{ block.settings.image | image_url: width: 288 }}"
+                      alt="{{ block.settings.image.alt | escape }}"
+                      width="144"
+                      height="144"
+                      loading="lazy"
+                    >
+                  </div>
+                {%- endif -%}
+                
+                <div class="evaluation-improvements__strategy-content">
+                  {%- if block.settings.heading != blank -%}
+                    <h4 class="evaluation-improvements__strategy-heading {{ block.settings.strategy_heading_size }}">{{ block.settings.heading }}</h4>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="evaluation-improvements__strategy-description {{ block.settings.strategy_description_size }} body-color body-font-weight-from-global-settings rte">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Closing Text Section {%- endcomment -%}
+      {%- if section.settings.closing_text != blank -%}
+        <div class="evaluation-improvements__closing {{ section.settings.closing_text_size }} body-color body-font-weight-from-global-settings rte">
+          {{ section.settings.closing_text }}
+        </div>
+      {%- endif -%}
+      
+    </div>
+
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const carousel = document.getElementById('carousel-{{ section.id }}');
+  if (!carousel) return;
+  
+  const slides = carousel.querySelectorAll('.evaluation-improvements__image-item');
+  const indicators = document.querySelectorAll('.evaluation-improvements__indicator');
+  
+  if (slides.length <= 1) return;
+  
+  let currentSlide = 0;
+  let autoPlayInterval;
+  let isUserInteracting = false;
+  
+  // Function to go to specific slide
+  function goToSlide(index) {
+    currentSlide = index;
+    const scrollLeft = slides[currentSlide].offsetLeft;
+    carousel.scrollTo({
+      left: scrollLeft,
+      behavior: 'smooth'
+    });
+    
+    // Update indicators
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === currentSlide);
+    });
+  }
+  
+  // Auto-play functionality
+  function startAutoPlay() {
+    if (window.innerWidth >= 768) return; // Only on mobile
+    
+    autoPlayInterval = setInterval(() => {
+      if (!isUserInteracting) {
+        currentSlide = (currentSlide + 1) % slides.length;
+        goToSlide(currentSlide);
+      }
+    }, 4000); // Change slide every 4 seconds
+  }
+  
+  function stopAutoPlay() {
+    clearInterval(autoPlayInterval);
+  }
+  
+  // Touch/swipe handling
+  let startX = 0;
+  let scrollStart = 0;
+  
+  carousel.addEventListener('touchstart', (e) => {
+    isUserInteracting = true;
+    startX = e.touches[0].pageX;
+    scrollStart = carousel.scrollLeft;
+    stopAutoPlay();
+  });
+  
+  carousel.addEventListener('touchmove', (e) => {
+    const x = e.touches[0].pageX;
+    const walk = (x - startX);
+    carousel.scrollLeft = scrollStart - walk;
+  });
+  
+  carousel.addEventListener('touchend', () => {
+    // Snap to nearest slide
+    const nearestIndex = Math.round(carousel.scrollLeft / slides[0].offsetWidth);
+    currentSlide = Math.min(Math.max(nearestIndex, 0), slides.length - 1);
+    goToSlide(currentSlide);
+    isUserInteracting = false;
+    startAutoPlay();
+  });
+  
+  // Indicators click
+  indicators.forEach((indicator, i) => {
+    indicator.addEventListener('click', () => {
+      goToSlide(i);
+    });
+  });
+  
+  // Init
+  goToSlide(0);
+  startAutoPlay();
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "Evaluation",
+  "tag": "section",
+  "class": "section-evaluation",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        { "value": "page-width", "label": "Page width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" },
+        { "value": "xsmall", "label": "Extra small" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "label": "Enable background around container",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Top spacing",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Main Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Evaluation and Improvements"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture. Regular assessment helps you fine-tune each team building activity, making future events even more engaging and impactful for large groups.</p>"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "Description size",
+      "options": [
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" },
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" }
+      ],
+      "default": "body2"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Content Steps Section"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Steps Section Heading",
+      "default": "To get the most out of your team building events, consider these key steps:"
+    },
+    {
+      "type": "select",
+      "id": "subheading_size",
+      "label": "Steps heading size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Steps Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "select",
+      "id": "column_layout",
+      "label": "Content Layout",
+      "options": [
+        {
+          "value": "one-column",
+          "label": "Single Column"
+        },
+        {
+          "value": "two-columns",
+          "label": "Two Columns"
+        }
+      ],
+      "default": "two-columns"
+    },
+    {
+      "type": "header",
+      "content": "Strategy Items Section"
+    },
+    {
+      "type": "text",
+      "id": "strategies_heading",
+      "label": "Strategy Items Heading",
+      "default": "To continually improve your team building activities, try these strategies:",
+      "info": "Heading above strategy items"
+    },
+    {
+      "type": "select",
+      "id": "strategies_heading_size",
+      "label": "Strategy heading size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "color",
+      "id": "strategies_heading_color",
+      "label": "Strategy Items Heading Color",
+      "default": "#333"
+    },
+    {
+      "type": "header",
+      "content": "Closing Text"
+    },
+    {
+      "type": "richtext",
+      "id": "closing_text",
+      "label": "Closing Text",
+      "default": "<p>By regularly evaluating and refining your team building activities, you'll create a more effective and engaging team building strategy that supports company culture, fosters teamwork, and helps every team member achieve success.</p>",
+      "info": "Text that appears at the bottom of the section"
+    },
+    {
+      "type": "select",
+      "id": "closing_text_size",
+      "label": "Closing text size",
+      "options": [
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" },
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" }
+      ],
+      "default": "body2"
+    },
+    {
+      "type": "color",
+      "id": "closing_text_color",
+      "label": "Closing Text Color",
+      "default": "#666"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "info": "Describe the image for accessibility"
+        }
+      ]
+    },
+    {
+      "type": "strategy_item",
+      "name": "Strategy Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (144px × 144px recommended)"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "strategy_heading_size",
+          "label": "Heading size",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "select",
+          "id": "strategy_description_size",
+          "label": "Description size",
+          "options": [
+            { "value": "body1", "label": "Body 1" },
+            { "value": "body2", "label": "Body 2" },
+            { "value": "body3", "label": "Body 3" },
+            { "value": "body4", "label": "Body 4" },
+            { "value": "body5", "label": "Body 5" },
+            { "value": "body6", "label": "Body 6" },
+            { "value": "caption1", "label": "Caption 1" },
+            { "value": "caption2", "label": "Caption 2" },
+            { "value": "caption3", "label": "Caption 3" }
+          ],
+          "default": "body4"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color",
+          "default": "#666666"
+        }
+      ]
+    },
+    {
+      "type": "content_item",
+      "name": "Content Step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg_color",
+          "label": "Icon Background Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "select",
+          "id": "step_title_size",
+          "label": "Title size",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "select",
+          "id": "step_description_size",
+          "label": "Description size",
+          "options": [
+            { "value": "body1", "label": "Body 1" },
+            { "value": "body2", "label": "Body 2" },
+            { "value": "body3", "label": "Body 3" },
+            { "value": "body4", "label": "Body 4" },
+            { "value": "body5", "label": "Body 5" },
+            { "value": "body6", "label": "Body 6" },
+            { "value": "caption1", "label": "Caption 1" },
+            { "value": "caption2", "label": "Caption 2" },
+            { "value": "caption3", "label": "Caption 3" }
+          ],
+          "default": "body3"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color",
+          "default": "#666666"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Evaluation and Improvements",
+      "blocks": [
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Define Objectives",
+            "description": "<p>Start by setting clear goals for each team building activity—whether you want to boost communication skills, foster creative thinking, or strengthen problem solving skills among team members.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Gather Feedback",
+            "description": "<p>After the event, collect honest feedback from all the participants. Use quick surveys, group discussions, or one-on-one chats to learn what worked and what could be improved.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Assess Participation",
+            "description": "<p>Look at how engaged your group members were during the activity. High attendance, enthusiasm, and active involvement are signs of a successful team building event.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Measure Outcomes",
+            "description": "<p>Track the impact of your team building activities on teamwork, productivity, and morale. Notice if team members are collaborating more effectively or if new team members feel more included.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Compare to Objectives",
+            "description": "<p>Review the results against your original goals. This helps you identify which activities are the best team building activities for your group and where there's room for improvement.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{%- endschema -%}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const carousel = document.getElementById('carousel-{{ section.id }}');
+  if (!carousel) return;
+  
+  const slides = carousel.querySelectorAll('.evaluation-improvements__image-item');
+  const indicators = document.querySelectorAll('.evaluation-improvements__indicator');
+  
+  if (slides.length <= 1) return;
+  
+  let currentSlide = 0;
+  let autoPlayInterval;
+  let isUserInteracting = false;
+  
+  // Function to go to specific slide
+  function goToSlide(index) {
+    currentSlide = index;
+    const scrollLeft = slides[currentSlide].offsetLeft;
+    carousel.scrollTo({
+      left: scrollLeft,
+      behavior: 'smooth'
+    });
+    
+    // Update indicators
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === currentSlide);
+    });
+  }
+  
+  // Auto-play functionality
+  function startAutoPlay() {
+    if (window.innerWidth >= 768) return; // Only on mobile
+    
+    autoPlayInterval = setInterval(() => {
+      if (!isUserInteracting) {
+        currentSlide = (currentSlide + 1) % slides.length;
+        goToSlide(currentSlide);
+      }
+    }, 4000); // Change slide every 4 seconds
+  }
+  
+  function stopAutoPlay() {
+    clearInterval(autoPlayInterval);
+  }
+  
+  // Touch/swipe handling
+  let startX = 0;
+  let scrollLeft = 0;
+  
+  carousel.addEventListener('touchstart', (e) => {
+    isUserInteracting = true;
+    startX = e.touches[0].pageX - carousel.offsetLeft;
+    scrollLeft = carousel.scrollLeft;
+  });
+  
+  carousel.addEventListener('touchmove', (e) => {
+    if (!isUserInteracting) return;
+    e.preventDefault();
+    const x = e.touches[0].pageX - carousel.offsetLeft;
+    const walk = (x - startX) * 2;
+    carousel.scrollLeft = scrollLeft - walk;
+  });
+  
+  carousel.addEventListener('touchend', () => {
+    isUserInteracting = false;
+    
+    // Snap to nearest slide
+    const slideWidth = slides[0].offsetWidth + 16; // width + gap
+    const newIndex = Math.round(carousel.scrollLeft / slideWidth);
+    currentSlide = Math.max(0, Math.min(newIndex, slides.length - 1));
+    goToSlide(currentSlide);
+  });
+  
+  // Indicator click handlers
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      stopAutoPlay();
+      goToSlide(index);
+      setTimeout(startAutoPlay, 2000); // Restart auto-play after 2 seconds
+    });
+  });
+  
+  // Pause auto-play on hover/focus
+  carousel.addEventListener('mouseenter', stopAutoPlay);
+  carousel.addEventListener('mouseleave', startAutoPlay);
+  carousel.addEventListener('focus', stopAutoPlay);
+  carousel.addEventListener('blur', startAutoPlay);
+  
+  // Handle resize
+  window.addEventListener('resize', () => {
+    stopAutoPlay();
+    if (window.innerWidth < 768) {
+      startAutoPlay();
+    }
+  });
+  
+  // Start auto-play on mobile
+  if (window.innerWidth < 768) {
+    startAutoPlay();
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Evaluation & Improvements",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.general_section_settings.container_size.small_width_option"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:sections.general_section_settings.container_size.extra_small_width_option"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Evaluation and Improvements</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "display1",
+          "label": "t:sections.general_section_settings.display_size_1_option"
+        },
+        {
+          "value": "display2",
+          "label": "t:sections.general_section_settings.display_size_2_option"
+        },
+        {
+          "value": "display3",
+          "label": "t:sections.general_section_settings.display_size_3_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        }
+      ],
+      "default": "display3"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture. Regular assessment helps you fine-tune each team building activity, making future events even more engaging and impactful for large groups.</p>"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "Description Size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "t:sections.general_section_settings.body_size_1_option"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.general_section_settings.body_size_4_option"
+        },
+        {
+          "value": "body5",
+          "label": "t:sections.general_section_settings.body_size_5_option"
+        },
+        {
+          "value": "body6",
+          "label": "t:sections.general_section_settings.body_size_6_option"
+        }
+      ],
+      "default": "body2"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Steps Section Heading",
+      "default": "To get the most out of your team building events, consider these key steps:"
+    },
+    {
+      "type": "select",
+      "id": "subheading_size",
+      "label": "Steps Heading Size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "column_layout",
+      "label": "Content Layout",
+      "options": [
+        {
+          "value": "one-column",
+          "label": "Single Column"
+        },
+        {
+          "value": "two-columns",
+          "label": "Two Columns"
+        }
+      ],
+      "default": "two-columns"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "default": false,
+      "label": "t:sections.general_section_settings.enable_background_around_container.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.general_section_settings.paddings.header_title"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 96,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 96,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "info": "Describe the image for accessibility"
+        }
+      ]
+    },
+    {
+      "type": "content_item",
+      "name": "Content Step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg_color",
+          "label": "Icon Background Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "select",
+          "id": "step_title_size",
+          "label": "Title Size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "t:sections.general_section_settings.heading_size_1_option"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.general_section_settings.heading_size_2_option"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.general_section_settings.heading_size_3_option"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.general_section_settings.heading_size_4_option"
+            },
+            {
+              "value": "h5",
+              "label": "t:sections.general_section_settings.heading_size_5_option"
+            },
+            {
+              "value": "h6",
+              "label": "t:sections.general_section_settings.heading_size_6_option"
+            }
+          ],
+          "default": "h5"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color",
+          "default": "#666666"
+        },
+        {
+          "type": "select",
+          "id": "step_description_size",
+          "label": "Description Size",
+          "options": [
+            {
+              "value": "body1",
+              "label": "t:sections.general_section_settings.body_size_1_option"
+            },
+            {
+              "value": "body2",
+              "label": "t:sections.general_section_settings.body_size_2_option"
+            },
+            {
+              "value": "body3",
+              "label": "t:sections.general_section_settings.body_size_3_option"
+            },
+            {
+              "value": "body4",
+              "label": "t:sections.general_section_settings.body_size_4_option"
+            },
+            {
+              "value": "body5",
+              "label": "t:sections.general_section_settings.body_size_5_option"
+            },
+            {
+              "value": "body6",
+              "label": "t:sections.general_section_settings.body_size_6_option"
+            }
+          ],
+          "default": "body4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Evaluation & Improvements",
+      "blocks": [
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Define Objectives",
+            "description": "<p>Start by setting clear goals for each team building activity—whether you want to boost communication skills, foster creative thinking, or strengthen problem solving skills among team members.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Gather Feedback",
+            "description": "<p>After the event, collect honest feedback from all the participants. Use quick surveys, group discussions, or one-on-one chats to learn what worked and what could be improved.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Assess Participation",
+            "description": "<p>Look at how engaged your group members were during the activity. High attendance, enthusiasm, and active involvement are signs of a successful team building event.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Measure Outcomes",
+            "description": "<p>Track the impact of your team building activities on teamwork, productivity, and morale. Notice if team members are collaborating more effectively or if new team members feel more included.</p>"
+          }
+        },
+        {
+          "type": "content_item",
+          "settings": {
+            "title": "Compare to Objectives",
+            "description": "<p>Review the results against your original goals. This helps you identify which activities are the best team building activities for your group and where there's room for improvement.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
