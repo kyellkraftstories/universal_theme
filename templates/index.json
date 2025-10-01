@@ -373,6 +373,7 @@
         "content_item_CqnBFd": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/Vector.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Define Objectives",
             "step_title_size": "h4",
@@ -385,6 +386,7 @@
         "content_item_kwUwj7": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/feedback_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Gather Feedback",
             "step_title_size": "h4",
@@ -397,6 +399,7 @@
         "content_item_xdjWNA": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/Vector_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Assess Participation",
             "step_title_size": "h4",
@@ -409,6 +412,7 @@
         "content_item_PKGeRX": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/add_chart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Measure Outcomes",
             "step_title_size": "h4",
@@ -421,6 +425,7 @@
         "content_item_EiAMWB": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/compare_arrows_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Compare to Objectives",
             "step_title_size": "h4",
@@ -460,10 +465,10 @@
         "column_layout": "two-columns",
         "strategies_heading": "To continually improve your team building activities, try these strategies:",
         "strategies_heading_size": "h3",
-        "strategies_heading_color": "#333",
-        "closing_text": "<p>By regularly evaluating and refining your team building activities, you'll create a more effective and engaging team building strategy that supports company culture, fosters teamwork, and helps every team member achieve success.</p>",
+        "strategies_heading_color": "#333333",
+        "closing_text": "",
         "closing_text_size": "body2",
-        "closing_text_color": "#666"
+        "closing_text_color": "#666666"
       }
     },
     "private_event_request_pGTrLr": {
