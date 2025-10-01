@@ -242,14 +242,18 @@
     /* Closing text styles */
     .section-{{section.id}} .evaluation-improvements__closing {
       margin-top: 50px;
+    }
+
+    .section-{{section.id}} .evaluation-improvements__closing-content {
       text-align: center;
       color: var(--closing-text-color);
       max-width: 900px;
       margin-left: auto;
       margin-right: auto;
+      line-height: 1.6;
     }
 
-    .section-{{section.id}} .evaluation-improvements__closing p {
+    .section-{{section.id}} .evaluation-improvements__closing-content p {
       margin: 0;
     }
 
@@ -544,8 +548,10 @@
 
       {%- comment -%} Closing Text Section {%- endcomment -%}
       {%- if section.settings.closing_text != blank -%}
-        <div class="evaluation-improvements__closing {{ section.settings.closing_text_size }} body-color body-font-weight-from-global-settings rte">
-          {{ section.settings.closing_text }}
+        <div class="evaluation-improvements__closing">
+          <div class="evaluation-improvements__closing-content {{ section.settings.closing_text_size }} body-color body-font-weight-from-global-settings rte">
+            {{ section.settings.closing_text }}
+          </div>
         </div>
       {%- endif -%}
       
