@@ -98,14 +98,11 @@
       }
     },
     "faq": {
-      "type": "collapsible-content",
+      "type": "faq",
       "disabled": true,
       "settings": {
-        "caption": "",
-        "heading": "Frequently Asked Questions",
+        "title": "Frequently Asked Questions",
         "heading_size": "h2",
-        "heading_alignment": "center",
-        "layout": "none",
         "color_scheme": "default",
         "container_size": "medium",
         "add_side_paddings": true,
