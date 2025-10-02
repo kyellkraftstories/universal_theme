@@ -29,23 +29,18 @@
       }
     },
     "materials_info": {
-      "type": "rich-text",
+      "type": "workshop-materials-metafield",
       "settings": {
+        "use_metafields": true,
+        "title": "What's Included",
+        "heading_size": "h2",
+        "alignment": "left",
         "color_scheme": "default",
         "container_size": "medium",
         "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 50
-      },
-      "blocks": {
-        "materials_text": {
-          "type": "text",
-          "settings": {
-            "text": "{{ page.metafields.workshop.materials.value | default: 'Materials information not available.' }}"
-          }
-        }
-      },
-      "block_order": ["materials_text"]
+      }
     },
     "workshop_collage": {
       "type": "collage",
