@@ -176,7 +176,7 @@
         "discount_rate_1": 10,
         "discount_threshold_2": 20,
         "discount_rate_2": 15,
-        "event_title": "Trivia Night Smackdown",
+        "event_title": "{{ page.metafields.custom.event_title.value }}",
         "event_type": "Virtual / Live Hosted Event",
         "location_address_1": "151 W 30th St, 3rd Floor, New York, NY 10001",
         "location_address_2": "19 W 45th St, Ste 501, New York, NY 10036",
