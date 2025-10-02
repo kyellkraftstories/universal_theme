@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "page_hero": {
@@ -5,7 +14,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "height": "large",
         "add_side_paddings": true,
         "section_spacing_top": 0,
         "section_spacing_bottom": 48
@@ -16,11 +24,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Why Choose Us?",
         "heading_size": "h2",
-        "description": "<p>Discover what makes our services unique and effective.</p>",
-        "cards_per_row_desktop": 3,
-        "cards_per_row_tablet": 2,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -33,9 +37,7 @@
         "container_size": "large",
         "title": "What's Included",
         "heading_size": "h2",
-        "columns_desktop": 3,
         "column_alignment": "center",
-        "background_style": "none",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -47,9 +49,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -62,9 +61,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Gallery Section",
         "heading_size": "h2",
-        "desktop_layout": "left",
         "mobile_layout": "collage",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -77,9 +74,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -92,8 +86,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "full_width": false,
-        "content_alignment": "center",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -105,9 +97,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Process Gallery",
         "heading_size": "h2",
-        "desktop_layout": "right",
         "mobile_layout": "collage",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -120,15 +110,15 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
         "heading": "Process & Improvements",
         "heading_size": "h2",
         "description": "<p>How we continuously improve and optimize our services.</p>",
         "subheading": "Key process steps:",
-        "strategies_heading": "Improvement strategies:",
         "column_layout": "two-columns",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "strategies_heading": "Improvement strategies:"
       }
     },
     "secondary_features": {
@@ -139,9 +129,7 @@
         "container_size": "large",
         "title": "Additional Benefits",
         "heading_size": "h3",
-        "columns_desktop": 4,
         "column_alignment": "left",
-        "background_style": "primary_background",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -153,11 +141,11 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "medium",
-        "title": "Client Success Stories",
-        "heading_size": "h3",
         "desktop_layout": "grid",
         "mobile_layout": "slideshow",
         "show_rating": true,
+        "title": "Client Success Stories",
+        "heading_size": "h3",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -169,9 +157,6 @@
       "settings": {
         "color_scheme": "accent-1",
         "container_size": "large",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "center",
         "content_layout": "no-overlap",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -183,6 +168,9 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
         "title": "Ready to Get Started?",
         "title_size": "h2",
         "background_color": "#2d3748",
@@ -191,10 +179,7 @@
         "step_number_color": "#d4d4aa",
         "step_title_color": "#d4d4aa",
         "step_description_color": "#a0aec0",
-        "arrow_color": "#d4d4aa",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "arrow_color": "#d4d4aa"
       }
     },
     "content_slider": {

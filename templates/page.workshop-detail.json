@@ -1,41 +1,258 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "workshop_gallery": {
       "type": "collage",
+      "blocks": {
+        "image_MhXEQB": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/Group_171.png",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_8XDt6B": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/Group_171.png",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_hGFHnd": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/Frame_399.png",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_xfbxAX": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_4EqzLU": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_mkncqb": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Button label",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        }
+      },
+      "block_order": [
+        "image_MhXEQB",
+        "image_8XDt6B",
+        "image_hGFHnd",
+        "image_xfbxAX",
+        "image_4EqzLU",
+        "image_mkncqb"
+      ],
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "title": "Collage",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 6,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
         "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
-      }
-    },
-    "workshop_info": {
-      "type": "images-with-text",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
+        "section_spacing_top": 0,
         "section_spacing_bottom": 48
       }
     },
     "booking_section": {
       "type": "booking-form",
+      "settings": {
+        "lead_time": 7,
+        "public_event_day": "6",
+        "public_event_time": "4:00 PM PST",
+        "host_name": "Nur Gokdogan",
+        "host_bio": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I'm passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.",
+        "price_per_person": 50,
+        "discount_threshold_1": 10,
+        "discount_rate_1": 10,
+        "discount_threshold_2": 20,
+        "discount_rate_2": 15,
+        "event_title": "Trivia Night Smackdown",
+        "event_type": "Virtual / Live Hosted Event",
+        "location_address_1": "151 W 30th St, 3rd Floor, New York, NY 10001",
+        "location_address_2": "19 W 45th St, Ste 501, New York, NY 10036",
+        "star_rating": "4.5",
+        "review_count": 300,
+        "is_new": false,
+        "event_description": "<p>Elevate your team's game night with our virtual 'Trivia Night Smackdown', the ultimate trivia showdown designed specifically for teams.</p>",
+        "what_to_expect": "<p>Get ready for an exciting and engaging trivia experience with your team!</p>",
+        "kit_content_image_alt": "Image for kit content",
+        "kit_content": "<p>Includes everything you need to participate in the trivia night.</p>",
+        "how_to_join": "<p>You will receive a link to join via Zoom or Google Meet.</p>",
+        "what_to_bring": "<p>Just bring your competitive spirit!</p>",
+        "cancellation_policy": "<p>Cancellations are allowed up to 2 days before the shipment is dispatched.</p>",
+        "event_duration": 90,
+        "group_size": "10 - 500+ people",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "custom_booking_code": ""
+      }
+    },
+    "workshop_gallery_slider": {
+      "type": "image-slider",
       "disabled": true,
       "settings": {
         "color_scheme": "default",
-        "container_size": "medium",
+        "container_size": "large",
+        "slider_type": "vertical-text",
+        "content_alignment": "left",
+        "content_max_width": 528,
+        "image_position": "left",
+        "desktop_img_ratio": 1,
+        "mobile_img_ratio": 1,
+        "rotate_images": false,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
       }
     },
-    "workshop_gallery_slider": {
-      "type": "image-slider",
+    "workshop_details": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_VFwjLz": {
+          "type": "caption",
+          "settings": {
+            "caption": "location"
+          }
+        },
+        "heading_fkReHj": {
+          "type": "heading",
+          "settings": {
+            "title": "We offer team events in Bay Area",
+            "heading_size": "display3"
+          }
+        }
+      },
+      "block_order": [
+        "caption_VFwjLz",
+        "heading_fkReHj"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "custom_liquid_yfhmr3": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.name",
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "custom_liquid": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2011299.0956174664!2d-122.42033749999999!3d37.87863795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xac588f2afe5f801f%3A0xdd63e7805fabee8e!2sKraftStories%20Craft%20Studio%20for%20Teams!5e1!3m2!1sen!2sus!4v1732008402602!5m2!1sen!2sus\" width=\"100%\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -45,20 +262,28 @@
       "type": "testimonials",
       "settings": {
         "color_scheme": "default",
+        "enable_background_around_container": true,
+        "color_testimonials": true,
         "container_size": "medium",
+        "desktop_layout": "bottom-carousel",
+        "mobile_layout": "slideshow",
+        "cards_per_slide": 2,
+        "desktop_space_between_cards": 16,
+        "desktop_quote_alignment": "left",
+        "mobile_quote_alignment": "left",
+        "show_rating": true,
+        "stars_color": "#f49a13",
+        "caption": "TESTIMONIALS",
         "title": "Customer Reviews",
         "heading_size": "h3",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
-      }
-    },
-    "workshop_details": {
-      "type": "rich-text",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "small",
+        "text": "<p>Show customer reviews: tweets, blog posts, or interviews. Invite customers to share their impressions of your products.</p>",
+        "body_size": "body3",
+        "btn_text": "Link label",
+        "btn_url": "",
+        "overlay_opacity": 20,
+        "image_size": 100,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -68,7 +293,9 @@
       "type": "rich-text",
       "settings": {
         "color_scheme": "default",
+        "enable_background_around_container": false,
         "container_size": "small",
+        "content_align": "center",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 64
@@ -77,11 +304,11 @@
   },
   "order": [
     "workshop_gallery",
-    "workshop_info",
     "booking_section",
     "workshop_gallery_slider",
-    "workshop_testimonials", 
     "workshop_details",
+    "custom_liquid_yfhmr3",
+    "workshop_testimonials",
     "workshop_faq"
   ]
 }

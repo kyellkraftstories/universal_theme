@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_banner": {
@@ -5,7 +14,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "height": "large",
         "add_side_paddings": true,
         "section_spacing_top": 0,
         "section_spacing_bottom": 48
@@ -16,11 +24,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Why Choose Our Workshops?",
         "heading_size": "h2",
-        "description": "<p>Discover what makes our team building experiences unique and effective for large groups.</p>",
-        "cards_per_row_desktop": 3,
-        "cards_per_row_tablet": 2,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -33,13 +37,7 @@
         "container_size": "large",
         "title": "What's Included in Your Experience",
         "heading_size": "h2",
-        "description": "",
-        "columns_desktop": 3,
         "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "default",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -50,11 +48,8 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "What We Need From You",
         "heading_size": "h2",
-        "desktop_layout": "left",
         "mobile_layout": "collage",
-        "card_styles": "product-card-wrapper",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -65,11 +60,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
-        "section_color_scheme": "background-1",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -80,8 +71,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "full_width": false,
-        "content_alignment": "center",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -93,9 +82,7 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Event Logistics",
         "heading_size": "h2",
-        "desktop_layout": "right",
         "mobile_layout": "collage",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -107,15 +94,15 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
         "heading": "Evaluation and Improvements",
         "heading_size": "h2",
         "description": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture.</p>",
         "subheading": "To get the most out of your team building events, consider these key steps:",
-        "strategies_heading": "To continually improve your team building activities, try these strategies:",
         "column_layout": "two-columns",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "strategies_heading": "To continually improve your team building activities, try these strategies:"
       }
     },
     "testimonials": {
@@ -124,11 +111,11 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "medium",
-        "title": "What Our Clients Say",
-        "heading_size": "h3",
         "desktop_layout": "grid",
         "mobile_layout": "slideshow",
         "show_rating": true,
+        "title": "What Our Clients Say",
+        "heading_size": "h3",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -140,9 +127,6 @@
       "settings": {
         "color_scheme": "accent-1",
         "container_size": "large",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -154,6 +138,9 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
         "title": "Next Steps",
         "title_size": "h2",
         "background_color": "#2d3748",
@@ -162,10 +149,7 @@
         "step_number_color": "#d4d4aa",
         "step_title_color": "#d4d4aa",
         "step_description_color": "#a0aec0",
-        "arrow_color": "#d4d4aa",
-        "add_side_paddings": true,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "arrow_color": "#d4d4aa"
       }
     },
     "team_activity_slider": {

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "page_content": {
@@ -28,7 +37,6 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Why Choose Us",
         "heading_size": "h2",
         "add_side_paddings": true,
         "section_spacing_top": 48,
@@ -51,11 +59,11 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "heading": "Our Process",
-        "heading_size": "h2",
         "add_side_paddings": true,
         "section_spacing_top": 48,
-        "section_spacing_bottom": 48
+        "section_spacing_bottom": 48,
+        "heading": "Our Process",
+        "heading_size": "h2"
       }
     },
     "business_testimonials": {
