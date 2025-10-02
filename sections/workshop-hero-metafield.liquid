@@ -1,0 +1,300 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign container_size = options.container_size
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+
+  # Check for metafield override
+  assign use_metafields = options.use_metafields | default: false
+  
+  # Get content from metafields or section settings
+  if use_metafields
+    assign hero_image = page.metafields.workshop.hero_image.value | default: options.image
+    assign hero_title = page.metafields.workshop.title.value | default: page.title
+    assign hero_description = page.metafields.workshop.description.value | default: options.description
+    assign workshop_price = page.metafields.workshop.price.value
+    assign workshop_duration = page.metafields.workshop.duration.value
+    assign workshop_difficulty = page.metafields.workshop.difficulty_level.value
+  else
+    assign hero_image = options.image
+    assign hero_title = options.title | default: page.title
+    assign hero_description = options.description
+    assign workshop_price = options.price
+    assign workshop_duration = options.duration
+    assign workshop_difficulty = options.difficulty
+  endif
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+      --gsc-section-spacing-top: {{ section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+    
+    .workshop-hero__content {
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .workshop-hero__image {
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .workshop-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .workshop-detail {
+      text-align: center;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+    }
+    
+    .workshop-detail__label {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+    
+    .workshop-detail__value {
+      font-weight: 600;
+      color: #1f2937;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class='workshop-hero section section-{{ section.id }} color-{{ color_scheme }}'>
+  <div class='container container--{{ container_size }}{% if add_side_paddings %} container--with-side-paddings{% endif %}'>
+    <div class="row">
+      {%- if hero_image -%}
+        <div class="col-12 col-md-6">
+          <img 
+            src="{{ hero_image | image_url: width: 600 }}" 
+            alt="{{ hero_image.alt | default: hero_title }}"
+            class="workshop-hero__image w-100"
+            loading="lazy"
+            width="600"
+            height="400"
+          >
+        </div>
+      {%- endif -%}
+      
+      <div class="col-12 col-md-6">
+        <div class="workshop-hero__content">
+          <h1 class="workshop-hero__title">{{ hero_title }}</h1>
+          
+          {%- if hero_description -%}
+            <div class="workshop-hero__description">
+              {{ hero_description | newline_to_br }}
+            </div>
+          {%- endif -%}
+          
+          {%- if workshop_price or workshop_duration or workshop_difficulty -%}
+            <div class="workshop-details">
+              {%- if workshop_price -%}
+                <div class="workshop-detail">
+                  <div class="workshop-detail__label">Price</div>
+                  <div class="workshop-detail__value">
+                    {%- if workshop_price.amount -%}
+                      {{ workshop_price | money }}
+                    {%- else -%}
+                      {{ workshop_price }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              
+              {%- if workshop_duration -%}
+                <div class="workshop-detail">
+                  <div class="workshop-detail__label">Duration</div>
+                  <div class="workshop-detail__value">{{ workshop_duration }}</div>
+                </div>
+              {%- endif -%}
+              
+              {%- if workshop_difficulty -%}
+                <div class="workshop-detail">
+                  <div class="workshop-detail__label">Difficulty</div>
+                  <div class="workshop-detail__value">{{ workshop_difficulty }}</div>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          
+          {%- if options.show_booking_button -%}
+            <div class="workshop-hero__cta">
+              <a href="{{ options.booking_url | default: '#booking' }}" class="btn btn-primary">
+                {{ options.booking_text | default: 'Book Now' }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Workshop Hero (Metafield)",
+  "class": "section-workshop-hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use page metafields for content",
+      "default": true,
+      "info": "When enabled, will use workshop metafields (hero_image, title, description, price, duration, difficulty_level)"
+    },
+    {
+      "type": "header",
+      "content": "Fallback Content (used when metafields are empty)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback hero image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Fallback title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Fallback description"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Fallback price"
+    },
+    {
+      "type": "text",
+      "id": "duration",
+      "label": "Fallback duration"
+    },
+    {
+      "type": "text",
+      "id": "difficulty",
+      "label": "Fallback difficulty"
+    },
+    {
+      "type": "header",
+      "content": "Booking Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_booking_button",
+      "label": "Show booking button",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "booking_url",
+      "label": "Booking URL"
+    },
+    {
+      "type": "text",
+      "id": "booking_text",
+      "label": "Booking button text",
+      "default": "Book Now"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "tertiary",
+          "label": "Tertiary"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Workshop Hero (Metafield)"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "hero_metafield": {
+      "type": "workshop-hero-metafield",
+      "settings": {
+        "use_metafields": true,
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_booking_button": true,
+        "booking_text": "Book This Workshop",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "gallery_metafield": {
+      "type": "workshop-gallery-metafield",
+      "settings": {
+        "use_metafields": true,
+        "title": "Workshop Gallery",
+        "heading_size": "h2",
+        "alignment": "center",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "columns": 3,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "materials_info": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      },
+      "blocks": {
+        "materials_text": {
+          "type": "text",
+          "settings": {
+            "text": "{{ page.metafields.workshop.materials.value | default: 'Materials information not available.' }}"
+          }
+        }
+      },
+      "block_order": ["materials_text"]
+    },
+    "workshop_collage": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "title": "Workshop Steps",
+        "heading_size": "h2",
+        "alignment": "center",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "columns": 3,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "workshop_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "booking_form": {
+      "type": "booking-form",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "disabled": true,
+      "settings": {
+        "title": "What Our Students Say",
+        "heading_size": "h2",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "disabled": true,
+      "settings": {
+        "caption": "",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    },
+    "contact_form": {
+      "type": "contact-form",
+      "disabled": true,
+      "settings": {
+        "heading": "Questions About This Workshop?",
+        "heading_size": "h2",
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "hero_metafield",
+    "gallery_metafield", 
+    "materials_info",
+    "workshop_collage",
+    "workshop_slider",
+    "booking_form",
+    "testimonials",
+    "faq",
+    "contact_form"
+  ]
+}
