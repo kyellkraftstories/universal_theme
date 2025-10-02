@@ -11,22 +11,27 @@
   "type": "number",
   "id": "lead_time",
   "label": "Lead Time (days)",
+  "step": 1,
+  "dynamic_source": {
+    "enabled": true,
+    "type": "page.metafields",
+    "namespace": "booking",
+    "key": "lead_time"
+  },
   "default": 6
 },
     {
-  "type": "select",
+  "type": "text",
   "id": "public_event_day",
   "label": "Public Event Day",
-  "options": [
-    { "value": "0", "label": "Sunday" },
-    { "value": "1", "label": "Monday" },
-    { "value": "2", "label": "Tuesday" },
-    { "value": "3", "label": "Wednesday" },
-    { "value": "4", "label": "Thursday" },
-    { "value": "5", "label": "Friday" },
-    { "value": "6", "label": "Saturday" }
-  ],
-  "default": "6"
+  "dynamic_source": {
+    "enabled": true,
+    "type": "page.metafields",
+    "namespace": "booking",
+    "key": "public_event_day"
+  },
+  "placeholder": "e.g., Monday, Friday, Weekend",
+  "default": "Saturday"
 },
 {
   "type": "text",
@@ -49,36 +54,77 @@
   "type": "textarea",
   "id": "host_bio",
   "label": "Host Bio",
+  "dynamic_source": {
+    "enabled": true,
+    "type": "page.metafields",
+    "namespace": "booking",
+    "key": "host_bio"
+  },
   "default": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I'm passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams."
 },
     {
       "type": "number",
       "id": "price_per_person",
       "label": "Price Per Person",
+      "step": 0.01,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "price_per_person"
+      },
       "default": 50
     },
     {
       "type": "number",
       "id": "discount_threshold_1",
       "label": "Discount Tier 1 (Number of Participants)",
+      "step": 1,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "discount_threshold_1"
+      },
       "default": 10
     },
     {
       "type": "number",
       "id": "discount_rate_1",
       "label": "Discount Tier 1 (% Off)",
+      "step": 0.01,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "discount_rate_1"
+      },
       "default": 10
     },
     {
       "type": "number",
       "id": "discount_threshold_2",
       "label": "Discount Tier 2 (Number of Participants)",
+      "step": 0.01,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "discount_threshold_2"
+      },
       "default": 20
     },
     {
       "type": "number",
       "id": "discount_rate_2",
       "label": "Discount Tier 2 (% Off)",
+      "step": 1,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "discount_rate_2"
+      },
       "default": 15
     },
     {
@@ -92,9 +138,18 @@
       "type": "select",
       "id": "event_type",
       "label": "Event Type",
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "event_type"
+      },
       "options": [
         { "value": "Virtual / Live Hosted Event", "label": "Virtual / Live Hosted Event" },
-        { "value": "In-person", "label": "In-person" }
+        { "value": "In-person", "label": "In-person" },
+        { "value": "Hybrid", "label": "Hybrid" },
+        { "value": "Workshop", "label": "Workshop" },
+        { "value": "Team Building", "label": "Team Building" }
       ],
       "default": "Virtual / Live Hosted Event"
     },
@@ -102,12 +157,24 @@
   "type": "textarea",
   "id": "location_address_1",
   "label": "Location Address 1",
+  "dynamic_source": {
+    "enabled": true,
+    "type": "page.metafields",
+    "namespace": "booking",
+    "key": "location_address_1"
+  },
   "default": "151 W 30th St, 3rd Floor, New York, NY 10001"
 },
 {
   "type": "textarea",
   "id": "location_address_2",
   "label": "Location Address 2",
+  "dynamic_source": {
+    "enabled": true,
+    "type": "page.metafields",
+    "namespace": "booking",
+    "key": "location_address_2"
+  },
   "default": "19 W 45th St, Ste 501, New York, NY 10036"
 },
     {
@@ -120,12 +187,25 @@
       "type": "number",
       "id": "review_count",
       "label": "Review Count",
+      "step": 0.01,
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "review_count"
+      },
       "default": 300
     },
     {
       "type": "checkbox",
       "id": "is_new",
       "label": "Mark as New",
+      "dynamic_source": {
+        "enabled": true,
+        "type": "page.metafields",
+        "namespace": "booking",
+        "key": "is_new"
+      },
       "default": false
     },
     {
