@@ -9,6 +9,20 @@
  */
 {
   "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "add_side_paddings": true
+      }
+    },
+    "sub_nav": {
+      "type": "Sub-nav",
+      "disabled": true,
+      "settings": {
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 24
+      }
+    },
     "location_nav": {
       "type": "sub-nav",
       "settings": {}
@@ -34,6 +48,28 @@
         "section_spacing_bottom": 48
       }
     },
+    "craft_moments_hero": {
+      "type": "craft-moments-hero",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "dynamic_craft_section": {
+      "type": "dynamic-craft-section",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
     "workshop_offerings_1": {
       "type": "class-offerings",
       "settings": {
@@ -47,6 +83,42 @@
       "settings": {
         "container_size": "large",
         "add_side_paddings": true
+      }
+    },
+    "event_collection": {
+      "type": "event-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Upcoming Workshops",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "category_events": {
+      "type": "category-events",
+      "disabled": true,
+      "settings": {
+        "title": "Workshop Categories",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "info_cards": {
+      "type": "info-cards",
+      "disabled": true,
+      "settings": {
+        "title": "Workshop Information",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "location_gallery": {
@@ -134,11 +206,18 @@
     }
   },
   "order": [
+    "main",
+    "sub_nav",
     "location_nav",
     "location_hero",
     "location_partners",
+    "craft_moments_hero",
+    "dynamic_craft_section",
     "workshop_offerings_1",
     "workshop_offerings_2",
+    "event_collection",
+    "category_events",
+    "info_cards",
     "location_gallery",
     "location_slider",
     "location_reviews",
