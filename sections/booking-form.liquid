@@ -12,24 +12,14 @@
   "id": "lead_time",
   "label": "Lead Time (days)",
   "step": 1,
-  "dynamic_source": {
-    "enabled": true,
-    "type": "page.metafields",
-    "namespace": "booking",
-    "key": "lead_time"
-  },
+  "dynamic_source": true,
   "default": 6
 },
     {
   "type": "text",
   "id": "public_event_day",
   "label": "Public Event Day",
-  "dynamic_source": {
-    "enabled": true,
-    "type": "page.metafields",
-    "namespace": "booking",
-    "key": "public_event_day"
-  },
+  "dynamic_source": true,
   "placeholder": "e.g., Monday, Friday, Weekend",
   "default": "Saturday"
 },
@@ -54,12 +44,7 @@
   "type": "textarea",
   "id": "host_bio",
   "label": "Host Bio",
-  "dynamic_source": {
-    "enabled": true,
-    "type": "page.metafields",
-    "namespace": "booking",
-    "key": "host_bio"
-  },
+  "dynamic_source": true,
   "default": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I'm passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams."
 },
     {
@@ -67,12 +52,7 @@
       "id": "price_per_person",
       "label": "Price Per Person",
       "step": 0.01,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "price_per_person"
-      },
+      "dynamic_source": true,
       "default": 50
     },
     {
@@ -80,12 +60,7 @@
       "id": "discount_threshold_1",
       "label": "Discount Tier 1 (Number of Participants)",
       "step": 1,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "discount_threshold_1"
-      },
+      "dynamic_source": true,
       "default": 10
     },
     {
@@ -93,38 +68,23 @@
       "id": "discount_rate_1",
       "label": "Discount Tier 1 (% Off)",
       "step": 0.01,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "discount_rate_1"
-      },
+      "dynamic_source": true,
       "default": 10
     },
     {
       "type": "number",
       "id": "discount_threshold_2",
       "label": "Discount Tier 2 (Number of Participants)",
-      "step": 0.01,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "discount_threshold_2"
-      },
+      "step": 1,
+      "dynamic_source": true,
       "default": 20
     },
     {
       "type": "number",
       "id": "discount_rate_2",
       "label": "Discount Tier 2 (% Off)",
-      "step": 1,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "discount_rate_2"
-      },
+      "step": 0.01,
+      "dynamic_source": true,
       "default": 15
     },
     {
@@ -138,12 +98,7 @@
       "type": "select",
       "id": "event_type",
       "label": "Event Type",
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "event_type"
-      },
+      "dynamic_source": true,
       "options": [
         { "value": "Virtual / Live Hosted Event", "label": "Virtual / Live Hosted Event" },
         { "value": "In-person", "label": "In-person" },
@@ -157,24 +112,14 @@
   "type": "textarea",
   "id": "location_address_1",
   "label": "Location Address 1",
-  "dynamic_source": {
-    "enabled": true,
-    "type": "page.metafields",
-    "namespace": "booking",
-    "key": "location_address_1"
-  },
+  "dynamic_source": true,
   "default": "151 W 30th St, 3rd Floor, New York, NY 10001"
 },
 {
   "type": "textarea",
   "id": "location_address_2",
   "label": "Location Address 2",
-  "dynamic_source": {
-    "enabled": true,
-    "type": "page.metafields",
-    "namespace": "booking",
-    "key": "location_address_2"
-  },
+  "dynamic_source": true,
   "default": "19 W 45th St, Ste 501, New York, NY 10036"
 },
     {
@@ -187,25 +132,15 @@
       "type": "number",
       "id": "review_count",
       "label": "Review Count",
-      "step": 0.01,
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "review_count"
-      },
+      "step": 1,
+      "dynamic_source": true,
       "default": 300
     },
     {
       "type": "checkbox",
       "id": "is_new",
       "label": "Mark as New",
-      "dynamic_source": {
-        "enabled": true,
-        "type": "page.metafields",
-        "namespace": "booking",
-        "key": "is_new"
-      },
+      "dynamic_source": true,
       "default": false
     },
     {
@@ -259,6 +194,8 @@
       "type": "number",
       "id": "event_duration",
       "label": "Event Duration (minutes)",
+      "step": 1,
+      "dynamic_source": true,
       "default": 90
     },
     {
@@ -1579,8 +1516,14 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
             <div class="detail-value">{{ section.settings.group_size }}</div>
         </div>
         <div class="detail-box">
-            <div class="detail-label">Lead time</div>
-            <div class="detail-value">{{ section.settings.lead_time }}</div>
+          <div class="detail-label">Lead time</div>
+          <div class="detail-value">
+            {% if section.settings.lead_time != blank %}
+              {{ section.settings.lead_time }}
+            {% else %}
+              6
+            {% endif %}
+          </div>
         </div>
         {% unless section.settings.event_type == "In-person" %}
         <div class="detail-box">
