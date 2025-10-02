@@ -90,6 +90,17 @@
         "section_spacing_bottom": 48
       }
     },
+    "image_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
     "testimonials": {
       "type": "testimonials",
       "disabled": true,
@@ -124,6 +135,7 @@
     "rich_text",
     "multicolumn",
     "collage",
+    "image_slider",
     "testimonials",
     "contact_form"
   ]

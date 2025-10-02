@@ -6,8 +6,8 @@
         "color_scheme": "default",
         "container_size": "large",
         "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 20
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "workshop_info": {
@@ -26,21 +26,16 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "medium",
-        "workshop_title": "Workshop Name",
-        "price": "75",
-        "duration": "90 minutes",
-        "group_size": "10 - 40 people",
-        "add_side_paddings": true
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
       }
     },
     "workshop_gallery_slider": {
       "type": "image-slider",
-      "disabled": true,
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "slider_type": "vertical-text",
-        "content_alignment": "left",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -51,11 +46,8 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "medium",
-        "desktop_layout": "bottom-grid",
-        "mobile_layout": "slideshow",
         "title": "Customer Reviews",
         "heading_size": "h3",
-        "show_rating": true,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
@@ -68,21 +60,18 @@
         "color_scheme": "default",
         "container_size": "small",
         "add_side_paddings": true,
-        "section_spacing_top": 20,
+        "section_spacing_top": 48,
         "section_spacing_bottom": 48
       }
     },
     "workshop_faq": {
-      "type": "collapsible-content",
+      "type": "rich-text",
       "settings": {
-        "color_scheme": "black",
-        "container_size": "xsmall",
-        "section_layout": "bottom-tabs",
-        "title": "FAQ",
-        "heading_size": "h3",
+        "color_scheme": "default",
+        "container_size": "small",
         "add_side_paddings": true,
         "section_spacing_top": 48,
-        "section_spacing_bottom": 96
+        "section_spacing_bottom": 64
       }
     }
   },

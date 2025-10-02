@@ -80,6 +80,17 @@
         "section_spacing_top": 48,
         "section_spacing_bottom": 96
       }
+    },
+    "business_showcase": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
     }
   },
   "order": [
@@ -87,6 +98,7 @@
     "business_hero",
     "business_features",
     "business_content",
+    "business_showcase",
     "business_process",
     "business_testimonials",
     "business_contact"

@@ -167,6 +167,17 @@
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
       }
+    },
+    "team_activity_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
     }
   },
   "order": [
@@ -177,6 +188,7 @@
     "location_options",
     "event_logistics",
     "event_process_images",
+    "team_activity_slider",
     "evaluation_improvements",
     "testimonials",
     "contact_cta",

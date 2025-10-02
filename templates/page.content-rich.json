@@ -196,6 +196,17 @@
         "section_spacing_top": 48,
         "section_spacing_bottom": 48
       }
+    },
+    "content_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
     }
   },
   "order": [
@@ -205,6 +216,7 @@
     "content_showcase_1",
     "visual_gallery_1",
     "content_showcase_2",
+    "content_slider",
     "rich_content",
     "visual_gallery_2",
     "process_improvements",
