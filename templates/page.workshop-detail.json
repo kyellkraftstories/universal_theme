@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "workshop_gallery": {
+      "type": "collage",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "workshop_info": {
+      "type": "images-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "booking_section": {
+      "type": "booking-form",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "workshop_title": "Workshop Name",
+        "price": "75",
+        "duration": "90 minutes",
+        "group_size": "10 - 40 people",
+        "add_side_paddings": true
+      }
+    },
+    "workshop_gallery_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "slider_type": "vertical-text",
+        "content_alignment": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "bottom-grid",
+        "mobile_layout": "slideshow",
+        "title": "Customer Reviews",
+        "heading_size": "h3",
+        "show_rating": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_details": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_faq": {
+      "type": "collapsible-content",
+      "settings": {
+        "color_scheme": "black",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "title": "FAQ",
+        "heading_size": "h3",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "workshop_gallery",
+    "workshop_info",
+    "booking_section",
+    "workshop_gallery_slider",
+    "workshop_testimonials", 
+    "workshop_details",
+    "workshop_faq"
+  ]
+}

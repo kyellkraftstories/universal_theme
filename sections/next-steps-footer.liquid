@@ -1,0 +1,1220 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+  assign enable_background_around_container = options.enable_background_around_container
+  assign title = options.title
+  assign title_size = options.title_size
+  
+  assign section_id = 'next-steps-' | append: section.id
+  assign steps_count = 0
+  assign buttons_count = 0
+  
+  for block in section.blocks
+    case block.type
+      when 'step'
+        assign steps_count = steps_count | plus: 1
+      when 'button'
+        assign buttons_count = buttons_count | plus: 1
+    endcase
+  endfor
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --section-bg-color: {{ section.settings.background_color | default: '#2d3748' }};
+        --title-color: {{ section.settings.title_color | default: '#d4d4aa' }};
+        --step-circle-bg: {{ section.settings.step_circle_bg | default: '#4a5568' }};
+        --step-number-color: {{ section.settings.step_number_color | default: '#d4d4aa' }};
+        --step-title-color: {{ section.settings.step_title_color | default: '#d4d4aa' }};
+        --step-description-color: {{ section.settings.step_description_color | default: '#a0aec0' }};
+        --arrow-color: {{ section.settings.arrow_color | default: '#d4d4aa' }};
+    }
+
+    /* Next Steps Footer Section */
+    .section-{{section.id}} .next-steps-footer {
+      background-color: var(--section-bg-color);
+      padding: 3rem 0;
+      min-height: auto;
+    }
+
+    .section-{{section.id}} .next-steps-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-{{section.id}} .next-steps-title {
+      color: var(--title-color);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    /* Steps Flow */
+    .section-{{section.id}} .next-steps-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-{{section.id}} .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .section-{{section.id}} .step-circle {
+      width: 80px;
+      height: 80px;
+      background-color: var(--step-circle-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .section-{{section.id}} .step-number {
+      color: var(--step-number-color);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .section-{{section.id}} .step-content {
+      text-align: center;
+    }
+
+    .section-{{section.id}} .step-title {
+      color: var(--step-title-color);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .section-{{section.id}} .step-description {
+      color: var(--step-description-color);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .section-{{section.id}} .step-description p {
+      margin: 0;
+    }
+
+    /* Arrows */
+    .section-{{section.id}} .step-arrow {
+      color: var(--arrow-color);
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-{{section.id}} .arrow-icon {
+      display: none;
+      width: 34px;
+      height: 34px;
+    }
+
+    .section-{{section.id}} .arrow-icon-mobile {
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Buttons */
+    .section-{{section.id}} .next-steps-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .section-{{section.id}} .button-wrapper {
+      width: 100%;
+    }
+
+    .section-{{section.id}} .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      min-height: 48px;
+      box-sizing: border-box;
+    }
+
+    .section-{{section.id}} .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Button styling using CSS custom properties */
+    .section-{{section.id}} .btn-primary {
+      background-color: var(--btn-primary-bg, #d4d4aa);
+      color: var(--btn-primary-color, #2d3748);
+      border-color: var(--btn-primary-border, #d4d4aa);
+    }
+
+    .section-{{section.id}} .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .section-{{section.id}} .btn-secondary {
+      background-color: var(--btn-secondary-bg, transparent);
+      color: var(--btn-secondary-color, #d4d4aa);
+      border-color: var(--btn-secondary-border, #d4d4aa);
+    }
+
+    .section-{{section.id}} .btn-secondary:hover {
+      background-color: var(--btn-secondary-color, #d4d4aa);
+      color: var(--btn-secondary-bg, #2d3748);
+    }
+
+    /* Disabled button styling */
+    .section-{{section.id}} .btn-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .section-{{section.id}} .btn-disabled:hover {
+      transform: none;
+      opacity: 0.5;
+    }
+
+    /* Loading state for buttons */
+    .section-{{section.id}} .btn.loading {
+      opacity: 0.7;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .section-{{section.id}} .btn.loading::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin-{{section.id}} 1s linear infinite;
+      margin-left: 0.5rem;
+    }
+
+    @keyframes spin-{{section.id}} {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Tablet Styles */
+    @media (min-width: 768px) {
+      .section-{{section.id}} .next-steps-footer {
+        padding: 4rem 0;
+      }
+
+      .section-{{section.id}} .next-steps-title {
+        margin-bottom: 4rem;
+      }
+
+      .section-{{section.id}} .next-steps-flow {
+        gap: 3rem;
+      }
+
+      .section-{{section.id}} .step-circle {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 2rem;
+      }
+
+      .section-{{section.id}} .step-number {
+        font-size: 1.75rem;
+      }
+
+      .section-{{section.id}} .step-title {
+        font-size: 1.2rem;
+      }
+
+      .section-{{section.id}} .step-description {
+        font-size: 1rem;
+      }
+
+      .section-{{section.id}} .next-steps-buttons {
+        flex-direction: row;
+        gap: 1.5rem;
+        max-width: 600px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .section-{{section.id}} .next-steps-buttons .button-wrapper {
+        flex: 1;
+        min-width: 250px;
+        max-width: 300px;
+      }
+
+      .section-{{section.id}} .btn {
+        font-size: 1rem;
+        padding: 1rem 2rem;
+      }
+    }
+
+    /* Desktop Styles */
+    @media (min-width: 1024px) {
+      .section-{{section.id}} .next-steps-footer {
+        padding: 5rem 0;
+      }
+
+      .section-{{section.id}} .next-steps-flow {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .section-{{section.id}} .step-item {
+        flex: 1;
+        max-width: 300px;
+      }
+
+      .section-{{section.id}} .step-arrow {
+        position: absolute;
+        top: 50px;
+        right: -60px;
+        margin: 0;
+        z-index: 1;
+      }
+
+      .section-{{section.id}} .arrow-icon {
+        display: block;
+      }
+
+      .section-{{section.id}} .arrow-icon-mobile {
+        display: none;
+      }
+
+      .section-{{section.id}} .step-circle {
+        width: 120px;
+        height: 120px;
+      }
+
+      .section-{{section.id}} .step-number {
+        font-size: 2rem;
+      }
+
+      .section-{{section.id}} .step-title {
+        font-size: 1.3rem;
+      }
+
+      .section-{{section.id}} .step-description {
+        font-size: 1.05rem;
+      }
+
+      .section-{{section.id}} .next-steps-buttons {
+        max-width: 800px;
+      }
+
+      .section-{{section.id}} .next-steps-buttons .button-wrapper {
+        flex: 0 1 auto;
+        min-width: 200px;
+        max-width: 350px;
+      }
+    }
+
+    /* Large Desktop */
+    @media (min-width: 1200px) {
+      .section-{{section.id}} .next-steps-flow {
+        gap: 4rem;
+      }
+
+      .section-{{section.id}} .step-arrow {
+        right: -80px;
+      }
+    }
+
+    /* Accessibility */
+    .section-{{section.id}} .btn:focus {
+      outline: 2px solid var(--title-color);
+      outline-offset: 2px;
+    }
+
+    .section-{{section.id}} .btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    /* High Contrast Mode */
+    @media (prefers-contrast: high) {
+      .section-{{section.id}} .step-circle {
+        border: 2px solid currentColor;
+      }
+
+      .section-{{section.id}} .btn {
+        border-width: 3px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .section-{{section.id}} .btn {
+        transition: none;
+      }
+
+      .section-{{section.id}} .btn:hover {
+        transform: none;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='section section-{{ section.id }} color-{{ color_scheme }} {% if enable_background_around_container %}section--enable-background-around-container{% endif %}'>
+  <div class='container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    
+    <section id="{{ section_id }}" class="next-steps-footer" data-section-id="{{ section.id }}">
+      <div class="next-steps-container">
+        {%- if title != blank -%}
+          <h2 class="next-steps-title {{ title_size }}">{{ title }}</h2>
+        {%- endif -%}
+
+        {%- if steps_count > 0 -%}
+          <div class="next-steps-flow">
+            {%- assign step_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'step' -%}
+                  {%- assign step_index = step_index | plus: 1 -%}
+                  <div class="step-item" {{ block.shopify_attributes }}>
+                    <div class="step-circle">
+                      <span class="step-number">{{ block.settings.step_number | default: step_index }}</span>
+                    </div>
+                    {%- assign is_last_step = true -%}
+                    {%- assign remaining_blocks = section.blocks | slice: forloop.index -%}
+                    {%- for remaining_block in remaining_blocks -%}
+                      {%- if remaining_block.type == 'step' -%}
+                        {%- assign is_last_step = false -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- unless is_last_step -%}
+                      <div class="step-arrow">
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="arrow-icon-mobile" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    {%- endunless -%}
+                    {%- if block.settings.step_title != blank or block.settings.step_description != blank -%}
+                      <div class="step-content">
+                        {%- if block.settings.step_title != blank -%}
+                          <h3 class="step-title {{ block.settings.step_title_size }}">{{ block.settings.step_title }}</h3>
+                        {%- endif -%}
+                        {%- if block.settings.step_description != blank -%}
+                          <div class="step-description {{ block.settings.step_description_size }} body-color body-font-weight-from-global-settings rte">
+                            {{ block.settings.step_description }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if buttons_count > 0 -%}
+          <div class="next-steps-buttons">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'button' -%}
+                  <div class="button-wrapper" {{ block.shopify_attributes }}
+                       data-button-style="{{ block.settings.button_style }}"
+                       data-primary-bg="{{ block.settings.primary_bg_color | default: '#d4d4aa' }}"
+                       data-primary-color="{{ block.settings.primary_text_color | default: '#2d3748' }}"
+                       data-primary-border="{{ block.settings.primary_border_color | default: '#d4d4aa' }}"
+                       data-secondary-bg="{{ block.settings.secondary_bg_color | default: 'transparent' }}"
+                       data-secondary-color="{{ block.settings.secondary_text_color | default: '#d4d4aa' }}"
+                       data-secondary-border="{{ block.settings.secondary_border_color | default: '#d4d4aa' }}">
+                    {%- if block.settings.button_type == 'download' -%}
+                      <a href="{{ block.settings.button_file | default: '#' }}" 
+                         class="btn btn-{{ block.settings.button_style }}{% unless block.settings.button_file != blank %} btn-disabled{% endunless %}" 
+                         {% if block.settings.button_file != blank %}download{% if block.settings.download_filename != blank %}="{{ block.settings.download_filename }}"{% endif %}{% else %}onclick="return false;"{% endif %}
+                         data-button-type="download"
+                         data-analytics-action="file_download"
+                         data-analytics-label="{{ block.settings.button_text | escape }}"
+                         {% unless block.settings.button_file != blank %}title="Please add a file URL in the theme editor"{% endunless %}>
+                        {%- if block.settings.button_icon != 'none' -%}
+                          {%- case block.settings.button_icon -%}
+                            {%- when 'download' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {%- when 'calendar' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                              </svg>
+                            {%- when 'external' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 13V19C18 19.5304 17.7893 20.0391 17.4142 20.4142C17.0391 20.7893 16.5304 21 16 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V8C3 7.46957 3.21071 6.96086 3.58579 6.58579C3.96086 6.21071 4.46957 6 5 6H10M14 4H20M20 4V10M20 4L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                          {%- endcase -%}
+                        {%- endif -%}
+                        {{ block.settings.button_text }}
+                      </a>
+                    {%- elsif block.settings.button_type == 'link' -%}
+                      <a href="{{ block.settings.button_url }}" 
+                         class="btn btn-{{ block.settings.button_style }}"
+                         {%- if block.settings.open_in_new_tab -%} target="_blank" rel="noopener"{%- endif -%}
+                         data-button-type="link"
+                         data-analytics-action="link_click"
+                         data-analytics-label="{{ block.settings.button_text | escape }}">
+                        {%- if block.settings.button_icon != 'none' -%}
+                          {%- case block.settings.button_icon -%}
+                            {%- when 'download' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {%- when 'calendar' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                              </svg>
+                            {%- when 'external' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 13V19C18 19.5304 17.7893 20.0391 17.4142 20.4142C17.0391 20.7893 16.5304 21 16 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V8C3 7.46957 3.21071 6.96086 3.58579 6.58579C3.96086 6.21071 4.46957 6 5 6H10M14 4H20M20 4V10M20 4L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                          {%- endcase -%}
+                        {%- endif -%}
+                        {{ block.settings.button_text }}
+                      </a>
+                    {%- elsif block.settings.button_type == 'custom' -%}
+                      <button class="btn btn-{{ block.settings.button_style }}" 
+                              data-button-type="custom"
+                              data-custom-action="{{ block.settings.custom_action }}"
+                              data-analytics-action="custom_action"
+                              data-analytics-label="{{ block.settings.button_text | escape }}">
+                        {%- if block.settings.button_icon != 'none' -%}
+                          {%- case block.settings.button_icon -%}
+                            {%- when 'download' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {%- when 'calendar' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                              </svg>
+                            {%- when 'external' -%}
+                              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 13V19C18 19.5304 17.7893 20.0391 17.4142 20.4142C17.0391 20.7893 16.5304 21 16 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V8C3 7.46957 3.21071 6.96086 3.58579 6.58579C3.96086 6.21071 4.46957 6 5 6H10M14 4H20M20 4V10M20 4L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                          {%- endcase -%}
+                        {%- endif -%}
+                        {{ block.settings.button_text }}
+                      </button>
+                    {%- endif -%}
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const sectionId = '{{ section.id }}';
+  const section = document.querySelector(`[data-section-id="${sectionId}"]`);
+  if (!section) return;
+
+  function handleCustomButtons() {
+    const customButtons = section.querySelectorAll('[data-button-type="custom"]');
+
+    customButtons.forEach((button) => {
+      button.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // Add loading state
+        this.classList.add('loading');
+
+        const customAction = this.getAttribute('data-custom-action');
+
+        // Handle different custom actions
+        switch (customAction) {
+          case 'schedule_call':
+            handleScheduleCall(this);
+            break;
+          case 'open_calendar':
+            handleOpenCalendar(this);
+            break;
+          case 'contact_form':
+            handleContactForm(this);
+            break;
+          case 'popup_modal':
+            handlePopupModal(this);
+            break;
+          case 'live_chat':
+            handleLiveChat(this);
+            break;
+          case 'download_brochure':
+            handleDownloadBrochure(this);
+            break;
+          case 'request_demo':
+            handleRequestDemo(this);
+            break;
+          default:
+            // Try to call a custom function if it exists
+            if (typeof window[customAction] === 'function') {
+              window[customAction](this);
+            } else if (typeof window.nextStepsFooter !== 'undefined' && typeof window.nextStepsFooter[customAction] === 'function') {
+              window.nextStepsFooter[customAction](this);
+            } else {
+              console.warn(`Custom action "${customAction}" not found`);
+            }
+        }
+
+        // Remove loading state after a delay
+        setTimeout(() => {
+          this.classList.remove('loading');
+        }, 1000);
+      });
+    });
+  }
+
+  function handleFileDownloads() {
+    const downloadButtons = section.querySelectorAll('[data-button-type="download"]');
+
+    downloadButtons.forEach((button) => {
+      button.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const fileUrl = this.href;
+        const fileName = this.getAttribute('download') || 'download';
+        const buttonText = this.textContent.trim();
+
+        // Track download
+        trackButtonClick('download', buttonText, {
+          file_name: fileName,
+          file_url: fileUrl,
+        });
+
+        // Add visual feedback
+        this.classList.add('loading');
+
+        // Try multiple download methods for better browser compatibility
+        if (fileUrl && fileUrl !== '#') {
+          // Method 1: Try creating a temporary link (most compatible)
+          const tempLink = document.createElement('a');
+          tempLink.href = fileUrl;
+          tempLink.download = fileName;
+          tempLink.style.display = 'none';
+
+          // Add to DOM temporarily
+          document.body.appendChild(tempLink);
+
+          // Trigger click
+          tempLink.click();
+
+          // Clean up
+          setTimeout(() => {
+            document.body.removeChild(tempLink);
+          }, 100);
+
+          // Method 2: Fallback - open in new window if download fails
+          setTimeout(() => {
+            // Check if download started by monitoring focus
+            if (document.hasFocus()) {
+              // Download might have been blocked, try opening in new window
+              window.open(fileUrl, '_blank');
+            }
+          }, 1000);
+        }
+
+        // Remove loading state
+        setTimeout(() => {
+          this.classList.remove('loading');
+        }, 2000);
+      });
+    });
+  }
+
+  function applyButtonColors() {
+    const buttonWrappers = section.querySelectorAll('.button-wrapper');
+
+    buttonWrappers.forEach((wrapper) => {
+      const button = wrapper.querySelector('.btn');
+      if (!button) return;
+
+      // Get color settings from data attributes (set by Liquid)
+      const primaryBg = wrapper.dataset.primaryBg;
+      const primaryColor = wrapper.dataset.primaryColor;
+      const primaryBorder = wrapper.dataset.primaryBorder;
+      const secondaryBg = wrapper.dataset.secondaryBg;
+      const secondaryColor = wrapper.dataset.secondaryColor;
+      const secondaryBorder = wrapper.dataset.secondaryBorder;
+
+      // Apply colors via CSS custom properties
+      if (primaryBg) {
+        wrapper.style.setProperty('--btn-primary-bg', primaryBg);
+      }
+      if (primaryColor) {
+        wrapper.style.setProperty('--btn-primary-color', primaryColor);
+      }
+      if (primaryBorder) {
+        wrapper.style.setProperty('--btn-primary-border', primaryBorder);
+      }
+      if (secondaryBg) {
+        wrapper.style.setProperty('--btn-secondary-bg', secondaryBg);
+      }
+      if (secondaryColor) {
+        wrapper.style.setProperty('--btn-secondary-color', secondaryColor);
+      }
+      if (secondaryBorder) {
+        wrapper.style.setProperty('--btn-secondary-border', secondaryBorder);
+      }
+    });
+  }
+
+  // Helper functions
+  function handleScheduleCall(button) {
+    window.open('https://calendly.com/your-link', '_blank', 'width=800,height=600');
+  }
+
+  function handleOpenCalendar(button) {
+    const googleCalendarUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Consultation%20Call';
+    window.open(googleCalendarUrl, '_blank');
+  }
+
+  function handleContactForm(button) {
+    window.location.href = '/pages/contact';
+  }
+
+  function handlePopupModal(button) {
+    alert('Contact our team to learn more!'); // Simple fallback
+  }
+
+  function handleLiveChat(button) {
+    // Try common chat services
+    if (typeof window.Intercom !== 'undefined') {
+      window.Intercom('show');
+    } else if (typeof window.Drift !== 'undefined') {
+      window.drift.api.sidebar.open();
+    } else {
+      handleContactForm(button);
+    }
+  }
+
+  function handleDownloadBrochure(button) {
+    const link = document.createElement('a');
+    link.href = '/files/company-brochure.pdf';
+    link.download = 'Company-Brochure.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function handleRequestDemo(button) {
+    window.location.href = '/pages/request-demo';
+  }
+
+  function trackButtonClick(buttonType, buttonText, additionalData = {}) {
+    const trackingData = {
+      button_type: buttonType,
+      button_text: buttonText,
+      section: 'next_steps_footer',
+      timestamp: new Date().toISOString(),
+      ...additionalData,
+    };
+
+    // Google Analytics 4
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'button_click', trackingData);
+    }
+
+    // Facebook Pixel
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'Lead', {
+        content_name: buttonText,
+        content_category: 'next_steps_footer',
+        value: buttonType === 'download' ? 1 : 0,
+      });
+    }
+  }
+
+  function addButtonTracking() {
+    const buttons = section.querySelectorAll('.btn');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const buttonType = this.getAttribute('data-button-type') || 'unknown';
+        const buttonText = this.textContent.trim();
+        const additionalData = {};
+
+        // Add specific data based on button type
+        if (buttonType === 'download') {
+          additionalData.file_name = this.getAttribute('download');
+          additionalData.file_url = this.href;
+        } else if (buttonType === 'link') {
+          additionalData.destination_url = this.href;
+          additionalData.opens_new_tab = this.target === '_blank';
+        } else if (buttonType === 'custom') {
+          additionalData.custom_action = this.getAttribute('data-custom-action');
+        }
+
+        trackButtonClick(buttonType, buttonText, additionalData);
+      });
+    });
+  }
+
+  // Initialize all functionality
+  function init() {
+    handleCustomButtons();
+    handleFileDownloads();
+    applyButtonColors();
+    addButtonTracking();
+  }
+
+  // Run initialization
+  init();
+
+  // Re-initialize when section is updated (for theme editor)
+  document.addEventListener('shopify:section:load', (event) => {
+    if (event.detail.sectionId === sectionId) {
+      init();
+    }
+  });
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "Next Steps Footer",
+  "tag": "section",
+  "class": "section-next-steps-footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        { "value": "page-width", "label": "Page width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" },
+        { "value": "xsmall", "label": "Extra small" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "label": "Enable background around container",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Top spacing",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Next Steps"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "Title size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#2d3748"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#d4d4aa"
+    },
+    {
+      "type": "header",
+      "content": "Step Styling"
+    },
+    {
+      "type": "color",
+      "id": "step_circle_bg",
+      "label": "Step Circle Background",
+      "default": "#4a5568"
+    },
+    {
+      "type": "color",
+      "id": "step_number_color",
+      "label": "Step Number Color",
+      "default": "#d4d4aa"
+    },
+    {
+      "type": "color",
+      "id": "step_title_color",
+      "label": "Step Title Color",
+      "default": "#d4d4aa"
+    },
+    {
+      "type": "color",
+      "id": "step_description_color",
+      "label": "Step Description Color",
+      "default": "#a0aec0"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Color",
+      "default": "#d4d4aa"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step Number",
+          "info": "Leave blank to auto-number steps"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title",
+          "default": "Step Title"
+        },
+        {
+          "type": "select",
+          "id": "step_title_size",
+          "label": "Title size",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "richtext",
+          "id": "step_description",
+          "label": "Step Description",
+          "default": "<p>Describe this step in detail.</p>"
+        },
+        {
+          "type": "select",
+          "id": "step_description_size",
+          "label": "Description size",
+          "options": [
+            { "value": "body1", "label": "Body 1" },
+            { "value": "body2", "label": "Body 2" },
+            { "value": "body3", "label": "Body 3" },
+            { "value": "body4", "label": "Body 4" },
+            { "value": "body5", "label": "Body 5" },
+            { "value": "body6", "label": "Body 6" },
+            { "value": "caption1", "label": "Caption 1" },
+            { "value": "caption2", "label": "Caption 2" },
+            { "value": "caption3", "label": "Caption 3" }
+          ],
+          "default": "body3"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Click Me"
+        },
+        {
+          "type": "select",
+          "id": "button_type",
+          "label": "Button Type",
+          "options": [
+            {
+              "value": "download",
+              "label": "File Download"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            },
+            {
+              "value": "custom",
+              "label": "Custom Action"
+            }
+          ],
+          "default": "link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary (Filled)"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary (Outlined)"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "url",
+          "id": "button_file",
+          "label": "File URL (for download)",
+          "info": "Upload file to Settings > Files, then paste the URL here"
+        },
+        {
+          "type": "text",
+          "id": "download_filename",
+          "label": "Download Filename",
+          "info": "Optional: Custom name for downloaded file"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL (for link)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open in new tab",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "custom_action",
+          "label": "Custom Action",
+          "info": "JavaScript function name (e.g., 'schedule_call', 'live_chat')"
+        },
+        {
+          "type": "select",
+          "id": "button_icon",
+          "label": "Button Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "No Icon"
+            },
+            {
+              "value": "download",
+              "label": "Download Icon"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar Icon"
+            },
+            {
+              "value": "external",
+              "label": "External Link Icon"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "Button Colors (Primary Style)"
+        },
+        {
+          "type": "color",
+          "id": "primary_bg_color",
+          "label": "Primary Background Color",
+          "default": "#d4d4aa"
+        },
+        {
+          "type": "color",
+          "id": "primary_text_color",
+          "label": "Primary Text Color",
+          "default": "#2d3748"
+        },
+        {
+          "type": "color",
+          "id": "primary_border_color",
+          "label": "Primary Border Color",
+          "default": "#d4d4aa"
+        },
+        {
+          "type": "header",
+          "content": "Button Colors (Secondary Style)"
+        },
+        {
+          "type": "color",
+          "id": "secondary_bg_color",
+          "label": "Secondary Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "color",
+          "id": "secondary_text_color",
+          "label": "Secondary Text Color",
+          "default": "#d4d4aa"
+        },
+        {
+          "type": "color",
+          "id": "secondary_border_color",
+          "label": "Secondary Border Color",
+          "default": "#d4d4aa"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Next Steps Footer",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "step_title": "Select your preferred kit experience",
+            "step_description": "<p>Choose the perfect kit that matches your needs and preferences.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "step_title": "Add Team Members",
+            "step_description": "<p>Invite your team members to collaborate and work together.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "step_title": "Receive a dedicated planner to handle all the details",
+            "step_description": "<p>Get personalized support from our dedicated planning team.</p>"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_text": "Download Event Overview PDF",
+            "button_type": "download",
+            "button_style": "primary",
+            "button_icon": "download"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_text": "Schedule a Call With Our Team",
+            "button_type": "link",
+            "button_style": "secondary",
+            "button_icon": "calendar"
+          }
+        }
+      ]
+    }
+  ]
+}
+{%- endschema -%}

@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "location_nav": {
+      "type": "sub-nav",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "location_hero": {
+      "type": "images-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_partners": {
+      "type": "logo-list",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_offerings_1": {
+      "type": "class-offerings",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_offerings_2": {
+      "type": "class-offerings",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_gallery": {
+      "type": "collage",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_reviews": {
+      "type": "reviews-section",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_title": "Customer Reviews",
+        "workshop_title": "Workshop Reviews",
+        "reviews_per_page": 10,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_features": {
+      "type": "multicolumn",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_contact_info": {
+      "type": "multicolumn",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_blog": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_contact": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    },
+    "location_additional_info": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "location_nav",
+    "location_hero",
+    "location_partners",
+    "workshop_offerings_1",
+    "workshop_offerings_2",
+    "location_gallery",
+    "location_reviews",
+    "location_features",
+    "location_contact_info",
+    "location_blog",
+    "location_contact",
+    "location_additional_info"
+  ]
+}

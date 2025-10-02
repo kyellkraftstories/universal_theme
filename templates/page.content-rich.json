@@ -1,0 +1,216 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "height": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "main_features": {
+      "type": "feature-cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading": "Why Choose Us?",
+        "heading_size": "h2",
+        "description": "<p>Discover what makes our services unique and effective.</p>",
+        "cards_per_row_desktop": 3,
+        "cards_per_row_tablet": 2,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "included_experience": {
+      "type": "multicolumn",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "What's Included",
+        "heading_size": "h2",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "content_showcase_1": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "visual_gallery_1": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading": "Gallery Section",
+        "heading_size": "h2",
+        "desktop_layout": "left",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "content_showcase_2": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_content": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "full_width": false,
+        "content_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "visual_gallery_2": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading": "Process Gallery",
+        "heading_size": "h2",
+        "desktop_layout": "right",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "process_improvements": {
+      "type": "evaluation-improvements",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading": "Process & Improvements",
+        "heading_size": "h2",
+        "description": "<p>How we continuously improve and optimize our services.</p>",
+        "subheading": "Key process steps:",
+        "strategies_heading": "Improvement strategies:",
+        "column_layout": "two-columns",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "secondary_features": {
+      "type": "multicolumn",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-2",
+        "container_size": "large",
+        "title": "Additional Benefits",
+        "heading_size": "h3",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "primary_background",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "client_testimonials": {
+      "type": "testimonials",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "title": "Client Success Stories",
+        "heading_size": "h3",
+        "desktop_layout": "grid",
+        "mobile_layout": "slideshow",
+        "show_rating": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_section": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "accent-1",
+        "container_size": "large",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "center",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "action_footer": {
+      "type": "next-steps-footer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Ready to Get Started?",
+        "title_size": "h2",
+        "background_color": "#2d3748",
+        "title_color": "#d4d4aa",
+        "step_circle_bg": "#4a5568",
+        "step_number_color": "#d4d4aa",
+        "step_title_color": "#d4d4aa",
+        "step_description_color": "#a0aec0",
+        "arrow_color": "#d4d4aa",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "main_features",
+    "included_experience",
+    "content_showcase_1",
+    "visual_gallery_1",
+    "content_showcase_2",
+    "rich_content",
+    "visual_gallery_2",
+    "process_improvements",
+    "secondary_features",
+    "client_testimonials",
+    "contact_section",
+    "action_footer"
+  ]
+}
