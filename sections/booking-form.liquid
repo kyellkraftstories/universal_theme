@@ -1525,7 +1525,9 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
     </div>
     <div class="host-info">
       <h3 class="host-name">{{ section.settings.host_name }}</h3>
-      <p class="host-bio">{{ section.settings.host_bio }}</p>
+      <div class="host-bio">
+        {{ section.settings.host_bio | richtext }}
+      </div>
     </div>
   </div>
 {% endif %}
@@ -1553,8 +1555,8 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
   
   <!-- Display the Locations from Textareas -->
   <ul>
-    <li>{{ section.settings.location_address_1 }}</li>
-    <li>{{ section.settings.location_address_2 }}</li>
+      <li>{{ section.settings.location_address_1 | richtext }}</li>
+      <li>{{ section.settings.location_address_2 | richtext }}</li>
   </ul>
 
   
