@@ -6,6 +6,21 @@
   assign video_title = page.metafields.tutorial.video_title.value
   assign video_description = page.metafields.tutorial.video_description.value
   assign video_schema_data = page.metafields.tutorial.video_schema.value
+
+  # Normalize URL (handles YouTube watch links)
+  assign final_url = ''
+  if use_metafields and video_url != blank
+    assign raw_url = video_url
+  elsif section.settings.video_embed != blank
+    assign raw_url = section.settings.video_embed
+  endif
+
+  if raw_url contains 'watch?v='
+    assign video_id = raw_url | split: 'v=' | last | split: '&' | first
+    assign final_url = 'https://www.youtube.com/embed/' | append: video_id
+  else
+    assign final_url = raw_url
+  endif
 -%}
 
 {% capture css %}
@@ -16,18 +31,17 @@
     }
   {% endstyle %}
 {% endcapture %}
-
 {%- render 'inline-css-minifier', css: css -%}
 
 <div class='custom-liquid section section-{{ section.id }} color-{{ section.settings.color_scheme }}'>
-  <div class='container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+  <div class='container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings %}container--with-aside-paddings{% endif %}'>
     <div class='rte'>
-      {%- if use_metafields and video_url != blank -%}
-        <!-- YouTube Video Content from Metafields -->
+
+      {%- if final_url != blank -%}
         {%- if video_title != blank -%}
           <h2 style="text-align: center; margin-bottom: 20px;">{{ video_title }}</h2>
         {%- endif -%}
-        
+
         {%- if video_description != blank -%}
           <p style="text-align: center; margin-bottom: 30px;">{{ video_description }}</p>
         {%- endif -%}
@@ -35,7 +49,7 @@
         <iframe 
           width="100%" 
           height="600" 
-          src="{{ video_url }}" 
+          src="{{ final_url }}" 
           title="{{ video_title | default: 'Tutorial Video' }}" 
           frameborder="0" 
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -50,20 +64,7 @@
           </script>
         {%- endif -%}
 
-      {%- elsif section.settings.video_embed != blank -%}
-        <!-- Fallback Video Embed from Section Setting -->
-        <iframe 
-          width="100%" 
-          height="600" 
-          src="{{ section.settings.video_embed }}" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-          referrerpolicy="strict-origin-when-cross-origin" 
-          allowfullscreen
-          style="margin-bottom: 40px;">
-        </iframe>
       {%- else -%}
-        <!-- Default Message -->
         <h2 class='custom-liquid__stub h5'>Configure a video source to display video content.</h2>
       {%- endif -%}
     </div>
@@ -71,6 +72,7 @@
 </div>
 
 {% render 'save-section-data-in-global-scope', section: section %}
+
 
 {% schema %}
 {
