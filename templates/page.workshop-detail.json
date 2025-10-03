@@ -182,7 +182,7 @@
         "location_address_2": "",
         "star_rating": "{{ page.metafields.custom.star_rating_0_5_supports_decimals.value }}",
         "review_count": 300,
-        "is_new": false,
+        "is_new": "{{ page.metafields.custom.is_new.value }}",
         "event_description": "<p>{{ page.metafields.custom.event_description | metafield_tag }}</p>",
         "what_to_expect": "<p>{{ page.metafields.custom.what_to_expect | metafield_tag }}</p>",
         "kit_content_image_alt": "Image for kit content",
