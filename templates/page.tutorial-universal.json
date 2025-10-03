@@ -206,12 +206,102 @@
         "mobile_spacing_top": 12,
         "mobile_spacing_bottom": 12
       }
+    },
+    "featured_collection_product_FtUpc4": {
+      "type": "featured-collection-product",
+      "blocks": {
+        "title_Uh6wCp": {
+          "type": "title",
+          "settings": {
+            "show_title": true,
+            "heading_size": "h1"
+          }
+        },
+        "price_hH8iDE": {
+          "type": "price",
+          "settings": {
+            "show_badges": true
+          }
+        },
+        "variant_picker_kjcaqP": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector_QEnPNf": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_gyTxWL": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description_HNrMHr": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_Uh6wCp",
+        "price_hH8iDE",
+        "variant_picker_kjcaqP",
+        "quantity_selector_QEnPNf",
+        "buy_buttons_gyTxWL",
+        "description_HNrMHr"
+      ],
+      "name": "Featured Content",
+      "settings": {
+        "display_mode": "auto",
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Featured collection",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product": "",
+        "media_to_content_ratio": "fixed",
+        "collection": "",
+        "featured_products": [],
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "img_ratio": "square",
+        "layout": "thumbnails-left",
+        "product_card_align": "left",
+        "cards_to_show": 8,
+        "desktop_columns": 4,
+        "desktop_space_between_media": 20,
+        "desktop_space_between_cards": 16,
+        "thumbnails_size": 88,
+        "mobile_layout_product": "thumbnails-right",
+        "mobile_space_between_media": 20,
+        "mobile_space_between_cards": 16,
+        "show_only_selected_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": false,
+        "scale_video": true,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "desktop_spacing_top": 32,
+        "desktop_spacing_bottom": 48,
+        "mobile_spacing_top": 12,
+        "mobile_spacing_bottom": 12
+      }
     }
   },
   "order": [
     "main",
     "hero_with_dynamic_items_PY4q8m",
     "tutorial_video_metafield_N8YmNm",
-    "featured_product_EiEgjp"
+    "featured_product_EiEgjp",
+    "featured_collection_product_FtUpc4"
   ]
 }

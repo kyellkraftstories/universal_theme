@@ -201,7 +201,7 @@
 
         {% if selected_collection != blank or featured_products != blank %}
           {% if desktop_layout contains 'carousel' %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               collection: selected_collection,
               products: featured_products,
               product_limit: product_limit,
@@ -215,7 +215,7 @@
               sectionId: section.id
             -%}
           {% else %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               collection: selected_collection,
               products: featured_products,
               product_limit: product_limit,
@@ -230,7 +230,7 @@
           {% assign prepared_collection_placeholder = (1..product_limit) %}
 
           {% if desktop_layout contains 'carousel' %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               prepared_collection_placeholder: prepared_collection_placeholder,
               block_layout: desktop_layout,
               img_ratio: img_ratio,
@@ -242,7 +242,7 @@
               sectionId: section.id
             -%}
           {% else %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               prepared_collection_placeholder: prepared_collection_placeholder,
               block_layout: desktop_layout,
               img_ratio: img_ratio,
@@ -263,7 +263,7 @@
 
         {% if selected_collection != blank or featured_products != blank %}
           {% if mobile_layout contains 'column' %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               collection: selected_collection,
               products: featured_products,
               product_limit: product_limit,
@@ -274,7 +274,7 @@
               sectionId: section.id
             -%}
           {% else %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               collection: selected_collection,
               products: featured_products,
               product_limit: product_limit,
@@ -292,7 +292,7 @@
           {% assign prepared_collection_placeholder = (1..product_limit) %}
 
           {% if mobile_layout contains 'column' %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               prepared_collection_placeholder: prepared_collection_placeholder,
               block_layout: mobile_layout,
               img_ratio: img_ratio,
@@ -301,7 +301,7 @@
               sectionId: section.id
             -%}
           {% else %}
-            {%- render 'collection-grid',
+            {%- render 'featured-collection-grid',
               prepared_collection_placeholder: prepared_collection_placeholder,
               block_layout: mobile_layout,
               img_ratio: img_ratio,
