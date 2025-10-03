@@ -11,14 +11,12 @@
   "type": "number",
   "id": "lead_time",
   "label": "Lead Time (days)",
-  "info": "Connect to custom.lead_time metafield for dynamic lead times",
   "default": 6
 },
     {
   "type": "text",
   "id": "public_event_day",
   "label": "Public Event Day",
-  "info": "Connect to custom.public_event_day metafield for dynamic scheduling",
   "placeholder": "e.g., Monday, Friday, Weekend",
   "default": "Saturday"
 },
@@ -40,7 +38,7 @@
   "default": "Nur Gokdogan"
 },
 {
-  "type": "textarea",
+  "type": "richtext",
   "id": "host_bio",
   "label": "Host Bio",
   "default": "<p>Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I'm passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.</p>"
@@ -49,35 +47,30 @@
       "type": "number",
       "id": "price_per_person",
       "label": "Price Per Person",
-      "info": "Connect to custom.price_per_person metafield for dynamic pricing",
       "default": 50
     },
     {
       "type": "number",
       "id": "discount_threshold_1",
       "label": "Discount Tier 1 (Number of Participants)",
-      "info": "Connect to custom.discount_threshold_1 metafield for dynamic discounts",
       "default": 10
     },
     {
       "type": "number",
       "id": "discount_rate_1",
       "label": "Discount Tier 1 (% Off)",
-      "info": "Connect to custom.discount_rate_1 metafield for dynamic discount rates",
       "default": 10
     },
     {
       "type": "number",
       "id": "discount_threshold_2",
       "label": "Discount Tier 2 (Number of Participants)",
-      "info": "Connect to custom.discount_threshold_2 metafield for dynamic discounts",
       "default": 20
     },
     {
       "type": "number",
       "id": "discount_rate_2",
       "label": "Discount Tier 2 (% Off)",
-      "info": "Connect to custom.discount_rate_2 metafield for dynamic discount rates",
       "default": 15
     },
     {
@@ -91,7 +84,6 @@
       "type": "select",
       "id": "event_type",
       "label": "Event Type",
-      "info": "Connect to custom.event_type metafield for dynamic event types",
       "options": [
         { "value": "Virtual / Live Hosted Event", "label": "Virtual / Live Hosted Event" },
         { "value": "In-person", "label": "In-person" },
@@ -102,13 +94,13 @@
       "default": "Virtual / Live Hosted Event"
     },
     {
-  "type": "textarea",
+  "type": "richtext",
   "id": "location_address_1",
   "label": "Location Address 1",
   "default": "<p>151 W 30th St, 3rd Floor, New York, NY 10001</p>"
 },
 {
-  "type": "textarea",
+  "type": "richtext",
   "id": "location_address_2",
   "label": "Location Address 2",
   "default": "<p>19 W 45th St, Ste 501, New York, NY 10036</p>"
@@ -123,14 +115,12 @@
       "type": "number",
       "id": "review_count",
       "label": "Review Count",
-      "info": "Connect to custom.review_count metafield for dynamic review counts",
       "default": 300
     },
     {
       "type": "checkbox",
       "id": "is_new",
       "label": "Mark as New",
-      "info": "Connect to custom.is_new metafield for dynamic new badge",
       "default": false
     },
     {
@@ -184,7 +174,6 @@
       "type": "number",
       "id": "event_duration",
       "label": "Event Duration (minutes)",
-      "info": "Connect to custom.event_duration metafield for dynamic durations",
       "default": 90
     },
     {
