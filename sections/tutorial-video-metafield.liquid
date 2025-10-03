@@ -23,7 +23,7 @@
   <div class='container container--{{ section.settings.container_size }} section-spacing {% if section.settings.add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
     <div class='rte'>
       {%- if use_metafields and video_url != blank -%}
-        <!-- YouTube Video Content -->
+        <!-- YouTube Video Content from Metafields -->
         {%- if video_title != blank -%}
           <h2 style="text-align: center; margin-bottom: 20px;">{{ video_title }}</h2>
         {%- endif -%}
@@ -32,17 +32,17 @@
           <p style="text-align: center; margin-bottom: 30px;">{{ video_description }}</p>
         {%- endif -%}
 
-        <div style="position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 40px;">
-          <iframe 
-            src="{{ video_url }}" 
-            title="{{ video_title | default: 'Tutorial Video' }}" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin" 
-            allowfullscreen
-            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-          </iframe>
-        </div>
+        <iframe 
+          width="100%" 
+          height="600" 
+          src="{{ video_url }}" 
+          title="{{ video_title | default: 'Tutorial Video' }}" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          allowfullscreen
+          style="margin-bottom: 40px;">
+        </iframe>
 
         {%- if video_schema_data != blank -%}
           <script type="application/ld+json">
@@ -50,12 +50,21 @@
           </script>
         {%- endif -%}
 
-      {%- elsif section.settings.custom_liquid != blank -%}
-        <!-- Fallback Custom Liquid -->
-        {{ section.settings.custom_liquid }}
+      {%- elsif section.settings.video_embed != blank -%}
+        <!-- Fallback Video Embed from Section Setting -->
+        <iframe 
+          width="100%" 
+          height="600" 
+          src="{{ section.settings.video_embed }}" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          allowfullscreen
+          style="margin-bottom: 40px;">
+        </iframe>
       {%- else -%}
         <!-- Default Message -->
-        <h2 class='custom-liquid__stub h5'>Configure tutorial.video_url metafield to display video content.</h2>
+        <h2 class='custom-liquid__stub h5'>Configure a video source to display video content.</h2>
       {%- endif -%}
     </div>
   </div>
@@ -77,51 +86,24 @@
       "info": "Use tutorial.video_* metafields for content"
     },
     {
-      "type": "liquid",
-      "id": "custom_liquid",
-      "label": "t:sections.general_section_settings.liquid.label",
-      "info": "t:sections.general_section_settings.liquid.info"
+      "type": "url",
+      "id": "video_embed",
+      "label": "Video Embed URL",
+      "info": "Paste YouTube or Vimeo embed link. Supports dynamic sources."
     },
     {
       "type": "select",
       "id": "color_scheme",
       "options": [
-        {
-          "value": "default",
-          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
-        },
-        {
-          "value": "primary",
-          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
-        },
-        {
-          "value": "secondary",
-          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
-        },
-        {
-          "value": "custom-1",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
-        },
-        {
-          "value": "custom-2",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
-        },
-        {
-          "value": "custom-3",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
-        },
-        {
-          "value": "white",
-          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
-        },
-        {
-          "value": "black",
-          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
-        },
-        {
-          "value": "custom-5",
-          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
-        }
+        { "value": "default", "label": "t:sections.general_section_settings.color_scheme_option_default_label" },
+        { "value": "primary", "label": "t:sections.general_section_settings.color_scheme_option_primary_label" },
+        { "value": "secondary", "label": "t:sections.general_section_settings.color_scheme_option_secondary_label" },
+        { "value": "custom-1", "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label" },
+        { "value": "custom-2", "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label" },
+        { "value": "custom-3", "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label" },
+        { "value": "white", "label": "t:sections.general_section_settings.color_scheme_option_white_text_label" },
+        { "value": "black", "label": "t:sections.general_section_settings.color_scheme_option_black_text_label" },
+        { "value": "custom-5", "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label" }
       ],
       "default": "custom-1",
       "label": "t:sections.general_section_settings.color_scheme_label",
@@ -131,26 +113,11 @@
       "type": "select",
       "id": "container_size",
       "options": [
-        {
-          "value": "page-width",
-          "label": "t:sections.general_section_settings.container_size.page_width_option"
-        },
-        {
-          "value": "large",
-          "label": "t:sections.general_section_settings.container_size.large_width_option"
-        },
-        {
-          "value": "medium",
-          "label": "t:sections.general_section_settings.container_size.medium_width_option"
-        },
-        {
-          "value": "small",
-          "label": "t:sections.general_section_settings.container_size.small_width_option"
-        },
-        {
-          "value": "xsmall",
-          "label": "t:sections.general_section_settings.container_size.extra_small_width_option"
-        }
+        { "value": "page-width", "label": "t:sections.general_section_settings.container_size.page_width_option" },
+        { "value": "large", "label": "t:sections.general_section_settings.container_size.large_width_option" },
+        { "value": "medium", "label": "t:sections.general_section_settings.container_size.medium_width_option" },
+        { "value": "small", "label": "t:sections.general_section_settings.container_size.small_width_option" },
+        { "value": "xsmall", "label": "t:sections.general_section_settings.container_size.extra_small_width_option" }
       ],
       "default": "small",
       "label": "t:sections.general_section_settings.container_size.label"
