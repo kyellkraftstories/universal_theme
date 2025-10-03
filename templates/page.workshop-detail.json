@@ -167,7 +167,7 @@
       "type": "booking-form",
       "settings": {
         "lead_time": 7,
-        "public_event_day": "6",
+        "public_event_day": "6{{ page.metafields.custom.public_event_day.value }}",
         "public_event_time": "{{ page.metafields.custom.public_event_time.value }}",
         "host_name": "{{ page.metafields.custom.host_name.value }}",
         "host_bio": "Hi, I'm Nur! With over six years of experience, I've specialized in designing and hosting team-building workshops that bring people together, foster collaboration, and enhance company culture. I'm passionate about helping teams connect, communicate, and grow in meaningful ways. My approach blends creativity, interaction, and fun to create experiences that inspire and strengthen teams.",
