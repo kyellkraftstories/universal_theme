@@ -26,26 +26,27 @@
       "blocks": {
         "image_brwWLw": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_1.value }}"
+          }
         },
         "image_QzyE9n": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_2.value }}"
+          }
         },
         "image_t7tgrR": {
           "type": "image",
-          "settings": {}
-        },
-        "image_mNTADj": {
-          "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_3.value }}"
+          }
         }
       },
       "block_order": [
         "image_brwWLw",
         "image_QzyE9n",
-        "image_t7tgrR",
-        "image_mNTADj"
+        "image_t7tgrR"
       ],
       "name": "t:sections.images_with_text.name",
       "settings": {
@@ -56,15 +57,15 @@
         "img_ratio": "1.3",
         "rotate_images": false,
         "icon": "none",
-        "subheading": "IMAGES WITH TEXT",
-        "heading": "Promo with featured images",
+        "subheading": "{{ page.metafields.tutorial.tutorial_subheading.value }}",
+        "heading": "{{ page.metafields.tutorial.tutorial_heading.value }}",
         "heading_size": "h2",
-        "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
+        "body": "<p>{{ page.metafields.tutorial.tutorial_body | metafield_tag }}</p>",
         "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
-        "first_button_text": "Button label",
-        "first_button_link": "",
+        "first_button_text": "{{ page.metafields.tutorial.tutorial_first_button_label.value }}",
+        "first_button_link": "{{ page.metafields.tutorial.tutorial_first_button_link.value }}",
         "first_button_style": "solid",
         "call_button_text": "Call us",
         "call_button_phone": "",
@@ -79,132 +80,12 @@
       "name": "Tutorial Video",
       "settings": {
         "use_metafields": true,
-        "video_embed": "https://www.youtube.com/embed/BOBE_08eUBo?si=S9pLU9AyPzLguQsg",
+        "video_embed": "{{ page.metafields.tutorial.tutorial_video_link.value }}",
         "color_scheme": "default",
-        "container_size": "medium",
+        "container_size": "small",
         "add_side_paddings": true,
         "section_spacing_top": 0,
         "section_spacing_bottom": 0
-      }
-    },
-    "featured_product_EiEgjp": {
-      "type": "featured-product",
-      "blocks": {
-        "vendor_Wqrk4e": {
-          "type": "vendor",
-          "settings": {}
-        },
-        "title_m6ByDP": {
-          "type": "title",
-          "settings": {
-            "heading_size": "h2"
-          }
-        },
-        "price_grdiCk": {
-          "type": "price",
-          "settings": {
-            "price_size": "md",
-            "show_tax_status": true,
-            "show_sale_amount_badge": true,
-            "highlight_sale_price": true
-          }
-        },
-        "sku_8QJtiy": {
-          "type": "sku",
-          "settings": {}
-        },
-        "variant_picker_QygG3G": {
-          "type": "variant_picker",
-          "settings": {
-            "option_type": "button-solid",
-            "show_swatches": true,
-            "primary_swatch_option_type": "variant-images",
-            "secondary_swatch_option_type": "swatches",
-            "hide_single_value_options": false,
-            "option_name": "",
-            "information_drawer_button_label": "",
-            "text": "",
-            "page": "",
-            "image_width": 60
-          }
-        },
-        "inventory_status_bC7cnJ": {
-          "type": "inventory_status",
-          "settings": {
-            "show_inventory_status": "always",
-            "inventory_threshhold": 5,
-            "text_when_many_in_stock": "Many in stock",
-            "text_when_few_in_stock": "Act now, few in stock!",
-            "show_inventory_counter": false,
-            "high_level_indicator_color": "#008a00",
-            "low_level_indicator_color": "#ff0000",
-            "color_inventory_label": false
-          }
-        },
-        "quantity_selector_c7UXiT": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons_aeFamP": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "enable_pickup_availability": true,
-            "enable_gift_card": false,
-            "add_to_cart_btn_style": "outline",
-            "checkout_btn_style": "solid"
-          }
-        },
-        "description_Jqr7XE": {
-          "type": "description",
-          "settings": {
-            "title": "Description",
-            "heading_size": "caption3",
-            "body_size": "body3",
-            "block_style": "static",
-            "icon": "none",
-            "icon_size": 24
-          }
-        },
-        "share_mFzXxH": {
-          "type": "share",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "vendor_Wqrk4e",
-        "title_m6ByDP",
-        "price_grdiCk",
-        "sku_8QJtiy",
-        "variant_picker_QygG3G",
-        "inventory_status_bC7cnJ",
-        "quantity_selector_c7UXiT",
-        "buy_buttons_aeFamP",
-        "description_Jqr7XE",
-        "share_mFzXxH"
-      ],
-      "name": "t:sections.featured_product.name",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "media_to_content_ratio": "fixed",
-        "product": "",
-        "img_ratio": "portrait",
-        "layout": "thumbnails-left",
-        "desktop_space_between_media": 20,
-        "thumbnails_size": 88,
-        "mobile_layout": "thumbnails-right",
-        "mobile_space_between_media": 20,
-        "show_only_selected_variants": false,
-        "enable_image_zoom": true,
-        "enable_video_looping": false,
-        "enable_video_autoplay": false,
-        "scale_video": true,
-        "add_side_paddings": true,
-        "desktop_spacing_top": 32,
-        "desktop_spacing_bottom": 48,
-        "mobile_spacing_top": 12,
-        "mobile_spacing_bottom": 12
       }
     },
     "featured_collection_product_FtUpc4": {
@@ -301,7 +182,6 @@
     "main",
     "hero_with_dynamic_items_PY4q8m",
     "tutorial_video_metafield_N8YmNm",
-    "featured_product_EiEgjp",
     "featured_collection_product_FtUpc4"
   ]
 }
