@@ -1,0 +1,331 @@
+{%- liquid
+  assign use_metafields = section.settings.use_metafields | default: false
+  
+  # Metafield content
+  assign tutorial_title = page.metafields.tutorial.title.value
+  assign tutorial_subtitle = page.metafields.tutorial.subtitle.value
+  assign tutorial_description = page.metafields.tutorial.description.value
+  assign tutorial_images = page.metafields.tutorial.hero_images.value
+  assign tutorial_button_text = page.metafields.tutorial.button_text.value
+  assign tutorial_button_link = page.metafields.tutorial.button_link.value
+  assign tutorial_kit_button_text = page.metafields.tutorial.kit_button_text.value
+  assign tutorial_kit_button_link = page.metafields.tutorial.kit_button_link.value
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+      --gsc-section-spacing-top: {{ section.settings.section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section.settings.section_spacing_bottom }}px;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class='section section-{{ section.id }} color-{{ section.settings.color_scheme }}'>
+  <div class='container container--{{ section.settings.container_size }} section-spacing{% if section.settings.add_side_paddings %} container--with-aside-paddings{% endif %}'>
+    
+    <div class="images-with-text images-with-text--{{ section.settings.content_layout }}">
+      
+      {%- if use_metafields and tutorial_images.size > 0 -%}
+        <div class="images-with-text__images images-with-text__images--{{ section.settings.image_layout }}">
+          {%- for image in tutorial_images limit: 3 -%}
+            <div class="images-with-text__image-wrapper">
+              <img 
+                src="{{ image | image_url: width: 800 }}"
+                alt="{{ image.alt | default: tutorial_title }}"
+                class="images-with-text__image"
+                loading="lazy"
+              >
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- elsif section.blocks.size > 0 -%}
+        <div class="images-with-text__images images-with-text__images--{{ section.settings.image_layout }}">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'image' -%}
+                {%- if block.settings.image -%}
+                  <div class="images-with-text__image-wrapper" {{ block.shopify_attributes }}>
+                    <img 
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      alt="{{ block.settings.image.alt | default: 'Tutorial image' }}"
+                      class="images-with-text__image"
+                      loading="lazy"
+                    >
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="images-with-text__content">
+        {%- if use_metafields and tutorial_subtitle != blank -%}
+          <p class="images-with-text__subtitle">{{ tutorial_subtitle }}</p>
+        {%- elsif section.settings.subheading != blank -%}
+          <p class="images-with-text__subtitle">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+        {%- if use_metafields and tutorial_title != blank -%}
+          <h1 class="images-with-text__heading {{ section.settings.heading_size }}">{{ tutorial_title }}</h1>
+        {%- elsif section.settings.heading != blank -%}
+          <h1 class="images-with-text__heading {{ section.settings.heading_size }}">{{ section.settings.heading }}</h1>
+        {%- else -%}
+          <h1 class="images-with-text__heading {{ section.settings.heading_size }}">{{ page.title }}</h1>
+        {%- endif -%}
+
+        {%- if use_metafields and tutorial_description != blank -%}
+          <div class="images-with-text__body {{ section.settings.body_size }}">{{ tutorial_description }}</div>
+        {%- elsif section.settings.body != blank -%}
+          <div class="images-with-text__body {{ section.settings.body_size }}">{{ section.settings.body }}</div>
+        {%- endif -%}
+
+        <div class="images-with-text__buttons">
+          {%- if use_metafields and tutorial_button_text != blank and tutorial_button_link != blank -%}
+            <a href="{{ tutorial_button_link }}" class="button button--primary">
+              {{ tutorial_button_text }}
+            </a>
+          {%- elsif section.settings.first_button_text != blank and section.settings.first_button_link != blank -%}
+            <a href="{{ section.settings.first_button_link }}" class="button button--primary">
+              {{ section.settings.first_button_text }}
+            </a>
+          {%- endif -%}
+
+          {%- if use_metafields and tutorial_kit_button_text != blank and tutorial_kit_button_link != blank -%}
+            <a href="{{ tutorial_kit_button_link }}" class="button button--secondary">
+              {{ tutorial_kit_button_text }}
+            </a>
+          {%- elsif section.settings.second_button_text != blank and section.settings.second_button_link != blank -%}
+            <a href="{{ section.settings.second_button_link }}" class="button button--secondary">
+              {{ section.settings.second_button_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Tutorial Hero (Metafield)",
+  "class": "section-tutorial-hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use page metafields",
+      "default": true,
+      "info": "Use tutorial.* metafields for content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Fallback Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Fallback Body"
+    },
+    {
+      "type": "text",
+      "id": "first_button_text",
+      "label": "Fallback Watch Button Text"
+    },
+    {
+      "type": "url",
+      "id": "first_button_link",
+      "label": "Fallback Watch Button Link"
+    },
+    {
+      "type": "text",
+      "id": "second_button_text",
+      "label": "Fallback Kit Button Text"
+    },
+    {
+      "type": "url",
+      "id": "second_button_link",
+      "label": "Fallback Kit Button Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "select",
+      "id": "content_layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Content layout"
+    },
+    {
+      "type": "select",
+      "id": "image_layout",
+      "options": [
+        {
+          "value": "collage",
+          "label": "Collage"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "collage",
+      "label": "Image layout"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.general_section_settings.heading_size_label"
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "options": [
+        {
+          "value": "body1",
+          "label": "t:sections.general_section_settings.body_size_1_option"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        }
+      ],
+      "default": "body2",
+      "label": "t:sections.general_section_settings.body_size_label"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Fallback Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tutorial Hero (Metafield)"
+    }
+  ]
+}
+{% endschema %}
