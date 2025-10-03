@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -12,10 +21,34 @@
         "section_spacing_bottom": 96
       }
     },
-    "tutorial_hero": {
-      "type": "tutorial-hero-metafield",
+    "hero_with_dynamic_items_PY4q8m": {
+      "type": "hero-with-dynamic-items",
+      "blocks": {
+        "image_brwWLw": {
+          "type": "image",
+          "settings": {}
+        },
+        "image_QzyE9n": {
+          "type": "image",
+          "settings": {}
+        },
+        "image_t7tgrR": {
+          "type": "image",
+          "settings": {}
+        },
+        "image_mNTADj": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image_brwWLw",
+        "image_QzyE9n",
+        "image_t7tgrR",
+        "image_mNTADj"
+      ],
+      "name": "t:sections.images_with_text.name",
       "settings": {
-        "use_metafields": true,
         "color_scheme": "default",
         "container_size": "large",
         "content_layout": "left",
@@ -23,61 +56,139 @@
         "img_ratio": "1.3",
         "rotate_images": false,
         "icon": "none",
-        "heading_size": "h1",
-        "body_size": "body2",
+        "subheading": "IMAGES WITH TEXT",
+        "heading": "Promo with featured images",
+        "heading_size": "h2",
+        "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
+        "body_size": "body3",
         "content_alignment": "left",
         "desktop_content_width": 360,
+        "first_button_text": "Button label",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "call_button_text": "Call us",
+        "call_button_phone": "",
+        "call_button_style": "solid",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
       }
     },
-    "tutorial_video": {
+    "tutorial_video_metafield_N8YmNm": {
       "type": "tutorial-video-metafield",
+      "name": "Tutorial Video",
       "settings": {
         "use_metafields": true,
+        "custom_liquid": "",
         "color_scheme": "custom-1",
-        "enable_background_around_container": false,
         "container_size": "small",
-        "desktop_ratio": 0.6,
-        "mobile_ratio": 0.6,
-        "enable_autoplay": false,
-        "enable_controls": true,
-        "enable_looping": false,
-        "mute_video": false,
-        "desktop_overlay_opacity": 55,
-        "mobile_overlay_opacity": 20,
-        "heading_size": "h3",
-        "body_size": "body3",
-        "desktop_content_position": "center",
-        "desktop_content_align": "center",
-        "content_width": 528,
-        "content_spacing": 116,
-        "mobile_content_position": "center",
-        "mobile_content_align": "center",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 96
       }
     },
-    "tutorial_steps": {
-      "type": "How-to",
-      "disabled": true,
+    "featured_product_EiEgjp": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_Wqrk4e": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_m6ByDP": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "price_grdiCk": {
+          "type": "price",
+          "settings": {
+            "price_size": "md",
+            "show_tax_status": true,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "sku_8QJtiy": {
+          "type": "sku",
+          "settings": {}
+        },
+        "variant_picker_QygG3G": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-solid",
+            "show_swatches": true,
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "option_name": "",
+            "information_drawer_button_label": "",
+            "text": "",
+            "page": "",
+            "image_width": 60
+          }
+        },
+        "inventory_status_bC7cnJ": {
+          "type": "inventory_status",
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 5,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": false,
+            "high_level_indicator_color": "#008A00",
+            "low_level_indicator_color": "#FF0000",
+            "color_inventory_label": false
+          }
+        },
+        "quantity_selector_c7UXiT": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_aeFamP": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "enable_pickup_availability": true,
+            "enable_gift_card": false,
+            "add_to_cart_btn_style": "outline",
+            "checkout_btn_style": "solid"
+          }
+        },
+        "description_Jqr7XE": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none",
+            "icon_size": 24
+          }
+        },
+        "share_mFzXxH": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor_Wqrk4e",
+        "title_m6ByDP",
+        "price_grdiCk",
+        "sku_8QJtiy",
+        "variant_picker_QygG3G",
+        "inventory_status_bC7cnJ",
+        "quantity_selector_c7UXiT",
+        "buy_buttons_aeFamP",
+        "description_Jqr7XE",
+        "share_mFzXxH"
+      ],
+      "name": "t:sections.featured_product.name",
       "settings": {
-        "tutorial_title": "Step-by-Step Instructions",
-        "total_time": "PT30M",
-        "difficulty_level": "Beginner",
-        "estimated_cost_min": "25",
-        "estimated_cost_max": "45",
-        "tutorial_description": "<p>Follow these detailed steps to complete your project.</p>",
-        "add_schema": true
-      }
-    },
-    "related_product": {
-      "type": "tutorial-product-metafield",
-      "settings": {
-        "use_metafields": true,
         "color_scheme": "default",
+        "container_size": "large",
+        "media_to_content_ratio": "fixed",
+        "product": "",
         "img_ratio": "portrait",
         "layout": "thumbnails-left",
         "desktop_space_between_media": 20,
@@ -95,79 +206,12 @@
         "mobile_spacing_top": 12,
         "mobile_spacing_bottom": 12
       }
-    },
-    "tutorial_tips_1": {
-      "type": "tutorial-tips-metafield",
-      "disabled": true,
-      "settings": {
-        "use_metafields": true,
-        "tip_number": 1,
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_align": "left",
-        "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 20
-      }
-    },
-    "tutorial_tips_2": {
-      "type": "tutorial-tips-metafield",
-      "disabled": true,
-      "settings": {
-        "use_metafields": true,
-        "tip_number": 2,
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_align": "left",
-        "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 20
-      }
-    },
-    "tutorial_tips_3": {
-      "type": "tutorial-tips-metafield",
-      "disabled": true,
-      "settings": {
-        "use_metafields": true,
-        "tip_number": 3,
-        "color_scheme": "default",
-        "container_size": "small",
-        "content_align": "left",
-        "add_side_paddings": true,
-        "section_spacing_top": 20,
-        "section_spacing_bottom": 20
-      }
-    },
-    "tutorial_collection": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "title": "Related Products",
-        "heading_size": "h2",
-        "color_scheme": "default",
-        "container_size": "large",
-        "img_ratio": "square",
-        "product_card_align": "left",
-        "cards_to_show": 16,
-        "desktop_columns": 4,
-        "desktop_space_between_cards": 16,
-        "mobile_space_between_cards": 16,
-        "show_navigation_on_hover": true,
-        "add_side_paddings": true,
-        "section_spacing_top": 96,
-        "section_spacing_bottom": 48
-      }
     }
   },
   "order": [
     "main",
-    "tutorial_hero",
-    "tutorial_video", 
-    "tutorial_steps",
-    "related_product",
-    "tutorial_tips_1",
-    "tutorial_tips_2", 
-    "tutorial_tips_3",
-    "tutorial_collection"
+    "hero_with_dynamic_items_PY4q8m",
+    "tutorial_video_metafield_N8YmNm",
+    "featured_product_EiEgjp"
   ]
 }
