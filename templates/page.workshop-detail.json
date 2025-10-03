@@ -177,7 +177,7 @@
         "discount_threshold_2": 20,
         "discount_rate_2": 15,
         "event_title": "{{ page.metafields.custom.event_title.value }}",
-        "event_type": "In-person",
+        "event_type": "Virtual / Live Hosted Event",
         "location_address_1": "<p>{{ page.metafields.custom.location_address_1 | metafield_tag }}</p>",
         "location_address_2": "",
         "star_rating": "{{ page.metafields.custom.star_rating_0_5_supports_decimals.value }}",
