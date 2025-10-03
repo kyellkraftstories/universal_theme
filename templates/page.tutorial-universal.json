@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -16,17 +25,19 @@
       "type": "tutorial-hero-metafield",
       "settings": {
         "use_metafields": true,
+        "subheading": "",
+        "heading": "",
+        "body": "",
+        "first_button_text": "",
+        "first_button_link": "",
+        "second_button_text": "",
+        "second_button_link": "",
         "color_scheme": "default",
         "container_size": "large",
         "content_layout": "left",
         "image_layout": "collage",
-        "img_ratio": "1.3",
-        "rotate_images": false,
-        "icon": "none",
         "heading_size": "h1",
         "body_size": "body2",
-        "content_alignment": "left",
-        "desktop_content_width": 360,
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 80
@@ -36,25 +47,9 @@
       "type": "tutorial-video-metafield",
       "settings": {
         "use_metafields": true,
+        "custom_liquid": "<iframe width=\"100%\" height=\"600\" src=\"https://www.youtube.com/embed/A3CEhDtxTpc?si=QKDiADvzANwDalki\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
         "color_scheme": "custom-1",
-        "enable_background_around_container": false,
         "container_size": "small",
-        "desktop_ratio": 0.6,
-        "mobile_ratio": 0.6,
-        "enable_autoplay": false,
-        "enable_controls": true,
-        "enable_looping": false,
-        "mute_video": false,
-        "desktop_overlay_opacity": 55,
-        "mobile_overlay_opacity": 20,
-        "heading_size": "h3",
-        "body_size": "body3",
-        "desktop_content_position": "center",
-        "desktop_content_align": "center",
-        "content_width": 528,
-        "content_spacing": 116,
-        "mobile_content_position": "center",
-        "mobile_content_align": "center",
         "add_side_paddings": true,
         "section_spacing_top": 48,
         "section_spacing_bottom": 96
@@ -65,30 +60,27 @@
       "disabled": true,
       "settings": {
         "tutorial_title": "Step-by-Step Instructions",
+        "tutorial_description": "<p>Follow these detailed steps to complete your project.</p>",
         "total_time": "PT30M",
+        "prep_time": "PT10M",
         "difficulty_level": "Beginner",
         "estimated_cost_min": "25",
         "estimated_cost_max": "45",
-        "tutorial_description": "<p>Follow these detailed steps to complete your project.</p>",
-        "add_schema": true
+        "skill_keywords": "gardening, terrarium making, plant care, DIY crafts, indoor gardening",
+        "add_schema": true,
+        "add_video_schema": false,
+        "tutorial_video_url": ""
       }
     },
     "related_product": {
       "type": "tutorial-product-metafield",
       "settings": {
         "use_metafields": true,
+        "product": "",
         "color_scheme": "default",
         "img_ratio": "portrait",
         "layout": "thumbnails-left",
-        "desktop_space_between_media": 20,
-        "thumbnails_size": 88,
-        "mobile_layout": "thumbnails-right",
-        "mobile_space_between_media": 20,
-        "show_only_selected_variants": false,
         "enable_image_zoom": true,
-        "enable_video_looping": false,
-        "enable_video_autoplay": false,
-        "scale_video": true,
         "add_side_paddings": true,
         "desktop_spacing_top": 32,
         "desktop_spacing_bottom": 48,
@@ -102,6 +94,7 @@
       "settings": {
         "use_metafields": true,
         "tip_number": 1,
+        "tip_content": "",
         "color_scheme": "default",
         "container_size": "small",
         "content_align": "left",
@@ -116,6 +109,7 @@
       "settings": {
         "use_metafields": true,
         "tip_number": 2,
+        "tip_content": "",
         "color_scheme": "default",
         "container_size": "small",
         "content_align": "left",
@@ -130,6 +124,7 @@
       "settings": {
         "use_metafields": true,
         "tip_number": 3,
+        "tip_content": "",
         "color_scheme": "default",
         "container_size": "small",
         "content_align": "left",
@@ -142,10 +137,15 @@
       "type": "featured-collection",
       "disabled": true,
       "settings": {
-        "title": "Related Products",
-        "heading_size": "h2",
         "color_scheme": "default",
         "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Related Products",
+        "heading_size": "h2",
+        "alignment": "center",
+        "collection": "",
+        "featured_products": [],
         "img_ratio": "square",
         "product_card_align": "left",
         "cards_to_show": 16,
@@ -153,6 +153,14 @@
         "desktop_space_between_cards": 16,
         "mobile_space_between_cards": 16,
         "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": "caption",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
         "add_side_paddings": true,
         "section_spacing_top": 96,
         "section_spacing_bottom": 48
@@ -162,11 +170,11 @@
   "order": [
     "main",
     "tutorial_hero",
-    "tutorial_video", 
+    "tutorial_video",
     "tutorial_steps",
     "related_product",
     "tutorial_tips_1",
-    "tutorial_tips_2", 
+    "tutorial_tips_2",
     "tutorial_tips_3",
     "tutorial_collection"
   ]
