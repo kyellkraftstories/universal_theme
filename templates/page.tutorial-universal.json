@@ -82,7 +82,7 @@
         "use_metafields": true,
         "video_embed": "{{ page.metafields.tutorial.tutorial_video_link.value }}",
         "color_scheme": "default",
-        "container_size": "medium",
+        "container_size": "small",
         "add_side_paddings": true,
         "section_spacing_top": 0,
         "section_spacing_bottom": 0
