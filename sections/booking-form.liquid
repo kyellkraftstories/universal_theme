@@ -112,11 +112,13 @@
       "default": 300
     },
     {
-      "type": "checkbox",
+      "type": "text",
       "id": "is_new",
       "label": "Mark as New",
-      "default": false
+      "info": "Connect to custom.is_new Boolean metafield",
+      "default": "false"
     },
+
     {
       "type": "richtext",
       "id": "event_description",
@@ -1466,13 +1468,14 @@ background: linear-gradient(90deg, #4caf50, #81c784); /* Green gradient */
         
         <!-- Conditionally display "NEW" or the star rating based on is_new setting -->
         <div class="event-rating">
-          {% if section.settings.is_new %}
+          {% if section.settings.is_new == 'true' %}
             <span class="new-badge">NEW</span>
           {% else %}
             <span class="star">★</span>
             <span class="rating-number">{{ section.settings.star_rating }}</span>
             <span class="review-link">({{ section.settings.review_count }}+)</span>
           {% endif %}
+
         </div>
       </div>
       
