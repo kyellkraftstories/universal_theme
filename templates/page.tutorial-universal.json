@@ -67,9 +67,9 @@
         "tutorial_title": "Step-by-Step Instructions",
         "total_time": "PT30M",
         "difficulty_level": "Beginner",
-        "estimated_cost_min": 25,
-        "estimated_cost_max": 45,
-        "tutorial_description": "Follow these detailed steps to complete your project.",
+        "estimated_cost_min": "25",
+        "estimated_cost_max": "45",
+        "tutorial_description": "<p>Follow these detailed steps to complete your project.</p>",
         "add_schema": true
       }
     },
