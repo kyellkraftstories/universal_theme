@@ -182,6 +182,20 @@
             "host_handle": "host3",
             "name": "Kai Tanaka"
           }
+        },
+        "image_with_text_jH6rNb": {
+          "type": "image_with_text",
+          "settings": {
+            "name_typography": "display2",
+            "intro_typography": "body2",
+            "host_handle": "host3",
+            "image": "shopify://shop_images/Frame_399.png",
+            "name": "Kai Tanaka",
+            "name_color": "#000000",
+            "intro": "DEMO DEMO DEMO",
+            "intro_color": "#666666",
+            "layout": "left"
+          }
         }
       },
       "block_order": [
@@ -194,7 +208,8 @@
         "host_1_gallery",
         "host_MDr8BW",
         "image_with_text_EJnx3T",
-        "host_gX7h4n"
+        "host_gX7h4n",
+        "image_with_text_jH6rNb"
       ],
       "settings": {
         "heading": "Meet Our Workshop Hosts",
