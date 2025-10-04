@@ -51,7 +51,7 @@
         "host_1": {
           "type": "host",
           "settings": {
-            "name_typography": "display1",
+            "name_typography": "body3",
             "host_handle": "host-1",
             "name": "Özge"
           }
@@ -115,8 +115,8 @@
             "title": "Classes",
             "title_color": "#000000",
             "class_list": "Intro to Procreate, Character Design, Vibrant Color Theory",
-            "tag_color": "#f0f0f0",
-            "tag_opacity": 100,
+            "tag_color": "#fbc9de",
+            "tag_opacity": 55,
             "tag_text_color": "#000000",
             "tag_text_opacity": 100
           }
