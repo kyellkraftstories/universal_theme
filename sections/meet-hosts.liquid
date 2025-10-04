@@ -168,9 +168,20 @@
                           {% for class in classes %}
                             {% assign trimmed_class = class | strip %}
                             {% if trimmed_class != blank %}
+                              {% assign bg_opacity = content_block.settings.tag_opacity | default: 100 | divided_by: 100.0 %}
+                              {% assign text_opacity = content_block.settings.tag_text_opacity | default: 100 | divided_by: 100.0 %}
+                              
                               <span class="meet-hosts__class-tag {{ content_block.settings.class_tag_typography }}" 
-                                style="background-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }}{{ content_block.settings.tag_opacity | default: 100 | divided_by: 100.0 | prepend: '; opacity: ' }}; color: {{ content_block.settings.tag_text_color | default: '#000000' }}{{ content_block.settings.tag_text_opacity | default: 100 | divided_by: 100.0 | prepend: '; opacity: ' }};">
-                                {{ trimmed_class }}
+                                style="
+                                  --tag-bg-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }};
+                                  --tag-bg-opacity: {{ bg_opacity }};
+                                  --tag-text-color: {{ content_block.settings.tag_text_color | default: '#000000' }};
+                                  --tag-text-opacity: {{ text_opacity }};
+                                  background-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }};
+                                  opacity: {{ bg_opacity }};
+                                  color: {{ content_block.settings.tag_text_color | default: '#000000' }};
+                                ">
+                                <span style="opacity: {{ text_opacity }};">{{ trimmed_class }}</span>
                               </span>
                             {% endif %}
                           {% endfor %}
