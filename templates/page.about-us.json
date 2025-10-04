@@ -60,8 +60,8 @@
         "host_1_image": {
           "type": "image_with_text",
           "settings": {
-            "story_title_typography": "display1",
-            "story_content_typography": "body1",
+            "story_title_typography": "display3",
+            "story_content_typography": "body3",
             "host_handle": "host-1",
             "image": "shopify://shop_images/Rectangle_75.png",
             "name": "Özge",
