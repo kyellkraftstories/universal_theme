@@ -59,8 +59,8 @@
         "host_1_image": {
           "type": "image_with_text",
           "settings": {
-            "name_typography": "display1",
-            "intro_typography": "body2",
+            "name_typography": "display2",
+            "intro_typography": "body0",
             "host_handle": "host-1",
             "image": "shopify://shop_images/Rectangle_75.png",
             "name": "Özge",
@@ -73,12 +73,12 @@
         "host_1_story": {
           "type": "story",
           "settings": {
-            "story_title_typography": "display2",
-            "story_content_typography": "body2",
+            "story_title_typography": "display1",
+            "story_content_typography": "body1",
             "host_handle": "host-1",
             "title": "My Story",
             "title_color": "#000000",
-            "content": "<p>Share your journey, passion for crafts, and what inspired you to become a workshop host.</p>",
+            "content": "<p>I graduated in English Translation & Interpreting, and along the way I became a teacher, translator, and now a proud member of the KraftStories crew. Since joining in January 2025, I’ve been the friendly voice behind our customer support. My mission? Make sure every guest leaves smiling.<br/><br/>What I love most is how KraftStories feels less like a company and more like a circle of friends who just happen to work together. No stiff hierarchy, just lots of support, laughs, and learning. Every time I help solve a problem or brighten someone’s day, it reminds me why I love this job because at the heart of it, we’re all here to spread a little love, creativity and happiness.</p>",
             "content_color": "#666666",
             "alignment": "left"
           }
@@ -87,15 +87,16 @@
           "type": "skills_interests",
           "settings": {
             "skills_title_typography": "display2",
-            "hobbies_title_typography": "h4",
+            "hobbies_title_typography": "h5",
             "hobbies_list_typography": "body2",
             "host_handle": "host-1",
             "title": "Skills & Interests",
             "title_color": "#000000",
             "hobbies_title": "Hobbies & Interest",
             "hobbies_title_color": "#000000",
-            "hobbies_text_color": "#666666",
-            "hobby_1_name": "",
+            "hobbies_text_color": "#46897b",
+            "hobby_1_name": "Painting",
+            "hobby_1_icon": "shopify://shop_images/Vector_4.png",
             "hobby_2_name": "",
             "hobby_3_name": "",
             "hobby_4_name": "",
