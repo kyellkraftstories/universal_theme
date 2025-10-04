@@ -98,8 +98,8 @@
                       {% endif %}
                     </div>
 
-                      {% when 'story' %}
-                        <div class="meet-hosts__story meet-hosts__story--{{ content_block.settings.alignment | default: 'left' }}">
+                  {% when 'story' %}
+                    <div class="meet-hosts__story meet-hosts__story--{{ content_block.settings.alignment | default: 'left' }}">
                           {% if content_block.settings.title != blank %}
                             <h3 class="meet-hosts__story-title {{ content_block.settings.story_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
                               {{ content_block.settings.title }}
@@ -201,8 +201,8 @@
                       {% endif %}
                     </div>
 
-                      {% when 'connect' %}
-                        <div class="meet-hosts__connect">
+                  {% when 'connect' %}
+                    <div class="meet-hosts__connect">
                           {% if content_block.settings.title != blank %}
                             <h4 class="meet-hosts__connect-title" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
                               {{ content_block.settings.title }}
