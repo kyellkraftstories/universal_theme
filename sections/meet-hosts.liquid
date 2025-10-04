@@ -130,7 +130,7 @@
                         </h5>
                       {% endif %}
 
-                    {
+                    {[
                                                 {% if content_block.settings.name != blank %}
                                                   <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
                                                 {% endif %}
