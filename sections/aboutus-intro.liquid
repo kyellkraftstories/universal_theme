@@ -86,8 +86,10 @@
       <div class="aboutus-intro__story">
         {% if section.settings.story_title != blank %}
           <div class="aboutus-intro__story-header">
-            <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }}">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
-            <span class="aboutus-intro__story-arrow">↘</span>
+            <span class="aboutus-intro__story-title-arrow">
+              <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }}">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
+              <span class="aboutus-intro__story-arrow">↘</span>
+            </span>
           </div>
         {% endif %}
         
@@ -185,8 +187,13 @@
   flex-shrink: 0;
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
   min-width: 280px;
+}
+
+.aboutus-intro__story-title-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .aboutus-intro__story-title {
@@ -198,7 +205,8 @@
 .aboutus-intro__story-arrow {
   font-size: 2rem;
   color: var(--gsc-aboutus-story-title-color);
-  margin-top: 0.25rem;
+  margin-left: 0.25rem;
+  margin-top: 0;
 }
 
 .aboutus-intro__story-content {
