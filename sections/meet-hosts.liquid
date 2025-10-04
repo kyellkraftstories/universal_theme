@@ -14,11 +14,11 @@
 
   <div class="meet-hosts__container">
     {% if section.settings.heading != blank %}
-      <h2 class="meet-hosts__heading {{ section.settings.heading_typography }}" style="color: {{ section.settings.heading_color | default: '#000000' }};">{{ section.settings.heading }}</h2>
+        <h2 class="meet-hosts__heading {% if section.settings.heading_typography %}{{ section.settings.heading_typography }}{% endif %}" style="color: {{ section.settings.heading_color | default: '#000000' }};">{{ section.settings.heading }}</h2>
     {% endif %}
     
     {% if section.settings.subheading != blank %}
-      <p class="meet-hosts__subheading {{ section.settings.subheading_typography }}" style="color: {{ section.settings.subheading_color | default: '#666666' }};">{{ section.settings.subheading }}</p>
+        <p class="meet-hosts__subheading {% if section.settings.subheading_typography %}{{ section.settings.subheading_typography }}{% endif %}" style="color: {{ section.settings.subheading_color | default: '#666666' }};">{{ section.settings.subheading }}</p>
     {% endif %}
 
     {% assign host_blocks = section.blocks | where: 'type', 'host' %}
@@ -38,6 +38,20 @@
               </button>
 
           {% endfor %}
+            {% for host_block in host_blocks %}
+              {% assign current_handle = host_block.settings.host_handle | default: host_block.id %}
+              <button
+                class="meet-hosts__tab {% if section.settings.tab_pill_typography %}{{ section.settings.tab_pill_typography }}{% endif %}"
+                id="tab-{{ current_handle }}"
+                data-tab-target="panel-{{ current_handle }}"
+                role="tab"
+                aria-controls="panel-{{ current_handle }}"
+                aria-selected="false"
+                tabindex="0"
+              >
+                {{ host_block.settings.name }}
+              </button>
+            {% endfor %}
 
       </div>
 
@@ -67,6 +81,22 @@
                           {% endif %}
                         </div>
                         {% if content_block.settings.image != blank %}
+                    {
+                      "type": "select",
+                      "id": "heading_typography",
+                      "label": "Section Heading Typography",
+                      "options": [
+                        { "value": "display1", "label": "Display 1" },
+                        { "value": "display2", "label": "Display 2" },
+                        { "value": "h1", "label": "Heading 1" },
+                        { "value": "h2", "label": "Heading 2" },
+                        { "value": "h3", "label": "Heading 3" },
+                        { "value": "h4", "label": "Heading 4" },
+                        { "value": "h5", "label": "Heading 5" },
+                        { "value": "h6", "label": "Heading 6" }
+                      ],
+                      "default": "display2"
+                    },
                           <div class="meet-hosts__image-wrapper">
                             <img 
                               src="{{ content_block.settings.image | image_url: width: 400 }}"
@@ -79,6 +109,23 @@
                       {% else %}
                         {% if content_block.settings.image != blank %}
                           <div class="meet-hosts__image-wrapper">
+                    {
+                      "type": "select",
+                      "id": "subheading_typography",
+                      "label": "Section Subheading Typography",
+                      "options": [
+                        { "value": "body1", "label": "Body 1" },
+                        { "value": "body2", "label": "Body 2" },
+                        { "value": "body3", "label": "Body 3" },
+                        { "value": "body4", "label": "Body 4" },
+                        { "value": "body5", "label": "Body 5" },
+                        { "value": "body6", "label": "Body 6" },
+                        { "value": "caption1", "label": "Caption 1" },
+                        { "value": "caption2", "label": "Caption 2" },
+                        { "value": "caption3", "label": "Caption 3" }
+                      ],
+                      "default": "body2"
+                    },
                             <img 
                               src="{{ content_block.settings.image | image_url: width: 400 }}"
                               alt="{{ content_block.settings.image.alt | default: content_block.settings.name }}"
@@ -127,6 +174,23 @@
                         </h5>
                       {% endif %}
 
+                    {
+                      "type": "select",
+                      "id": "tab_pill_typography",
+                      "label": "Tab Pill Typography",
+                      "options": [
+                        { "value": "body1", "label": "Body 1" },
+                        { "value": "body2", "label": "Body 2" },
+                        { "value": "body3", "label": "Body 3" },
+                        { "value": "body4", "label": "Body 4" },
+                        { "value": "body5", "label": "Body 5" },
+                        { "value": "body6", "label": "Body 6" },
+                        { "value": "caption1", "label": "Caption 1" },
+                        { "value": "caption2", "label": "Caption 2" },
+                        { "value": "caption3", "label": "Caption 3" }
+                      ],
+                      "default": "body2"
+                    }
                       <div class="meet-hosts__hobbies-list {{ content_block.settings.hobbies_list_typography }}">
                         {% for i in (1..6) %}
                           {% assign hobby_key = 'hobby_' | append: i | append: '_name' %}
@@ -1047,24 +1111,24 @@ document.addEventListener("DOMContentLoaded", () => {
           "default": "#000000"
         },
         {
-          "type": "richtext",
-          "id": "content",
-          "label": "Story Content"
-        },
-        {
-          "type": "color",
-          "id": "content_color",
-          "label": "Content Color",
-          "default": "#666666"
-        },
-        {
-          "type": "select",
-          "id": "alignment",
-          "label": "Text Alignment",
-          "options": [
+          "type": "host",
+          "name": "Host",
+          "settings": [
             {
-              "value": "left",
-              "label": "Left"
+              "type": "text",
+              "id": "host_handle",
+              "label": "Host Handle",
+              "info": "Unique identifier for this host (e.g., 'ozge', 'sophia-chen'). Use this same handle in content blocks below.",
+              "placeholder": "e.g., ozge"
+            },
+            {
+              "type": "text",
+              "id": "name",
+              "label": "Host Name",
+              "default": "Host Name"
+            }
+          ]
+        },
             },
             {
               "value": "center",
@@ -1080,17 +1144,16 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     {
-      "type": "skills_interests",
-      "name": "Skills & Interests",
+      "type": "image_with_text",
+      "name": "Image with Text",
       "settings": [
         {
           "type": "select",
-          "id": "classes_title_typography",
-          "label": "Classes Title Typography",
+          "id": "name_typography",
+          "label": "Name Typography",
           "options": [
             { "value": "display1", "label": "Display 1" },
             { "value": "display2", "label": "Display 2" },
-            { "value": "display3", "label": "Display 3" },
             { "value": "h1", "label": "Heading 1" },
             { "value": "h2", "label": "Heading 2" },
             { "value": "h3", "label": "Heading 3" },
@@ -1102,10 +1165,9 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           "type": "select",
-          "id": "class_tag_typography",
-          "label": "Class Tag Typography",
+          "id": "intro_typography",
+          "label": "Introduction Typography",
           "options": [
-            { "value": "body0", "label": "Body 0" },
             { "value": "body1", "label": "Body 1" },
             { "value": "body2", "label": "Body 2" },
             { "value": "body3", "label": "Body 3" },
@@ -1118,6 +1180,49 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           "type": "text",
           "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Host Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "color",
+          "id": "name_color",
+          "label": "Name Color",
+          "default": "#000000"
+        },
+        {
+          "type": "textarea",
+          "id": "intro",
+          "label": "Introduction Text"
+        },
+        {
+          "type": "color",
+          "id": "intro_color",
+          "label": "Introduction Text Color",
+          "default": "#666666"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Image Position",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    },
           "label": "Host Handle",
           "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
           "placeholder": "e.g., ozge"
