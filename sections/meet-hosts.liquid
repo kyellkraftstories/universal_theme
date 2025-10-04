@@ -14,11 +14,11 @@
 
   <div class="meet-hosts__container">
     {% if section.settings.heading != blank %}
-      <h2 class="meet-hosts__heading" style="color: {{ section.settings.heading_color | default: '#000000' }};">{{ section.settings.heading }}</h2>
+      <h2 class="meet-hosts__heading {{ section.settings.heading_typography }}" style="color: {{ section.settings.heading_color | default: '#000000' }};">{{ section.settings.heading }}</h2>
     {% endif %}
     
     {% if section.settings.subheading != blank %}
-      <p class="meet-hosts__subheading" style="color: {{ section.settings.subheading_color | default: '#666666' }};">{{ section.settings.subheading }}</p>
+      <p class="meet-hosts__subheading {{ section.settings.subheading_typography }}" style="color: {{ section.settings.subheading_color | default: '#666666' }};">{{ section.settings.subheading }}</p>
     {% endif %}
 
     {% assign host_blocks = section.blocks | where: 'type', 'host' %}
@@ -28,7 +28,7 @@
           {% for host_block in host_blocks %}
             {% assign current_handle = host_block.settings.host_handle | default: host_block.id %}
               <button 
-                class="meet-hosts__tab{% if forloop.first %} meet-hosts__tab--active{% endif %}"
+                class="meet-hosts__tab {{ section.settings.tab_typography }}{% if forloop.first %} meet-hosts__tab--active{% endif %}"
                 role="tab"
                 aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
                 aria-controls="host-{{ current_handle }}"
