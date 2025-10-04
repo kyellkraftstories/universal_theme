@@ -88,7 +88,7 @@
           "settings": {
             "skills_title_typography": "display2",
             "hobbies_title_typography": "h5",
-            "hobbies_list_typography": "body2",
+            "hobbies_list_typography": "body1",
             "host_handle": "host-1",
             "title": "Skills & Interests",
             "title_color": "#000000",
