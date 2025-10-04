@@ -28,7 +28,7 @@
           {% for host_block in host_blocks %}
             {% assign current_handle = host_block.settings.host_handle | default: host_block.id %}
               <button 
-                class="meet-hosts__tab {{ section.settings.tab_typography }}{% if forloop.first %} meet-hosts__tab--active{% endif %}"
+                class="meet-hosts__tab {% if section.settings.tab_pill_typography %}{{ section.settings.tab_pill_typography }}{% endif %}{% if forloop.first %} meet-hosts__tab--active{% endif %}"
                 role="tab"
                 aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
                 aria-controls="host-{{ current_handle }}"
@@ -168,19 +168,22 @@
                         </h4>
                       {% endif %}
 
-                      {% if content_block.settings.hobbies_title != blank %}
-                        <h5 class="meet-hosts__hobbies-title {{ content_block.settings.hobbies_title_typography }}" style="color: {{ content_block.settings.hobbies_title_color | default: '#000000' }};">
-                          {{ content_block.settings.hobbies_title }}
+                                          {% if content_block.settings.name != blank %}
+                                            <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: #333333;">{{ content_block.settings.name }}</h3>
+                                          {% endif %}
+                                          {% if content_block.settings.intro != blank %}
+                                            <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
+                                          {% endif %}
                         </h5>
                       {% endif %}
 
                     {
-                      "type": "select",
-                      "id": "tab_pill_typography",
-                      "label": "Tab Pill Typography",
-                      "options": [
-                        { "value": "body1", "label": "Body 1" },
-                        { "value": "body2", "label": "Body 2" },
+                                                {% if content_block.settings.name != blank %}
+                                                  <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
+                                                {% endif %}
+                                                {% if content_block.settings.intro != blank %}
+                                                  <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
+                                                {% endif %}
                         { "value": "body3", "label": "Body 3" },
                         { "value": "body4", "label": "Body 4" },
                         { "value": "body5", "label": "Body 5" },
@@ -204,29 +207,29 @@
                                 <img src="{{ hobby_icon | image_url: width: 24 }}" alt="{{ hobby_name }} icon" class="meet-hosts__hobby-icon">
                               {% endif %}
                               {{ hobby_name }}
-                            </span>
-                          {% endif %}
-                        {% endfor %}
-                      </div>
-                    </div>
-
+                                                {% if content_block.settings.name != blank %}
+                                                  <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
+                                                {% endif %}
+                                                {% if content_block.settings.intro != blank %}
+                                                  <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
+                                                {% endif %}
 
                   {% when 'classes' %}
                     <div class="meet-hosts__classes">
                       {% if content_block.settings.title != blank %}
                         <h4 class="meet-hosts__classes-title {{ content_block.settings.classes_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">{{ content_block.settings.title }}</h4>                      
                       {% endif %}
-                      {% if content_block.settings.class_list != blank %}
-                        <div class="meet-hosts__class-tags">
-                          {% assign classes = content_block.settings.class_list | split: ',' %}
-                          {% for class in classes %}
-                            <span 
-                              class="meet-hosts__class-tag {{ content_block.settings.class_tag_typography }}"
-                              style="
-                                background-color: rgba(
-                                  {{ content_block.settings.tag_color | color_extract: 'red' }},
-                                  {{ content_block.settings.tag_color | color_extract: 'green' }},
-                                  {{ content_block.settings.tag_color | color_extract: 'blue' }},
+                                            {% if content_block.settings.title != blank %}
+                                              <h3 class="meet-hosts__story-title {% if content_block.settings.story_title_typography %}{{ content_block.settings.story_title_typography }}{% endif %}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                                                {{ content_block.settings.title }}
+                                              </h3>
+                                            {% endif %}
+
+                                            {% if content_block.settings.content != blank %}
+                                              <div class="meet-hosts__story-content {% if content_block.settings.story_content_typography %}{{ content_block.settings.story_content_typography }}{% endif %}" style="color: {{ content_block.settings.content_color | default: '#666666' }};">
+                                                {{ content_block.settings.content }}
+                                              </div>
+                                            {% endif %}
                                   {{ content_block.settings.tag_opacity | times: 0.01 }}
                                 );
                                 color: rgba(
