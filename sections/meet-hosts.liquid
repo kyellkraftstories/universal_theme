@@ -238,138 +238,157 @@
 </section>
 
 <style>
-/* Typography Fallbacks - Ensure typography classes work */
+/* Typography Fallbacks - Ensure typography classes work with higher specificity */
+.meet-hosts__section .display1,
 .display1 {
-  font-size: clamp(3.5rem, 4vw, 6rem);
-  line-height: 1.1;
-  font-weight: 700;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(3.5rem, 4vw, 6rem) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .display2,
 .display2 {
-  font-size: clamp(2.5rem, 3vw, 4rem);
-  line-height: 1.2;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(2.5rem, 3vw, 4rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .display3,
 .display3 {
-  font-size: clamp(2rem, 2.5vw, 3rem);
-  line-height: 1.3;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(2rem, 2.5vw, 3rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h1,
 .h1 {
-  font-size: clamp(2rem, 2.5vw, 2.8rem);
-  line-height: 1.3;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(2rem, 2.5vw, 2.8rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h2,
 .h2 {
-  font-size: clamp(1.8rem, 2vw, 2.4rem);
-  line-height: 1.3;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.8rem, 2vw, 2.4rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h3,
 .h3 {
-  font-size: clamp(1.6rem, 1.8vw, 2rem);
-  line-height: 1.4;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.6rem, 1.8vw, 2rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h4,
 .h4 {
-  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
-  line-height: 1.4;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h5,
 .h5 {
-  font-size: clamp(1.2rem, 1.4vw, 1.6rem);
-  line-height: 1.4;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.2rem, 1.4vw, 1.6rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .h6,
 .h6 {
-  font-size: clamp(1.1rem, 1.2vw, 1.4rem);
-  line-height: 1.4;
-  font-weight: 600;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body0,
 .body0 {
-  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body1,
 .body1 {
-  font-size: clamp(1.3rem, 1.4vw, 1.6rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(1.3rem, 1.4vw, 1.6rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body2,
 .body2 {
-  font-size: clamp(1.2rem, 1.3vw, 1.4rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(1.2rem, 1.3vw, 1.4rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body3,
 .body3 {
-  font-size: clamp(1.1rem, 1.2vw, 1.3rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(1.1rem, 1.2vw, 1.3rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body4,
 .body4 {
-  font-size: clamp(1rem, 1.1vw, 1.2rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(1rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body5,
 .body5 {
-  font-size: clamp(0.9rem, 1vw, 1.1rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(0.9rem, 1vw, 1.1rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .body6,
 .body6 {
-  font-size: clamp(0.8rem, 0.9vw, 1rem);
-  line-height: 1.6;
-  font-weight: 400;
-  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+  font-size: clamp(0.8rem, 0.9vw, 1rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .caption1,
 .caption1 {
-  font-size: clamp(1.1rem, 1.2vw, 1.4rem);
-  line-height: 1.5;
-  font-weight: 500;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .caption2,
 .caption2 {
-  font-size: clamp(1rem, 1.1vw, 1.2rem);
-  line-height: 1.5;
-  font-weight: 500;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(1rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
+.meet-hosts__section .caption3,
 .caption3 {
-  font-size: clamp(0.9rem, 1vw, 1.1rem);
-  line-height: 1.5;
-  font-weight: 500;
-  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+  font-size: clamp(0.9rem, 1vw, 1.1rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
 }
 
 /* Meet Our Workshop Hosts Section */
@@ -386,15 +405,12 @@
 }
 
 .meet-hosts__heading {
-  font-size: 2.5rem;
-  font-weight: 700;
   text-align: center;
   margin-bottom: 0.5rem;
   color: #333333;
 }
 
 .meet-hosts__subheading {
-  font-size: 1.125rem;
   text-align: center;
   margin-bottom: 3rem;
   color: #666666;
@@ -490,18 +506,11 @@
 }
 
 .meet-hosts__name {
-  font-family: 'Poppins', sans-serif; /* ensure Poppins */
-  font-size: 48px;                   /* figma size */
-  font-weight: 500;                  /* medium */
-  line-height: 54.72px;              /* figma line-height */
-  letter-spacing: -0.44px;           /* figma tracking */
   margin-bottom: 1rem;
   color: #333333;
 }
 
-
 .meet-hosts__intro {
-  font-size: 1.125rem;
   line-height: 1.7;
   color: #666666;
   max-width: 500px;
@@ -523,8 +532,6 @@
 
 /* Title stays centered regardless (keeps Figma look) */
 .meet-hosts__story-title {
-  font-size: 2rem;
-  font-weight: 600;
   margin-bottom: 1.5rem;
   color: #333333;
   text-align: center;
@@ -532,9 +539,6 @@
 
 /* Paragraphs: default justified; if editor applies inline style or modifier it will override */
 .meet-hosts__story-content {
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 30px;
   color: rgba(51,51,51,0.9);
   max-width: 800px;
   margin: 0 auto;
@@ -547,8 +551,6 @@
 }
 
 .meet-hosts__skills-title {
-  font-size: 2rem;
-  font-weight: 600;
   margin-bottom: 2rem;
   color: #333333;
   text-align: center;
@@ -559,8 +561,6 @@
 }
 
 .meet-hosts__hobbies-title {
-  font-size: 1.125rem;
-  font-weight: 500;
   margin-bottom: 1rem;
   color: #666666;
   text-align: center;
@@ -577,7 +577,6 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1rem;
   color: #555555;
 }
 
@@ -594,8 +593,6 @@
 }
 
 .meet-hosts__classes-title {
-  font-size: 1.125rem;
-  font-weight: 500;
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -610,8 +607,6 @@
 .meet-hosts__class-tag {
   padding: 0.5rem 1rem;
   border-radius: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 /* Connect Block */
@@ -621,8 +616,6 @@
 }
 
 .meet-hosts__connect-title {
-  font-size: 1.125rem;
-  font-weight: 500;
   margin-bottom: 1rem;
   color: #666666;
 }
@@ -670,8 +663,6 @@
 }
 
 .meet-hosts__gallery-title {
-  font-size: 2rem;
-  font-weight: 600;
   margin-bottom: 2rem;
   color: #333333;
   text-align: center;
@@ -709,7 +700,7 @@
   }
 
   .meet-hosts__heading {
-    font-size: 2rem;
+    /* Typography classes will handle font-size */
   }
 
   .meet-hosts__tabs {
@@ -736,13 +727,13 @@
   }
 
   .meet-hosts__name {
-    font-size: 2rem;
+    /* Typography classes will handle font-size */
   }
 
   .meet-hosts__story-title,
   .meet-hosts__skills-title,
   .meet-hosts__gallery-title {
-    font-size: 1.5rem;
+    /* Typography classes will handle font-size */
   }
 
   .meet-hosts__hobbies-list {
