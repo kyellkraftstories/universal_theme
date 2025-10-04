@@ -51,6 +51,8 @@
         "host_1": {
           "type": "host",
           "settings": {
+            "name_typography": "display1",
+            "intro_typography": "body2",
             "host_handle": "host-1",
             "name": "Özge"
           }
@@ -58,6 +60,8 @@
         "host_1_image": {
           "type": "image_with_text",
           "settings": {
+            "story_title_typography": "display1",
+            "story_content_typography": "body1",
             "host_handle": "host-1",
             "image": "shopify://shop_images/Rectangle_75.png",
             "name": "Özge",
@@ -70,6 +74,9 @@
         "host_1_story": {
           "type": "story",
           "settings": {
+            "skills_title_typography": "h2",
+            "hobbies_title_typography": "h4",
+            "hobbies_list_typography": "body2",
             "host_handle": "host-1",
             "title": "My Story",
             "title_color": "#000000",
@@ -81,6 +88,8 @@
         "host_1_skills": {
           "type": "skills_interests",
           "settings": {
+            "classes_title_typography": "display2",
+            "class_tag_typography": "body2",
             "host_handle": "host-1",
             "title": "Skills & Interests",
             "title_color": "#000000",
@@ -98,6 +107,7 @@
         "host_1_classes": {
           "type": "classes",
           "settings": {
+            "gallery_title_typography": "display2",
             "host_handle": "host-1",
             "title": "Classes",
             "title_color": "#000000",
