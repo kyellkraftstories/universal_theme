@@ -238,11 +238,145 @@
 </section>
 
 <style>
+/* Typography Fallbacks - Ensure typography classes work */
+.display1 {
+  font-size: clamp(3.5rem, 4vw, 6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.display2 {
+  font-size: clamp(2.5rem, 3vw, 4rem);
+  line-height: 1.2;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.display3 {
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  line-height: 1.3;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h1 {
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+  line-height: 1.3;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h2 {
+  font-size: clamp(1.8rem, 2vw, 2.4rem);
+  line-height: 1.3;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h3 {
+  font-size: clamp(1.6rem, 1.8vw, 2rem);
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h4 {
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h5 {
+  font-size: clamp(1.2rem, 1.4vw, 1.6rem);
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.h6 {
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem);
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.body0 {
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body1 {
+  font-size: clamp(1.3rem, 1.4vw, 1.6rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body2 {
+  font-size: clamp(1.2rem, 1.3vw, 1.4rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body3 {
+  font-size: clamp(1.1rem, 1.2vw, 1.3rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body4 {
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body5 {
+  font-size: clamp(0.9rem, 1vw, 1.1rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.body6 {
+  font-size: clamp(0.8rem, 0.9vw, 1rem);
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif);
+}
+
+.caption1 {
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem);
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.caption2 {
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
+.caption3 {
+  font-size: clamp(0.9rem, 1vw, 1.1rem);
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif);
+}
+
 /* Meet Our Workshop Hosts Section */
 .meet-hosts__section {
   padding: 4rem 0;
   background-color: #ffffff;
-   font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 .meet-hosts__container {
