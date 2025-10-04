@@ -173,15 +173,22 @@
                               
                               <span class="meet-hosts__class-tag {{ content_block.settings.class_tag_typography }}" 
                                 style="
-                                  --tag-bg-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }};
-                                  --tag-bg-opacity: {{ bg_opacity }};
-                                  --tag-text-color: {{ content_block.settings.tag_text_color | default: '#000000' }};
-                                  --tag-text-opacity: {{ text_opacity }};
+                                  position: relative;
+                                  color: {{ content_block.settings.tag_text_color | default: '#000000' }};
+                                  opacity: {{ text_opacity }};
+                                ">
+                                <span class="meet-hosts__class-tag-bg" style="
+                                  position: absolute;
+                                  top: 0;
+                                  left: 0;
+                                  right: 0;
+                                  bottom: 0;
                                   background-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }};
                                   opacity: {{ bg_opacity }};
-                                  color: {{ content_block.settings.tag_text_color | default: '#000000' }};
-                                ">
-                                <span style="opacity: {{ text_opacity }};">{{ trimmed_class }}</span>
+                                  border-radius: 1.5rem;
+                                  z-index: -1;
+                                "></span>
+                                {{ trimmed_class }}
                               </span>
                             {% endif %}
                           {% endfor %}
