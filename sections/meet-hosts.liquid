@@ -154,6 +154,29 @@
                           </div>
                         </div>
 
+                  {% when 'classes' %}
+                    <div class="meet-hosts__classes">
+                      {% if content_block.settings.title != blank %}
+                        <h4 class="meet-hosts__classes-title {{ content_block.settings.classes_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                          {{ content_block.settings.title }}
+                        </h4>
+                      {% endif %}
+
+                      {% if content_block.settings.class_list != blank %}
+                        <div class="meet-hosts__class-tags">
+                          {% assign classes = content_block.settings.class_list | split: ',' %}
+                          {% for class in classes %}
+                            {% assign trimmed_class = class | strip %}
+                            {% if trimmed_class != blank %}
+                              <span class="meet-hosts__class-tag {{ content_block.settings.class_tag_typography }}" 
+                                style="background-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }}{{ content_block.settings.tag_opacity | default: 100 | divided_by: 100.0 | prepend: '; opacity: ' }}; color: {{ content_block.settings.tag_text_color | default: '#000000' }}{{ content_block.settings.tag_text_opacity | default: 100 | divided_by: 100.0 | prepend: '; opacity: ' }};">
+                                {{ trimmed_class }}
+                              </span>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
 
                   {% when 'connect' %}
                     <div class="meet-hosts__connect">
