@@ -51,7 +51,7 @@
         "host_1": {
           "type": "host",
           "settings": {
-            "name_typography": "h5",
+            "name_typography": "display1",
             "host_handle": "host-1",
             "name": "Özge"
           }
@@ -88,7 +88,7 @@
           "settings": {
             "skills_title_typography": "display2",
             "hobbies_title_typography": "h5",
-            "hobbies_list_typography": "body1",
+            "hobbies_list_typography": "body3",
             "host_handle": "host-1",
             "title": "Skills & Interests",
             "title_color": "#000000",
@@ -97,8 +97,10 @@
             "hobbies_text_color": "#46897b",
             "hobby_1_name": "Painting",
             "hobby_1_icon": "shopify://shop_images/Vector_4.png",
-            "hobby_2_name": "",
-            "hobby_3_name": "",
+            "hobby_2_name": "Digital Art",
+            "hobby_2_icon": "shopify://shop_images/Vector_3.png",
+            "hobby_3_name": "Music",
+            "hobby_3_icon": "shopify://shop_images/Vector_5.png",
             "hobby_4_name": "",
             "hobby_5_name": "",
             "hobby_6_name": ""
@@ -112,7 +114,7 @@
             "host_handle": "host-1",
             "title": "Classes",
             "title_color": "#000000",
-            "class_list": "Terrarium Making, Mosaic Art, Pottery Basics",
+            "class_list": "Intro to Procreate, Character Design, Vibrant Color Theory",
             "tag_color": "#f0f0f0",
             "tag_opacity": 100,
             "tag_text_color": "#000000",
@@ -164,7 +166,7 @@
         "tab_text": "#666666",
         "tab_bg": "rgba(0,0,0,0)",
         "tab_hover_border": "#dc85a9",
-        "tab_hover_text": "#dc85a9",
+        "tab_hover_text": "#ffffff",
         "tab_active_bg": "#dc85a9",
         "tab_active_border": "#dc85a9",
         "tab_active_text": "#ffffff"
