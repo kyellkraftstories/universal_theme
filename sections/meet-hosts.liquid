@@ -129,6 +129,12 @@
                             <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
                           {% endif %}
 
+                          {% if content_block.settings.hobbies_title != blank %}
+                            <h5 class="meet-hosts__hobbies-title {{ content_block.settings.hobbies_title_typography }}" style="color: {{ content_block.settings.hobbies_title_color | default: '#000000' }};">
+                              {{ content_block.settings.hobbies_title }}
+                            </h5>
+                          {% endif %}
+
                           <div class="meet-hosts__hobbies-list {{ content_block.settings.hobbies_list_typography }}">
                             {% for i in (1..6) %}
                               {% assign hobby_key = 'hobby_' | append: i | append: '_name' %}
