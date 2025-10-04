@@ -46,23 +46,28 @@
   <div class="aboutus-intro__container container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}">
     <!-- Header Section -->
     <div class="aboutus-intro__header">
+      {%- comment -%} Grid layout: left column for subtitle, right column for title + description {%- endcomment -%}
       {% if section.settings.section_subtitle != blank %}
-        <{{ subtitle_size }} class="aboutus-intro__subtitle {{ subtitle_size }}">{{ section.settings.section_subtitle }}</{{ subtitle_size }}>
+        <div class="aboutus-intro__subtitle-wrapper">
+          <{{ section.settings.subtitle_typography }} class="aboutus-intro__subtitle {{ section.settings.subtitle_typography }}">{{ section.settings.section_subtitle }}</{{ section.settings.subtitle_typography }}>
+        </div>
       {% endif %}
-      
-      {% if section.settings.main_title_before != blank or section.settings.highlighted_text != blank or section.settings.main_title_after != blank %}
-        <{{ title_size }} class="aboutus-intro__title {{ title_size }}">
-          {{ section.settings.main_title_before }}
-          {% if section.settings.highlighted_text != blank %}
-            <span class="aboutus-intro__highlight">{{ section.settings.highlighted_text }}</span>
-          {% endif %}
-          {{ section.settings.main_title_after }}
-        </{{ title_size }}>
-      {% endif %}
-      
-      {% if section.settings.description != blank %}
-        <div class="aboutus-intro__description {{ body_size }}">{{ section.settings.description }}</div>
-      {% endif %}
+
+      <div class="aboutus-intro__title-wrapper">
+        {% if section.settings.main_title_before != blank or section.settings.highlighted_text != blank or section.settings.main_title_after != blank %}
+          <{{ section.settings.main_title_typography }} class="aboutus-intro__title {{ section.settings.main_title_typography }}">
+            {{ section.settings.main_title_before }}
+            {% if section.settings.highlighted_text != blank %}
+              <span class="aboutus-intro__highlight">{{ section.settings.highlighted_text }}</span>
+            {% endif %}
+            {{ section.settings.main_title_after }}
+          </{{ section.settings.main_title_typography }}>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="aboutus-intro__description {{ section.settings.description_typography }}">{{ section.settings.description }}</div>
+        {% endif %}
+      </div>
     </div>
 
     <!-- Hero Image -->
@@ -82,22 +87,22 @@
       <div class="aboutus-intro__story">
         {% if section.settings.story_title != blank %}
           <div class="aboutus-intro__story-header">
-            <{{ story_title_size }} class="aboutus-intro__story-title {{ story_title_size }}">{{ section.settings.story_title }}</{{ story_title_size }}>
+            <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }}">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
             <span class="aboutus-intro__story-arrow">↘</span>
           </div>
         {% endif %}
         
         <div class="aboutus-intro__story-content">
           {% if section.settings.story_paragraph_1 != blank %}
-            <div class="aboutus-intro__story-text {{ body_size }}">{{ section.settings.story_paragraph_1 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_1 }}</div>
           {% endif %}
           
           {% if section.settings.story_paragraph_2 != blank %}
-            <div class="aboutus-intro__story-text {{ body_size }}">{{ section.settings.story_paragraph_2 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_2 }}</div>
           {% endif %}
           
           {% if section.settings.story_paragraph_3 != blank %}
-            <div class="aboutus-intro__story-text {{ body_size }}">{{ section.settings.story_paragraph_3 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_3 }}</div>
           {% endif %}
         </div>
       </div>
@@ -120,6 +125,10 @@
 /* Header Styles */
 .aboutus-intro__header {
   margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: start;
 }
 
 .aboutus-intro__subtitle {
@@ -128,10 +137,18 @@
   text-transform: lowercase;
 }
 
+.aboutus-intro__subtitle-wrapper {
+  /* keep subtitle aligned to the left column */
+}
+
 .aboutus-intro__title {
   margin: 0 0 1.5rem 0;
   color: var(--gsc-aboutus-title-color);
   line-height: 1.3;
+}
+
+.aboutus-intro__title-wrapper {
+  /* right column: title + description */
 }
 
 .aboutus-intro__highlight {
@@ -214,6 +231,12 @@
   
   .aboutus-intro__story-arrow {
     font-size: 1.5rem;
+  }
+
+  /* Stack header columns on small screens */
+  .aboutus-intro__header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }
 
@@ -402,6 +425,87 @@
     {
       "type": "header",
       "content": "Typography Settings"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_typography",
+      "label": "Section Subtitle Typography",
+      "options": [
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" },
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" }
+      ],
+      "default": "caption2"
+    },
+    {
+      "type": "select",
+      "id": "main_title_typography",
+      "label": "Main Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" }
+      ],
+      "default": "display3"
+    },
+    {
+      "type": "select",
+      "id": "description_typography",
+      "label": "Description Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "story_title_typography",
+      "label": "Story Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" }
+      ],
+      "default": "display2"
+    },
+    {
+      "type": "select",
+      "id": "story_body_typography",
+      "label": "Story Body Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" }
+      ],
+      "default": "body3"
     },
     {
       "type": "select",
