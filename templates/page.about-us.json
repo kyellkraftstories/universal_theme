@@ -140,6 +140,7 @@
         "host_1_gallery": {
           "type": "gallery",
           "settings": {
+            "gallery_title_typography": "display2",
             "host_handle": "host-1",
             "title": "My adventures",
             "title_color": "#000000"
