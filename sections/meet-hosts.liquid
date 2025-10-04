@@ -113,93 +113,41 @@
                           {% endif %}
                         </div>
 
-                  {% when 'skills_interests' %}
-                    <div class="meet-hosts__skills">
-                      {% if content_block.settings.title != blank %}
-                        <h4 class="meet-hosts__skills-title {{ content_block.settings.skills_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
-                          {{ content_block.settings.title }}
-                        </h4>
-                      {% endif %}
+                      {% when 'skills_interests' %}
+                        <div class="meet-hosts__skills">
+                          {% if content_block.settings.title != blank %}
+                            <h4 class="meet-hosts__skills-title {{ content_block.settings.skills_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                              {{ content_block.settings.title }}
+                            </h4>
+                          {% endif %}
 
-                                          {% if content_block.settings.name != blank %}
-                                            <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: #333333;">{{ content_block.settings.name }}</h3>
-                                          {% endif %}
-                                          {% if content_block.settings.intro != blank %}
-                                            <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
-                                          {% endif %}
-                        </h5>
-                      {% endif %}
+                          {% if content_block.settings.name != blank %}
+                            <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: #333333;">{{ content_block.settings.name }}</h3>
+                          {% endif %}
 
-                    {[
-                                                {% if content_block.settings.name != blank %}
-                                                  <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
-                                                {% endif %}
-                                                {% if content_block.settings.intro != blank %}
-                                                  <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
-                                                {% endif %}
-                        { "value": "body3", "label": "Body 3" },
-                        { "value": "body4", "label": "Body 4" },
-                        { "value": "body5", "label": "Body 5" },
-                        { "value": "body6", "label": "Body 6" },
-                        { "value": "caption1", "label": "Caption 1" },
-                        { "value": "caption2", "label": "Caption 2" },
-                        { "value": "caption3", "label": "Caption 3" }
-                      ],
-                      "default": "body2"
-                    }
-                      <div class="meet-hosts__hobbies-list {{ content_block.settings.hobbies_list_typography }}">
-                        {% for i in (1..6) %}
-                          {% assign hobby_key = 'hobby_' | append: i | append: '_name' %}
-                          {% assign icon_key = 'hobby_' | append: i | append: '_icon' %}
-                          {% assign hobby_name = content_block.settings[hobby_key] %}
-                          {% assign hobby_icon = content_block.settings[icon_key] %}
+                          {% if content_block.settings.intro != blank %}
+                            <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
+                          {% endif %}
 
-                          {% if hobby_name != blank %}
-                            <span class="meet-hosts__hobby {{ content_block.settings.hobbies_list_typography }}" style="color: {{ content_block.settings.hobbies_text_color | default: '#666666' }};">
-                              {% if hobby_icon != blank %}
-                                <img src="{{ hobby_icon | image_url: width: 24 }}" alt="{{ hobby_name }} icon" class="meet-hosts__hobby-icon">
+                          <div class="meet-hosts__hobbies-list {{ content_block.settings.hobbies_list_typography }}">
+                            {% for i in (1..6) %}
+                              {% assign hobby_key = 'hobby_' | append: i | append: '_name' %}
+                              {% assign icon_key = 'hobby_' | append: i | append: '_icon' %}
+                              {% assign hobby_name = content_block.settings[hobby_key] %}
+                              {% assign hobby_icon = content_block.settings[icon_key] %}
+
+                              {% if hobby_name != blank %}
+                                <span class="meet-hosts__hobby {{ content_block.settings.hobbies_list_typography }}" style="color: {{ content_block.settings.hobbies_text_color | default: '#666666' }};">
+                                  {% if hobby_icon != blank %}
+                                    <img src="{{ hobby_icon | image_url: width: 24 }}" alt="{{ hobby_name }} icon" class="meet-hosts__hobby-icon">
+                                  {% endif %}
+                                  {{ hobby_name }}
+                                </span>
                               {% endif %}
-                              {{ hobby_name }}
-                                                {% if content_block.settings.name != blank %}
-                                                  <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
-                                                {% endif %}
-                                                {% if content_block.settings.intro != blank %}
-                                                  <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
-                                                {% endif %}
-
-                  {% when 'classes' %}
-                    <div class="meet-hosts__classes">
-                      {% if content_block.settings.title != blank %}
-                        <h4 class="meet-hosts__classes-title {{ content_block.settings.classes_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">{{ content_block.settings.title }}</h4>                      
-                      {% endif %}
-                                            {% if content_block.settings.title != blank %}
-                                              <h3 class="meet-hosts__story-title {% if content_block.settings.story_title_typography %}{{ content_block.settings.story_title_typography }}{% endif %}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
-                                                {{ content_block.settings.title }}
-                                              </h3>
-                                            {% endif %}
-
-                                            {% if content_block.settings.content != blank %}
-                                              <div class="meet-hosts__story-content {% if content_block.settings.story_content_typography %}{{ content_block.settings.story_content_typography }}{% endif %}" style="color: {{ content_block.settings.content_color | default: '#666666' }};">
-                                                {{ content_block.settings.content }}
-                                              </div>
-                                            {% endif %}
-                                  {{ content_block.settings.tag_opacity | times: 0.01 }}
-                                );
-                                color: rgba(
-                                  {{ content_block.settings.tag_text_color | color_extract: 'red' }},
-                                  {{ content_block.settings.tag_text_color | color_extract: 'green' }},
-                                  {{ content_block.settings.tag_text_color | color_extract: 'blue' }},
-                                  {{ content_block.settings.tag_text_opacity | times: 0.01 }}
-                                );
-                              "
-                            >
-                              {{ class | strip }}
-                            </span>
-
-                          {% endfor %}
+                            {% endfor %}
+                          </div>
                         </div>
-                      {% endif %}
-                    </div>
+
 
                   {% when 'connect' %}
                     <div class="meet-hosts__connect">
