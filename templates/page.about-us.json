@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "aboutus_intro": {
@@ -6,10 +15,11 @@
         "color_scheme": "default",
         "container_size": "large",
         "section_subtitle": "About us",
-        "main_title_before": "We are ",
-        "highlighted_text": "KraftStories",
-        "main_title_after": " makers, dreamers, and craft enthusiasts on a mission to share creativity with the world.",
+        "main_title_before": "",
+        "highlighted_text": "We are KraftStories",
+        "main_title_after": "makers, dreamers, and craft enthusiasts on a mission to share creativity with the world.",
         "description": "We design hands-on experiences that turn ordinary days into unforgettable memories.",
+        "hero_image": "shopify://shop_images/Group_171_1.png",
         "story_title": "Our Story",
         "story_paragraph_1": "We love joining your happy moments, whether it's a birthday, anniversary, team event, or simply a day out, and adding a spark of creativity to make it truly special.",
         "story_paragraph_2": "Our belief is simple: everyone is creative. Art and craft don't require perfection, just a willingness to try, play, and explore. And in that process, we believe hearts open, stress fades, and creativity heals.",
@@ -32,35 +42,22 @@
     },
     "meet_hosts": {
       "type": "meet-hosts",
-      "settings": {
-        "heading": "Meet Our Workshop Hosts",
-        "heading_color": "#000000",
-        "subheading": "Get to know the artisans who make KraftStories special.",
-        "subheading_color": "#666666",
-        "tab_border": "#e5e5e5",
-        "tab_text": "#666666",
-        "tab_bg": "transparent",
-        "tab_hover_border": "#d1a3a4",
-        "tab_hover_text": "#d1a3a4",
-        "tab_active_bg": "#d1a3a4",
-        "tab_active_border": "#d1a3a4",
-        "tab_active_text": "#ffffff"
-      },
       "blocks": {
         "host_1": {
           "type": "host",
           "settings": {
             "host_handle": "host-1",
-            "name": "Host 1"
+            "name": "Özge"
           }
         },
         "host_1_image": {
           "type": "image_with_text",
           "settings": {
             "host_handle": "host-1",
-            "name": "Host Name",
+            "image": "shopify://shop_images/Rectangle_75.png",
+            "name": "Özge",
             "name_color": "#000000",
-            "intro": "Meet our talented workshop host who brings creativity and passion to every session.",
+            "intro": "Hi, I’m Özge, 24 years old, living in Istanbul, Turkey. I’m a backpacker, and a language & culture enthusiast, fluent in English, Turkish (of course!), conversational in Spanish, and currently learning Persian for my future travels.",
             "intro_color": "#666666",
             "layout": "left"
           }
@@ -84,7 +81,13 @@
             "title_color": "#000000",
             "hobbies_title": "Hobbies & Interest",
             "hobbies_title_color": "#000000",
-            "hobbies_text_color": "#666666"
+            "hobbies_text_color": "#666666",
+            "hobby_1_name": "",
+            "hobby_2_name": "",
+            "hobby_3_name": "",
+            "hobby_4_name": "",
+            "hobby_5_name": "",
+            "hobby_6_name": ""
           }
         },
         "host_1_classes": {
@@ -106,9 +109,13 @@
             "host_handle": "host-1",
             "title": "Connect",
             "title_color": "#000000",
-            "instagram_color": "#E4405F",
-            "linkedin_color": "#0A66C2",
-            "facebook_color": "#1877F2",
+            "instagram": "",
+            "linkedin": "",
+            "facebook": "",
+            "instagram_color": "#e4405f",
+            "linkedin_color": "#0a66c2",
+            "facebook_color": "#1877f2",
+            "x": "",
             "x_color": "#000000"
           }
         },
@@ -129,7 +136,21 @@
         "host_1_classes",
         "host_1_connect",
         "host_1_gallery"
-      ]
+      ],
+      "settings": {
+        "heading": "Meet Our Workshop Hosts",
+        "heading_color": "#000000",
+        "subheading": "Get to know the artisans who make KraftStories special.",
+        "subheading_color": "#666666",
+        "tab_border": "#e5e5e5",
+        "tab_text": "#666666",
+        "tab_bg": "rgba(0,0,0,0)",
+        "tab_hover_border": "#dc85a9",
+        "tab_hover_text": "#dc85a9",
+        "tab_active_bg": "#dc85a9",
+        "tab_active_border": "#dc85a9",
+        "tab_active_text": "#ffffff"
+      }
     }
   },
   "order": [
