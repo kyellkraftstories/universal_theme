@@ -170,7 +170,7 @@
             "image": "shopify://shop_images/Group_171.png",
             "name": "Sophia Chen",
             "name_color": "#000000",
-            "intro": "",
+            "intro": "LOREM IPSUM LOREM IPSUM LOREM IPSUM LOREM IPSUM LOREM IPSUM",
             "intro_color": "#666666",
             "layout": "left"
           }
@@ -198,7 +198,7 @@
         "tab_text": "#dc85a9",
         "tab_bg": "rgba(0,0,0,0)",
         "tab_hover_border": "#dc85a9",
-        "tab_hover_text": "#ffffff",
+        "tab_hover_text": "#dc85a9",
         "tab_active_bg": "#dc85a9",
         "tab_active_border": "#dc85a9",
         "tab_active_text": "#ffffff"
