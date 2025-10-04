@@ -1108,32 +1108,12 @@ document.addEventListener("DOMContentLoaded", () => {
           "id": "classes_title_typography",
           "label": "Classes Title Typography",
           "options": [
-            { "value": "display1", "label": "Display 1" },
-            { "value": "display2", "label": "Display 2" },
-            { "value": "display3", "label": "Display 3" },
-            { "value": "h1", "label": "Heading 1" },
-            { "value": "h2", "label": "Heading 2" },
-            { "value": "h3", "label": "Heading 3" },
-            { "value": "h4", "label": "Heading 4" },
-            { "value": "h5", "label": "Heading 5" },
-            { "value": "h6", "label": "Heading 6" }
-          ],
-          "default": "display2"
-        },
-        {
-          "type": "select",
-          "id": "class_tag_typography",
-          "label": "Class Tag Typography",
-          "options": [
-            { "value": "body0", "label": "Body 0" },
-            { "value": "body1", "label": "Body 1" },
-            { "value": "body2", "label": "Body 2" },
-            { "value": "body3", "label": "Body 3" },
-            { "value": "body4", "label": "Body 4" },
-            { "value": "body5", "label": "Body 5" },
-            { "value": "body6", "label": "Body 6" }
-          ],
-          "default": "body2"
+                      {% if content_block.settings.name != blank %}
+                        <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: #333333;">{{ content_block.settings.name }}</h3>
+                      {% endif %}
+                      {% if content_block.settings.intro != blank %}
+                        <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
+                      {% endif %}
         },
         {
           "type": "text",
@@ -1152,7 +1132,7 @@ document.addEventListener("DOMContentLoaded", () => {
           "type": "color",
           "id": "title_color",
           "label": "Section Title Color",
-          "default": "#000000"
+                  {% endcase %}
         },
         {
           "type": "text",
