@@ -59,7 +59,7 @@
         "host_1_image": {
           "type": "image_with_text",
           "settings": {
-            "name_typography": "display2",
+            "name_typography": "display1",
             "intro_typography": "body2",
             "host_handle": "host-1",
             "image": "shopify://shop_images/Rectangle_75.png",
