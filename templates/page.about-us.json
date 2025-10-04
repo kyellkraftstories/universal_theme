@@ -124,6 +124,7 @@
         "host_1_connect": {
           "type": "connect",
           "settings": {
+            "connect_title_typography": "h4",
             "host_handle": "host-1",
             "title": "Connect",
             "title_color": "#000000",
@@ -143,7 +144,35 @@
             "gallery_title_typography": "display2",
             "host_handle": "host-1",
             "title": "My adventures",
-            "title_color": "#000000"
+            "title_color": "#000000",
+            "image_1": "shopify://shop_images/Rectangle_59_1.png",
+            "image_2": "shopify://shop_images/Rectangle_59_2.png",
+            "image_3": "shopify://shop_images/Group_177.png",
+            "image_4": "shopify://shop_images/Group_175.png",
+            "image_5": "shopify://shop_images/Group_176.png",
+            "image_6": "shopify://shop_images/Rectangle_59.png"
+          }
+        },
+        "host_MDr8BW": {
+          "type": "host",
+          "settings": {
+            "name_typography": "body2",
+            "host_handle": "host2",
+            "name": "Sophia Chen"
+          }
+        },
+        "image_with_text_EJnx3T": {
+          "type": "image_with_text",
+          "settings": {
+            "name_typography": "display2",
+            "intro_typography": "body2",
+            "host_handle": "host2",
+            "image": "shopify://shop_images/Group_171.png",
+            "name": "Sophia Chen",
+            "name_color": "#000000",
+            "intro": "",
+            "intro_color": "#666666",
+            "layout": "left"
           }
         }
       },
@@ -154,7 +183,9 @@
         "host_1_skills",
         "host_1_classes",
         "host_1_connect",
-        "host_1_gallery"
+        "host_1_gallery",
+        "host_MDr8BW",
+        "image_with_text_EJnx3T"
       ],
       "settings": {
         "heading": "Meet Our Workshop Hosts",
@@ -163,8 +194,8 @@
         "subheading": "Get to know the artisans who make KraftStories special.",
         "subheading_typography": "body1",
         "subheading_color": "#666666",
-        "tab_border": "#e5e5e5",
-        "tab_text": "#666666",
+        "tab_border": "#dc85a9",
+        "tab_text": "#dc85a9",
         "tab_bg": "rgba(0,0,0,0)",
         "tab_hover_border": "#dc85a9",
         "tab_hover_text": "#ffffff",
