@@ -109,8 +109,8 @@
         "host_1_classes": {
           "type": "classes",
           "settings": {
-            "classes_title_typography": "display2",
-            "class_tag_typography": "body2",
+            "classes_title_typography": "h5",
+            "class_tag_typography": "body5",
             "host_handle": "host-1",
             "title": "Classes",
             "title_color": "#000000",
@@ -127,14 +127,14 @@
             "host_handle": "host-1",
             "title": "Connect",
             "title_color": "#000000",
-            "instagram": "",
-            "linkedin": "",
-            "facebook": "",
-            "instagram_color": "#e4405f",
-            "linkedin_color": "#0a66c2",
-            "facebook_color": "#1877f2",
-            "x": "",
-            "x_color": "#000000"
+            "instagram": "https://testlink.com",
+            "linkedin": "https://testlink.com",
+            "facebook": "https://testlink.com",
+            "instagram_color": "#dc85a9",
+            "linkedin_color": "#dc85a9",
+            "facebook_color": "#dc85a9",
+            "x": "https://testlink.com",
+            "x_color": "#dc85a9"
           }
         },
         "host_1_gallery": {
