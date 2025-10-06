@@ -105,11 +105,11 @@
       background: var(--button-border-color);
     }
 
-    /* Individual Cards - Exact dimensions as specified */
+    /* Individual Cards - Images 272x407px, text content below */
     .section-{{section.id}} .info-card {
       flex: 0 0 272px;
       width: 272px;
-      height: 407px;
+      min-height: 500px; /* Image height + content space */
       background-color: var(--card-bg-color);
       border-radius: 35px;
       overflow: hidden;
@@ -127,8 +127,8 @@
     }
 
     .section-{{section.id}} .card-image-container {
-      width: 100%;
-      height: 200px;
+      width: 272px;
+      height: 407px;
       overflow: hidden;
       position: relative;
       flex-shrink: 0;
@@ -151,8 +151,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      height: 207px; /* Remaining height to reach 407px total */
-      min-height: 207px;
+      min-height: auto; /* Content flows naturally below image */
     }
 
     .section-{{section.id}} .card-title {
@@ -302,15 +301,19 @@
       }
 
       .section-{{section.id}} .info-card {
-        flex: 0 0 260px;
-        width: 260px;
-        height: 395px;
+        flex: 0 0 272px;
+        width: 272px;
+        min-height: 480px;
+      }
+
+      .section-{{section.id}} .card-image-container {
+        width: 272px;
+        height: 370px; /* Slightly smaller on mobile but maintain aspect ratio */
       }
 
       .section-{{section.id}} .card-content {
         padding: 1.25rem;
-        height: 195px;
-        min-height: 195px;
+        min-height: auto;
       }
     }
 
@@ -433,14 +436,14 @@
                         -%}
                         <img 
                           class="card-image"
-                          src="{{ block.settings.card_image | image_url: width: 544, height: 400 }}"
+                          src="{{ block.settings.card_image | image_url: width: 544, height: 814 }}"
                           alt="{{ image_alt }}"
                           width="272"
-                          height="200"
+                          height="407"
                           loading="lazy"
                           sizes="272px"
-                          srcset="{{ block.settings.card_image | image_url: width: 272, height: 200 }} 272w,
-                                  {{ block.settings.card_image | image_url: width: 544, height: 400 }} 544w">
+                          srcset="{{ block.settings.card_image | image_url: width: 272, height: 407 }} 272w,
+                                  {{ block.settings.card_image | image_url: width: 544, height: 814 }} 544w">
                       </div>
                     {%- endif -%}
                     
