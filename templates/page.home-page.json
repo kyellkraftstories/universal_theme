@@ -76,6 +76,8 @@
             "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
             "icon_background_color": "#9bcadf",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -92,6 +94,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#9e8fe9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -108,6 +112,8 @@
             "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#dbc497",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body4"
           }
@@ -124,6 +130,8 @@
             "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#dc85a9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -141,6 +149,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_check_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_2.png",
             "icon_background_color": "#dc85a9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h6",
             "card_body_size": "body3"
           }
@@ -158,12 +168,15 @@
         "color_scheme": "default",
         "container_size": "large",
         "title": "<p>Why Choose Our Workshop</p>",
-        "heading_size": "display3",
+        "heading_size": "h1",
         "button_text": "Get Free Quota",
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
         "layout_style": "asymmetric",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
@@ -176,14 +189,17 @@
         "feature_card_gkmtGQ": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature One",
-            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
-            "background_color": "",
+            "title": "Multiple Kit Options",
+            "description": "<p>Choose from a variety of experiences (mosaic lamps, terrariums, moss walls, candle-making, and more). </p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✨",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/package_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -191,14 +207,17 @@
         "feature_card_J4zrT8": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Two",
-            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
-            "background_color": "",
+            "title": "Supplies & Materials",
+            "description": "<p>Shipped directly from our California warehouse with inventory ready for large groups.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "🎯",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/palette_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -206,14 +225,17 @@
         "feature_card_irY3KV": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Three",
-            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
-            "background_color": "",
+            "title": "Professional Hosts",
+            "description": "<p>We provide the right number of hosts to keep your event running smoothly. Our hosts are experienced in facilitating activities for big groups and ensure everyone can participate, including virtual team members and remote employees.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "🚀",
+            "custom_icon_image": "shopify://shop_images/supervisor_account_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -221,14 +243,17 @@
         "feature_card_CfAMkx": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
+            "title": "Tasty Add-Ons",
+            "description": "<p>Options like baklava and Turkish tea service for a cultural touch.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/coffee_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -236,14 +261,17 @@
         "feature_card_aLaXLj": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
+            "title": "Optional Enhancements",
+            "description": "<p>Videos, simplified kit versions, or custom adjustments depending on your group’s needs, including activities that utilize diverse skills among participants.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/diamond_shine_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -260,163 +288,20 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "title": "<p>Our Features</p>",
-        "heading_size": "display3",
-        "button_text": "Learn More",
+        "title": "<p>What’s Included in Your Experience</p>",
+        "heading_size": "h1",
+        "button_text": "Get a Free Quote",
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
         "layout_style": "standard",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
         "section_spacing_bottom": 96
-      }
-    },
-    "multicolumn_YNaytt": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_with_icon_6bhUX7": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        },
-        "column_with_icon_DytVAg": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        },
-        "column_with_icon_xDaX4g": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_with_icon_6bhUX7",
-        "column_with_icon_DytVAg",
-        "column_with_icon_xDaX4g"
-      ],
-      "name": "t:sections.multicolumn.name",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "desktop_layout": "grid",
-        "mobile_layout": "one-column-grid",
-        "title": "Multicolumn",
-        "heading_size": "h5",
-        "text": "Show multiple columns of text paired with images or icons to share useful information about your store: shipping and return conditions, special offers and upcoming sales.",
-        "body_size": "body3",
-        "content_alignment": "center",
-        "column_heading_size": "h6",
-        "column_body_size": "body4",
-        "column_alignment": "center",
-        "desktop_columns": 3,
-        "desktop_space_between_cards": 24,
-        "desktop_content_spacing": 24,
-        "mobile_space_between_cards": 16,
-        "mobile_content_spacing": 24,
-        "show_column_background": false,
-        "show_navigation_on_hover": true,
-        "btn_text": "",
-        "btn_url": "",
-        "btn_style": "outline",
-        "autoplay_mode": "disabled",
-        "autoplay_interval": 3,
-        "add_side_paddings": true,
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80
-      }
-    },
-    "multicolumn_Pb3n3C": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_with_icon_TXCi4n": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        },
-        "column_with_icon_nr3W49": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        },
-        "column_with_icon_yWAJFz": {
-          "type": "column_with_icon",
-          "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
-            "link_url": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_with_icon_TXCi4n",
-        "column_with_icon_nr3W49",
-        "column_with_icon_yWAJFz"
-      ],
-      "name": "t:sections.multicolumn.name",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "desktop_layout": "grid",
-        "mobile_layout": "one-column-grid",
-        "title": "Multicolumn",
-        "heading_size": "h5",
-        "text": "Show multiple columns of text paired with images or icons to share useful information about your store: shipping and return conditions, special offers and upcoming sales.",
-        "body_size": "body3",
-        "content_alignment": "center",
-        "column_heading_size": "h6",
-        "column_body_size": "body4",
-        "column_alignment": "center",
-        "desktop_columns": 3,
-        "desktop_space_between_cards": 24,
-        "desktop_content_spacing": 24,
-        "mobile_space_between_cards": 16,
-        "mobile_content_spacing": 24,
-        "show_column_background": false,
-        "show_navigation_on_hover": true,
-        "btn_text": "",
-        "btn_url": "",
-        "btn_style": "outline",
-        "autoplay_mode": "disabled",
-        "autoplay_interval": 3,
-        "add_side_paddings": true,
-        "section_spacing_top": 80,
-        "section_spacing_bottom": 80
       }
     },
     "evaluation_improvements_XRxCPb": {
@@ -622,8 +507,6 @@
     "header_design_v2_dFXJdi",
     "feature_cards_9gqhmG",
     "feature_cards_7bqHdB",
-    "multicolumn_YNaytt",
-    "multicolumn_Pb3n3C",
     "evaluation_improvements_XRxCPb",
     "next_steps_footer_CFwK6H"
   ]
