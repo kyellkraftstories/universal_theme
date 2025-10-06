@@ -27,29 +27,14 @@
         "slide_aPNFKL": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Frame_40.png",
             "link": "",
             "alt": "Craft Kit Image 1"
-          }
-        },
-        "slide_FRQbHi": {
-          "type": "slide",
-          "settings": {
-            "link": "",
-            "alt": "Craft Kit Image 2"
-          }
-        },
-        "slide_MWMgfP": {
-          "type": "slide",
-          "settings": {
-            "link": "",
-            "alt": "Craft Kit Image 3"
           }
         }
       },
       "block_order": [
-        "slide_aPNFKL",
-        "slide_FRQbHi",
-        "slide_MWMgfP"
+        "slide_aPNFKL"
       ],
       "name": "Typography Header",
       "settings": {
@@ -82,45 +67,81 @@
         "feature_card_dpiAMX": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature One",
-            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
-            "background_color": "",
+            "title": "Effortless Setup & Cleanup",
+            "description": "<p>Our all-in-one kits keep everything organized and simple, no matter the group size.</p>",
+            "background_color": "#e3f0f6",
             "title_color": "",
             "description_color": "",
-            "icon": "✨",
-            "icon_background_color": "",
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
+            "icon_background_color": "#9bcadf",
             "icon_color": "",
-            "card_heading_size": "h4",
+            "card_heading_size": "h5",
             "card_body_size": "body3"
           }
         },
         "feature_card_B8dhzg": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Two",
-            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
-            "background_color": "",
+            "title": "Flexible Time Frame",
+            "description": "<p>Events run<strong> 2–3 hours</strong>, perfect for both daytime or after-work gatherings.</p>",
+            "background_color": "#bec0f4",
             "title_color": "",
             "description_color": "",
-            "icon": "🎯",
-            "icon_background_color": "",
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#9e8fe9",
             "icon_color": "",
-            "card_heading_size": "h4",
+            "card_heading_size": "h5",
             "card_body_size": "body3"
           }
         },
         "feature_card_xKxt7T": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Three",
-            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
-            "background_color": "",
+            "title": "Promote Team Bonding & Morale",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
+            "background_color": "#ede7db",
             "title_color": "",
             "description_color": "",
             "icon": "🚀",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dbc497",
             "icon_color": "",
-            "card_heading_size": "h4",
+            "card_heading_size": "h5",
+            "card_body_size": "body4"
+          }
+        },
+        "feature_card_w9LKyc": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Social Connection",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
+            "background_color": "#fbc9de",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dc85a9",
+            "icon_color": "",
+            "card_heading_size": "h5",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_ctjN8t": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Dedicated Planner",
+            "description": "<p>A planner is assigned to your event to coordinate every detail.</p>",
+            "background_color": "",
+            "background_image": "shopify://shop_images/Rectangle_42.png",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/calendar_check_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_2.png",
+            "icon_background_color": "#dc85a9",
+            "icon_color": "",
+            "card_heading_size": "h6",
             "card_body_size": "body3"
           }
         }
@@ -128,7 +149,9 @@
       "block_order": [
         "feature_card_dpiAMX",
         "feature_card_B8dhzg",
-        "feature_card_xKxt7T"
+        "feature_card_xKxt7T",
+        "feature_card_w9LKyc",
+        "feature_card_ctjN8t"
       ],
       "name": "Feature Cards",
       "settings": {
@@ -136,7 +159,7 @@
         "container_size": "large",
         "title": "<p>Our Features</p>",
         "heading_size": "display3",
-        "button_text": "Learn More",
+        "button_text": "Get Free Quota",
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
@@ -453,10 +476,10 @@
         "column_layout": "two-columns",
         "strategies_heading": "To continually improve your team building activities, try these strategies:",
         "strategies_heading_size": "h3",
-        "strategies_heading_color": "#333",
+        "strategies_heading_color": "#333333",
         "closing_text": "",
         "closing_text_size": "body2",
-        "closing_text_color": "#666"
+        "closing_text_color": "#666666"
       }
     },
     "next_steps_footer_CFwK6H": {
@@ -507,7 +530,7 @@
             "primary_bg_color": "#d4d4aa",
             "primary_text_color": "#2d3748",
             "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "transparent",
+            "secondary_bg_color": "rgba(0,0,0,0)",
             "secondary_text_color": "#d4d4aa",
             "secondary_border_color": "#d4d4aa"
           }
@@ -527,7 +550,7 @@
             "primary_bg_color": "#d4d4aa",
             "primary_text_color": "#2d3748",
             "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "transparent",
+            "secondary_bg_color": "rgba(0,0,0,0)",
             "secondary_text_color": "#d4d4aa",
             "secondary_border_color": "#d4d4aa"
           }
