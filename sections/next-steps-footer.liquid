@@ -98,15 +98,12 @@
 
     .section-{{section.id}} .step-title {
       color: var(--step-title-color);
-      font-size: 1.1rem;
-      font-weight: 500;
       margin-bottom: 0.5rem;
       line-height: 1.3;
     }
 
     .section-{{section.id}} .step-description {
       color: var(--step-description-color);
-      font-size: 0.95rem;
       line-height: 1.4;
     }
 
@@ -256,12 +253,13 @@
         font-size: 1.75rem;
       }
 
+      /* Typography sizes handled by theme classes */
       .section-{{section.id}} .step-title {
-        font-size: 1.2rem;
+        /* Theme typography classes will handle sizing */
       }
 
       .section-{{section.id}} .step-description {
-        font-size: 1rem;
+        /* Theme typography classes will handle sizing */
       }
 
       .section-{{section.id}} .next-steps-buttons {
@@ -328,12 +326,13 @@
         font-size: 2rem;
       }
 
+      /* Typography sizes handled by theme classes */
       .section-{{section.id}} .step-title {
-        font-size: 1.3rem;
+        /* Theme typography classes will handle sizing */
       }
 
       .section-{{section.id}} .step-description {
-        font-size: 1.05rem;
+        /* Theme typography classes will handle sizing */
       }
 
       .section-{{section.id}} .next-steps-buttons {
@@ -435,7 +434,7 @@
                     {%- if block.settings.step_title != blank or block.settings.step_description != blank -%}
                       <div class="step-content">
                         {%- if block.settings.step_title != blank -%}
-                          <h3 class="step-title {{ block.settings.step_title_size }}">{{ block.settings.step_title }}</h3>
+                          <h3 class="step-title {{ block.settings.step_title_size }} heading-color heading-font-weight-from-global-settings">{{ block.settings.step_title }}</h3>
                         {%- endif -%}
                         {%- if block.settings.step_description != blank -%}
                           <div class="step-description {{ block.settings.step_description_size }} body-color body-font-weight-from-global-settings rte">
