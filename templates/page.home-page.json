@@ -362,6 +362,9 @@
         "btn_text": "",
         "btn_url": "",
         "btn_style": "outline",
+        "btn_bg_color": "#48bb78",
+        "btn_text_color": "#ffffff",
+        "btn_border_color": "#48bb78",
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
@@ -416,6 +419,10 @@
         "btn_text": "Get A Free Quote",
         "btn_url": "",
         "btn_style": "solid",
+        "btn_icon": "shopify://shop_images/Vector_6.png",
+        "btn_bg_color": "#48bb78",
+        "btn_text_color": "#ffffff",
+        "btn_border_color": "#48bb78",
         "add_side_paddings": true,
         "section_spacing_top": 80,
         "section_spacing_bottom": 80
@@ -424,9 +431,24 @@
     "evaluation_improvements_XRxCPb": {
       "type": "evaluation-improvements",
       "blocks": {
+        "image_eXQMa3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_171.png",
+            "alt_text": ""
+          }
+        },
+        "image_Wpf3aA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_399.png",
+            "alt_text": ""
+          }
+        },
         "content_item_tHeE7x": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/Vector.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Define Objectives",
             "step_title_size": "h4",
@@ -439,6 +461,7 @@
         "content_item_eppTa3": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/feedback_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Gather Feedback",
             "step_title_size": "h4",
@@ -451,6 +474,7 @@
         "content_item_3fMhnf": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/Vector_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Assess Participation",
             "step_title_size": "h4",
@@ -463,6 +487,7 @@
         "content_item_fN9f8U": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/add_chart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Measure Outcomes",
             "step_title_size": "h4",
@@ -475,6 +500,7 @@
         "content_item_6AA9bz": {
           "type": "content_item",
           "settings": {
+            "icon": "shopify://shop_images/compare_arrows_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_bg_color": "#1a1a1a",
             "title": "Compare to Objectives",
             "step_title_size": "h4",
@@ -483,14 +509,68 @@
             "step_description_size": "body3",
             "description_color": "#666666"
           }
+        },
+        "strategy_item_qeVHDr": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33.png",
+            "heading": "Encourage Teamwork",
+            "strategy_heading_size": "h6",
+            "heading_color": "#1a1a1a",
+            "description": "<p>Design activities that require the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
+            "strategy_description_size": "body4",
+            "description_color": "#666666"
+          }
+        },
+        "strategy_item_KYeFFR": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_2.png",
+            "heading": "Foster Creative Thinking",
+            "strategy_heading_size": "h6",
+            "heading_color": "#1a1a1a",
+            "description": "<p>Choose team building games that inspire out-of-the-box solutions, like a scavenger hunt with unique puzzles or a cardboard boat building challenge.</p>",
+            "strategy_description_size": "body4",
+            "description_color": "#666666"
+          }
+        },
+        "strategy_item_ngnJDd": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_1.png",
+            "heading": "Promote Communication",
+            "strategy_heading_size": "h6",
+            "heading_color": "#1a1a1a",
+            "description": "<p>Design activities that requirIncorporate team building exercises that help team members learn to communicate more effectively, such as the human knot or virtual escape room.e the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
+            "strategy_description_size": "body4",
+            "description_color": "#666666"
+          }
+        },
+        "strategy_item_fAnGe4": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_3.png",
+            "heading": "Emphasize Fun and Engagement",
+            "strategy_heading_size": "h6",
+            "heading_color": "#1a1a1a",
+            "description": "<p>Make sure your team building events are enjoyable and interactive by adding elements like bonus points, friendly competition, or special recognition for outstanding teamwork.</p>",
+            "strategy_description_size": "body4",
+            "description_color": "#666666"
+          }
         }
       },
       "block_order": [
+        "image_eXQMa3",
+        "image_Wpf3aA",
         "content_item_tHeE7x",
         "content_item_eppTa3",
         "content_item_3fMhnf",
         "content_item_fN9f8U",
-        "content_item_6AA9bz"
+        "content_item_6AA9bz",
+        "strategy_item_qeVHDr",
+        "strategy_item_KYeFFR",
+        "strategy_item_ngnJDd",
+        "strategy_item_fAnGe4"
       ],
       "name": "Evaluation and Improvements",
       "settings": {
@@ -526,9 +606,9 @@
           "settings": {
             "step_number": "1",
             "step_title": "Select your preferred kit experience",
-            "step_title_size": "h4",
-            "step_description": "<p>Choose the perfect kit that matches your needs and preferences.</p>",
-            "step_description_size": "body3"
+            "step_title_size": "h1",
+            "step_description": "",
+            "step_description_size": "body2"
           }
         },
         "step_VdbAVX": {
@@ -609,13 +689,13 @@
         "section_spacing_bottom": 48,
         "title": "Next Steps",
         "title_size": "h2",
-        "background_color": "#2d3748",
-        "title_color": "#d4d4aa",
+        "background_color": "#253230",
+        "title_color": "#f3fc81",
         "step_circle_bg": "#4a5568",
-        "step_number_color": "#d4d4aa",
-        "step_title_color": "#d4d4aa",
-        "step_description_color": "#a0aec0",
-        "arrow_color": "#d4d4aa"
+        "step_number_color": "#f3fc81",
+        "step_title_color": "#f3fc81",
+        "step_description_color": "#323f3d",
+        "arrow_color": "#f3fc81"
       }
     }
   },
