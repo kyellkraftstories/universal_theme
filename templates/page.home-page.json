@@ -447,6 +447,7 @@
         "card_tgLU4F": {
           "type": "card",
           "settings": {
+            "card_image": "shopify://shop_images/Frame_65.png",
             "card_title": "Timeline",
             "card_title_size": "h4",
             "card_description": "<p>Clear step-by-step plan shared in advance. Some activities require specific timing and coordination to ensure the best experience for all participants.</p>",
@@ -459,6 +460,7 @@
         "card_DEq798": {
           "type": "card",
           "settings": {
+            "card_image": "shopify://shop_images/Rectangle_29.png",
             "card_title": "Planning Ahead",
             "card_title_size": "h4",
             "card_description": "<p>Best to reach out a few weeks before your date. Planning ahead allows us to customize the experience and ensure all materials and resources are prepared.</p>",
@@ -471,6 +473,7 @@
         "card_r4wUtr": {
           "type": "card",
           "settings": {
+            "card_image": "shopify://shop_images/Rectangle_28_5.png",
             "card_title": "Fostering Teamwork",
             "card_title_size": "h4",
             "card_description": "<p>Our activities are designed to foster teamwork, promote collaboration, and strengthen relationships among team members through engaging experiences.</p>",
@@ -483,6 +486,7 @@
         "card_cXGxCn": {
           "type": "card",
           "settings": {
+            "card_image": "shopify://shop_images/Rectangle_29_1.png",
             "card_title": "Professional Types",
             "card_title_size": "h4",
             "card_description": "<p>Some corporate groups prefer hands-on cooking, while others lean towards creative thinking and problem-solving activities. We customize based on your team's preferences.</p>",
@@ -522,7 +526,7 @@
         "card_bg_color": "#ffffff",
         "card_title_color": "#2d3748",
         "card_text_color": "#718096",
-        "card_shadow_color": "rgba(0, 0, 0, 0.1)",
+        "card_shadow_color": "#0000001a",
         "button_bg_color": "#4a90e2",
         "button_text_color": "#ffffff",
         "button_border_color": "#4a90e2"
