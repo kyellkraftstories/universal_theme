@@ -12,6 +12,9 @@
   assign button_color = options.button_color
   assign show_arrow = options.show_arrow
   assign layout_style = options.layout_style
+  assign show_border = options.show_border
+  assign border_color = options.border_color
+  assign border_width = options.border_width
   assign enable_background_around_container = options.enable_background_around_container
 -%}
 
@@ -21,6 +24,8 @@
         --gsc-section-spacing-top: {{ section_spacing_top }}px;
         --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
         --button-color: {{ button_color | default: '#48bb78' }};
+        --default-border-color: {{ border_color | default: '#e2e8f0' }};
+        --default-border-width: {{ border_width | default: 1 }}px;
     }
     
     /* Feature Cards Section Styles */
@@ -56,6 +61,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      border: var(--card-border-width, 0) solid var(--card-border-color, transparent);
     }
 
     .section-{{section.id}} .feature-card.has-image {
@@ -338,6 +344,8 @@
                  --icon-color: {{ block.settings.icon_color | default: '#2d3748' }};
                  --icon-color-with-image: {{ block.settings.icon_color | default: 'white' }};
                  --title-color-with-image: {{ block.settings.title_color | default: 'white' }};
+                 {% if show_border or block.settings.custom_border %}--card-border-width: var(--default-border-width);{% endif %}
+                 {% if show_border %}--card-border-color: {% if block.settings.custom_border and block.settings.border_color != blank %}{{ block.settings.border_color }}{% else %}var(--default-border-color){% endif %};{% elsif block.settings.custom_border and block.settings.border_color != blank %}--card-border-width: var(--default-border-width); --card-border-color: {{ block.settings.border_color }};{% endif %}
                "
                {{ block.shopify_attributes }}>
             <div class="card-content">
@@ -537,6 +545,35 @@
       "info": "Choose between asymmetric featured layout or standard 3-column grid"
     },
     {
+      "type": "header",
+      "content": "Card Border Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Card Borders",
+      "default": false,
+      "info": "Enable borders around feature cards"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Default Border Color",
+      "default": "#e2e8f0",
+      "info": "Default border color for cards (can be overridden per card)"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px",
+      "label": "Border Width",
+      "info": "Border thickness for all cards"
+    },
+    {
       "type": "checkbox",
       "id": "enable_background_around_container",
       "default": false,
@@ -638,6 +675,23 @@
           "id": "icon_color",
           "label": "Icon Color",
           "info": "Leave empty for default"
+        },
+        {
+          "type": "header",
+          "content": "Card Border"
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_border",
+          "label": "Use Custom Border",
+          "default": false,
+          "info": "Override section border settings for this card"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Custom Border Color",
+          "info": "Only applies if 'Use Custom Border' is enabled"
         },
         {
           "type": "header",
