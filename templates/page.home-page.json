@@ -163,6 +163,7 @@
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
+        "layout_style": "asymmetric",
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
@@ -216,12 +217,44 @@
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
+        },
+        "feature_card_CfAMkx": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_aLaXLj": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Title",
+            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
         }
       },
       "block_order": [
         "feature_card_gkmtGQ",
         "feature_card_J4zrT8",
-        "feature_card_irY3KV"
+        "feature_card_irY3KV",
+        "feature_card_CfAMkx",
+        "feature_card_aLaXLj"
       ],
       "name": "Feature Cards",
       "settings": {
@@ -233,6 +266,7 @@
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
+        "layout_style": "standard",
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
