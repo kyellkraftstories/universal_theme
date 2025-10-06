@@ -35,9 +35,26 @@
 
     .section-{{section.id}} .section__title {
       text-align: center !important;
-      margin-bottom: 32px;
+      margin-bottom: 16px;
       width: 100%;
       display: block;
+    }
+
+    .section-{{section.id}} .featured-images__text {
+      text-align: center !important;
+      margin-bottom: 48px;
+      width: 100%;
+      display: block;
+    }
+
+    .section-{{section.id}} .featured-images__content-wrap {
+      margin-bottom: 0;
+      width: 100%;
+    }
+
+    .section-{{section.id}} .featured-images__content {
+      width: 100%;
+      text-align: center;
     }
 
     .section-{{section.id}} .images-grid {
@@ -140,6 +157,10 @@
     /* Desktop breakpoint */
     @media (min-width: 1024px) {
       .section-{{section.id}} .section__title {
+        margin-bottom: 20px;
+      }
+
+      .section-{{section.id}} .featured-images__text {
         margin-bottom: 60px;
       }
 
