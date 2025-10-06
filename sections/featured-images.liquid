@@ -146,6 +146,15 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-{{section.id}} .cta-button__icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .section-{{section.id}} .cta-button__text {
@@ -329,9 +338,9 @@
           {% endif %}
           aria-label='{{ btn_text | strip_html | escape }}'
         >
-          {%- if btn_icon != 'none' and btn_icon != blank -%}
+          {%- if btn_icon != blank -%}
             <span class="cta-button__icon">
-              {% render 'icon', icon_name: btn_icon %}
+              <img src="{{ btn_icon | image_url: width: 40, height: 40 }}" alt="" loading="lazy">
             </span>
           {%- endif -%}
           <span class="cta-button__text">{{ btn_text }}</span>
@@ -636,48 +645,10 @@
       "label": "Button Style"
     },
     {
-      "type": "select",
+      "type": "image_picker",
       "id": "btn_icon",
-      "options": [
-        {
-          "value": "none",
-          "label": "No Icon"
-        },
-        {
-          "value": "arrow-right",
-          "label": "Arrow Right"
-        },
-        {
-          "value": "checkmark",
-          "label": "Checkmark"
-        },
-        {
-          "value": "plus",
-          "label": "Plus"
-        },
-        {
-          "value": "star-outline",
-          "label": "Star"
-        },
-        {
-          "value": "love-outline",
-          "label": "Heart"
-        },
-        {
-          "value": "bag",
-          "label": "Shopping Bag"
-        },
-        {
-          "value": "eye",
-          "label": "Eye"
-        },
-        {
-          "value": "search",
-          "label": "Search"
-        }
-      ],
-      "default": "arrow-right",
-      "label": "Button Icon"
+      "label": "Button Icon Image",
+      "info": "Upload a custom icon for the button (recommended size: 24x24px or larger)"
     },
     {
       "type": "color",
