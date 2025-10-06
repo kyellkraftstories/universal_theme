@@ -428,6 +428,106 @@
         "section_spacing_bottom": 80
       }
     },
+    "horizontal_info_cards_YJEEbQ": {
+      "type": "horizontal-info-cards",
+      "blocks": {
+        "card_tTAedX": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_28_4.png",
+            "card_title": "Group Splitting",
+            "card_title_size": "h4",
+            "card_description": "<p>Large teams are divided into smaller groups, often into two teams or more, for smoother experiences. Team leaders or a team leader can help guide each group, ensuring every group member is engaged and the entire group participates effectively.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_tgLU4F": {
+          "type": "card",
+          "settings": {
+            "card_title": "Timeline",
+            "card_title_size": "h4",
+            "card_description": "<p>Clear step-by-step plan shared in advance. Some activities require specific timing and coordination to ensure the best experience for all participants.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_DEq798": {
+          "type": "card",
+          "settings": {
+            "card_title": "Planning Ahead",
+            "card_title_size": "h4",
+            "card_description": "<p>Best to reach out a few weeks before your date. Planning ahead allows us to customize the experience and ensure all materials and resources are prepared.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_r4wUtr": {
+          "type": "card",
+          "settings": {
+            "card_title": "Fostering Teamwork",
+            "card_title_size": "h4",
+            "card_description": "<p>Our activities are designed to foster teamwork, promote collaboration, and strengthen relationships among team members through engaging experiences.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_cXGxCn": {
+          "type": "card",
+          "settings": {
+            "card_title": "Professional Types",
+            "card_title_size": "h4",
+            "card_description": "<p>Some corporate groups prefer hands-on cooking, while others lean towards creative thinking and problem-solving activities. We customize based on your team's preferences.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        }
+      },
+      "block_order": [
+        "card_tTAedX",
+        "card_tgLU4F",
+        "card_DEq798",
+        "card_r4wUtr",
+        "card_cXGxCn"
+      ],
+      "name": "Horizontal Info Cards",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Event Logistics",
+        "title_size": "h2",
+        "description": "",
+        "description_size": "body2",
+        "show_button": true,
+        "button_text": "Request a Proposal",
+        "button_url": "",
+        "button_style": "primary",
+        "background_color": "#ffffff",
+        "title_color": "#2d3748",
+        "description_color": "#718096",
+        "card_bg_color": "#ffffff",
+        "card_title_color": "#2d3748",
+        "card_text_color": "#718096",
+        "card_shadow_color": "rgba(0, 0, 0, 0.1)",
+        "button_bg_color": "#4a90e2",
+        "button_text_color": "#ffffff",
+        "button_border_color": "#4a90e2"
+      }
+    },
     "evaluation_improvements_XRxCPb": {
       "type": "evaluation-improvements",
       "blocks": {
@@ -606,6 +706,7 @@
     "feature_cards_7bqHdB",
     "featured_images_nUTCfb",
     "featured_images_8J8zbA",
+    "horizontal_info_cards_YJEEbQ",
     "evaluation_improvements_XRxCPb"
   ]
 }
