@@ -597,106 +597,6 @@
         "closing_text_size": "body2",
         "closing_text_color": "#666666"
       }
-    },
-    "next_steps_footer_CFwK6H": {
-      "type": "next-steps-footer",
-      "blocks": {
-        "step_y9QjHt": {
-          "type": "step",
-          "settings": {
-            "step_number": "1",
-            "step_title": "Select your preferred kit experience",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body2"
-          }
-        },
-        "step_VdbAVX": {
-          "type": "step",
-          "settings": {
-            "step_number": "2",
-            "step_title": "Add Team Members",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body3"
-          }
-        },
-        "step_EE3EUj": {
-          "type": "step",
-          "settings": {
-            "step_number": "3",
-            "step_title": "Receive a dedicated planner to handle all the details",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body3"
-          }
-        },
-        "button_Vzg8Ph": {
-          "type": "button",
-          "settings": {
-            "button_text": "Download Event Overview PDF",
-            "button_type": "download",
-            "button_style": "primary",
-            "button_file": "",
-            "download_filename": "",
-            "button_url": "",
-            "open_in_new_tab": false,
-            "custom_action": "",
-            "button_icon": "download",
-            "primary_bg_color": "#d4d4aa",
-            "primary_text_color": "#2d3748",
-            "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "rgba(0,0,0,0)",
-            "secondary_text_color": "#d4d4aa",
-            "secondary_border_color": "#d4d4aa"
-          }
-        },
-        "button_CezU7X": {
-          "type": "button",
-          "settings": {
-            "button_text": "Schedule a Call With Our Team",
-            "button_type": "link",
-            "button_style": "secondary",
-            "button_file": "",
-            "download_filename": "",
-            "button_url": "",
-            "open_in_new_tab": false,
-            "custom_action": "",
-            "button_icon": "calendar",
-            "primary_bg_color": "#d4d4aa",
-            "primary_text_color": "#2d3748",
-            "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "rgba(0,0,0,0)",
-            "secondary_text_color": "#d4d4aa",
-            "secondary_border_color": "#d4d4aa"
-          }
-        }
-      },
-      "block_order": [
-        "step_y9QjHt",
-        "step_VdbAVX",
-        "step_EE3EUj",
-        "button_Vzg8Ph",
-        "button_CezU7X"
-      ],
-      "name": "Next Steps Footer",
-      "settings": {
-        "color_scheme": "",
-        "container_size": "large",
-        "add_side_paddings": false,
-        "enable_background_around_container": false,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48,
-        "title": "Next Steps",
-        "title_size": "h2",
-        "background_color": "#253230",
-        "title_color": "#f3fc81",
-        "step_circle_bg": "#4a5568",
-        "step_number_color": "#f3fc81",
-        "step_title_color": "#f3fc81",
-        "step_description_color": "#323f3d",
-        "arrow_color": "#f3fc81"
-      }
     }
   },
   "order": [
@@ -706,7 +606,6 @@
     "feature_cards_7bqHdB",
     "featured_images_nUTCfb",
     "featured_images_8J8zbA",
-    "evaluation_improvements_XRxCPb",
-    "next_steps_footer_CFwK6H"
+    "evaluation_improvements_XRxCPb"
   ]
 }
