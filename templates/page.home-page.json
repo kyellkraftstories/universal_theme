@@ -304,6 +304,69 @@
         "section_spacing_bottom": 96
       }
     },
+    "featured_images_nUTCfb": {
+      "type": "featured-images",
+      "blocks": {
+        "featured_image_4NL3DK": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28.png",
+            "title": "Event Brief",
+            "description": ""
+          }
+        },
+        "featured_image_YtTypb": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_1.png",
+            "title": "Basic Amenities",
+            "description": ""
+          }
+        },
+        "featured_image_4Mk3dy": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_2.png",
+            "title": "Logistics & Access",
+            "description": ""
+          }
+        },
+        "featured_image_8Bjj39": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_3.png",
+            "title": "Point of Contact",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_image_4NL3DK",
+        "featured_image_YtTypb",
+        "featured_image_4Mk3dy",
+        "featured_image_8Bjj39"
+      ],
+      "name": "Featured Images",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "What We Need From You",
+        "heading_size": "h2",
+        "text": "Simple setup, and we’ll handle the rest.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "image_heading_size": "h6",
+        "image_body_size": "body4",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
     "evaluation_improvements_XRxCPb": {
       "type": "evaluation-improvements",
       "blocks": {
@@ -507,6 +570,7 @@
     "header_design_v2_dFXJdi",
     "feature_cards_9gqhmG",
     "feature_cards_7bqHdB",
+    "featured_images_nUTCfb",
     "evaluation_improvements_XRxCPb",
     "next_steps_footer_CFwK6H"
   ]
