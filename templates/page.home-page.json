@@ -176,13 +176,14 @@
         "feature_card_gkmtGQ": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature One",
-            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
-            "background_color": "",
+            "title": "Multiple Kit Options",
+            "description": "<p>Choose from a variety of experiences (mosaic lamps, terrariums, moss walls, candle-making, and more). </p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✨",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/package_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
             "icon_color": "",
             "card_heading_size": "h4",
             "card_body_size": "body3"
@@ -191,13 +192,14 @@
         "feature_card_J4zrT8": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Two",
-            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
-            "background_color": "",
+            "title": "Supplies & Materials",
+            "description": "<p>Shipped directly from our California warehouse with inventory ready for large groups.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "🎯",
-            "icon_background_color": "",
+            "custom_icon_image": "shopify://shop_images/palette_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
             "icon_color": "",
             "card_heading_size": "h4",
             "card_body_size": "body3"
@@ -206,12 +208,13 @@
         "feature_card_irY3KV": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Three",
-            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
-            "background_color": "",
+            "title": "Professional Hosts",
+            "description": "<p>We provide the right number of hosts to keep your event running smoothly. Our hosts are experienced in facilitating activities for big groups and ensure everyone can participate, including virtual team members and remote employees.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "🚀",
+            "custom_icon_image": "shopify://shop_images/supervisor_account_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
             "card_heading_size": "h4",
@@ -221,12 +224,13 @@
         "feature_card_CfAMkx": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
+            "title": "Tasty Add-Ons",
+            "description": "<p>Options like baklava and Turkish tea service for a cultural touch.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/coffee_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
             "icon_background_color": "",
             "icon_color": "",
             "card_heading_size": "h4",
@@ -236,12 +240,13 @@
         "feature_card_aLaXLj": {
           "type": "feature_card",
           "settings": {
-            "title": "Feature Title",
-            "description": "<p>Describe your feature here with compelling details that highlight the benefits.</p>",
-            "background_color": "",
+            "title": "Optional Enhancements",
+            "description": "<p>Videos, simplified kit versions, or custom adjustments depending on your group’s needs, including activities that utilize diverse skills among participants.</p>",
+            "background_color": "#ffffff",
             "title_color": "",
             "description_color": "",
             "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/diamond_shine_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
             "card_heading_size": "h4",
