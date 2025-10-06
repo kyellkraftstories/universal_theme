@@ -10,6 +10,10 @@
   assign btn_text = options.btn_text
   assign btn_url = options.btn_url
   assign btn_style = options.btn_style
+  assign btn_icon = options.btn_icon
+  assign btn_bg_color = options.btn_bg_color
+  assign btn_text_color = options.btn_text_color
+  assign btn_border_color = options.btn_border_color
   assign container_size = options.container_size
   assign body_size = options.body_size
   assign heading_size = options.heading_size
@@ -25,6 +29,9 @@
         --gsc-section-spacing-top: {{ section_spacing_top }}px;
         --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
         --border-color: {{ border_color | default: '#e2e8f0' }};
+        --btn-bg-color: {{ btn_bg_color | default: '#48bb78' }};
+        --btn-text-color: {{ btn_text_color | default: '#ffffff' }};
+        --btn-border-color: {{ btn_border_color | default: '#48bb78' }};
     }
     
     /* Featured Images Section Styles */
@@ -115,11 +122,34 @@
       text-decoration: none;
       cursor: pointer;
       transition: all 0.3s ease;
+      background-color: var(--btn-bg-color);
+      color: var(--btn-text-color);
+      border: 2px solid var(--btn-border-color);
+    }
+
+    .section-{{section.id}} .cta-button--outline {
+      background-color: transparent;
+      color: var(--btn-border-color);
+    }
+
+    .section-{{section.id}} .cta-button--solid {
+      background-color: var(--btn-bg-color);
+      color: var(--btn-text-color);
     }
 
     .section-{{section.id}} .cta-button:hover {
       transform: translateY(-2px);
       opacity: 0.9;
+    }
+
+    .section-{{section.id}} .cta-button__icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-{{section.id}} .cta-button__text {
+      line-height: 1;
     }
 
     .section-{{section.id}} .cta-container {
@@ -230,6 +260,11 @@
       .section-{{section.id}} .cta-button {
         padding: 16px 32px;
       }
+
+      .section-{{section.id}} .cta-button__icon {
+        width: 20px;
+        height: 20px;
+      }
     }
   {% endstyle %}
 {% endcapture %}
@@ -288,13 +323,18 @@
     {%- if btn_text != blank -%}
       <div class="cta-container">
         <a
-          class='btn btn--{{ btn_style }} cta-button'
+          class='cta-button cta-button--{{ btn_style }}'
           {% if btn_url != blank %}
             href='{{ btn_url }}'
           {% endif %}
           aria-label='{{ btn_text | strip_html | escape }}'
         >
-          {{- btn_text -}}
+          {%- if btn_icon != 'none' and btn_icon != blank -%}
+            <span class="cta-button__icon">
+              {% render 'icon', icon_name: btn_icon %}
+            </span>
+          {%- endif -%}
+          <span class="cta-button__text">{{ btn_text }}</span>
         </a>
       </div>
     {%- endif -%}
@@ -594,6 +634,71 @@
       ],
       "default": "outline",
       "label": "Button Style"
+    },
+    {
+      "type": "select",
+      "id": "btn_icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No Icon"
+        },
+        {
+          "value": "arrow-right",
+          "label": "Arrow Right"
+        },
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        },
+        {
+          "value": "star-outline",
+          "label": "Star"
+        },
+        {
+          "value": "love-outline",
+          "label": "Heart"
+        },
+        {
+          "value": "bag",
+          "label": "Shopping Bag"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "search",
+          "label": "Search"
+        }
+      ],
+      "default": "arrow-right",
+      "label": "Button Icon"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#48bb78",
+      "info": "Background color for solid buttons"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff",
+      "info": "Text color for the button"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#48bb78",
+      "info": "Border color and text color for outline buttons"
     },
     {
       "type": "header",
