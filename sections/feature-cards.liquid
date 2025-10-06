@@ -254,12 +254,13 @@
       .section-{{section.id}} .features-grid.layout-standard {
         grid-template-columns: repeat(3, 1fr) !important;
         grid-template-rows: auto auto;
+        gap: 20px;
+        justify-items: center;
       }
 
       .section-{{section.id}} .features-grid.layout-standard .feature-card {
-        width: auto !important;
-        height: auto !important;
-        min-height: 280px;
+        width: 385px !important;
+        height: 422px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
@@ -269,10 +270,13 @@
 
       .section-{{section.id}} .features-grid.layout-standard .feature-card .card-content {
         flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
       }
 
       .section-{{section.id}} .features-grid.layout-standard .feature-card .card-description {
         -webkit-line-clamp: 4 !important;
+        flex: 1 !important;
       }
 
       .section-{{section.id}} .features-grid.cards-6 {
