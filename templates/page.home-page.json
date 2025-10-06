@@ -1,0 +1,573 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 51,
+        "section_spacing_bottom": 96
+      }
+    },
+    "header_design_v2_dFXJdi": {
+      "type": "header-design-v2",
+      "blocks": {
+        "slide_aPNFKL": {
+          "type": "slide",
+          "settings": {
+            "link": "",
+            "alt": "Craft Kit Image 1"
+          }
+        },
+        "slide_FRQbHi": {
+          "type": "slide",
+          "settings": {
+            "link": "",
+            "alt": "Craft Kit Image 2"
+          }
+        },
+        "slide_MWMgfP": {
+          "type": "slide",
+          "settings": {
+            "link": "",
+            "alt": "Craft Kit Image 3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_aPNFKL",
+        "slide_FRQbHi",
+        "slide_MWMgfP"
+      ],
+      "name": "Typography Header",
+      "settings": {
+        "container_size": "large",
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "add_side_paddings": false,
+        "image_width": 50,
+        "slider_height": 480,
+        "headline_color": "#333333",
+        "heading_tag": "h1",
+        "headline_1": "Team Building Events \nfor Large Groups",
+        "headline_2": "",
+        "headline_3": "",
+        "headline_4": "",
+        "subtitle": "Bring your team together with a creative, hands-on experience designed for connection, collaboration, and fun. Large group events are a fun way to bring people together and foster teamwork. Our workshops are a fun activity for teams, offering a variety of fun activities and team building ideas for large groups. Whether in your office, at a nearby hotel, or in a rental space, our workshops make it easy to host engaging team-building activities for large groups.",
+        "primary_button_text": "Plan Your Event Today",
+        "primary_button_link": "/collections/all",
+        "primary_button_icon": "shopping-bag",
+        "secondary_button_text": "",
+        "secondary_button_link": "",
+        "secondary_button_icon": "",
+        "slider_background": "light-gray",
+        "slide_duration": 5
+      }
+    },
+    "feature_cards_9gqhmG": {
+      "type": "feature-cards",
+      "blocks": {
+        "feature_card_dpiAMX": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature One",
+            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✨",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_B8dhzg": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Two",
+            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🎯",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_xKxt7T": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Three",
+            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🚀",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_dpiAMX",
+        "feature_card_B8dhzg",
+        "feature_card_xKxt7T"
+      ],
+      "name": "Feature Cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "<p>Our Features</p>",
+        "heading_size": "display3",
+        "button_text": "Learn More",
+        "button_link": "",
+        "button_color": "#48bb78",
+        "show_arrow": true,
+        "enable_background_around_container": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "feature_cards_7bqHdB": {
+      "type": "feature-cards",
+      "blocks": {
+        "feature_card_gkmtGQ": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature One",
+            "description": "<p>Describe your first key feature or benefit with compelling details that resonate with your audience.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✨",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_J4zrT8": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Two",
+            "description": "<p>Highlight another important aspect of your service or product that sets you apart from the competition.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🎯",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_irY3KV": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Feature Three",
+            "description": "<p>Showcase a third compelling feature that demonstrates the value you provide to your customers.</p>",
+            "background_color": "",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🚀",
+            "icon_background_color": "",
+            "icon_color": "",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_gkmtGQ",
+        "feature_card_J4zrT8",
+        "feature_card_irY3KV"
+      ],
+      "name": "Feature Cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "<p>Our Features</p>",
+        "heading_size": "display3",
+        "button_text": "Learn More",
+        "button_link": "",
+        "button_color": "#48bb78",
+        "show_arrow": true,
+        "enable_background_around_container": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "multicolumn_YNaytt": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_6bhUX7": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_DytVAg": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_xDaX4g": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_6bhUX7",
+        "column_with_icon_DytVAg",
+        "column_with_icon_xDaX4g"
+      ],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Multicolumn",
+        "heading_size": "h5",
+        "text": "Show multiple columns of text paired with images or icons to share useful information about your store: shipping and return conditions, special offers and upcoming sales.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "multicolumn_Pb3n3C": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_TXCi4n": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_nr3W49": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_yWAJFz": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "icon_size": 64,
+            "title": "Icon column",
+            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
+            "link_text": "Link label",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_TXCi4n",
+        "column_with_icon_nr3W49",
+        "column_with_icon_yWAJFz"
+      ],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Multicolumn",
+        "heading_size": "h5",
+        "text": "Show multiple columns of text paired with images or icons to share useful information about your store: shipping and return conditions, special offers and upcoming sales.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "evaluation_improvements_XRxCPb": {
+      "type": "evaluation-improvements",
+      "blocks": {
+        "content_item_tHeE7x": {
+          "type": "content_item",
+          "settings": {
+            "icon_bg_color": "#1a1a1a",
+            "title": "Define Objectives",
+            "step_title_size": "h4",
+            "title_color": "#1a1a1a",
+            "description": "<p>Start by setting clear goals for each team building activity—whether you want to boost communication skills, foster creative thinking, or strengthen problem solving skills among team members.</p>",
+            "step_description_size": "body3",
+            "description_color": "#666666"
+          }
+        },
+        "content_item_eppTa3": {
+          "type": "content_item",
+          "settings": {
+            "icon_bg_color": "#1a1a1a",
+            "title": "Gather Feedback",
+            "step_title_size": "h4",
+            "title_color": "#1a1a1a",
+            "description": "<p>After the event, collect honest feedback from all the participants. Use quick surveys, group discussions, or one-on-one chats to learn what worked and what could be improved.</p>",
+            "step_description_size": "body3",
+            "description_color": "#666666"
+          }
+        },
+        "content_item_3fMhnf": {
+          "type": "content_item",
+          "settings": {
+            "icon_bg_color": "#1a1a1a",
+            "title": "Assess Participation",
+            "step_title_size": "h4",
+            "title_color": "#1a1a1a",
+            "description": "<p>Look at how engaged your group members were during the activity. High attendance, enthusiasm, and active involvement are signs of a successful team building event.</p>",
+            "step_description_size": "body3",
+            "description_color": "#666666"
+          }
+        },
+        "content_item_fN9f8U": {
+          "type": "content_item",
+          "settings": {
+            "icon_bg_color": "#1a1a1a",
+            "title": "Measure Outcomes",
+            "step_title_size": "h4",
+            "title_color": "#1a1a1a",
+            "description": "<p>Track the impact of your team building activities on teamwork, productivity, and morale. Notice if team members are collaborating more effectively or if new team members feel more included.</p>",
+            "step_description_size": "body3",
+            "description_color": "#666666"
+          }
+        },
+        "content_item_6AA9bz": {
+          "type": "content_item",
+          "settings": {
+            "icon_bg_color": "#1a1a1a",
+            "title": "Compare to Objectives",
+            "step_title_size": "h4",
+            "title_color": "#1a1a1a",
+            "description": "<p>Review the results against your original goals. This helps you identify which activities are the best team building activities for your group and where there's room for improvement.</p>",
+            "step_description_size": "body3",
+            "description_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "content_item_tHeE7x",
+        "content_item_eppTa3",
+        "content_item_3fMhnf",
+        "content_item_fN9f8U",
+        "content_item_6AA9bz"
+      ],
+      "name": "Evaluation and Improvements",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "heading": "Evaluation and Improvements",
+        "heading_size": "h2",
+        "heading_color": "#1a1a1a",
+        "description": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture. Regular assessment helps you fine-tune each team building activity, making future events even more engaging and impactful for large groups.</p>",
+        "description_size": "body2",
+        "description_color": "#666666",
+        "subheading": "To get the most out of your team building events, consider these key steps:",
+        "subheading_size": "h3",
+        "subheading_color": "#1a1a1a",
+        "column_layout": "two-columns",
+        "strategies_heading": "To continually improve your team building activities, try these strategies:",
+        "strategies_heading_size": "h3",
+        "strategies_heading_color": "#333",
+        "closing_text": "",
+        "closing_text_size": "body2",
+        "closing_text_color": "#666"
+      }
+    },
+    "next_steps_footer_CFwK6H": {
+      "type": "next-steps-footer",
+      "blocks": {
+        "step_y9QjHt": {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "step_title": "Select your preferred kit experience",
+            "step_title_size": "h4",
+            "step_description": "<p>Choose the perfect kit that matches your needs and preferences.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "step_VdbAVX": {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "step_title": "Add Team Members",
+            "step_title_size": "h4",
+            "step_description": "<p>Invite your team members to collaborate and work together.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "step_EE3EUj": {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "step_title": "Receive a dedicated planner to handle all the details",
+            "step_title_size": "h4",
+            "step_description": "<p>Get personalized support from our dedicated planning team.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "button_Vzg8Ph": {
+          "type": "button",
+          "settings": {
+            "button_text": "Download Event Overview PDF",
+            "button_type": "download",
+            "button_style": "primary",
+            "button_file": "",
+            "download_filename": "",
+            "button_url": "",
+            "open_in_new_tab": false,
+            "custom_action": "",
+            "button_icon": "download",
+            "primary_bg_color": "#d4d4aa",
+            "primary_text_color": "#2d3748",
+            "primary_border_color": "#d4d4aa",
+            "secondary_bg_color": "transparent",
+            "secondary_text_color": "#d4d4aa",
+            "secondary_border_color": "#d4d4aa"
+          }
+        },
+        "button_CezU7X": {
+          "type": "button",
+          "settings": {
+            "button_text": "Schedule a Call With Our Team",
+            "button_type": "link",
+            "button_style": "secondary",
+            "button_file": "",
+            "download_filename": "",
+            "button_url": "",
+            "open_in_new_tab": false,
+            "custom_action": "",
+            "button_icon": "calendar",
+            "primary_bg_color": "#d4d4aa",
+            "primary_text_color": "#2d3748",
+            "primary_border_color": "#d4d4aa",
+            "secondary_bg_color": "transparent",
+            "secondary_text_color": "#d4d4aa",
+            "secondary_border_color": "#d4d4aa"
+          }
+        }
+      },
+      "block_order": [
+        "step_y9QjHt",
+        "step_VdbAVX",
+        "step_EE3EUj",
+        "button_Vzg8Ph",
+        "button_CezU7X"
+      ],
+      "name": "Next Steps Footer",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Next Steps",
+        "title_size": "h2",
+        "background_color": "#2d3748",
+        "title_color": "#d4d4aa",
+        "step_circle_bg": "#4a5568",
+        "step_number_color": "#d4d4aa",
+        "step_title_color": "#d4d4aa",
+        "step_description_color": "#a0aec0",
+        "arrow_color": "#d4d4aa"
+      }
+    }
+  },
+  "order": [
+    "page",
+    "header_design_v2_dFXJdi",
+    "feature_cards_9gqhmG",
+    "feature_cards_7bqHdB",
+    "multicolumn_YNaytt",
+    "multicolumn_Pb3n3C",
+    "evaluation_improvements_XRxCPb",
+    "next_steps_footer_CFwK6H"
+  ]
+}
