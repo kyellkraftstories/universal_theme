@@ -166,27 +166,40 @@
       flex: 1;
       margin-bottom: 1rem;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: all 0.3s ease;
     }
 
     .section-{{section.id}} .card-description.collapsed {
-      max-height: 3.6em; /* Approximately 3 lines */
-      position: relative;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-height: 4.5em; /* 3 lines * 1.5 line-height */
+    }
+
+    /* Fallback for browsers that don't support -webkit-line-clamp */
+    @supports not (-webkit-line-clamp: 3) {
+      .section-{{section.id}} .card-description.collapsed {
+        display: block;
+        max-height: 4.5em;
+        overflow: hidden;
+        position: relative;
+      }
+      
+      .section-{{section.id}} .card-description.collapsed::after {
+        content: '...';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--card-bg-color);
+        padding-left: 1em;
+      }
     }
 
     .section-{{section.id}} .card-description.expanded {
+      display: block;
       max-height: none;
-    }
-
-    .section-{{section.id}} .card-description.collapsed::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 70px;
-      height: 1.2em;
-      background: linear-gradient(to right, transparent, var(--card-bg-color) 50%);
-      pointer-events: none;
+      -webkit-line-clamp: none;
     }
 
     .section-{{section.id}} .card-description p {
@@ -630,15 +643,26 @@ document.addEventListener('DOMContentLoaded', function() {
       const card = button.closest('.info-card');
       const description = card.querySelector('.card-description');
       const toggleText = button.querySelector('.toggle-text');
-      const showText = button.dataset.showText;
-      const hideText = button.dataset.hideText;
+      const showText = button.dataset.showText || 'Show more';
+      const hideText = button.dataset.hideText || 'Show less';
       
-      // Set initial state
-      description.id = `card-description-${Math.random().toString(36).substr(2, 9)}`;
-      button.setAttribute('aria-controls', description.id);
+      if (!description) return;
+      
+      // Set initial state - start collapsed
+      description.classList.add('collapsed');
+      description.classList.remove('expanded');
+      button.classList.remove('expanded');
+      toggleText.textContent = showText;
+      button.setAttribute('aria-expanded', 'false');
+      
+      // Set unique ID for accessibility
+      const descId = `card-description-${Math.random().toString(36).substr(2, 9)}`;
+      description.id = descId;
+      button.setAttribute('aria-controls', descId);
       
       button.addEventListener('click', function(e) {
         e.preventDefault();
+        e.stopPropagation();
         
         const isExpanded = description.classList.contains('expanded');
         
@@ -694,6 +718,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Intersection Observer for scroll animations
+  const cards = section.querySelectorAll('.info-card');
   if ('IntersectionObserver' in window && window.innerWidth >= 768) {
     const cardObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry, index) => {
@@ -767,6 +792,10 @@ document.addEventListener('DOMContentLoaded', function() {
   if (window.innerWidth >= 1024) {
     createScrollIndicator();
   }
+
+  // Initialize all functionality
+  setupExpandCollapse();
+  setupAnalytics();
 });
 </script>
 
