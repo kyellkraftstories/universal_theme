@@ -65,13 +65,13 @@
         "headline_2": "",
         "headline_3": "",
         "headline_4": "",
-        "subtitle": "Craft your best experiences with eco-conscious magic of DIY kits. Ideal for personal creativity or team collaborations.",
-        "primary_button_text": "Shop Craft Kits",
+        "subtitle": "Bring your team together with a creative, hands-on experience designed for connection, collaboration, and fun. Large group events are a fun way to bring people together and foster teamwork. Our workshops are a fun activity for teams, offering a variety of fun activities and team building ideas for large groups. Whether in your office, at a nearby hotel, or in a rental space, our workshops make it easy to host engaging team-building activities for large groups.",
+        "primary_button_text": "Plan Your Event Today",
         "primary_button_link": "/collections/all",
         "primary_button_icon": "shopping-bag",
-        "secondary_button_text": "Book Workshops",
-        "secondary_button_link": "/pages/workshops",
-        "secondary_button_icon": "calendar",
+        "secondary_button_text": "",
+        "secondary_button_link": "",
+        "secondary_button_icon": "",
         "slider_background": "light-gray",
         "slide_duration": 5
       }
