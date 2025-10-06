@@ -76,6 +76,8 @@
             "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
             "icon_background_color": "#9bcadf",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -92,6 +94,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#9e8fe9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -108,6 +112,8 @@
             "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#dbc497",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body4"
           }
@@ -124,6 +130,8 @@
             "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "#dc85a9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h5",
             "card_body_size": "body3"
           }
@@ -141,6 +149,8 @@
             "custom_icon_image": "shopify://shop_images/calendar_check_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_2.png",
             "icon_background_color": "#dc85a9",
             "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
             "card_heading_size": "h6",
             "card_body_size": "body3"
           }
@@ -158,12 +168,15 @@
         "color_scheme": "default",
         "container_size": "large",
         "title": "<p>Why Choose Our Workshop</p>",
-        "heading_size": "display3",
+        "heading_size": "h1",
         "button_text": "Get Free Quota",
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
         "layout_style": "asymmetric",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
@@ -185,6 +198,8 @@
             "custom_icon_image": "shopify://shop_images/package_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
             "icon_background_color": "#f4fbf6",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -201,6 +216,8 @@
             "custom_icon_image": "shopify://shop_images/palette_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
             "icon_background_color": "#f4fbf6",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -217,6 +234,8 @@
             "custom_icon_image": "shopify://shop_images/supervisor_account_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -233,6 +252,8 @@
             "custom_icon_image": "shopify://shop_images/coffee_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -249,6 +270,8 @@
             "custom_icon_image": "shopify://shop_images/diamond_shine_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
             "icon_background_color": "",
             "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
             "card_heading_size": "h4",
             "card_body_size": "body3"
           }
@@ -265,13 +288,16 @@
       "settings": {
         "color_scheme": "default",
         "container_size": "large",
-        "title": "<p>Our Features</p>",
-        "heading_size": "display3",
+        "title": "<p>What’s Included in Your Experience</p>",
+        "heading_size": "h1",
         "button_text": "Learn More",
         "button_link": "",
         "button_color": "#48bb78",
         "show_arrow": true,
         "layout_style": "standard",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
         "enable_background_around_container": false,
         "add_side_paddings": true,
         "section_spacing_top": 96,
@@ -281,44 +307,60 @@
     "multicolumn_YNaytt": {
       "type": "multicolumn",
       "blocks": {
-        "column_with_icon_6bhUX7": {
-          "type": "column_with_icon",
+        "column_wpbkDJ": {
+          "type": "column",
           "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "",
+            "text": "",
+            "link_text": "",
             "link_url": ""
           }
         },
-        "column_with_icon_DytVAg": {
-          "type": "column_with_icon",
+        "column_dPrqVq": {
+          "type": "column",
           "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "",
+            "text": "",
+            "link_text": "",
             "link_url": ""
           }
         },
-        "column_with_icon_xDaX4g": {
-          "type": "column_with_icon",
+        "column_M64AGL": {
+          "type": "column",
           "settings": {
-            "icon": "discount-outline",
-            "icon_size": 64,
-            "title": "Icon column",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection or piece of news. Add details on shipping and return conditions, product availability, care instructions, matching colors and accessories.</p>",
-            "link_text": "Link label",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "",
+            "text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_VantR9": {
+          "type": "column",
+          "settings": {
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "",
+            "text": "",
+            "link_text": "",
             "link_url": ""
           }
         }
       },
       "block_order": [
-        "column_with_icon_6bhUX7",
-        "column_with_icon_DytVAg",
-        "column_with_icon_xDaX4g"
+        "column_wpbkDJ",
+        "column_dPrqVq",
+        "column_M64AGL",
+        "column_VantR9"
       ],
       "name": "t:sections.multicolumn.name",
       "settings": {
