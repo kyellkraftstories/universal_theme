@@ -367,6 +367,60 @@
         "section_spacing_bottom": 80
       }
     },
+    "featured_images_8J8zbA": {
+      "type": "featured-images",
+      "blocks": {
+        "featured_image_Yb8etC": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_99.png",
+            "title": "Our Partner Venues",
+            "description": ""
+          }
+        },
+        "featured_image_Ncqjjy": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/image_7.png",
+            "title": "Your Workplace / Office",
+            "description": ""
+          }
+        },
+        "featured_image_qrAPVd": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/image_6.png",
+            "title": "Hotel Lobby or Peerspace Rental",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_image_Yb8etC",
+        "featured_image_Ncqjjy",
+        "featured_image_qrAPVd"
+      ],
+      "name": "Featured Images",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Featured Images",
+        "heading_size": "h2",
+        "text": "Showcase your featured images with beautiful layouts that adapt based on the number of images.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "image_heading_size": "h6",
+        "image_body_size": "body4",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "btn_text": "Get A Free Quote",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
     "evaluation_improvements_XRxCPb": {
       "type": "evaluation-improvements",
       "blocks": {
@@ -571,6 +625,7 @@
     "feature_cards_9gqhmG",
     "feature_cards_7bqHdB",
     "featured_images_nUTCfb",
+    "featured_images_8J8zbA",
     "evaluation_improvements_XRxCPb",
     "next_steps_footer_CFwK6H"
   ]

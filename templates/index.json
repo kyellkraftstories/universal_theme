@@ -18,8 +18,6 @@
         "container_size": "full-screen",
         "desktop_ratio": 0.5,
         "mobile_ratio": 1.2,
-        "desktop_img": "shopify://shop_images/team_building_events_for_companies_and_private_groups.jpg",
-        "mobile_img": "shopify://shop_images/team_building_events_for_companies_and_private_groups.jpg",
         "desktop_overlay_opacity": 30,
         "mobile_overlay_opacity": 35,
         "caption": "Craft Workshops & Team Building",
@@ -84,7 +82,6 @@
         "sf_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/TurkishMosaicLampWorkshopIn-PersonHawaii-251.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual Events"
           }
@@ -92,7 +89,6 @@
         "virtual_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MossWallArtWorkshop-124.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual Team events"
           }
@@ -100,7 +96,6 @@
         "honolulu_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MossWallArtWorkshop-054.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual workshop"
           }
@@ -108,7 +103,6 @@
         "nyc_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/TurkishMosaicLampWorkshopIn-PersonHawaii-383.jpg",
             "link": "/collections/new-york",
             "alt": "New York in-person workshops"
           }
@@ -146,113 +140,6 @@
         "secondary_button_icon": "calendar",
         "slider_background": "light-gray",
         "slide_duration": 0
-      }
-    },
-    "feature_cards_7Kig7R": {
-      "type": "feature-cards",
-      "blocks": {
-        "feature_card_GgAPnD": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Effortless Setup & Cleanup",
-            "description": "<p>Our all-in-one kits keep everything organized and simple, no matter the group size.</p>",
-            "background_color": "#e3f0f6",
-            "title_color": "#000000",
-            "description_color": "",
-            "icon": "✨",
-            "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
-            "icon_background_color": "#9bcadf",
-            "icon_color": "",
-            "card_heading_size": "h5",
-            "card_body_size": "body2"
-          }
-        },
-        "feature_card_BRpHJR": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Flexible Time Frame",
-            "description": "<p>Events run **2–3 hours**, perfect for both daytime or after-work gatherings.</p>",
-            "background_color": "#bec0f4",
-            "title_color": "",
-            "description_color": "",
-            "icon": "🎯",
-            "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_background_color": "#9e8fe9",
-            "icon_color": "",
-            "card_heading_size": "h5",
-            "card_body_size": "body2"
-          }
-        },
-        "feature_card_xHdTzz": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Promote Team Bonding & Morale",
-            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
-            "background_color": "#ede7db",
-            "title_color": "#ffffff",
-            "description_color": "",
-            "icon": "🚀",
-            "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_background_color": "#dbc497",
-            "icon_color": "",
-            "card_heading_size": "h5",
-            "card_body_size": "body4"
-          }
-        },
-        "feature_card_Y88tUn": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Social Connection",
-            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
-            "background_color": "#fbc9de",
-            "title_color": "",
-            "description_color": "",
-            "icon": "✓",
-            "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_background_color": "#dc85a9",
-            "icon_color": "",
-            "card_heading_size": "h4",
-            "card_body_size": "body3"
-          }
-        },
-        "feature_card_C4Fxca": {
-          "type": "feature_card",
-          "settings": {
-            "title": "Dedicated Planner",
-            "description": "<p>A planner is assigned to your event to coordinate every detail.</p>",
-            "background_color": "",
-            "background_image": "shopify://shop_images/Rectangle_42.png",
-            "title_color": "#ffffff",
-            "description_color": "#ffffff",
-            "icon": "✓",
-            "icon_background_color": "",
-            "icon_color": "",
-            "card_heading_size": "h4",
-            "card_body_size": "body3"
-          }
-        }
-      },
-      "block_order": [
-        "feature_card_GgAPnD",
-        "feature_card_BRpHJR",
-        "feature_card_xHdTzz",
-        "feature_card_Y88tUn",
-        "feature_card_C4Fxca"
-      ],
-      "name": "Feature Cards",
-      "settings": {
-        "color_scheme": "default",
-        "container_size": "large",
-        "title": "<p>Why Choose Our Workshops</p>",
-        "heading_size": "h1",
-        "button_text": "Learn More",
-        "button_link": "",
-        "button_color": "#48bb78",
-        "show_arrow": true,
-        "enable_background_around_container": false,
-        "add_side_paddings": true,
-        "section_spacing_top": 100,
-        "section_spacing_bottom": 100
       }
     },
     "featured_collection_cDBXYR": {
@@ -353,124 +240,6 @@
         "section_spacing_bottom": 48
       }
     },
-    "evaluation_improvements_rWpREg": {
-      "type": "evaluation-improvements",
-      "blocks": {
-        "image_Fc39iN": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Group_171.png",
-            "alt_text": ""
-          }
-        },
-        "image_RUqxRG": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Frame_399.png",
-            "alt_text": ""
-          }
-        },
-        "content_item_CqnBFd": {
-          "type": "content_item",
-          "settings": {
-            "icon": "shopify://shop_images/Vector.png",
-            "icon_bg_color": "#1a1a1a",
-            "title": "Define Objectives",
-            "step_title_size": "h4",
-            "title_color": "#1a1a1a",
-            "description": "<p>Start by setting clear goals for each team building activity—whether you want to boost communication skills, foster creative thinking, or strengthen problem solving skills among team members.</p>",
-            "step_description_size": "body3",
-            "description_color": "#666666"
-          }
-        },
-        "content_item_kwUwj7": {
-          "type": "content_item",
-          "settings": {
-            "icon": "shopify://shop_images/feedback_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_bg_color": "#1a1a1a",
-            "title": "Gather Feedback",
-            "step_title_size": "h4",
-            "title_color": "#1a1a1a",
-            "description": "<p>After the event, collect honest feedback from all the participants. Use quick surveys, group discussions, or one-on-one chats to learn what worked and what could be improved.</p>",
-            "step_description_size": "body3",
-            "description_color": "#666666"
-          }
-        },
-        "content_item_xdjWNA": {
-          "type": "content_item",
-          "settings": {
-            "icon": "shopify://shop_images/Vector_1.png",
-            "icon_bg_color": "#1a1a1a",
-            "title": "Assess Participation",
-            "step_title_size": "h4",
-            "title_color": "#1a1a1a",
-            "description": "<p>Look at how engaged your group members were during the activity. High attendance, enthusiasm, and active involvement are signs of a successful team building event.</p>",
-            "step_description_size": "body3",
-            "description_color": "#666666"
-          }
-        },
-        "content_item_PKGeRX": {
-          "type": "content_item",
-          "settings": {
-            "icon": "shopify://shop_images/add_chart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_bg_color": "#1a1a1a",
-            "title": "Measure Outcomes",
-            "step_title_size": "h4",
-            "title_color": "#1a1a1a",
-            "description": "<p>Track the impact of your team building activities on teamwork, productivity, and morale. Notice if team members are collaborating more effectively or if new team members feel more included.</p>",
-            "step_description_size": "body3",
-            "description_color": "#666666"
-          }
-        },
-        "content_item_EiAMWB": {
-          "type": "content_item",
-          "settings": {
-            "icon": "shopify://shop_images/compare_arrows_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
-            "icon_bg_color": "#1a1a1a",
-            "title": "Compare to Objectives",
-            "step_title_size": "h4",
-            "title_color": "#1a1a1a",
-            "description": "<p>Review the results against your original goals. This helps you identify which activities are the best team building activities for your group and where there's room for improvement.</p>",
-            "step_description_size": "body3",
-            "description_color": "#666666"
-          }
-        }
-      },
-      "block_order": [
-        "image_Fc39iN",
-        "image_RUqxRG",
-        "content_item_CqnBFd",
-        "content_item_kwUwj7",
-        "content_item_xdjWNA",
-        "content_item_PKGeRX",
-        "content_item_EiAMWB"
-      ],
-      "name": "Evaluation and Improvements",
-      "settings": {
-        "color_scheme": "",
-        "container_size": "large",
-        "add_side_paddings": false,
-        "enable_background_around_container": false,
-        "section_spacing_top": 60,
-        "section_spacing_bottom": 60,
-        "heading": "Evaluation and Improvements",
-        "heading_size": "h2",
-        "heading_color": "#1a1a1a",
-        "description": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture. Regular assessment helps you fine-tune each team building activity, making future events even more engaging and impactful for large groups.</p>",
-        "description_size": "body2",
-        "description_color": "#666666",
-        "subheading": "To get the most out of your team building events, consider these key steps:",
-        "subheading_size": "h3",
-        "subheading_color": "#1a1a1a",
-        "column_layout": "two-columns",
-        "strategies_heading": "To continually improve your team building activities, try these strategies:",
-        "strategies_heading_size": "h3",
-        "strategies_heading_color": "#333333",
-        "closing_text": "",
-        "closing_text_size": "body2",
-        "closing_text_color": "#666666"
-      }
-    },
     "private_event_request_pGTrLr": {
       "type": "private-event-request",
       "name": "Private Event Form",
@@ -492,11 +261,9 @@
   "order": [
     "hero_booking",
     "location_categories",
-    "feature_cards_7Kig7R",
     "featured_collection_cDBXYR",
     "featured_workshops",
     "featured_collection_d3kCRr",
-    "evaluation_improvements_rWpREg",
     "private_event_request_pGTrLr"
   ]
 }
