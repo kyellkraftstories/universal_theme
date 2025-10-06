@@ -606,7 +606,7 @@
           "settings": {
             "step_number": "1",
             "step_title": "Select your preferred kit experience",
-            "step_title_size": "h1",
+            "step_title_size": "h6",
             "step_description": "",
             "step_description_size": "body2"
           }
@@ -616,8 +616,8 @@
           "settings": {
             "step_number": "2",
             "step_title": "Add Team Members",
-            "step_title_size": "h4",
-            "step_description": "<p>Invite your team members to collaborate and work together.</p>",
+            "step_title_size": "h6",
+            "step_description": "",
             "step_description_size": "body3"
           }
         },
@@ -626,8 +626,8 @@
           "settings": {
             "step_number": "3",
             "step_title": "Receive a dedicated planner to handle all the details",
-            "step_title_size": "h4",
-            "step_description": "<p>Get personalized support from our dedicated planning team.</p>",
+            "step_title_size": "h6",
+            "step_description": "",
             "step_description_size": "body3"
           }
         },
