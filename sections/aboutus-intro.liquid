@@ -22,16 +22,6 @@
         --gsc-aboutus-story-title-color: {{ section.settings.story_title_color }};
         --gsc-aboutus-story-text-color: {{ section.settings.story_text_color }};
     }
-
-    {% if font_family == 'heading' %}
-      .section-{{section.id}} .aboutus-intro {
-        --aboutus-font-family: var(--gsc-headings-font-family);
-      }
-    {% else %}
-      .section-{{section.id}} .aboutus-intro {
-        --aboutus-font-family: var(--gsc-body-font-family);
-      }
-    {% endif %}
   {% endstyle %}
 {% endcapture %}
 
@@ -43,13 +33,13 @@
     <div class="aboutus-intro__header">
       {% if section.settings.section_subtitle != blank %}
         <div class="aboutus-intro__subtitle-wrapper">
-          <{{ section.settings.subtitle_typography }} class="aboutus-intro__subtitle {{ section.settings.subtitle_typography }}">{{ section.settings.section_subtitle }}</{{ section.settings.subtitle_typography }}>
+          <{{ section.settings.subtitle_typography }} class="aboutus-intro__subtitle {{ section.settings.subtitle_typography }} {% if section.settings.heading_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} heading-color heading-font-weight-from-global-settings">{{ section.settings.section_subtitle }}</{{ section.settings.subtitle_typography }}>
         </div>
       {% endif %}
 
       {% if section.settings.main_title_before != blank or section.settings.highlighted_text != blank or section.settings.main_title_after != blank %}
         <div class="aboutus-intro__title-wrapper">
-          <{{ section.settings.main_title_typography }} class="aboutus-intro__title {{ section.settings.main_title_typography }}">
+          <{{ section.settings.main_title_typography }} class="aboutus-intro__title {{ section.settings.main_title_typography }} {% if section.settings.heading_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} heading-color heading-font-weight-from-global-settings">
             {{ section.settings.main_title_before }}
             {% if section.settings.highlighted_text != blank %}
               <span class="aboutus-intro__highlight">{{ section.settings.highlighted_text }}</span>
@@ -60,7 +50,7 @@
       {% endif %}
 
       {% if section.settings.description != blank %}
-        <div class="aboutus-intro__description {{ section.settings.description_typography }}">
+        <div class="aboutus-intro__description {{ section.settings.description_typography }} {% if section.settings.body_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} body-color body-font-weight-from-global-settings">
           {{ section.settings.description }}
           
           {% if section.settings.button_text != blank and section.settings.button_url != blank %}
@@ -92,7 +82,7 @@
         {% if section.settings.story_title != blank %}
           <div class="aboutus-intro__story-header">
             <span class="aboutus-intro__story-title-arrow">
-              <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }}">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
+              <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }} {% if section.settings.heading_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} heading-color heading-font-weight-from-global-settings">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
               <span class="aboutus-intro__story-arrow">↘</span>
             </span>
           </div>
@@ -100,15 +90,15 @@
         
         <div class="aboutus-intro__story-content">
           {% if section.settings.story_paragraph_1 != blank %}
-            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_1 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }} {% if section.settings.body_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} body-color body-font-weight-from-global-settings">{{ section.settings.story_paragraph_1 }}</div>
           {% endif %}
           
           {% if section.settings.story_paragraph_2 != blank %}
-            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_2 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }} {% if section.settings.body_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} body-color body-font-weight-from-global-settings">{{ section.settings.story_paragraph_2 }}</div>
           {% endif %}
           
           {% if section.settings.story_paragraph_3 != blank %}
-            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_3 }}</div>
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }} {% if section.settings.body_font_family == 'heading' %}heading-font-family{% else %}body-font-family{% endif %} body-color body-font-weight-from-global-settings">{{ section.settings.story_paragraph_3 }}</div>
           {% endif %}
         </div>
       </div>
@@ -121,7 +111,6 @@
 .aboutus-intro {
   padding-top: var(--gsc-section-spacing-top);
   padding-bottom: var(--gsc-section-spacing-bottom);
-  font-family: var(--aboutus-font-family);
 }
 
 .aboutus-intro__container {
@@ -475,6 +464,26 @@
     },
     {
       "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading font family",
+      "options": [
+        { "value": "heading", "label": "Heading" },
+        { "value": "body", "label": "Body" }
+      ],
+      "default": "heading"
+    },
+    {
+      "type": "select",
+      "id": "body_font_family",
+      "label": "Body font family",
+      "options": [
+        { "value": "heading", "label": "Heading" },
+        { "value": "body", "label": "Body" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "select",
       "id": "subtitle_typography",
       "label": "Section Subtitle Typography",
       "options": [
@@ -553,22 +562,6 @@
         { "value": "body6", "label": "Body 6" }
       ],
       "default": "body3"
-    },
-    {
-      "type": "select",
-      "id": "font_family",
-      "label": "Font Family",
-      "options": [
-        {
-          "value": "heading",
-          "label": "Heading Font"
-        },
-        {
-          "value": "body",
-          "label": "Body Font"
-        }
-      ],
-      "default": "body"
     },
     {
       "type": "header",
