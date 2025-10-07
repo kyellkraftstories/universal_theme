@@ -11,108 +11,64 @@
   "type": "footer",
   "name": "Footer Group",
   "sections": {
-    "next_steps_footer_MVJiKn": {
-      "type": "next-steps-footer",
+    "footer_FqTzeE": {
+      "type": "footer",
       "blocks": {
-        "step_D7F9pd": {
-          "type": "step",
+        "menu_fML6Ky": {
+          "type": "menu",
           "settings": {
-            "step_number": "1",
-            "step_title": "Select your preferred kit experience",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body2"
+            "menu": "main-menu",
+            "body_size": "body4",
+            "title": "Menu",
+            "heading_size": "caption2"
           }
         },
-        "step_W4Apni": {
-          "type": "step",
+        "social_media_Y8hnUt": {
+          "type": "social_media",
           "settings": {
-            "step_number": "2",
-            "step_title": "Add Team Members",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body3"
+            "title": "Social media",
+            "heading_size": "caption2",
+            "text": "<p>Add links to your accounts in Theme settings > Social media so that they appear as icons below.</p>",
+            "body_size": "body4"
           }
         },
-        "step_9MU4Ua": {
-          "type": "step",
+        "subscribe_4LPXfY": {
+          "type": "subscribe",
           "settings": {
-            "step_number": "3",
-            "step_title": "Receive a dedicated planner to handle all the details",
-            "step_title_size": "h6",
-            "step_description": "",
-            "step_description_size": "body3"
-          }
-        },
-        "button_ypJdQK": {
-          "type": "button",
-          "settings": {
-            "button_text": "Download Event Overview PDF",
-            "button_type": "download",
-            "button_style": "primary",
-            "button_file": "",
-            "download_filename": "",
-            "button_url": "",
-            "open_in_new_tab": false,
-            "custom_action": "",
-            "button_icon": "download",
-            "primary_bg_color": "#d4d4aa",
-            "primary_text_color": "#2d3748",
-            "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "rgba(0,0,0,0)",
-            "secondary_text_color": "#d4d4aa",
-            "secondary_border_color": "#d4d4aa"
-          }
-        },
-        "button_GBxKJM": {
-          "type": "button",
-          "settings": {
-            "button_text": "Schedule a Call With Our Team",
-            "button_type": "link",
-            "button_style": "secondary",
-            "button_file": "",
-            "download_filename": "",
-            "button_url": "",
-            "open_in_new_tab": false,
-            "custom_action": "",
-            "button_icon": "calendar",
-            "primary_bg_color": "#d4d4aa",
-            "primary_text_color": "#2d3748",
-            "primary_border_color": "#d4d4aa",
-            "secondary_bg_color": "rgba(0,0,0,0)",
-            "secondary_text_color": "#d4d4aa",
-            "secondary_border_color": "#d4d4aa"
+            "title": "Subscribe",
+            "heading_size": "caption2",
+            "text": "<p>Invite customers to join your mailing list.</p>",
+            "body_size": "body4",
+            "input_style": "solid"
           }
         }
       },
       "block_order": [
-        "step_D7F9pd",
-        "step_W4Apni",
-        "step_9MU4Ua",
-        "button_ypJdQK",
-        "button_GBxKJM"
+        "menu_fML6Ky",
+        "social_media_Y8hnUt",
+        "subscribe_4LPXfY"
       ],
-      "name": "Next Steps Footer",
+      "name": "t:sections.footer.name",
       "settings": {
-        "color_scheme": "",
-        "container_size": "large",
-        "add_side_paddings": false,
+        "color_scheme": "default",
         "enable_background_around_container": false,
-        "section_spacing_top": 48,
-        "section_spacing_bottom": 48,
-        "title": "Next Steps",
-        "title_size": "h2",
-        "background_color": "#253230",
-        "title_color": "#f3fc81",
-        "step_circle_bg": "#4a5568",
-        "step_number_color": "#f3fc81",
-        "step_title_color": "#f3fc81",
-        "step_description_color": "#323f3d",
-        "arrow_color": "#f3fc81"
+        "container_size": "full-screen",
+        "desktop_column_count": "4",
+        "enable_border": true,
+        "bottom_bar": "footer",
+        "show_payment_icons": false,
+        "copyright_text": "",
+        "enable_follow_on_shop": true,
+        "show_language_selector": true,
+        "show_currency_selector": true,
+        "show_policy_links": true,
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
       }
     }
   },
   "order": [
-    "next_steps_footer_MVJiKn"
+    "footer_FqTzeE"
   ]
 }
