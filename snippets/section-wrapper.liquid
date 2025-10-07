@@ -1,0 +1,90 @@
+{% comment %}
+  Universal Section Wrapper - Handles all common section functionality
+  Usage: {% render 'section-wrapper', section: section, content: content %}
+{% endcomment %}
+
+{% liquid
+  assign section_id = section.id
+  assign color_scheme = section.settings.color_scheme | default: 'default'
+  assign section_width = section.settings.section_width | default: 'medium'
+  assign container_size = section.settings.container_size | default: 'medium'
+  assign spacing_top = section.settings.spacing_top | default: section.settings.section_spacing_top | default: 1
+  assign spacing_bottom = section.settings.spacing_bottom | default: section.settings.section_spacing_bottom | default: 1
+  assign background_type = section.settings.background_type | default: 'color'
+  assign enable_parallax = section.settings.enable_parallax | default: false
+  assign custom_classes = section.settings.custom_classes | default: ''
+  assign add_side_paddings = section.settings.add_side_paddings | default: true
+  
+  # Build section classes
+  assign section_classes = 'section'
+  assign section_classes = section_classes | append: ' section--' | append: section_width
+  assign section_classes = section_classes | append: ' color-scheme-' | append: color_scheme
+  
+  if background_type != 'color'
+    assign section_classes = section_classes | append: ' section--has-background'
+  endif
+  
+  if enable_parallax
+    assign section_classes = section_classes | append: ' section--parallax'
+  endif
+  
+  if custom_classes != blank
+    assign section_classes = section_classes | append: ' ' | append: custom_classes
+  endif
+  
+  # Container classes
+  assign container_classes = 'container'
+  assign container_classes = container_classes | append: ' container--' | append: container_size
+  assign container_classes = container_classes | append: ' section-spacing'
+  
+  if add_side_paddings
+    assign container_classes = container_classes | append: ' container--with-aside-paddings'
+  endif
+  
+  # Convert spacing values to scale multipliers if they're pixel values
+  if spacing_top > 10
+    assign spacing_top = spacing_top | divided_by: 48.0
+  endif
+  if spacing_bottom > 10
+    assign spacing_bottom = spacing_bottom | divided_by: 48.0
+  endif
+%}
+
+<section 
+  id="section-{{ section_id }}" 
+  class="{{ section_classes }}"
+  style="
+    padding-top: calc(var(--spacing-sections) * {{ spacing_top }});
+    padding-bottom: calc(var(--spacing-sections) * {{ spacing_bottom }});
+    {% if background_type == 'image' and section.settings.background_image %}
+      background-image: url('{{ section.settings.background_image | image_url }}');
+      background-size: {{ section.settings.background_size | default: 'cover' }};
+      background-position: {{ section.settings.background_position | default: 'center center' }};
+      background-repeat: no-repeat;
+    {% endif %}
+    {% if section.settings.background_overlay_opacity > 0 %}
+      position: relative;
+    {% endif %}
+  "
+  {% if enable_parallax %}
+    data-parallax
+    data-parallax-speed="{{ section.settings.parallax_speed | default: 0.5 }}"
+  {% endif %}
+>
+  {% if section.settings.background_overlay_opacity > 0 %}
+    <div class="section__overlay" style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: {{ section.settings.background_overlay_color | default: '#000000' }};
+      opacity: {{ section.settings.background_overlay_opacity | divided_by: 100.0 }};
+      z-index: 1;
+    "></div>
+  {% endif %}
+  
+  <div class="{{ container_classes }}" style="position: relative; z-index: 2;">
+    {{ content }}
+  </div>
+</section>

@@ -1,0 +1,499 @@
+{% comment %}
+  Universal Flexible Section - Fully "Plug and Play"
+  This section uses blocks and can be configured to create any layout
+{% endcomment %}
+
+{%- render 'design-tokens' -%}
+{%- render 'color-scheme', scheme: section.settings -%}
+
+{% comment %} Custom section variables {% endcomment %}
+<style>
+  .section-{{ section.id }} {
+    --section-text-align: {{ section.settings.text_align | default: 'left' }};
+    --section-content-max-width: {{ section.settings.content_max_width | default: 'none' }};
+  }
+</style>
+
+{% capture section_content %}
+  <div class="universal-section" style="text-align: var(--section-text-align);">
+    
+    {% comment %} Render all blocks using the block factory {% endcomment %}
+    {% if section.blocks.size > 0 %}
+      <div class="universal-section__content" style="
+        {% if section.settings.content_max_width != 'none' %}
+          max-width: {{ section.settings.content_max_width }}px;
+          margin-left: auto;
+          margin-right: auto;
+        {% endif %}
+      ">
+        {% for block in section.blocks %}
+          {% render 'block-factory', block: block %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% comment %} Default content when no blocks are added {% endcomment %}
+      <div class="universal-section__empty">
+        <p class="body3" style="color: var(--color-text-light); text-align: center; padding: var(--spacing-xl) 0;">
+          Add blocks to customize this section
+        </p>
+      </div>
+    {% endif %}
+    
+  </div>
+{% endcapture %}
+
+{% comment %} Render using universal section wrapper {% endcomment %}
+{% render 'section-wrapper', 
+   section: section, 
+   content: section_content %}
+
+{% comment %} Additional section-specific styles {% endcomment %}
+<style>
+  .universal-section__content > .block:last-child {
+    margin-bottom: 0;
+  }
+  
+  /* Grid layout for blocks when enabled */
+  {% if section.settings.enable_grid_layout %}
+    .universal-section__content {
+      display: grid;
+      gap: var(--spacing-md);
+      grid-template-columns: repeat({{ section.settings.grid_columns | default: 2 }}, 1fr);
+    }
+    
+    @media screen and (max-width: 767px) {
+      .universal-section__content {
+        grid-template-columns: 1fr;
+      }
+    }
+  {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Universal Flexible Section",
+  "class": "universal-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Content Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "Content Max Width",
+      "default": 800,
+      "info": "Set to 'none' for full width"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_grid_layout",
+      "label": "Enable Grid Layout",
+      "default": false,
+      "info": "Arranges blocks in a grid"
+    },
+    {
+      "type": "range",
+      "id": "grid_columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Grid Columns",
+      "default": 2,
+      "info": "Only applies when grid layout is enabled"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Section Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Section Spacing Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading Text",
+          "default": "Section Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "HTML Tag",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading Size",
+          "options": [
+            { "value": "display1", "label": "Display 1" },
+            { "value": "display2", "label": "Display 2" },
+            { "value": "display3", "label": "Display 3" },
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 3,
+          "step": 0.5,
+          "unit": "rem",
+          "label": "Bottom Margin",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text Content",
+          "default": "<p>Add your text content here. You can use rich text formatting.</p>"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "Text Size",
+          "options": [
+            { "value": "body0", "label": "Body Large" },
+            { "value": "body1", "label": "Body Normal" },
+            { "value": "body2", "label": "Body Small" },
+            { "value": "body3", "label": "Body Extra Small" },
+            { "value": "caption1", "label": "Caption Large" },
+            { "value": "caption2", "label": "Caption Small" }
+          ],
+          "default": "body1"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 300,
+          "max": 800,
+          "step": 50,
+          "unit": "px",
+          "label": "Max Width (optional)"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Click Here"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            { "value": "primary", "label": "Primary (Solid)" },
+            { "value": "secondary", "label": "Secondary (Outline)" },
+            { "value": "tertiary", "label": "Tertiary (Text Only)" }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "select",
+          "id": "button_size",
+          "label": "Button Size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Button Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "info": "Describe the image for screen readers"
+        },
+        {
+          "type": "select",
+          "id": "image_width",
+          "label": "Image Width",
+          "options": [
+            { "value": "small", "label": "Small (300px)" },
+            { "value": "medium", "label": "Medium (500px)" },
+            { "value": "large", "label": "Large (700px)" },
+            { "value": "full", "label": "Full Width" }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Image Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "border_radius",
+          "label": "Border Radius",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "sm", "label": "Small" },
+            { "value": "md", "label": "Medium" },
+            { "value": "lg", "label": "Large" }
+          ],
+          "default": "none"
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        {
+          "type": "range",
+          "id": "height_mobile",
+          "min": 10,
+          "max": 200,
+          "step": 10,
+          "unit": "px",
+          "label": "Height (Mobile)",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "height_tablet",
+          "min": 10,
+          "max": 200,
+          "step": 10,
+          "unit": "px",
+          "label": "Height (Tablet)",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "height_desktop",
+          "min": 10,
+          "max": 200,
+          "step": 10,
+          "unit": "px",
+          "label": "Height (Desktop)",
+          "default": 60
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "select",
+          "id": "video_type",
+          "label": "Video Platform",
+          "options": [
+            { "value": "youtube", "label": "YouTube" },
+            { "value": "vimeo", "label": "Vimeo" }
+          ],
+          "default": "youtube"
+        },
+        {
+          "type": "text",
+          "id": "video_id",
+          "label": "Video ID",
+          "info": "The ID from the video URL"
+        },
+        {
+          "type": "select",
+          "id": "aspect_ratio",
+          "label": "Aspect Ratio",
+          "options": [
+            { "value": "16/9", "label": "16:9 (Widescreen)" },
+            { "value": "4/3", "label": "4:3 (Standard)" },
+            { "value": "1/1", "label": "1:1 (Square)" }
+          ],
+          "default": "16/9"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Universal Flexible Section",
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "Welcome to Our Story",
+            "heading_size": "display3",
+            "text_align": "center"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>This is a flexible section that can be customized with different blocks. Add headings, text, buttons, images, and more to create unique layouts.</p>",
+            "text_align": "center",
+            "max_width": 600
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_text": "Learn More",
+            "button_style": "primary",
+            "text_align": "center"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

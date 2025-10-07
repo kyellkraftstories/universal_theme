@@ -1,0 +1,431 @@
+{%- liquid
+  # Get section settings using new centralized approach
+  assign options = section.settings
+  assign color_scheme = options.color_scheme | default: 'default'
+  assign container_size = options.container_size | default: 'large'
+  assign layout_style = options.layout_style | default: 'asymmetric'
+  assign font_family = options.font_family | default: 'body'
+-%}
+
+{%- render 'design-tokens' -%}
+{%- render 'color-scheme', scheme: options -%}
+
+{% comment %} Custom section styles using design tokens {% endcomment %}
+<style>
+  .section-{{ section.id }} {
+    {% comment %} Font family token {% endcomment %}
+    {% if font_family == 'heading' %}
+      --section-font-family: var(--font-heading-family);
+    {% else %}
+      --section-font-family: var(--font-body-family);
+    {% endif %}
+    
+    {% comment %} Custom overrides using centralized tokens {% endcomment %}
+    --button-color: {{ section.settings.button_color | default: 'var(--color-accent)' }};
+    --default-border-color: {{ section.settings.border_color | default: 'var(--color-border)' }};
+    --default-border-width: {{ section.settings.border_width | default: 1 }}px;
+  }
+  
+  .section-{{ section.id }} .feature-cards-grid {
+    display: grid;
+    gap: var(--card-gap);
+    grid-template-columns: 1fr;
+  }
+  
+  .section-{{ section.id }} .feature-cards-grid.cards-{{ section.blocks.size }} {
+    {% case section.blocks.size %}
+      {% when 1 %}
+        max-width: 400px;
+        margin: 0 auto;
+      {% when 2 %}
+        grid-template-columns: repeat(2, 1fr);
+      {% when 3 %}
+        grid-template-columns: repeat(3, 1fr);
+      {% when 4 %}
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+      {% when 5 %}
+        {% if layout_style == 'asymmetric' %}
+          grid-template-columns: 1fr 1fr 1.2fr;
+          grid-template-rows: auto auto;
+        {% else %}
+          grid-template-columns: repeat(3, 1fr);
+        {% endif %}
+      {% else %}
+        grid-template-columns: repeat(3, 1fr);
+    {% endcase %}
+  }
+  
+  {% comment %} Responsive grid adjustments {% endcomment %}
+  @media screen and (max-width: 767px) {
+    .section-{{ section.id }} .feature-cards-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  
+  @media screen and (min-width: 768px) and (max-width: 1023px) {
+    .section-{{ section.id }} .feature-cards-grid.cards-3,
+    .section-{{ section.id }} .feature-cards-grid.cards-4,
+    .section-{{ section.id }} .feature-cards-grid.cards-5 {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+  
+  {% comment %} Asymmetric layout specific styles {% endcomment %}
+  {% if layout_style == 'asymmetric' and section.blocks.size == 5 %}
+    @media screen and (min-width: 1024px) {
+      .section-{{ section.id }} .feature-cards-grid .card:nth-child(5) {
+        grid-column: 3;
+        grid-row: 1 / 3;
+        height: 529px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      
+      .section-{{ section.id }} .feature-cards-grid .card:nth-child(1),
+      .section-{{ section.id }} .feature-cards-grid .card:nth-child(2),
+      .section-{{ section.id }} .feature-cards-grid .card:nth-child(3),
+      .section-{{ section.id }} .feature-cards-grid .card:nth-child(4) {
+        height: 250px;
+      }
+    }
+  {% endif %}
+</style>
+
+{% comment %} Using the universal section wrapper {% endcomment %}
+{% capture section_content %}
+  <div class="feature-cards-content" style="font-family: var(--section-font-family);">
+    
+    {% comment %} Section Header {% endcomment %}
+    {% if section.settings.title != blank %}
+      <h2 class="section__title {{ section.settings.heading_size | default: 'display3' }} text-center mb-xl">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+    
+    {% comment %} Feature Cards Grid {% endcomment %}
+    {% if section.blocks.size > 0 %}
+      <div class="feature-cards-grid cards-{{ section.blocks.size }} layout-{{ layout_style }}">
+        {% for block in section.blocks %}
+          {% liquid
+            assign card_title = block.settings.card_title
+            assign card_description = block.settings.card_description
+            assign card_icon = block.settings.card_icon
+            assign card_image = block.settings.card_image
+            assign card_bg_color = block.settings.card_bg_color
+            assign title_color = block.settings.title_color
+            assign description_color = block.settings.description_color
+            assign icon_bg_color = block.settings.icon_bg_color
+            assign icon_color = block.settings.icon_color
+            assign show_border = section.settings.show_border
+            assign border_color = block.settings.border_color | default: section.settings.border_color
+          %}
+          
+          <div class="card feature-card {% if card_image %}card--has-image{% endif %}" 
+               {{ block.shopify_attributes }}
+               style="
+                 {% if card_bg_color %}background-color: {{ card_bg_color }};{% endif %}
+                 {% if card_image %}background-image: url('{{ card_image | image_url }}');{% endif %}
+                 {% if show_border %}border: var(--default-border-width) solid {{ border_color | default: 'var(--default-border-color)' }};{% endif %}
+                 --card-title-color: {{ title_color | default: 'var(--color-text)' }};
+                 --card-description-color: {{ description_color | default: 'var(--color-text-light)' }};
+                 --icon-bg-color: {{ icon_bg_color | default: 'var(--color-primary)' }};
+                 --icon-color: {{ icon_color | default: '#ffffff' }};
+               ">
+            <div class="card__content">
+              {% if card_icon %}
+                <div class="icon" style="
+                  background-color: var(--icon-bg-color);
+                  color: var(--icon-color);
+                ">
+                  <img src="{{ card_icon | image_url }}" alt="Icon">
+                </div>
+              {% endif %}
+              
+              {% if card_title %}
+                <h3 class="card__title h4" style="color: var(--card-title-color);">
+                  {{ card_title }}
+                </h3>
+              {% endif %}
+              
+              {% if card_description %}
+                <p class="card__description body3" style="color: var(--card-description-color);">
+                  {{ card_description }}
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    {% comment %} CTA Button {% endcomment %}
+    {% if section.settings.button_text != blank %}
+      <div class="text-center mt-xl">
+        <a href="{{ section.settings.button_link }}" 
+           class="button button--primary"
+           style="background-color: var(--button-color);">
+          {{ section.settings.button_text }}
+          {% if section.settings.show_arrow %}
+            <span style="margin-left: 8px;">→</span>
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}
+    
+  </div>
+{% endcapture %}
+
+{% comment %} Render using universal section wrapper {% endcomment %}
+{% render 'section-wrapper', 
+   section: section, 
+   content: section_content %}
+
+{% schema %}
+{
+  "name": "Feature Cards (Universal)",
+  "class": "feature-cards-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Section Title",
+      "default": "<p>Our Features</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Title Size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" }
+      ],
+      "default": "display3"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#48bb78"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show Arrow in Button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Card Layout Style",
+      "options": [
+        { "value": "asymmetric", "label": "Asymmetric Featured" },
+        { "value": "standard", "label": "Standard Grid" }
+      ],
+      "default": "asymmetric",
+      "info": "Choose between asymmetric featured layout or standard grid"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        { "value": "heading", "label": "Heading Font" },
+        { "value": "body", "label": "Body Font" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "header",
+      "content": "Card Border Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Card Borders",
+      "default": false,
+      "info": "Enable borders around feature cards"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Default Border Color",
+      "default": "#e2e8f0"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px",
+      "label": "Border Width"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 96,
+      "unit": "px",
+      "label": "Section Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 96,
+      "unit": "px",
+      "label": "Section Spacing Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_card",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Card Description",
+          "default": "Describe your feature here with engaging text that highlights the benefits."
+        },
+        {
+          "type": "image_picker",
+          "id": "card_icon",
+          "label": "Card Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Background Image",
+          "info": "Optional background image for the card"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "Background Color",
+          "info": "Background color when no image is used"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg_color",
+          "label": "Icon Background Color"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon Color"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Card Border Color",
+          "info": "Override default border color for this card"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Cards (Universal)",
+      "blocks": [
+        {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "Creative Workshops",
+            "card_description": "Join our hands-on workshops and discover your creative potential."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "Team Building",
+            "card_description": "Build stronger connections with your team through creative activities."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "Event Planning",
+            "card_description": "Let us help you plan memorable events that everyone will love."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

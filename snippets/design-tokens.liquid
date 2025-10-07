@@ -1,0 +1,166 @@
+{% comment %}
+  Centralized Design Token System - Single Source of Truth
+  This snippet generates all CSS custom properties from theme settings
+{% endcomment %}
+
+<style>
+  :root {
+    /* Typography Tokens */
+    --font-heading-family: {{ settings.type_heading_font.family | default: 'Poppins' }}, {{ settings.type_heading_font.fallback_families | default: 'sans-serif' }};
+    --font-body-family: {{ settings.type_body_font.family | default: 'Inter' }}, {{ settings.type_body_font.fallback_families | default: 'sans-serif' }};
+    --font-accent-family: {{ settings.type_accent_font.family | default: 'Poppins' }}, {{ settings.type_accent_font.fallback_families | default: 'sans-serif' }};
+    
+    /* Typography Weights */
+    --font-heading-weight: {{ settings.heading_font_weight | default: 600 }};
+    --font-body-weight: {{ settings.body_font_weight | default: 400 }};
+    --font-accent-weight: {{ settings.accent_font_weight | default: 500 }};
+    
+    /* Responsive Typography */
+    --font-size-display1: clamp(2.5rem, 5vw, {{ settings.display1_size | default: 4 }}rem);
+    --font-size-display2: clamp(2.25rem, 4.5vw, {{ settings.display2_size | default: 3.5 }}rem);
+    --font-size-display3: clamp(2rem, 4vw, {{ settings.display3_size | default: 3 }}rem);
+    --font-size-h1: clamp(1.875rem, 3.5vw, {{ settings.h1_size | default: 2.5 }}rem);
+    --font-size-h2: clamp(1.75rem, 3vw, {{ settings.h2_size | default: 2.25 }}rem);
+    --font-size-h3: clamp(1.5rem, 2.5vw, {{ settings.h3_size | default: 2 }}rem);
+    --font-size-h4: clamp(1.25rem, 2vw, {{ settings.h4_size | default: 1.75 }}rem);
+    --font-size-h5: clamp(1.125rem, 1.75vw, {{ settings.h5_size | default: 1.5 }}rem);
+    --font-size-h6: clamp(1rem, 1.5vw, {{ settings.h6_size | default: 1.25 }}rem);
+    --font-size-body0: {{ settings.body0_size | default: 1.125 }}rem;
+    --font-size-body1: {{ settings.body1_size | default: 1 }}rem;
+    --font-size-body2: {{ settings.body2_size | default: 0.9375 }}rem;
+    --font-size-body3: {{ settings.body3_size | default: 0.875 }}rem;
+    --font-size-body4: {{ settings.body4_size | default: 0.8125 }}rem;
+    --font-size-body5: {{ settings.body5_size | default: 0.75 }}rem;
+    --font-size-body6: {{ settings.body6_size | default: 0.6875 }}rem;
+    --font-size-caption1: {{ settings.caption1_size | default: 0.75 }}rem;
+    --font-size-caption2: {{ settings.caption2_size | default: 0.6875 }}rem;
+    --font-size-caption3: {{ settings.caption3_size | default: 0.625 }}rem;
+    
+    /* Color Tokens */
+    --color-primary: {{ settings.color_primary | default: '#000000' }};
+    --color-secondary: {{ settings.color_secondary | default: '#666666' }};
+    --color-accent: {{ settings.color_accent | default: '#007bff' }};
+    --color-background: {{ settings.color_background | default: '#ffffff' }};
+    --color-surface: {{ settings.color_surface | default: '#f8f9fa' }};
+    --color-text: {{ settings.color_text | default: '#333333' }};
+    --color-text-light: {{ settings.color_text_light | default: '#666666' }};
+    --color-border: {{ settings.color_border | default: '#e0e0e0' }};
+    --color-success: {{ settings.color_success | default: '#28a745' }};
+    --color-warning: {{ settings.color_warning | default: '#ffc107' }};
+    --color-error: {{ settings.color_error | default: '#dc3545' }};
+    
+    /* Spacing Tokens */
+    --spacing-xs: {{ settings.spacing_xs | default: 8 }}px;
+    --spacing-sm: {{ settings.spacing_sm | default: 16 }}px;
+    --spacing-md: {{ settings.spacing_md | default: 24 }}px;
+    --spacing-lg: {{ settings.spacing_lg | default: 32 }}px;
+    --spacing-xl: {{ settings.spacing_xl | default: 48 }}px;
+    --spacing-2xl: {{ settings.spacing_2xl | default: 64 }}px;
+    --spacing-3xl: {{ settings.spacing_3xl | default: 96 }}px;
+    
+    /* Section Spacing */
+    --spacing-sections-mobile: {{ settings.section_spacing_mobile | default: 40 }}px;
+    --spacing-sections-tablet: {{ settings.section_spacing_tablet | default: 60 }}px;
+    --spacing-sections-desktop: {{ settings.section_spacing_desktop | default: 80 }}px;
+    
+    /* Container Tokens */
+    --container-narrow: {{ settings.container_narrow | default: 600 }}px;
+    --container-medium: {{ settings.container_medium | default: 1200 }}px;
+    --container-wide: {{ settings.container_wide | default: 1400 }}px;
+    --container-full: 100%;
+    --page-margin: {{ settings.page_margin | default: 20 }}px;
+    
+    /* Button Tokens */
+    --button-padding-vertical: {{ settings.button_padding_vertical | default: 12 }}px;
+    --button-padding-horizontal: {{ settings.button_padding_horizontal | default: 24 }}px;
+    --button-border-radius: {{ settings.button_border_radius | default: 4 }}px;
+    --button-border-width: {{ settings.button_border_width | default: 1 }}px;
+    --button-font-size: {{ settings.button_font_size | default: 1 }}rem;
+    --button-font-weight: {{ settings.button_font_weight | default: 500 }};
+    --button-text-transform: {{ settings.button_text_transform | default: 'none' }};
+    
+    /* Component Tokens */
+    --border-radius-sm: {{ settings.border_radius_sm | default: 4 }}px;
+    --border-radius-md: {{ settings.border_radius_md | default: 8 }}px;
+    --border-radius-lg: {{ settings.border_radius_lg | default: 12 }}px;
+    --border-width: {{ settings.border_width | default: 1 }}px;
+    
+    /* Animation Tokens */
+    --transition-fast: {{ settings.transition_fast | default: 0.15 }}s ease;
+    --transition-medium: {{ settings.transition_medium | default: 0.3 }}s ease;
+    --transition-slow: {{ settings.transition_slow | default: 0.6 }}s ease;
+    --transition-transform: transform 0.3s ease;
+    --transition-opacity: opacity 0.4s ease-in-out;
+    
+    /* Card & Component Tokens */
+    --card-border-radius: {{ settings.card_border_radius | default: 24 }}px;
+    --card-padding: {{ settings.card_padding | default: 20 }}px;
+    --card-gap: {{ settings.card_gap | default: 16 }}px;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --card-hover-transform: translateY(-2px);
+    
+    /* Icon System */
+    --icon-size-sm: {{ settings.icon_size_sm | default: 24 }}px;
+    --icon-size-md: {{ settings.icon_size_md | default: 32 }}px;
+    --icon-size-lg: {{ settings.icon_size_lg | default: 40 }}px;
+    --icon-border-radius: 50%;
+    
+    /* Tab System */
+    --tab-padding: {{ settings.tab_padding | default: '1.25rem 2.5rem' }};
+    --tab-border-radius: {{ settings.tab_border_radius | default: 3 }}rem;
+    --tab-border-width: {{ settings.tab_border_width | default: 2 }}px;
+    --tab-font-weight: {{ settings.tab_font_weight | default: 500 }};
+    
+    /* Gallery & Grid System */
+    --gallery-gap: {{ settings.gallery_gap | default: 1 }}rem;
+    --gallery-border-radius: {{ settings.gallery_border_radius | default: 0.75 }}rem;
+    --grid-gap-mobile: {{ settings.grid_gap_mobile | default: 16 }}px;
+    --grid-gap-tablet: {{ settings.grid_gap_tablet | default: 20 }}px;
+    --grid-gap-desktop: {{ settings.grid_gap_desktop | default: 24 }}px;
+    
+    /* Social & Interactive Elements */
+    --social-icon-size: {{ settings.social_icon_size | default: 2.5 }}rem;
+    --social-icon-hover-transform: translateY(-2px);
+    --social-shadow-hover: 0 5px 15px rgba(0, 0, 0, 0.2);
+    
+    /* Overlay System */
+    --overlay-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%);
+    --overlay-opacity: {{ settings.overlay_opacity | default: 0.6 }};
+    
+    /* Legacy Font Variables (for backward compatibility) */
+    --gsc-headings-font-family: var(--font-heading-family);
+    --gsc-body-font-family: var(--font-body-family);
+    
+    /* Z-index Scale */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+  }
+  
+  /* Responsive Spacing */
+  @media screen and (max-width: 767px) {
+    :root {
+      --spacing-sections: var(--spacing-sections-mobile);
+      --page-margin: {{ settings.page_margin_mobile | default: 16 }}px;
+    }
+  }
+  
+  @media screen and (min-width: 768px) and (max-width: 1023px) {
+    :root {
+      --spacing-sections: var(--spacing-sections-tablet);
+      --page-margin: {{ settings.page_margin_tablet | default: 24 }}px;
+    }
+  }
+  
+  @media screen and (min-width: 1024px) {
+    :root {
+      --spacing-sections: var(--spacing-sections-desktop);
+      --page-margin: {{ settings.page_margin_desktop | default: 32 }}px;
+    }
+  }
+</style>

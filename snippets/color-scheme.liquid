@@ -1,0 +1,29 @@
+{% comment %}
+  Color Scheme System - Multiple theme variations
+  Each scheme can override the base color tokens
+{% endcomment %}
+
+{% liquid
+  assign scheme_id = scheme.id | default: 'default'
+  assign scheme_settings = scheme.settings | default: settings
+%}
+
+<style>
+  .color-scheme-{{ scheme_id }} {
+    --color-background: {{ scheme_settings.background | default: settings.color_background | default: '#ffffff' }};
+    --color-surface: {{ scheme_settings.surface | default: settings.color_surface | default: '#f8f9fa' }};
+    --color-text: {{ scheme_settings.text | default: settings.color_text | default: '#333333' }};
+    --color-text-light: {{ scheme_settings.text_light | default: settings.color_text_light | default: '#666666' }};
+    --color-primary: {{ scheme_settings.primary | default: settings.color_primary | default: '#000000' }};
+    --color-secondary: {{ scheme_settings.secondary | default: settings.color_secondary | default: '#666666' }};
+    --color-accent: {{ scheme_settings.accent | default: settings.color_accent | default: '#007bff' }};
+    --color-border: {{ scheme_settings.border | default: settings.color_border | default: '#e0e0e0' }};
+    
+    /* Button color variations */
+    --color-button-primary-bg: {{ scheme_settings.button_primary_bg | default: 'var(--color-primary)' }};
+    --color-button-primary-text: {{ scheme_settings.button_primary_text | default: '#ffffff' }};
+    --color-button-secondary-bg: {{ scheme_settings.button_secondary_bg | default: 'transparent' }};
+    --color-button-secondary-text: {{ scheme_settings.button_secondary_text | default: 'var(--color-primary)' }};
+    --color-button-secondary-border: {{ scheme_settings.button_secondary_border | default: 'var(--color-primary)' }};
+  }
+</style>

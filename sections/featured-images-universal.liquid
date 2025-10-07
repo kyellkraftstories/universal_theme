@@ -1,0 +1,811 @@
+{%- liquid
+  # Get section settings using new centralized approach
+  assign options = section.settings
+  assign color_scheme = options.color_scheme | default: 'default'
+  assign container_size = options.container_size | default: 'medium'
+-%}
+
+{%- render 'design-tokens' -%}
+{%- render 'color-scheme', scheme: options -%}
+
+{% comment %} Custom section styles using design tokens {% endcomment %}
+<style>
+  .section-{{ section.id }} {
+    --image-border-width: {{ section.settings.border_width | default: '0' }}px;
+    --image-border-color: {{ section.settings.border_color | default: 'var(--color-border)' }};
+    --image-border-radius: {{ section.settings.border_radius | default: 'var(--border-radius-md)' }};
+    --overlay-opacity: {{ section.settings.overlay_opacity | default: 0 }}%;
+    --grid-gap: {{ section.settings.grid_gap | default: 'var(--spacing-md)' }};
+  }
+  
+  /* Featured Images Grid */
+  .section-{{ section.id }} .featured-images {
+    display: grid;
+    gap: var(--grid-gap);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  .section-{{ section.id }} .featured-images--2-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .section-{{ section.id }} .featured-images--3-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .section-{{ section.id }} .featured-images--4-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .section-{{ section.id }} .featured-image-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--image-border-radius);
+    border: var(--image-border-width) solid var(--image-border-color);
+    transition: var(--transition-hover);
+    background: var(--color-surface);
+  }
+  
+  .section-{{ section.id }} .featured-image-item:hover {
+    transform: var(--hover-transform-subtle);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .section-{{ section.id }} .featured-image-item__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: {{ section.settings.aspect_ratio | default: '1 / 1' }};
+  }
+  
+  .section-{{ section.id }} .featured-image-item__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-hover);
+  }
+  
+  .section-{{ section.id }} .featured-image-item:hover .featured-image-item__image img {
+    transform: scale(1.05);
+  }
+  
+  /* Image Overlay */
+  .section-{{ section.id }} .featured-image-item__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay-color, rgba(0, 0, 0, var(--overlay-opacity)));
+    opacity: 0;
+    transition: var(--transition-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    text-align: center;
+  }
+  
+  .section-{{ section.id }} .featured-image-item:hover .featured-image-item__overlay {
+    opacity: 1;
+  }
+  
+  .section-{{ section.id }} .featured-image-item__content {
+    color: white;
+    z-index: 2;
+    position: relative;
+  }
+  
+  .section-{{ section.id }} .featured-image-item__title {
+    margin-bottom: var(--spacing-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .section-{{ section.id }} .featured-image-item__description {
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.9;
+  }
+  
+  .section-{{ section.id }} .featured-image-item__button {
+    background: white;
+    color: var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    display: inline-block;
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition-fast);
+  }
+  
+  .section-{{ section.id }} .featured-image-item__button:hover {
+    background: var(--color-surface);
+    transform: translateY(-2px);
+  }
+  
+  /* Content Below Image Variant */
+  .section-{{ section.id }} .featured-image-item--content-below {
+    background: var(--color-surface);
+  }
+  
+  .section-{{ section.id }} .featured-image-item--content-below .featured-image-item__overlay {
+    position: static;
+    background: transparent;
+    opacity: 1;
+    padding: var(--spacing-md);
+    color: var(--color-text);
+  }
+  
+  .section-{{ section.id }} .featured-image-item--content-below .featured-image-item__content {
+    color: var(--color-text);
+  }
+  
+  .section-{{ section.id }} .featured-image-item--content-below .featured-image-item__button {
+    background: var(--color-primary);
+    color: white;
+  }
+  
+  .section-{{ section.id }} .featured-image-item--content-below .featured-image-item__button:hover {
+    background: var(--color-primary-dark);
+  }
+  
+  /* Masonry Layout */
+  .section-{{ section.id }} .featured-images--masonry {
+    columns: {{ section.settings.masonry_columns | default: 3 }};
+    column-gap: var(--grid-gap);
+  }
+  
+  .section-{{ section.id }} .featured-images--masonry .featured-image-item {
+    break-inside: avoid;
+    margin-bottom: var(--grid-gap);
+    display: inline-block;
+    width: 100%;
+  }
+  
+  .section-{{ section.id }} .featured-images--masonry .featured-image-item__image {
+    aspect-ratio: auto;
+    height: auto;
+  }
+  
+  /* Responsive Breakpoints */
+  @media screen and (max-width: 1200px) {
+    .section-{{ section.id }} .featured-images--4-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .section-{{ section.id }} .featured-images--masonry {
+      columns: 2;
+    }
+  }
+  
+  @media screen and (max-width: 767px) {
+    .section-{{ section.id }} .featured-images--2-col,
+    .section-{{ section.id }} .featured-images--3-col,
+    .section-{{ section.id }} .featured-images--4-col {
+      grid-template-columns: 1fr;
+    }
+    
+    .section-{{ section.id }} .featured-images--masonry {
+      columns: 1;
+    }
+    
+    .section-{{ section.id }} .featured-image-item__overlay {
+      padding: var(--spacing-md);
+    }
+  }
+  
+  /* Lightbox functionality */
+  .section-{{ section.id }} .featured-image-item--lightbox {
+    cursor: pointer;
+  }
+  
+  .section-{{ section.id }} .featured-image-item--lightbox::after {
+    content: "🔍";
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    opacity: 0;
+    transition: var(--transition-fast);
+  }
+  
+  .section-{{ section.id }} .featured-image-item--lightbox:hover::after {
+    opacity: 1;
+  }
+</style>
+
+{% comment %} Using the universal section wrapper {% endcomment %}
+{% capture section_content %}
+  <div class="featured-images-content">
+    
+    {% comment %} Section Header {% endcomment %}
+    {% if section.settings.heading != blank %}
+      <h2 class="section__title {{ section.settings.heading_typography | default: 'display2' }} text-center mb-lg" 
+          style="color: {{ section.settings.heading_color | default: 'var(--color-text)' }};">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+    
+    {% if section.settings.subheading != blank %}
+      <p class="section__subtitle {{ section.settings.subheading_typography | default: 'body1' }} text-center mb-xl"
+         style="color: {{ section.settings.subheading_color | default: 'var(--color-text-light)' }}; max-width: 600px; margin-left: auto; margin-right: auto;">
+        {{ section.settings.subheading }}
+      </p>
+    {% endif %}
+    
+    {% comment %} Featured Images Grid {% endcomment %}
+    {% assign image_blocks = section.blocks | where: 'type', 'featured_image' %}
+    {% if image_blocks.size > 0 %}
+      <div class="featured-images featured-images--{{ section.settings.layout | default: 'grid' }} featured-images--{{ section.settings.columns | default: '3' }}-col">
+        {% for block in image_blocks %}
+          <div class="featured-image-item 
+                      {% if section.settings.content_position == 'below' %}featured-image-item--content-below{% endif %}
+                      {% if section.settings.enable_lightbox %}featured-image-item--lightbox{% endif %}"
+               {% if section.settings.enable_lightbox %}
+                 onclick="openLightbox('{{ block.settings.image | image_url: width: 1200 }}', '{{ block.settings.title | escape }}', '{{ block.settings.description | escape }}')"
+               {% endif %}
+               style="--overlay-color: {{ block.settings.overlay_color | default: 'rgba(0, 0, 0, 0.4)' }};"
+               {{ block.shopify_attributes }}>
+            
+            {% comment %} Image {% endcomment %}
+            {% if block.settings.image %}
+              <div class="featured-image-item__image">
+                <img 
+                  src="{{ block.settings.image | image_url: width: 800 }}"
+                  alt="{{ block.settings.title | default: 'Featured image' | escape }}"
+                  loading="lazy"
+                >
+              </div>
+            {% endif %}
+            
+            {% comment %} Content Overlay or Below {% endcomment %}
+            {% if block.settings.title or block.settings.description or block.settings.button_text %}
+              <div class="featured-image-item__overlay">
+                <div class="featured-image-item__content">
+                  {% if block.settings.title %}
+                    <h3 class="featured-image-item__title {{ block.settings.title_typography | default: 'h3' }}"
+                        style="color: {% if section.settings.content_position == 'below' %}{{ block.settings.title_color | default: 'var(--color-text)' }}{% else %}white{% endif %};">
+                      {{ block.settings.title }}
+                    </h3>
+                  {% endif %}
+                  
+                  {% if block.settings.description %}
+                    <p class="featured-image-item__description {{ block.settings.description_typography | default: 'body2' }}"
+                       style="color: {% if section.settings.content_position == 'below' %}{{ block.settings.description_color | default: 'var(--color-text-light)' }}{% else %}white{% endif %};">
+                      {{ block.settings.description }}
+                    </p>
+                  {% endif %}
+                  
+                  {% if block.settings.button_text and block.settings.button_url %}
+                    <a href="{{ block.settings.button_url }}" 
+                       class="featured-image-item__button {{ block.settings.button_style | default: 'primary' }}"
+                       style="
+                         background-color: {{ block.settings.button_bg | default: 'var(--color-primary)' }};
+                         color: {{ block.settings.button_text_color | default: 'white' }};
+                         border-color: {{ block.settings.button_border | default: 'transparent' }};
+                       ">
+                      {{ block.settings.button_text }}
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    {% comment %} Call to Action Button {% endcomment %}
+    {% if section.settings.cta_text and section.settings.cta_url %}
+      <div class="text-center mt-xl">
+        <a href="{{ section.settings.cta_url }}" 
+           class="button button--{{ section.settings.cta_style | default: 'primary' }}"
+           style="
+             background-color: {{ section.settings.cta_bg | default: 'var(--color-primary)' }};
+             color: {{ section.settings.cta_text_color | default: 'white' }};
+             border-color: {{ section.settings.cta_border | default: 'transparent' }};
+           ">
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
+    {% endif %}
+    
+  </div>
+{% endcapture %}
+
+{% comment %} Render using universal section wrapper {% endcomment %}
+{% render 'section-wrapper', 
+   section: section, 
+   content: section_content %}
+
+{% comment %} Lightbox Modal {% endcomment %}
+{% if section.settings.enable_lightbox %}
+  <div id="lightbox-modal" class="lightbox-modal" style="display: none;">
+    <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-description"></p>
+      </div>
+    </div>
+  </div>
+  
+  <style>
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .lightbox-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+    
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      background: white;
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: var(--spacing-sm);
+      right: var(--spacing-sm);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    
+    .lightbox-close:hover {
+      background: rgba(0, 0, 0, 0.9);
+    }
+    
+    .lightbox-content img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .lightbox-info {
+      padding: var(--spacing-lg);
+    }
+    
+    .lightbox-info h3 {
+      margin: 0 0 var(--spacing-sm) 0;
+      color: var(--color-text);
+    }
+    
+    .lightbox-info p {
+      margin: 0;
+      color: var(--color-text-light);
+    }
+  </style>
+  
+  <script>
+    function openLightbox(imageSrc, title, description) {
+      const modal = document.getElementById('lightbox-modal');
+      const image = document.getElementById('lightbox-image');
+      const titleEl = document.getElementById('lightbox-title');
+      const descEl = document.getElementById('lightbox-description');
+      
+      image.src = imageSrc;
+      titleEl.textContent = title;
+      descEl.textContent = description;
+      
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    
+    // Close lightbox with ESC key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured Images (Universal)",
+  "class": "featured-images-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Featured Images"
+    },
+    {
+      "type": "select",
+      "id": "heading_typography",
+      "label": "Heading Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" }
+      ],
+      "default": "display2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Discover our gallery of featured images"
+    },
+    {
+      "type": "select",
+      "id": "subheading_typography",
+      "label": "Subheading Typography",
+      "options": [
+        { "value": "body0", "label": "Body Large" },
+        { "value": "body1", "label": "Body Normal" },
+        { "value": "body2", "label": "Body Small" }
+      ],
+      "default": "body1"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout Style",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "masonry", "label": "Masonry" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        { "value": "2", "label": "2 Columns" },
+        { "value": "3", "label": "3 Columns" },
+        { "value": "4", "label": "4 Columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "text",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "default": "1 / 1",
+      "info": "CSS aspect ratio (e.g., 16/9, 4/3, 1/1)"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content Position",
+      "options": [
+        { "value": "overlay", "label": "Overlay on Hover" },
+        { "value": "below", "label": "Below Image" }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "header",
+      "content": "Image Styling"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0,
+      "unit": "px",
+      "label": "Border Width"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "text",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "default": "8px",
+      "info": "CSS border radius (e.g., 8px, 1rem)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "label": "Overlay Opacity"
+    },
+    {
+      "type": "text",
+      "id": "grid_gap",
+      "label": "Grid Gap",
+      "default": "1rem",
+      "info": "Space between images (CSS units)"
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lightbox",
+      "label": "Enable Lightbox",
+      "default": false,
+      "info": "Click images to view in lightbox"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA Button URL"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "CTA Button Style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Section Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Section Spacing Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_image",
+      "name": "Featured Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Featured Image"
+        },
+        {
+          "type": "select",
+          "id": "title_typography",
+          "label": "Title Typography",
+          "options": [
+            { "value": "h1", "label": "Heading 1" },
+            { "value": "h2", "label": "Heading 2" },
+            { "value": "h3", "label": "Heading 3" },
+            { "value": "h4", "label": "Heading 4" }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Image description goes here"
+        },
+        {
+          "type": "select",
+          "id": "description_typography",
+          "label": "Description Typography",
+          "options": [
+            { "value": "body1", "label": "Body Normal" },
+            { "value": "body2", "label": "Body Small" },
+            { "value": "body3", "label": "Body Tiny" }
+          ],
+          "default": "body2"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            { "value": "primary", "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "outline", "label": "Outline" }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "color",
+          "id": "button_bg",
+          "label": "Button Background"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color"
+        },
+        {
+          "type": "color",
+          "id": "button_border",
+          "label": "Button Border Color"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Custom Overlay Color",
+          "info": "Override default overlay color for this image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Images (Universal)",
+      "blocks": [
+        {
+          "type": "featured_image",
+          "settings": {
+            "title": "Featured Image 1",
+            "description": "Beautiful image description",
+            "button_text": "Learn More"
+          }
+        },
+        {
+          "type": "featured_image",
+          "settings": {
+            "title": "Featured Image 2",
+            "description": "Another amazing image",
+            "button_text": "View Details"
+          }
+        },
+        {
+          "type": "featured_image",
+          "settings": {
+            "title": "Featured Image 3",
+            "description": "Stunning visual content",
+            "button_text": "Discover"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

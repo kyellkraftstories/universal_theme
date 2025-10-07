@@ -1,0 +1,712 @@
+{%- liquid
+  # Get section settings using new centralized approach
+  assign options = section.settings
+  assign color_scheme = options.color_scheme | default: 'default'
+  assign container_size = options.container_size | default: 'medium'
+-%}
+
+{%- render 'design-tokens' -%}
+{%- render 'color-scheme', scheme: options -%}
+
+{% comment %} Custom section styles using design tokens {% endcomment %}
+<style>
+  .section-{{ section.id }} {
+    --tab-border: {{ section.settings.tab_border | default: 'var(--color-border)' }};
+    --tab-text: {{ section.settings.tab_text | default: 'var(--color-text-light)' }};
+    --tab-bg: {{ section.settings.tab_bg | default: 'transparent' }};
+    --tab-hover-border: {{ section.settings.tab_hover_border | default: 'var(--color-primary)' }};
+    --tab-hover-text: {{ section.settings.tab_hover_text | default: 'var(--color-primary)' }};
+    --tab-active-bg: {{ section.settings.tab_active_bg | default: 'var(--color-primary)' }};
+    --tab-active-border: {{ section.settings.tab_active_border | default: 'var(--color-primary)' }};
+    --tab-active-text: {{ section.settings.tab_active_text | default: '#ffffff' }};
+  }
+  
+  /* Enhanced Tab System */
+  .section-{{ section.id }} .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .section-{{ section.id }} .tab {
+    background: var(--tab-bg);
+    border: 2px solid var(--tab-border);
+    border-radius: var(--tab-border-radius);
+    padding: var(--tab-padding);
+    font-weight: var(--tab-font-weight);
+    color: var(--tab-text);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+  }
+  
+  .section-{{ section.id }} .tab:hover {
+    border-color: var(--tab-hover-border);
+    color: var(--tab-hover-text);
+    transform: translateY(-2px);
+  }
+  
+  .section-{{ section.id }} .tab--active {
+    background-color: var(--tab-active-bg);
+    border-color: var(--tab-active-border);
+    color: var(--tab-active-text);
+    font-weight: 600;
+  }
+  
+  /* Host Content Styles */
+  .section-{{ section.id }} .host-content {
+    opacity: 0;
+    display: none;
+    transition: var(--transition-opacity);
+  }
+  
+  .section-{{ section.id }} .host-content--active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .section-{{ section.id }} .host-intro {
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .section-{{ section.id }} .host-story {
+    margin-bottom: var(--spacing-xl);
+    text-align: justify;
+  }
+  
+  .section-{{ section.id }} .host-story--center { text-align: center; }
+  .section-{{ section.id }} .host-story--right { text-align: right; }
+  
+  .section-{{ section.id }} .host-story__title {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .section-{{ section.id }} .host-skills {
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .section-{{ section.id }} .host-skills__title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .section-{{ section.id }} .hobbies-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .section-{{ section.id }} .hobby {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text);
+  }
+  
+  .section-{{ section.id }} .hobby__icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  
+  .section-{{ section.id }} .class-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+  
+  .section-{{ section.id }} .class-tag {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  
+  /* Mobile responsive */
+  @media screen and (max-width: 767px) {
+    .section-{{ section.id }} .tabs {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    
+    .section-{{ section.id }} .tab {
+      width: 100%;
+      max-width: 200px;
+      text-align: center;
+    }
+    
+    .section-{{ section.id }} .hobbies-list {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+{% comment %} Using the universal section wrapper {% endcomment %}
+{% capture section_content %}
+  <div class="meet-hosts-content">
+    
+    {% comment %} Section Header {% endcomment %}
+    {% if section.settings.heading != blank %}
+      <h2 class="section__title {{ section.settings.heading_typography | default: 'display2' }} text-center mb-lg" 
+          style="color: {{ section.settings.heading_color | default: 'var(--color-text)' }};">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+    
+    {% if section.settings.subheading != blank %}
+      <p class="section__subtitle {{ section.settings.subheading_typography | default: 'body1' }} text-center mb-xl"
+         style="color: {{ section.settings.subheading_color | default: 'var(--color-text-light)' }}; max-width: 600px; margin-left: auto; margin-right: auto;">
+        {{ section.settings.subheading }}
+      </p>
+    {% endif %}
+    
+    {% comment %} Tab Navigation {% endcomment %}
+    {% assign host_blocks = section.blocks | where: 'type', 'host' %}
+    {% if host_blocks.size > 0 %}
+      <div class="tabs" role="tablist">
+        {% for block in host_blocks %}
+          <button 
+            class="tab {% if forloop.first %}tab--active{% endif %}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-tab="host-{{ block.id }}"
+          >
+            {{ block.settings.name }}
+          </button>
+        {% endfor %}
+      </div>
+      
+      {% comment %} Tab Content {% endcomment %}
+      <div class="tab-content">
+        {% for block in host_blocks %}
+          <div 
+            class="host-content {% if forloop.first %}host-content--active{% endif %}"
+            role="tabpanel"
+            id="host-{{ block.id }}"
+          >
+            {% comment %} Image with Text Block {% endcomment %}
+            {% if block.settings.image or block.settings.name or block.settings.intro %}
+              <div class="image-text host-intro">
+                {% if block.settings.image %}
+                  <div class="image-text__image">
+                    <img 
+                      src="{{ block.settings.image | image_url: width: 600 }}"
+                      alt="{{ block.settings.name | default: 'Host' }}"
+                      style="border-radius: var(--border-radius-lg);"
+                    >
+                  </div>
+                {% endif %}
+                
+                <div class="image-text__content">
+                  {% if block.settings.name %}
+                    <h3 class="{{ block.settings.name_typography | default: 'h2' }}" 
+                        style="color: {{ block.settings.name_color | default: 'var(--color-text)' }};">
+                      {{ block.settings.name }}
+                    </h3>
+                  {% endif %}
+                  
+                  {% if block.settings.intro %}
+                    <div class="{{ block.settings.intro_typography | default: 'body1' }}"
+                         style="color: {{ block.settings.intro_color | default: 'var(--color-text-light)' }};">
+                      {{ block.settings.intro }}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            
+            {% comment %} Story Section {% endcomment %}
+            {% if block.settings.story_title or block.settings.story_content %}
+              <div class="host-story host-story--{{ block.settings.story_alignment | default: 'justify' }}">
+                {% if block.settings.story_title %}
+                  <h4 class="host-story__title {{ block.settings.story_title_typography | default: 'h3' }}"
+                      style="color: {{ block.settings.story_title_color | default: 'var(--color-text)' }};">
+                    {{ block.settings.story_title }}
+                  </h4>
+                {% endif %}
+                
+                {% if block.settings.story_content %}
+                  <div class="{{ block.settings.story_content_typography | default: 'body1' }}"
+                       style="color: {{ block.settings.story_content_color | default: 'var(--color-text)' }}; max-width: 800px; margin: 0 auto;">
+                    {{ block.settings.story_content }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            {% comment %} Skills & Interests {% endcomment %}
+            {% if block.settings.skills_title or block.settings.hobbies_title or block.settings.hobbies or block.settings.classes_title or block.settings.classes %}
+              <div class="host-skills">
+                {% if block.settings.skills_title %}
+                  <h4 class="host-skills__title {{ block.settings.skills_title_typography | default: 'h3' }}"
+                      style="color: {{ block.settings.skills_title_color | default: 'var(--color-text)' }};">
+                    {{ block.settings.skills_title }}
+                  </h4>
+                {% endif %}
+                
+                {% comment %} Hobbies Section {% endcomment %}
+                {% if block.settings.hobbies_title or block.settings.hobbies %}
+                  <div class="hobbies">
+                    {% if block.settings.hobbies_title %}
+                      <h5 class="{{ block.settings.hobbies_title_typography | default: 'h5' }} text-center mb-sm"
+                          style="color: {{ block.settings.hobbies_title_color | default: 'var(--color-text-light)' }};">
+                        {{ block.settings.hobbies_title }}
+                      </h5>
+                    {% endif %}
+                    
+                    {% if block.settings.hobbies %}
+                      <div class="hobbies-list">
+                        {% assign hobbies_list = block.settings.hobbies | split: ',' %}
+                        {% for hobby in hobbies_list %}
+                          <div class="hobby">
+                            {% if block.settings.hobby_icon %}
+                              <img src="{{ block.settings.hobby_icon | image_url }}" alt="Hobby icon" class="hobby__icon">
+                            {% endif %}
+                            <span>{{ hobby | strip }}</span>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                
+                {% comment %} Classes Section {% endcomment %}
+                {% if block.settings.classes_title or block.settings.classes %}
+                  <div class="classes">
+                    {% if block.settings.classes_title %}
+                      <h5 class="{{ block.settings.classes_title_typography | default: 'h5' }} text-center mb-sm"
+                          style="color: {{ block.settings.classes_title_color | default: 'var(--color-text-light)' }};">
+                        {{ block.settings.classes_title }}
+                      </h5>
+                    {% endif %}
+                    
+                    {% if block.settings.classes %}
+                      <div class="class-tags">
+                        {% assign classes_list = block.settings.classes | split: ',' %}
+                        {% for class in classes_list %}
+                          <span class="class-tag body4" style="
+                            background-color: {{ block.settings.class_tag_bg | default: 'var(--color-surface)' }};
+                            color: {{ block.settings.class_tag_text | default: 'var(--color-text)' }};
+                            border-color: {{ block.settings.class_tag_border | default: 'var(--color-border)' }};
+                          ">
+                            {{ class | strip }}
+                          </span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            {% comment %} Social Links using universal component {% endcomment %}
+            {% if block.settings.connect_title or block.settings.instagram_url or block.settings.linkedin_url or block.settings.facebook_url %}
+              <div class="host-connect text-center mb-xl">
+                {% if block.settings.connect_title %}
+                  <h5 class="{{ block.settings.connect_title_typography | default: 'h5' }} mb-sm"
+                      style="color: {{ block.settings.connect_title_color | default: 'var(--color-text-light)' }};">
+                    {{ block.settings.connect_title }}
+                  </h5>
+                {% endif %}
+                
+                <div class="social-links">
+                  {% if block.settings.instagram_url %}
+                    <a href="{{ block.settings.instagram_url }}" class="social-link social-link--instagram" target="_blank">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                    </a>
+                  {% endif %}
+                  
+                  {% if block.settings.linkedin_url %}
+                    <a href="{{ block.settings.linkedin_url }}" class="social-link social-link--linkedin" target="_blank">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                      </svg>
+                    </a>
+                  {% endif %}
+                  
+                  {% if block.settings.facebook_url %}
+                    <a href="{{ block.settings.facebook_url }}" class="social-link social-link--facebook" target="_blank">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                      </svg>
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            
+            {% comment %} Gallery Section {% endcomment %}
+            {% if block.settings.gallery_title or block.settings.gallery_images %}
+              <div class="host-gallery">
+                {% if block.settings.gallery_title %}
+                  <h4 class="{{ block.settings.gallery_title_typography | default: 'h3' }} text-center mb-lg"
+                      style="color: {{ block.settings.gallery_title_color | default: 'var(--color-text)' }};">
+                    {{ block.settings.gallery_title }}
+                  </h4>
+                {% endif %}
+                
+                {% if block.settings.gallery_images %}
+                  <div class="gallery gallery--auto">
+                    {% assign gallery_images = block.settings.gallery_images | split: ',' %}
+                    {% for image_url in gallery_images %}
+                      <div class="gallery__item">
+                        <img src="{{ image_url | strip | image_url: width: 300 }}" alt="Gallery image">
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+  </div>
+{% endcapture %}
+
+{% comment %} Render using universal section wrapper {% endcomment %}
+{% render 'section-wrapper', 
+   section: section, 
+   content: section_content %}
+
+{% comment %} Tab functionality script {% endcomment %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tabButtons = document.querySelectorAll('.section-{{ section.id }} .tab');
+  const tabPanels = document.querySelectorAll('.section-{{ section.id }} .host-content');
+
+  if (tabButtons.length === 0 || tabPanels.length === 0) return;
+
+  function switchTab(targetId, clickedButton) {
+    // Reset all tabs
+    tabButtons.forEach((button) => {
+      button.classList.remove('tab--active');
+      button.setAttribute('aria-selected', 'false');
+    });
+
+    // Reset all panels
+    tabPanels.forEach((panel) => {
+      panel.classList.remove('host-content--active');
+      panel.style.opacity = '0';
+      setTimeout(() => {
+        if (!panel.classList.contains('host-content--active')) {
+          panel.style.display = 'none';
+        }
+      }, 200);
+    });
+
+    // Activate clicked tab
+    clickedButton.classList.add('tab--active');
+    clickedButton.setAttribute('aria-selected', 'true');
+
+    // Activate target panel
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) {
+      setTimeout(() => {
+        targetPanel.style.display = 'block';
+        targetPanel.classList.add('host-content--active');
+        setTimeout(() => {
+          targetPanel.style.opacity = '1';
+        }, 50);
+      }, 200);
+    }
+  }
+
+  // Add click listeners
+  tabButtons.forEach((button) => {
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('data-tab');
+      switchTab(targetId, this);
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Meet Our Workshop Hosts (Universal)",
+  "class": "meet-hosts-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Meet Our Workshop Hosts"
+    },
+    {
+      "type": "select",
+      "id": "heading_typography",
+      "label": "Heading Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" }
+      ],
+      "default": "display2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Get to know the creative minds behind our workshops"
+    },
+    {
+      "type": "select",
+      "id": "subheading_typography",
+      "label": "Subheading Typography",
+      "options": [
+        { "value": "body0", "label": "Body Large" },
+        { "value": "body1", "label": "Body Normal" },
+        { "value": "body2", "label": "Body Small" }
+      ],
+      "default": "body1"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color"
+    },
+    {
+      "type": "header",
+      "content": "Tab Styling"
+    },
+    {
+      "type": "color",
+      "id": "tab_border",
+      "label": "Tab Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "tab_text",
+      "label": "Tab Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "tab_bg",
+      "label": "Tab Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_border",
+      "label": "Tab Hover Border Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_text",
+      "label": "Tab Hover Text Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_bg",
+      "label": "Active Tab Background Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_border",
+      "label": "Active Tab Border Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_text",
+      "label": "Active Tab Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Section Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "px",
+      "label": "Section Spacing Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "host",
+      "name": "Workshop Host",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Host Name",
+          "default": "Host Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Host Image"
+        },
+        {
+          "type": "richtext",
+          "id": "intro",
+          "label": "Host Introduction",
+          "default": "<p>Brief introduction about the host</p>"
+        },
+        {
+          "type": "text",
+          "id": "story_title",
+          "label": "Story Section Title",
+          "default": "Our Story"
+        },
+        {
+          "type": "richtext",
+          "id": "story_content",
+          "label": "Story Content",
+          "default": "<p>Tell the host's story here</p>"
+        },
+        {
+          "type": "text",
+          "id": "skills_title",
+          "label": "Skills & Interests Title",
+          "default": "Skills & Interests"
+        },
+        {
+          "type": "text",
+          "id": "hobbies_title",
+          "label": "Hobbies Title",
+          "default": "Hobbies & Interests"
+        },
+        {
+          "type": "text",
+          "id": "hobbies",
+          "label": "Hobbies List",
+          "info": "Comma-separated list of hobbies",
+          "default": "Photography, Traveling, Art"
+        },
+        {
+          "type": "text",
+          "id": "classes_title",
+          "label": "Classes Title",
+          "default": "Classes I Teach"
+        },
+        {
+          "type": "text",
+          "id": "classes",
+          "label": "Classes List",
+          "info": "Comma-separated list of classes",
+          "default": "Pottery, Painting, Crafts"
+        },
+        {
+          "type": "text",
+          "id": "connect_title",
+          "label": "Connect Section Title",
+          "default": "Connect with me"
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram URL"
+        },
+        {
+          "type": "url",
+          "id": "linkedin_url",
+          "label": "LinkedIn URL"
+        },
+        {
+          "type": "url",
+          "id": "facebook_url",
+          "label": "Facebook URL"
+        },
+        {
+          "type": "text",
+          "id": "gallery_title",
+          "label": "Gallery Title",
+          "default": "Gallery"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Meet Our Workshop Hosts (Universal)",
+      "blocks": [
+        {
+          "type": "host",
+          "settings": {
+            "name": "Sarah Johnson",
+            "intro": "<p>Creative artist and workshop facilitator with 10+ years of experience</p>",
+            "story_content": "<p>Sarah's journey into the world of creativity began at a young age...</p>",
+            "hobbies": "Photography, Traveling, Art",
+            "classes": "Pottery, Painting, Mixed Media"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

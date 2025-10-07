@@ -1,0 +1,466 @@
+{%- liquid
+  # Get section settings using new centralized approach
+  assign options = section.settings
+  assign color_scheme = options.color_scheme | default: 'default'
+  assign container_size = options.container_size | default: 'medium'
+  assign font_family = options.font_family | default: 'body'
+-%}
+
+{%- render 'design-tokens' -%}
+{%- render 'color-scheme', scheme: options -%}
+
+{% comment %} Custom section styles using design tokens {% endcomment %}
+<style>
+  .section-{{ section.id }} {
+    {% comment %} Font family token {% endcomment %}
+    {% if font_family == 'heading' %}
+      --section-font-family: var(--font-heading-family);
+    {% else %}
+      --section-font-family: var(--font-body-family);
+    {% endif %}
+    
+    {% comment %} Custom color overrides {% endcomment %}
+    --aboutus-subtitle-color: {{ section.settings.subtitle_color | default: 'var(--color-accent)' }};
+    --aboutus-title-color: {{ section.settings.title_color | default: 'var(--color-text)' }};
+    --aboutus-highlight-color: {{ section.settings.highlight_color | default: 'var(--color-primary)' }};
+    --aboutus-description-color: {{ section.settings.description_color | default: 'var(--color-text-light)' }};
+    --aboutus-story-title-color: {{ section.settings.story_title_color | default: 'var(--color-text)' }};
+    --aboutus-story-text-color: {{ section.settings.story_text_color | default: 'var(--color-text-light)' }};
+  }
+</style>
+
+{% comment %} Using the universal section wrapper {% endcomment %}
+{% capture section_content %}
+  <div class="aboutus-intro" style="font-family: var(--section-font-family);">
+    
+    <!-- Header Section using block-like approach -->
+    <div class="aboutus-intro__header">
+      {% if section.settings.section_subtitle != blank %}
+        <div class="aboutus-intro__subtitle-wrapper">
+          <{{ section.settings.subtitle_typography | default: 'p' }} 
+             class="aboutus-intro__subtitle {{ section.settings.subtitle_typography | default: 'caption2' }}"
+             style="color: var(--aboutus-subtitle-color); text-transform: lowercase;">
+            {{ section.settings.section_subtitle }}
+          </{{ section.settings.subtitle_typography | default: 'p' }}>
+        </div>
+      {% endif %}
+
+      {% if section.settings.main_title_before != blank or section.settings.highlighted_text != blank or section.settings.main_title_after != blank %}
+        <div class="aboutus-intro__title-wrapper">
+          <{{ section.settings.main_title_typography | default: 'h1' }} 
+             class="aboutus-intro__title {{ section.settings.main_title_typography | default: 'display3' }}"
+             style="color: var(--aboutus-title-color);">
+            {{ section.settings.main_title_before }}
+            {% if section.settings.highlighted_text != blank %}
+              <span class="aboutus-intro__highlight" style="color: var(--aboutus-highlight-color);">{{ section.settings.highlighted_text }}</span>
+            {% endif %}
+            {{ section.settings.main_title_after }}
+          </{{ section.settings.main_title_typography | default: 'h1' }}>
+        </div>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="aboutus-intro__description {{ section.settings.description_typography | default: 'body3' }}" 
+             style="color: var(--aboutus-description-color);">
+          {{ section.settings.description }}
+          
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <div class="aboutus-intro__button-wrapper" style="margin-top: var(--spacing-md);">
+              <a href="{{ section.settings.button_url }}" 
+                 class="button {{ section.settings.button_style | default: 'button--solid' }}">
+                {{ section.settings.button_text }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Hero Image using centralized image handling -->
+    {% if section.settings.hero_image != blank %}
+      <div class="aboutus-intro__image-wrapper" style="margin: var(--spacing-xl) 0;">
+        <img 
+          src="{{ section.settings.hero_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.hero_image.alt | default: 'About KraftStories' }}"
+          class="aboutus-intro__image"
+          style="width: 100%; height: auto; border-radius: var(--border-radius-md);"
+          loading="lazy"
+        >
+      </div>
+    {% endif %}
+
+    <!-- Our Story Section -->
+    {% if section.settings.story_title != blank or section.settings.story_paragraph_1 != blank or section.settings.story_paragraph_2 != blank or section.settings.story_paragraph_3 != blank %}
+      <div class="aboutus-intro__story" style="margin-top: var(--spacing-2xl);">
+        {% if section.settings.story_title != blank %}
+          <div class="aboutus-intro__story-header" style="margin-bottom: var(--spacing-lg);">
+            <div class="aboutus-intro__story-title-arrow" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+              <{{ section.settings.story_title_typography | default: 'h2' }} 
+                 class="aboutus-intro__story-title {{ section.settings.story_title_typography | default: 'display2' }}"
+                 style="color: var(--aboutus-story-title-color); margin: 0;">
+                {{ section.settings.story_title }}
+              </{{ section.settings.story_title_typography | default: 'h2' }}>
+              <span class="aboutus-intro__story-arrow" style="font-size: 1.5rem; color: var(--aboutus-story-title-color);">↘</span>
+            </div>
+          </div>
+        {% endif %}
+        
+        <div class="aboutus-intro__story-content grid" style="gap: var(--spacing-md);">
+          {% if section.settings.story_paragraph_1 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography | default: 'body3' }}" 
+                 style="color: var(--aboutus-story-text-color);">
+              {{ section.settings.story_paragraph_1 }}
+            </div>
+          {% endif %}
+          
+          {% if section.settings.story_paragraph_2 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography | default: 'body3' }}" 
+                 style="color: var(--aboutus-story-text-color);">
+              {{ section.settings.story_paragraph_2 }}
+            </div>
+          {% endif %}
+          
+          {% if section.settings.story_paragraph_3 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography | default: 'body3' }}" 
+                 style="color: var(--aboutus-story-text-color);">
+              {{ section.settings.story_paragraph_3 }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endcapture %}
+
+{% comment %} Render using universal section wrapper {% endcomment %}
+{% render 'section-wrapper', 
+   section: section, 
+   content: section_content %}
+
+{% comment %} Additional component-specific styles {% endcomment %}
+<style>
+  .aboutus-intro__header {
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .aboutus-intro__subtitle {
+    margin: 0;
+  }
+
+  .aboutus-intro__title {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .aboutus-intro__highlight {
+    position: relative;
+  }
+
+  .aboutus-intro__description {
+    margin: 0;
+    max-width: 600px;
+  }
+
+  .aboutus-intro__story-content {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+
+  .aboutus-intro__story-text {
+    margin: 0;
+  }
+
+  /* Responsive grid for story content */
+  @media screen and (min-width: 768px) {
+    .aboutus-intro__story-content {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+  }
+
+  /* Enhanced responsive layout */
+  @media screen and (min-width: 1024px) {
+    .aboutus-intro__header {
+      max-width: 800px;
+    }
+    
+    .aboutus-intro__story-content {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About Us Intro (Universal)",
+  "class": "aboutus-intro-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "About us"
+    },
+    {
+      "type": "textarea",
+      "id": "main_title_before",
+      "label": "Main Title (Before Highlight)",
+      "default": "We are "
+    },
+    {
+      "type": "text",
+      "id": "highlighted_text",
+      "label": "Highlighted Text",
+      "default": "KraftStories"
+    },
+    {
+      "type": "textarea",
+      "id": "main_title_after",
+      "label": "Main Title (After Highlight)",
+      "default": " makers, dreamers, and craft enthusiasts on a mission to share creativity with the world."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We design hands-on experiences that turn ordinary days into unforgettable memories."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story Section Title",
+      "default": "Our Story"
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_1",
+      "label": "Story Paragraph 1",
+      "default": "We love joining your happy moments, whether it's a birthday, anniversary, team event, or simply a day out, and adding a spark of creativity to make it truly special."
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_2",
+      "label": "Story Paragraph 2",
+      "default": "Our belief is simple: everyone is creative. Art and craft don't require perfection, just a willingness to try, play, and explore. And in that process, we believe hearts open, stress fades, and creativity heals."
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_3",
+      "label": "Story Paragraph 3",
+      "default": "From humble beginnings, we've grown into studios in New York, Irvine, and Hawaii, with a team fully dedicated to spreading happiness, one craft at a time."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        { "value": "button--solid", "label": "Solid" },
+        { "value": "button--outline", "label": "Outline" },
+        { "value": "button--tertiary", "label": "Text Only" }
+      ],
+      "default": "button--solid"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_typography",
+      "label": "Section Subtitle Typography",
+      "options": [
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" },
+        { "value": "body6", "label": "Body 6" },
+        { "value": "body5", "label": "Body 5" }
+      ],
+      "default": "caption2"
+    },
+    {
+      "type": "select",
+      "id": "main_title_typography",
+      "label": "Main Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" }
+      ],
+      "default": "display3"
+    },
+    {
+      "type": "select",
+      "id": "description_typography",
+      "label": "Description Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "story_title_typography",
+      "label": "Story Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" }
+      ],
+      "default": "display2"
+    },
+    {
+      "type": "select",
+      "id": "story_body_typography",
+      "label": "Story Body Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        { "value": "heading", "label": "Heading Font" },
+        { "value": "body", "label": "Body Font" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#e91e63"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Main Title Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "story_title_color",
+      "label": "Story Title Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "story_text_color",
+      "label": "Story Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Section Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "px",
+      "label": "Section Spacing Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Intro (Universal)"
+    }
+  ]
+}
+{% endschema %}
