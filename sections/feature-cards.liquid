@@ -9,7 +9,7 @@
   assign heading_size = options.heading_size
   assign button_text = options.button_text
   assign button_link = options.button_link
-  assign button_style = options.button_style
+  assign button_color = options.button_color
   assign show_arrow = options.show_arrow
   assign layout_style = options.layout_style
   assign show_border = options.show_border
@@ -24,6 +24,7 @@
     .section-{{section.id}} {
         --gsc-section-spacing-top: {{ section_spacing_top }}px;
         --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --button-color: {{ button_color | default: '#48bb78' }};
         --default-border-color: {{ border_color | default: '#e2e8f0' }};
         --default-border-width: {{ border_width | default: 1 }}px;
     }
@@ -154,15 +155,27 @@
       color: var(--title-color-with-image) !important;
     }
 
-    .section-{{section.id}} .cta-container {
-      text-align: center;
-    }
-
     .section-{{section.id}} .cta-button {
-      /* Button styles handled by global theme classes */
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      background-color: var(--button-color);
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .section-{{section.id}} .cta-button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .section-{{section.id}} .cta-container {
+      text-align: center;
     }
 
     /* Mobile breakpoint */
@@ -314,6 +327,9 @@
         line-height: 1.6;
       }
 
+      .section-{{section.id}} .cta-button {
+        padding: 16px 32px;
+      }
 
     }
   {% endstyle %}
@@ -370,7 +386,7 @@
 
       {%- if button_text != blank -%}
         <div class="cta-container">
-          <a href="{{ button_link | default: '#' }}" class="button {{ button_style }} cta-button" data-button-style="{{ button_style }}">
+          <a href="{{ button_link | default: '#' }}" class="cta-button">
             {{ button_text }}
             {%- if show_arrow -%}
               <span class="arrow">→</span>
@@ -513,20 +529,10 @@
       "label": "Button Link"
     },
     {
-      "type": "select",
-      "id": "button_style",
-      "label": "Button Style",
-      "options": [
-        {
-          "value": "button--solid",
-          "label": "Solid"
-        },
-        {
-          "value": "button--outline",
-          "label": "Outline"
-        }
-      ],
-      "default": "button--solid"
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#48bb78"
     },
     {
       "type": "checkbox",
