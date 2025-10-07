@@ -1,13 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_metafield": {
       "type": "workshop-hero-metafield",
       "settings": {
         "use_metafields": true,
-        "color_scheme": "default",
-        "container_size": "large",
         "show_booking_button": true,
         "booking_text": "Book This Workshop",
+        "color_scheme": "default",
+        "container_size": "large",
         "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 50
@@ -46,13 +55,13 @@
       "type": "collage",
       "disabled": true,
       "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
         "title": "Workshop Steps",
         "heading_size": "h2",
         "alignment": "center",
-        "color_scheme": "default",
-        "container_size": "large",
-        "add_side_paddings": true,
         "columns": 3,
+        "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 50
       }
@@ -72,21 +81,18 @@
       "type": "booking-form",
       "disabled": true,
       "settings": {
-        "color_scheme": "default",
         "container_size": "medium",
-        "add_side_paddings": true,
-        "section_spacing_top": 50,
-        "section_spacing_bottom": 50
+        "add_side_paddings": true
       }
     },
     "testimonials": {
       "type": "testimonials",
       "disabled": true,
       "settings": {
-        "title": "What Our Students Say",
-        "heading_size": "h2",
         "color_scheme": "default",
         "container_size": "large",
+        "title": "What Our Students Say",
+        "heading_size": "h2",
         "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 50
@@ -96,10 +102,10 @@
       "type": "faq",
       "disabled": true,
       "settings": {
-        "title": "Frequently Asked Questions",
-        "heading_size": "h2",
         "color_scheme": "default",
         "container_size": "medium",
+        "title": "Frequently Asked Questions",
+        "heading_size": "h2",
         "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 50
@@ -109,10 +115,9 @@
       "type": "contact-form",
       "disabled": true,
       "settings": {
-        "heading": "Questions About This Workshop?",
-        "heading_size": "h2",
         "color_scheme": "default",
         "container_size": "medium",
+        "heading_size": "h2",
         "add_side_paddings": true,
         "section_spacing_top": 50,
         "section_spacing_bottom": 96
@@ -121,7 +126,7 @@
   },
   "order": [
     "hero_metafield",
-    "gallery_metafield", 
+    "gallery_metafield",
     "materials_info",
     "workshop_collage",
     "workshop_slider",
