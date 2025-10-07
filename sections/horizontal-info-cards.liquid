@@ -1,0 +1,1092 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+  assign enable_background_around_container = options.enable_background_around_container
+  assign title = options.title
+  assign title_size = options.title_size
+  assign description = options.description
+  assign description_size = options.description_size
+  assign show_button = options.show_button
+  assign button_text = options.button_text
+  assign button_url = options.button_url
+  assign button_style = options.button_style
+  
+  assign section_id = 'horizontal-info-cards-' | append: section.id
+  assign cards_count = section.blocks.size
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --section-bg-color: {{ section.settings.background_color | default: '#ffffff' }};
+        --title-color: {{ section.settings.title_color | default: '#2d3748' }};
+        --description-color: {{ section.settings.description_color | default: '#718096' }};
+        --card-bg-color: {{ section.settings.card_bg_color | default: '#ffffff' }};
+        --card-title-color: {{ section.settings.card_title_color | default: '#2d3748' }};
+        --card-text-color: {{ section.settings.card_text_color | default: '#718096' }};
+        --button-bg-color: {{ section.settings.button_bg_color | default: '#4a90e2' }};
+        --button-text-color: {{ section.settings.button_text_color | default: '#ffffff' }};
+        --button-border-color: {{ section.settings.button_border_color | default: '#4a90e2' }};
+        --card-shadow-color: {{ section.settings.card_shadow_color | default: 'rgba(0, 0, 0, 0.1)' }};
+    }
+
+    /* Horizontal Info Cards Section */
+    .section-{{section.id}} .horizontal-info-cards {
+      background-color: var(--section-bg-color);
+      padding: 3rem 0;
+      overflow: hidden;
+    }
+
+    .section-{{section.id}} .horizontal-info-cards-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .section-{{section.id}} .horizontal-info-cards-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-{{section.id}} .horizontal-info-cards-title {
+      color: var(--title-color);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-{{section.id}} .horizontal-info-cards-description {
+      color: var(--description-color);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Horizontal Scrolling Container */
+    .section-{{section.id}} .cards-scroll-container {
+      display: flex;
+      align-items: flex-start; /* Prevent cards from stretching to same height */
+      gap: 1.5rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 1rem 0 2rem 0;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--button-bg-color) transparent;
+      cursor: grab;
+    }
+
+    .section-{{section.id}} .cards-scroll-container:active {
+      cursor: grabbing;
+    }
+
+    .section-{{section.id}} .cards-scroll-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .section-{{section.id}} .cards-scroll-container::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    .section-{{section.id}} .cards-scroll-container::-webkit-scrollbar-thumb {
+      background: var(--button-bg-color);
+      border-radius: 4px;
+    }
+
+    .section-{{section.id}} .cards-scroll-container::-webkit-scrollbar-thumb:hover {
+      background: var(--button-border-color);
+    }
+
+    /* Individual Cards - Images 272x407px, text content below */
+    .section-{{section.id}} .info-card {
+      flex: 0 0 272px;
+      width: 272px;
+      height: auto; /* Allow natural height expansion */
+      min-height: 500px; /* Base minimum height */
+      background-color: var(--card-bg-color);
+      border-radius: 35px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--card-shadow-color);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: rotate(0deg);
+      align-self: flex-start; /* Prevent stretching */
+    }
+
+    .section-{{section.id}} .info-card:hover {
+      transform: translateY(-5px) rotate(0deg);
+      box-shadow: 0 8px 30px var(--card-shadow-color);
+    }
+
+    .section-{{section.id}} .card-image-container {
+      width: 272px;
+      height: 407px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .section-{{section.id}} .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .section-{{section.id}} .info-card:hover .card-image {
+      transform: scale(1.05);
+    }
+
+    .section-{{section.id}} .card-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: auto;
+      transition: all 0.3s ease; /* Smooth content transitions */
+    }
+
+    .section-{{section.id}} .card-title {
+      color: var(--card-title-color);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .section-{{section.id}} .card-description {
+      color: var(--card-text-color);
+      line-height: 1.5;
+      flex: 1;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother easing */
+    }
+
+    .section-{{section.id}} .card-description.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-height: 4.5em; /* 3 lines * 1.5 line-height */
+    }
+
+    /* Fallback for browsers that don't support -webkit-line-clamp */
+    @supports not (-webkit-line-clamp: 3) {
+      .section-{{section.id}} .card-description.collapsed {
+        display: block;
+        max-height: 4.5em;
+        overflow: hidden;
+        position: relative;
+      }
+      
+      .section-{{section.id}} .card-description.collapsed::after {
+        content: '...';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--card-bg-color);
+        padding-left: 1em;
+      }
+    }
+
+    .section-{{section.id}} .card-description.expanded {
+      display: block;
+      max-height: none;
+      -webkit-line-clamp: none;
+    }
+
+    .section-{{section.id}} .card-description p {
+      margin: 0;
+    }
+
+    .section-{{section.id}} .card-toggle {
+      color: var(--card-text-color);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      margin-top: auto;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+      font-family: inherit;
+    }
+
+    .section-{{section.id}} .card-toggle:hover {
+      color: var(--button-bg-color);
+    }
+
+    .section-{{section.id}} .card-toggle-icon {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .section-{{section.id}} .card-toggle:hover .card-toggle-icon {
+      transform: translateY(2px);
+    }
+
+    .section-{{section.id}} .card-toggle.expanded .card-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .section-{{section.id}} .card-toggle.expanded:hover .card-toggle-icon {
+      transform: rotate(180deg) translateY(-2px);
+    }
+
+    /* Card expansion state styling */
+    .section-{{section.id}} .info-card.expanding {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Section Button */
+    .section-{{section.id}} .horizontal-info-cards-button {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .section-{{section.id}} .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 2px solid var(--button-border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-height: 48px;
+      box-sizing: border-box;
+    }
+
+    .section-{{section.id}} .btn-primary {
+      background-color: var(--button-bg-color);
+      color: var(--button-text-color);
+    }
+
+    .section-{{section.id}} .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .section-{{section.id}} .btn-secondary {
+      background-color: transparent;
+      color: var(--button-bg-color);
+    }
+
+    .section-{{section.id}} .btn-secondary:hover {
+      background-color: var(--button-bg-color);
+      color: var(--button-text-color);
+    }
+
+    .section-{{section.id}} .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .section-{{section.id}} .horizontal-info-cards-container {
+        padding: 0 0.5rem;
+      }
+
+      .section-{{section.id}} .cards-scroll-container {
+        gap: 1rem;
+        padding-left: 0.5rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .section-{{section.id}} .cards-scroll-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .section-{{section.id}} .info-card {
+        flex: 0 0 272px;
+        width: 272px;
+        min-height: 480px;
+      }
+
+      .section-{{section.id}} .card-image-container {
+        width: 272px;
+        height: 370px; /* Slightly smaller on mobile but maintain aspect ratio */
+      }
+
+      .section-{{section.id}} .card-content {
+        padding: 1.25rem;
+        min-height: auto;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .section-{{section.id}} .horizontal-info-cards {
+        padding: 4rem 0;
+      }
+
+      .section-{{section.id}} .horizontal-info-cards-header {
+        margin-bottom: 4rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .section-{{section.id}} .horizontal-info-cards {
+        padding: 5rem 0;
+      }
+
+      .section-{{section.id}} .cards-scroll-container {
+        gap: 2rem;
+      }
+    }
+
+    /* Accessibility */
+    .section-{{section.id}} .info-card:focus-within {
+      outline: 2px solid var(--button-bg-color);
+      outline-offset: 2px;
+    }
+
+    .section-{{section.id}} .btn:focus {
+      outline: 2px solid var(--button-bg-color);
+      outline-offset: 2px;
+    }
+
+    .section-{{section.id}} .btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .section-{{section.id}} .card-link:focus {
+      outline: 2px solid var(--button-bg-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* High Contrast Mode */
+    @media (prefers-contrast: high) {
+      .section-{{section.id}} .info-card {
+        border: 2px solid currentColor;
+      }
+
+      .section-{{section.id}} .btn {
+        border-width: 3px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .section-{{section.id}} .info-card {
+        transition: none;
+      }
+
+      .section-{{section.id}} .info-card:hover {
+        transform: none;
+      }
+
+      .section-{{section.id}} .btn {
+        transition: none;
+      }
+
+      .section-{{section.id}} .btn:hover {
+        transform: none;
+      }
+
+      .section-{{section.id}} .card-image {
+        transition: none;
+      }
+
+      .section-{{section.id}} .info-card:hover .card-image {
+        transform: none;
+      }
+
+      .section-{{section.id}} .cards-scroll-container {
+        scroll-behavior: auto;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='section section-{{ section.id }} color-{{ color_scheme }} {% if enable_background_around_container %}section--enable-background-around-container{% endif %}'>
+  <div class='container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    
+    <section id="{{ section_id }}" class="horizontal-info-cards" data-section-id="{{ section.id }}">
+      <div class="horizontal-info-cards-container">
+        
+        {%- if title != blank or description != blank -%}
+          <div class="horizontal-info-cards-header">
+            {%- if title != blank -%}
+              <h2 class="horizontal-info-cards-title {{ title_size }} heading-color heading-font-weight-from-global-settings">{{ title }}</h2>
+            {%- endif -%}
+            {%- if description != blank -%}
+              <div class="horizontal-info-cards-description {{ description_size }} body-color body-font-weight-from-global-settings rte">
+                {{ description }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if cards_count > 0 -%}
+          <div class="cards-scroll-container" tabindex="0" role="region" aria-label="Scrollable info cards">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'card' -%}
+                  <div class="info-card" {{ block.shopify_attributes }}>
+                    {%- if block.settings.card_image != blank -%}
+                      <div class="card-image-container">
+                        {%- liquid
+                          assign image_alt = block.settings.card_image.alt | default: block.settings.card_title | escape
+                        -%}
+                        <img 
+                          class="card-image"
+                          src="{{ block.settings.card_image | image_url: width: 544, height: 814 }}"
+                          alt="{{ image_alt }}"
+                          width="272"
+                          height="407"
+                          loading="lazy"
+                          sizes="272px"
+                          srcset="{{ block.settings.card_image | image_url: width: 272, height: 407 }} 272w,
+                                  {{ block.settings.card_image | image_url: width: 544, height: 814 }} 544w">
+                      </div>
+                    {%- endif -%}
+                    
+                    <div class="card-content">
+                      {%- if block.settings.card_title != blank -%}
+                        <h3 class="card-title {{ block.settings.card_title_size }} heading-color heading-font-weight-from-global-settings">{{ block.settings.card_title }}</h3>
+                      {%- endif -%}
+                      
+                      {%- if block.settings.card_description != blank -%}
+                        <div class="card-description {{ block.settings.card_description_size }} body-color body-font-weight-from-global-settings rte collapsed" data-full-text="{{ block.settings.card_description | strip_html | escape }}">
+                          {{ block.settings.card_description }}
+                        </div>
+                      {%- endif -%}
+                      
+                      {%- if block.settings.show_toggle and block.settings.card_description != blank -%}
+                        <button class="card-toggle" 
+                                data-show-text="{{ block.settings.show_more_text | default: 'Show more' }}"
+                                data-hide-text="{{ block.settings.show_less_text | default: 'Show less' }}"
+                                aria-expanded="false"
+                                aria-controls="card-description-{{ block.id }}">
+                          <span class="toggle-text">{{ block.settings.show_more_text | default: 'Show more' }}</span>
+                          <svg class="card-toggle-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      {%- endif -%}
+                    </div>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if show_button and button_text != blank -%}
+          <div class="horizontal-info-cards-button">
+            <a href="{{ button_url }}" class="btn btn-{{ button_style }}">
+              {%- if section.settings.button_icon != blank -%}
+                <img class="btn-icon" 
+                     src="{{ section.settings.button_icon | image_url: width: 40, height: 40 }}" 
+                     alt=""
+                     width="18"
+                     height="18"
+                     loading="lazy">
+              {%- endif -%}
+              {{ button_text }}
+            </a>
+          </div>
+        {%- endif -%}
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const sectionId = '{{ section.id }}';
+  const section = document.querySelector(`[data-section-id="${sectionId}"]`);
+  if (!section) return;
+
+  const scrollContainer = section.querySelector('.cards-scroll-container');
+  if (!scrollContainer) return;
+
+  // Enhanced touch/drag scrolling for better UX
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+  let velocity = 0;
+  let momentum = 0;
+  let frame = 0;
+
+  function momentumScroll() {
+    if (Math.abs(momentum) > 0.5) {
+      scrollContainer.scrollLeft += momentum;
+      momentum *= 0.95; // Friction
+      frame = requestAnimationFrame(momentumScroll);
+    } else {
+      cancelAnimationFrame(frame);
+    }
+  }
+
+  scrollContainer.addEventListener('mousedown', (e) => {
+    isDown = true;
+    scrollContainer.style.cursor = 'grabbing';
+    scrollContainer.style.userSelect = 'none';
+    startX = e.pageX - scrollContainer.offsetLeft;
+    scrollLeft = scrollContainer.scrollLeft;
+    velocity = 0;
+    momentum = 0;
+    cancelAnimationFrame(frame);
+  });
+
+  scrollContainer.addEventListener('mouseleave', () => {
+    if (isDown) {
+      isDown = false;
+      scrollContainer.style.cursor = 'grab';
+      scrollContainer.style.userSelect = '';
+      momentum = velocity;
+      momentumScroll();
+    }
+  });
+
+  scrollContainer.addEventListener('mouseup', () => {
+    if (isDown) {
+      isDown = false;
+      scrollContainer.style.cursor = 'grab';
+      scrollContainer.style.userSelect = '';
+      momentum = velocity;
+      momentumScroll();
+    }
+  });
+
+  scrollContainer.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scrollContainer.offsetLeft;
+    const walk = (x - startX) * 2;
+    const newScrollLeft = scrollLeft - walk;
+    velocity = newScrollLeft - scrollContainer.scrollLeft;
+    scrollContainer.scrollLeft = newScrollLeft;
+  });
+
+  // Touch events for mobile
+  let touchStartX = 0;
+  let touchScrollLeft = 0;
+
+  scrollContainer.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchScrollLeft = scrollContainer.scrollLeft;
+    velocity = 0;
+    momentum = 0;
+    cancelAnimationFrame(frame);
+  });
+
+  scrollContainer.addEventListener('touchmove', (e) => {
+    if (!touchStartX) return;
+    const touchX = e.touches[0].clientX;
+    const walk = (touchStartX - touchX) * 2;
+    const newScrollLeft = touchScrollLeft + walk;
+    velocity = newScrollLeft - scrollContainer.scrollLeft;
+    scrollContainer.scrollLeft = newScrollLeft;
+  });
+
+  scrollContainer.addEventListener('touchend', () => {
+    touchStartX = 0;
+    momentum = velocity;
+    momentumScroll();
+  });
+
+  // Keyboard navigation
+  scrollContainer.addEventListener('keydown', (e) => {
+    const cardWidth = 272;
+    const gap = window.innerWidth >= 1024 ? 32 : (window.innerWidth >= 769 ? 24 : 16);
+    const scrollAmount = cardWidth + gap;
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        scrollContainer.scrollLeft -= scrollAmount;
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        scrollContainer.scrollLeft += scrollAmount;
+        break;
+      case 'Home':
+        e.preventDefault();
+        scrollContainer.scrollLeft = 0;
+        break;
+      case 'End':
+        e.preventDefault();
+        scrollContainer.scrollLeft = scrollContainer.scrollWidth;
+        break;
+    }
+  });
+
+  // Handle expand/collapse functionality
+  function setupExpandCollapse() {
+    const toggleButtons = section.querySelectorAll('.card-toggle');
+    
+    toggleButtons.forEach((button) => {
+      const card = button.closest('.info-card');
+      const description = card.querySelector('.card-description');
+      const toggleText = button.querySelector('.toggle-text');
+      const showText = button.dataset.showText || 'Show more';
+      const hideText = button.dataset.hideText || 'Show less';
+      
+      if (!description) return;
+      
+      // Set initial state - start collapsed
+      description.classList.add('collapsed');
+      description.classList.remove('expanded');
+      button.classList.remove('expanded');
+      toggleText.textContent = showText;
+      button.setAttribute('aria-expanded', 'false');
+      
+      // Set unique ID for accessibility
+      const descId = `card-description-${Math.random().toString(36).substr(2, 9)}`;
+      description.id = descId;
+      button.setAttribute('aria-controls', descId);
+      
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const isExpanded = description.classList.contains('expanded');
+        
+        // Add expanding class for smoother animation
+        card.classList.add('expanding');
+        
+        if (isExpanded) {
+          // Collapse
+          description.classList.remove('expanded');
+          description.classList.add('collapsed');
+          toggleText.textContent = showText;
+          button.classList.remove('expanded');
+          button.setAttribute('aria-expanded', 'false');
+        } else {
+          // Expand
+          description.classList.remove('collapsed');
+          description.classList.add('expanded');
+          toggleText.textContent = hideText;
+          button.classList.add('expanded');
+          button.setAttribute('aria-expanded', 'true');
+        }
+        
+        // Remove expanding class after animation
+        setTimeout(() => {
+          card.classList.remove('expanding');
+        }, 400);
+        
+        // Track toggle action
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'click', {
+            event_category: 'horizontal_info_cards',
+            event_label: isExpanded ? 'collapse_text' : 'expand_text',
+            value: 1
+          });
+        }
+      });
+    });
+  }
+
+  // Analytics tracking for any remaining links
+  function setupAnalytics() {
+    const cards = section.querySelectorAll('.info-card');
+    cards.forEach((card, index) => {
+      const cardTitle = card.querySelector('.card-title');
+      const title = cardTitle ? cardTitle.textContent.trim() : `Card ${index + 1}`;
+      
+      // Track card interactions
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('.card-toggle')) {
+          // Only track if not clicking the toggle button
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'click', {
+              event_category: 'horizontal_info_cards',
+              event_label: `Card: ${title}`,
+              value: 1
+            });
+          }
+        }
+      });
+    });
+  }
+
+  // Initialize all functionality
+  setupExpandCollapse();
+  setupAnalytics();
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "Horizontal Info Cards",
+  "tag": "section",
+  "class": "section-horizontal-info-cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        { "value": "page-width", "label": "Page width" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" },
+        { "value": "xsmall", "label": "Extra small" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "label": "Add side paddings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "label": "Enable background around container",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Event Logistics"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "Title size",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Section Description"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "Description size",
+      "options": [
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" },
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" }
+      ],
+      "default": "body2"
+    },
+    {
+      "type": "header",
+      "content": "Section Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show section button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Request a Proposal"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Primary (Filled)" },
+        { "value": "secondary", "label": "Secondary (Outlined)" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "image_picker",
+      "id": "button_icon",
+      "label": "Button Icon",
+      "info": "Upload a custom icon for the button (recommended: 40x40px or smaller)"
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#2d3748"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#718096"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#2d3748"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Text Color",
+      "default": "#718096"
+    },
+    {
+      "type": "color",
+      "id": "card_shadow_color",
+      "label": "Card Shadow Color",
+      "default": "rgba(0, 0, 0, 0.1)"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#4a90e2"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#4a90e2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Info Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card Image",
+          "info": "Recommended size: 272x200px or larger with 1.36:1 aspect ratio"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Card Title"
+        },
+        {
+          "type": "select",
+          "id": "card_title_size",
+          "label": "Title size",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "richtext",
+          "id": "card_description",
+          "label": "Card Description",
+          "default": "<p>Add your card description here. This text will be displayed in the card content area.</p>"
+        },
+        {
+          "type": "select",
+          "id": "card_description_size",
+          "label": "Description size",
+          "options": [
+            { "value": "body1", "label": "Body 1" },
+            { "value": "body2", "label": "Body 2" },
+            { "value": "body3", "label": "Body 3" },
+            { "value": "body4", "label": "Body 4" },
+            { "value": "body5", "label": "Body 5" },
+            { "value": "body6", "label": "Body 6" },
+            { "value": "caption1", "label": "Caption 1" },
+            { "value": "caption2", "label": "Caption 2" },
+            { "value": "caption3", "label": "Caption 3" }
+          ],
+          "default": "body3"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_toggle",
+          "label": "Show expand/collapse toggle",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "show_more_text",
+          "label": "'Show more' text",
+          "default": "Show more"
+        },
+        {
+          "type": "text",
+          "id": "show_less_text",
+          "label": "'Show less' text",
+          "default": "Show less"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Horizontal Info Cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Group Splitting",
+            "card_description": "<p>Large teams are divided into smaller groups, often into two teams or more, for smoother experiences. Team leaders or a team leader can help guide each group, ensuring every group member is engaged and the entire group participates effectively.</p>",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Timeline",
+            "card_description": "<p>Clear step-by-step plan shared in advance. Some activities require specific timing and coordination to ensure the best experience for all participants.</p>",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Planning Ahead",
+            "card_description": "<p>Best to reach out a few weeks before your date. Planning ahead allows us to customize the experience and ensure all materials and resources are prepared.</p>",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Fostering Teamwork",
+            "card_description": "<p>Our activities are designed to foster teamwork, promote collaboration, and strengthen relationships among team members through engaging experiences.</p>",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Professional Types",
+            "card_description": "<p>Some corporate groups prefer hands-on cooking, while others lean towards creative thinking and problem-solving activities. We customize based on your team's preferences.</p>",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        }
+      ]
+    }
+  ]
+}
+{%- endschema -%}

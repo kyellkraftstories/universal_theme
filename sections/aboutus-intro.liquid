@@ -1,0 +1,650 @@
+{%- liquid
+  assign options = section.settings
+
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+  
+  assign font_family = options.font_family
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}}{
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --gsc-aboutus-subtitle-color: {{ section.settings.subtitle_color }};
+        --gsc-aboutus-title-color: {{ section.settings.title_color }};
+        --gsc-aboutus-highlight-color: {{ section.settings.highlight_color }};
+        --gsc-aboutus-description-color: {{ section.settings.description_color }};
+        --gsc-aboutus-story-title-color: {{ section.settings.story_title_color }};
+        --gsc-aboutus-story-text-color: {{ section.settings.story_text_color }};
+    }
+
+    {% if font_family == 'heading' %}
+      .section-{{section.id}} .aboutus-intro {
+        --aboutus-font-family: var(--gsc-headings-font-family);
+      }
+    {% else %}
+      .section-{{section.id}} .aboutus-intro {
+        --aboutus-font-family: var(--gsc-body-font-family);
+      }
+    {% endif %}
+  {% endstyle %}
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<section class="aboutus-intro section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="aboutus-intro__container container container--{{ container_size }} section-spacing {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}">
+    <!-- Header Section -->
+    <div class="aboutus-intro__header">
+      {% if section.settings.section_subtitle != blank %}
+        <div class="aboutus-intro__subtitle-wrapper">
+          <{{ section.settings.subtitle_typography }} class="aboutus-intro__subtitle {{ section.settings.subtitle_typography }}">{{ section.settings.section_subtitle }}</{{ section.settings.subtitle_typography }}>
+        </div>
+      {% endif %}
+
+      {% if section.settings.main_title_before != blank or section.settings.highlighted_text != blank or section.settings.main_title_after != blank %}
+        <div class="aboutus-intro__title-wrapper">
+          <{{ section.settings.main_title_typography }} class="aboutus-intro__title {{ section.settings.main_title_typography }}">
+            {{ section.settings.main_title_before }}
+            {% if section.settings.highlighted_text != blank %}
+              <span class="aboutus-intro__highlight">{{ section.settings.highlighted_text }}</span>
+            {% endif %}
+            {{ section.settings.main_title_after }}
+          </{{ section.settings.main_title_typography }}>
+        </div>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="aboutus-intro__description {{ section.settings.description_typography }}">
+          {{ section.settings.description }}
+          
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <div class="aboutus-intro__button-wrapper">
+              <a href="{{ section.settings.button_url }}" class="button {{ section.settings.button_style }} aboutus-intro__button">
+                {{ section.settings.button_text }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Hero Image -->
+    {% if section.settings.hero_image != blank %}
+      <div class="aboutus-intro__image-wrapper">
+        <img 
+          src="{{ section.settings.hero_image | img_url: '1200x800' }}"
+          alt="{{ section.settings.hero_image.alt | default: 'About KraftStories' }}"
+          class="aboutus-intro__image"
+          loading="lazy"
+        >
+      </div>
+    {% endif %}
+
+    <!-- Our Story Section - Two Column Layout -->
+    {% if section.settings.story_title != blank or section.settings.story_paragraph_1 != blank or section.settings.story_paragraph_2 != blank or section.settings.story_paragraph_3 != blank %}
+      <div class="aboutus-intro__story">
+        {% if section.settings.story_title != blank %}
+          <div class="aboutus-intro__story-header">
+            <span class="aboutus-intro__story-title-arrow">
+              <{{ section.settings.story_title_typography }} class="aboutus-intro__story-title {{ section.settings.story_title_typography }}">{{ section.settings.story_title }}</{{ section.settings.story_title_typography }}>
+              <span class="aboutus-intro__story-arrow">↘</span>
+            </span>
+          </div>
+        {% endif %}
+        
+        <div class="aboutus-intro__story-content">
+          {% if section.settings.story_paragraph_1 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_1 }}</div>
+          {% endif %}
+          
+          {% if section.settings.story_paragraph_2 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_2 }}</div>
+          {% endif %}
+          
+          {% if section.settings.story_paragraph_3 != blank %}
+            <div class="aboutus-intro__story-text {{ section.settings.story_body_typography }}">{{ section.settings.story_paragraph_3 }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+/* About Us Intro Section */
+.aboutus-intro {
+  padding-top: var(--gsc-section-spacing-top);
+  padding-bottom: var(--gsc-section-spacing-bottom);
+  font-family: var(--aboutus-font-family);
+}
+
+.aboutus-intro__container {
+  /* Container styles handled by theme */
+}
+
+/* Header Styles */
+.aboutus-intro__header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.aboutus-intro__subtitle {
+  color: var(--gsc-aboutus-subtitle-color);
+  margin: 0 0 1rem 0;
+  text-transform: lowercase;
+}
+
+.aboutus-intro__subtitle-wrapper {
+  /* keep subtitle aligned to the left column */
+}
+
+.aboutus-intro__title {
+  margin: 0 0 1.5rem 0;
+  color: var(--gsc-aboutus-title-color);
+  line-height: 1.3;
+}
+
+.aboutus-intro__title-wrapper {
+  /* right column: title + description */
+}
+
+.aboutus-intro__highlight {
+  font-weight: 700;
+  color: var(--gsc-aboutus-highlight-color);
+}
+
+.aboutus-intro__description {
+  margin: 0;
+  max-width: 600px;
+  color: var(--gsc-aboutus-description-color);
+  line-height: 1.6;
+}
+
+.aboutus-intro__button-wrapper {
+  margin-top: 1.5rem;
+}
+
+.aboutus-intro__button {
+  /* Button styles handled by global theme classes */
+}
+
+/* Image Styles */
+.aboutus-intro__image-wrapper {
+  margin: 2rem 0;
+}
+
+.aboutus-intro__image {
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+  display: block;
+}
+
+/* Story Section - Two Column Layout with Increased Spacing */
+.aboutus-intro__story {
+  margin-top: 3rem;
+  display: flex;
+  gap: 6rem;
+  align-items: flex-start;
+}
+
+.aboutus-intro__story-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  min-width: 280px;
+}
+
+.aboutus-intro__story-title-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aboutus-intro__story-title {
+  margin: 0;
+  color: var(--gsc-aboutus-story-title-color);
+  line-height: 1.2;
+}
+
+.aboutus-intro__story-arrow {
+  font-size: 8rem;
+  color: var(--gsc-aboutus-story-title-color);
+  margin-left: 0.25rem;
+  margin-top: 0;
+  line-height: 1;
+  overflow: visible;
+}
+
+.aboutus-intro__story-content {
+  flex: 1;
+  max-width: none;
+}
+
+.aboutus-intro__story-text {
+  margin: 0 0 1.5rem 0;
+  color: var(--gsc-aboutus-story-text-color);
+  line-height: 1.7;
+}
+
+.aboutus-intro__story-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Mobile Styles - Stack vertically on small screens */
+@media (max-width: 767px) {
+  .aboutus-intro__story {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .aboutus-intro__story-header {
+    min-width: auto;
+  }
+  .aboutus-intro__story-arrow {
+    font-size: 1.5rem;
+  }
+  .aboutus-intro__header {
+    gap: 0.5rem;
+  }
+  .aboutus-intro__button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 768px) {
+  .aboutus-intro__story {
+    gap: 8rem;
+  }
+  
+  .aboutus-intro__story-header {
+    min-width: 320px;
+  }
+  
+  .aboutus-intro__story-arrow {
+    font-size: 2.5rem;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+  .aboutus-intro__story {
+    gap: 10rem;
+    margin-top: 4rem;
+  }
+  
+  .aboutus-intro__story-header {
+    min-width: 360px;
+  }
+  
+  .aboutus-intro__story-arrow {
+    font-size: 5rem;
+  }
+  
+  .aboutus-intro__image-wrapper {
+    margin: 3rem 0;
+  }
+}
+</style>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "About Us Intro",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        },
+        {
+          "value": "white",
+          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+        },
+        {
+          "value": "black",
+          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
+        },
+        {
+          "value": "custom-5",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label",
+      "info": "t:sections.general_section_settings.color_scheme_tip"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "t:sections.general_section_settings.container_size.screen_width_option"
+        },
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.general_section_settings.container_size.small_width_option"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:sections.general_section_settings.container_size.extra_small_width_option"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "About us"
+    },
+    {
+      "type": "text",
+      "id": "main_title_before",
+      "label": "Main Title (Before Highlight)",
+      "default": "We are "
+    },
+    {
+      "type": "text",
+      "id": "highlighted_text",
+      "label": "Highlighted Text",
+      "default": "KraftStories"
+    },
+    {
+      "type": "textarea",
+      "id": "main_title_after",
+      "label": "Main Title (After Highlight)",
+      "default": " makers, dreamers, and craft enthusiasts on a mission to share creativity with the world."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We design hands-on experiences that turn ordinary days into unforgettable memories."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story Section Title",
+      "default": "Our Story"
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_1",
+      "label": "Story Paragraph 1",
+      "default": "We love joining your happy moments, whether it's a birthday, anniversary, team event, or simply a day out, and adding a spark of creativity to make it truly special."
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_2",
+      "label": "Story Paragraph 2",
+      "default": "Our belief is simple: everyone is creative. Art and craft don't require perfection, just a willingness to try, play, and explore. And in that process, we believe hearts open, stress fades, and creativity heals."
+    },
+    {
+      "type": "textarea",
+      "id": "story_paragraph_3",
+      "label": "Story Paragraph 3",
+      "default": "From humble beginnings, we've grown into studios in New York, Irvine, and Hawaii, with a team fully dedicated to spreading happiness, one craft at a time."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {
+          "value": "button--solid",
+          "label": "Solid"
+        },
+        {
+          "value": "button--outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "button--solid"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_typography",
+      "label": "Section Subtitle Typography",
+      "options": [
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" },
+        { "value": "caption1", "label": "Caption 1" },
+        { "value": "caption2", "label": "Caption 2" },
+        { "value": "caption3", "label": "Caption 3" }
+      ],
+      "default": "caption2"
+    },
+    {
+      "type": "select",
+      "id": "main_title_typography",
+      "label": "Main Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" }
+      ],
+      "default": "display3"
+    },
+    {
+      "type": "select",
+      "id": "description_typography",
+      "label": "Description Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "story_title_typography",
+      "label": "Story Title Typography",
+      "options": [
+        { "value": "display1", "label": "Display 1" },
+        { "value": "display2", "label": "Display 2" },
+        { "value": "display3", "label": "Display 3" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" },
+        { "value": "h4", "label": "Heading 4" },
+        { "value": "h5", "label": "Heading 5" },
+        { "value": "h6", "label": "Heading 6" }
+      ],
+      "default": "display2"
+    },
+    {
+      "type": "select",
+      "id": "story_body_typography",
+      "label": "Story Body Typography",
+      "options": [
+        { "value": "body0", "label": "Body 0" },
+        { "value": "body1", "label": "Body 1" },
+        { "value": "body2", "label": "Body 2" },
+        { "value": "body3", "label": "Body 3" },
+        { "value": "body4", "label": "Body 4" },
+        { "value": "body5", "label": "Body 5" },
+        { "value": "body6", "label": "Body 6" }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "heading",
+          "label": "Heading Font"
+        },
+        {
+          "value": "body",
+          "label": "Body Font"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color (About us)",
+      "default": "#e91e63"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Main Title Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight Text Color (KraftStories)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "story_title_color",
+      "label": "Story Title Color (Our Story)",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "story_text_color",
+      "label": "Story Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.general_section_settings.paddings.header_title"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Intro"
+    }
+  ]
+}
+{% endschema %}

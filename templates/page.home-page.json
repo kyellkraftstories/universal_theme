@@ -1,0 +1,698 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 51,
+        "section_spacing_bottom": 96
+      }
+    },
+    "header_design_v2_dFXJdi": {
+      "type": "header-design-v2",
+      "blocks": {
+        "slide_aPNFKL": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Frame_40.png",
+            "link": "",
+            "alt": "Craft Kit Image 1"
+          }
+        }
+      },
+      "block_order": [
+        "slide_aPNFKL"
+      ],
+      "name": "Typography Header",
+      "settings": {
+        "container_size": "large",
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "add_side_paddings": false,
+        "image_width": 50,
+        "slider_height": 480,
+        "headline_color": "#333333",
+        "heading_tag": "h1",
+        "headline_1": "Team Building Events \nfor Large Groups",
+        "headline_2": "",
+        "headline_3": "",
+        "headline_4": "",
+        "subtitle": "Bring your team together with a creative, hands-on experience designed for connection, collaboration, and fun. Large group events are a fun way to bring people together and foster teamwork. Our workshops are a fun activity for teams, offering a variety of fun activities and team building ideas for large groups. Whether in your office, at a nearby hotel, or in a rental space, our workshops make it easy to host engaging team-building activities for large groups.",
+        "primary_button_text": "Plan Your Event Today",
+        "primary_button_link": "/collections/all",
+        "primary_button_icon": "shopping-bag",
+        "secondary_button_text": "",
+        "secondary_button_link": "",
+        "secondary_button_icon": "",
+        "slider_background": "light-gray",
+        "slide_duration": 5
+      }
+    },
+    "feature_cards_9gqhmG": {
+      "type": "feature-cards",
+      "blocks": {
+        "feature_card_dpiAMX": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Effortless Setup & Cleanup",
+            "description": "<p>Our all-in-one kits keep everything organized and simple, no matter the group size.</p>",
+            "background_color": "#e3f0f6",
+            "title_color": "",
+            "description_color": "",
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/check_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_1.png",
+            "icon_background_color": "#9bcadf",
+            "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
+            "card_heading_size": "h5",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_B8dhzg": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Flexible Time Frame",
+            "description": "<p>Events run<strong> 2–3 hours</strong>, perfect for both daytime or after-work gatherings.</p>",
+            "background_color": "#bec0f4",
+            "title_color": "",
+            "description_color": "",
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/calendar_clock_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#9e8fe9",
+            "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
+            "card_heading_size": "h5",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_xKxt7T": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Promote Team Bonding & Morale",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
+            "background_color": "#ede7db",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🚀",
+            "custom_icon_image": "shopify://shop_images/handshake_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dbc497",
+            "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
+            "card_heading_size": "h5",
+            "card_body_size": "body4"
+          }
+        },
+        "feature_card_w9LKyc": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Social Connection",
+            "description": "<p>Each activity requires team effort and is designed to encourage collaboration, teamwork, conversation, and creativity.</p>",
+            "background_color": "#fbc9de",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/diversity_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "#dc85a9",
+            "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
+            "card_heading_size": "h5",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_ctjN8t": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Dedicated Planner",
+            "description": "<p>A planner is assigned to your event to coordinate every detail.</p>",
+            "background_color": "",
+            "background_image": "shopify://shop_images/Rectangle_42.png",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/calendar_check_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1_2.png",
+            "icon_background_color": "#dc85a9",
+            "icon_color": "",
+            "custom_border": false,
+            "border_color": "",
+            "card_heading_size": "h6",
+            "card_body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_dpiAMX",
+        "feature_card_B8dhzg",
+        "feature_card_xKxt7T",
+        "feature_card_w9LKyc",
+        "feature_card_ctjN8t"
+      ],
+      "name": "Feature Cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "<p>Why Choose Our Workshop</p>",
+        "heading_size": "h1",
+        "button_text": "Get Free Quota",
+        "button_link": "",
+        "button_color": "#48bb78",
+        "show_arrow": true,
+        "layout_style": "asymmetric",
+        "font_family": "body",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
+        "enable_background_around_container": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "feature_cards_7bqHdB": {
+      "type": "feature-cards",
+      "blocks": {
+        "feature_card_gkmtGQ": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Multiple Kit Options",
+            "description": "<p>Choose from a variety of experiences (mosaic lamps, terrariums, moss walls, candle-making, and more). </p>",
+            "background_color": "#ffffff",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✨",
+            "custom_icon_image": "shopify://shop_images/package_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
+            "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_J4zrT8": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Supplies & Materials",
+            "description": "<p>Shipped directly from our California warehouse with inventory ready for large groups.</p>",
+            "background_color": "#ffffff",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🎯",
+            "custom_icon_image": "shopify://shop_images/palette_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "#f4fbf6",
+            "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_irY3KV": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Professional Hosts",
+            "description": "<p>We provide the right number of hosts to keep your event running smoothly. Our hosts are experienced in facilitating activities for big groups and ensure everyone can participate, including virtual team members and remote employees.</p>",
+            "background_color": "#ffffff",
+            "title_color": "",
+            "description_color": "",
+            "icon": "🚀",
+            "custom_icon_image": "shopify://shop_images/supervisor_account_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "",
+            "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_CfAMkx": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Tasty Add-Ons",
+            "description": "<p>Options like baklava and Turkish tea service for a cultural touch.</p>",
+            "background_color": "#ffffff",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/coffee_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png",
+            "icon_background_color": "",
+            "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        },
+        "feature_card_aLaXLj": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Optional Enhancements",
+            "description": "<p>Videos, simplified kit versions, or custom adjustments depending on your group’s needs, including activities that utilize diverse skills among participants.</p>",
+            "background_color": "#ffffff",
+            "title_color": "",
+            "description_color": "",
+            "icon": "✓",
+            "custom_icon_image": "shopify://shop_images/diamond_shine_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_background_color": "",
+            "icon_color": "",
+            "custom_border": true,
+            "border_color": "#dee1e6",
+            "card_heading_size": "h4",
+            "card_body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_gkmtGQ",
+        "feature_card_J4zrT8",
+        "feature_card_irY3KV",
+        "feature_card_CfAMkx",
+        "feature_card_aLaXLj"
+      ],
+      "name": "Feature Cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "<p>What’s Included in Your Experience</p>",
+        "heading_size": "h1",
+        "button_text": "Get a Free Quote",
+        "button_link": "",
+        "button_color": "#48bb78",
+        "show_arrow": true,
+        "layout_style": "standard",
+        "font_family": "body",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "border_width": 1,
+        "enable_background_around_container": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "featured_images_nUTCfb": {
+      "type": "featured-images",
+      "blocks": {
+        "featured_image_4NL3DK": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28.png",
+            "title": "Event Brief",
+            "description": ""
+          }
+        },
+        "featured_image_YtTypb": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_1.png",
+            "title": "Basic Amenities",
+            "description": ""
+          }
+        },
+        "featured_image_4Mk3dy": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_2.png",
+            "title": "Logistics & Access",
+            "description": ""
+          }
+        },
+        "featured_image_8Bjj39": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_28_3.png",
+            "title": "Point of Contact",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_image_4NL3DK",
+        "featured_image_YtTypb",
+        "featured_image_4Mk3dy",
+        "featured_image_8Bjj39"
+      ],
+      "name": "Featured Images",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "What We Need From You",
+        "heading_size": "h2",
+        "text": "Simple setup, and we’ll handle the rest.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "image_heading_size": "h6",
+        "image_body_size": "body4",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "btn_bg_color": "#48bb78",
+        "btn_text_color": "#ffffff",
+        "btn_border_color": "#48bb78",
+        "font_family": "body",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "featured_images_8J8zbA": {
+      "type": "featured-images",
+      "blocks": {
+        "featured_image_Yb8etC": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_99.png",
+            "title": "Our Partner Venues",
+            "description": ""
+          }
+        },
+        "featured_image_Ncqjjy": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/image_7.png",
+            "title": "Your Workplace / Office",
+            "description": ""
+          }
+        },
+        "featured_image_qrAPVd": {
+          "type": "featured_image",
+          "settings": {
+            "image": "shopify://shop_images/image_6.png",
+            "title": "Hotel Lobby or Peerspace Rental",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_image_Yb8etC",
+        "featured_image_Ncqjjy",
+        "featured_image_qrAPVd"
+      ],
+      "name": "Featured Images",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Featured Images",
+        "heading_size": "h2",
+        "text": "Showcase your featured images with beautiful layouts that adapt based on the number of images.",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "image_heading_size": "h6",
+        "image_body_size": "body4",
+        "show_border": false,
+        "border_color": "#e2e8f0",
+        "btn_text": "Get A Free Quote",
+        "btn_url": "",
+        "btn_style": "solid",
+        "btn_icon": "shopify://shop_images/Vector_6.png",
+        "btn_bg_color": "#48bb78",
+        "btn_text_color": "#ffffff",
+        "btn_border_color": "#48bb78",
+        "font_family": "body",
+        "add_side_paddings": true,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    },
+    "horizontal_info_cards_YJEEbQ": {
+      "type": "horizontal-info-cards",
+      "blocks": {
+        "card_tTAedX": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_28_4.png",
+            "card_title": "Group Splitting",
+            "card_title_size": "h4",
+            "card_description": "<p>Large teams are divided into smaller groups, often into two teams or more, for smoother experiences. Team leaders or a team leader can help guide each group, ensuring every group member is engaged and the entire group participates effectively.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_tgLU4F": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Frame_65.png",
+            "card_title": "Timeline",
+            "card_title_size": "h4",
+            "card_description": "<p>Clear step-by-step plan shared in advance. Some activities require specific timing and coordination to ensure the best experience for all participants.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_DEq798": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_29.png",
+            "card_title": "Planning Ahead",
+            "card_title_size": "h4",
+            "card_description": "<p>Best to reach out a few weeks before your date. Planning ahead allows us to customize the experience and ensure all materials and resources are prepared.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_r4wUtr": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_28_5.png",
+            "card_title": "Fostering Teamwork",
+            "card_title_size": "h4",
+            "card_description": "<p>Our activities are designed to foster teamwork, promote collaboration, and strengthen relationships among team members through engaging experiences.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        },
+        "card_cXGxCn": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_29_1.png",
+            "card_title": "Professional Types",
+            "card_title_size": "h4",
+            "card_description": "<p>Some corporate groups prefer hands-on cooking, while others lean towards creative thinking and problem-solving activities. We customize based on your team's preferences.</p>",
+            "card_description_size": "body3",
+            "show_toggle": true,
+            "show_more_text": "Show more",
+            "show_less_text": "Show less"
+          }
+        }
+      },
+      "block_order": [
+        "card_tTAedX",
+        "card_tgLU4F",
+        "card_DEq798",
+        "card_r4wUtr",
+        "card_cXGxCn"
+      ],
+      "name": "Horizontal Info Cards",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Event Logistics",
+        "title_size": "h2",
+        "description": "",
+        "description_size": "body2",
+        "show_button": true,
+        "button_text": "Request a Proposal",
+        "button_url": "",
+        "button_style": "primary",
+        "background_color": "#ffffff",
+        "title_color": "#2d3748",
+        "description_color": "#718096",
+        "card_bg_color": "#ffffff",
+        "card_title_color": "#2d3748",
+        "card_text_color": "#718096",
+        "card_shadow_color": "#0000001a",
+        "button_bg_color": "#46897b",
+        "button_text_color": "#ffffff",
+        "button_border_color": "#46897b"
+      }
+    },
+    "evaluation_improvements_XRxCPb": {
+      "type": "evaluation-improvements",
+      "blocks": {
+        "image_eXQMa3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_171.png",
+            "alt_text": ""
+          }
+        },
+        "image_Wpf3aA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_399.png",
+            "alt_text": ""
+          }
+        },
+        "content_item_tHeE7x": {
+          "type": "content_item",
+          "settings": {
+            "icon": "shopify://shop_images/Vector.png",
+            "icon_bg_color": "#1a1a1a",
+            "title": "Define Objectives",
+            "step_title_size": "h4",
+            "description": "<p>Start by setting clear goals for each team building activity—whether you want to boost communication skills, foster creative thinking, or strengthen problem solving skills among team members.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "content_item_eppTa3": {
+          "type": "content_item",
+          "settings": {
+            "icon": "shopify://shop_images/feedback_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_bg_color": "#1a1a1a",
+            "title": "Gather Feedback",
+            "step_title_size": "h4",
+            "description": "<p>After the event, collect honest feedback from all the participants. Use quick surveys, group discussions, or one-on-one chats to learn what worked and what could be improved.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "content_item_3fMhnf": {
+          "type": "content_item",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.png",
+            "icon_bg_color": "#1a1a1a",
+            "title": "Assess Participation",
+            "step_title_size": "h4",
+            "description": "<p>Look at how engaged your group members were during the activity. High attendance, enthusiasm, and active involvement are signs of a successful team building event.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "content_item_fN9f8U": {
+          "type": "content_item",
+          "settings": {
+            "icon": "shopify://shop_images/add_chart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_bg_color": "#1a1a1a",
+            "title": "Measure Outcomes",
+            "step_title_size": "h4",
+            "description": "<p>Track the impact of your team building activities on teamwork, productivity, and morale. Notice if team members are collaborating more effectively or if new team members feel more included.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "content_item_6AA9bz": {
+          "type": "content_item",
+          "settings": {
+            "icon": "shopify://shop_images/compare_arrows_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_1.png",
+            "icon_bg_color": "#1a1a1a",
+            "title": "Compare to Objectives",
+            "step_title_size": "h4",
+            "description": "<p>Review the results against your original goals. This helps you identify which activities are the best team building activities for your group and where there's room for improvement.</p>",
+            "step_description_size": "body3"
+          }
+        },
+        "strategy_item_qeVHDr": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33.png",
+            "heading": "Encourage Teamwork",
+            "strategy_heading_size": "h6",
+            "description": "<p>Design activities that require the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
+            "strategy_description_size": "body4"
+          }
+        },
+        "strategy_item_KYeFFR": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_2.png",
+            "heading": "Foster Creative Thinking",
+            "strategy_heading_size": "h6",
+            "description": "<p>Choose team building games that inspire out-of-the-box solutions, like a scavenger hunt with unique puzzles or a cardboard boat building challenge.</p>",
+            "strategy_description_size": "body4"
+          }
+        },
+        "strategy_item_ngnJDd": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_1.png",
+            "heading": "Promote Communication",
+            "strategy_heading_size": "h6",
+            "description": "<p>Design activities that requirIncorporate team building exercises that help team members learn to communicate more effectively, such as the human knot or virtual escape room.e the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
+            "strategy_description_size": "body4"
+          }
+        },
+        "strategy_item_fAnGe4": {
+          "type": "strategy_item",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_33_3.png",
+            "heading": "Emphasize Fun and Engagement",
+            "strategy_heading_size": "h6",
+            "description": "<p>Make sure your team building events are enjoyable and interactive by adding elements like bonus points, friendly competition, or special recognition for outstanding teamwork.</p>",
+            "strategy_description_size": "body4"
+          }
+        }
+      },
+      "block_order": [
+        "image_eXQMa3",
+        "image_Wpf3aA",
+        "content_item_tHeE7x",
+        "content_item_eppTa3",
+        "content_item_3fMhnf",
+        "content_item_fN9f8U",
+        "content_item_6AA9bz",
+        "strategy_item_qeVHDr",
+        "strategy_item_KYeFFR",
+        "strategy_item_ngnJDd",
+        "strategy_item_fAnGe4"
+      ],
+      "name": "Evaluation and Improvements",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "heading": "Evaluation and Improvements",
+        "heading_size": "h2",
+        "description": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture. Regular assessment helps you fine-tune each team building activity, making future events even more engaging and impactful for large groups.</p>",
+        "description_size": "body2",
+        "subheading": "To get the most out of your team building events, consider these key steps:",
+        "subheading_size": "h5",
+        "column_layout": "two-columns",
+        "strategies_heading": "To continually improve your team building activities, try these strategies:",
+        "strategies_heading_size": "h5",
+        "closing_text": "<p>By regularly evaluating and refining your team building activities, you’ll create a more effective and engaging team building strategy that supports company culture, fosters teamwork, and helps every team member achieve success.</p>",
+        "closing_text_size": "body2",
+        "font_family": "body"
+      }
+    }
+  },
+  "order": [
+    "page",
+    "header_design_v2_dFXJdi",
+    "feature_cards_9gqhmG",
+    "feature_cards_7bqHdB",
+    "featured_images_nUTCfb",
+    "featured_images_8J8zbA",
+    "horizontal_info_cards_YJEEbQ",
+    "evaluation_improvements_XRxCPb"
+  ]
+}

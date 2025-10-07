@@ -15,6 +15,7 @@
   assign strategies_heading_size = options.strategies_heading_size
   assign column_layout = options.column_layout
   assign enable_background_around_container = options.enable_background_around_container
+  assign font_family = options.font_family
 -%}
 
 {% capture css %}
@@ -22,17 +23,23 @@
     .section-{{section.id}} {
         --gsc-section-spacing-top: {{ section_spacing_top }}px;
         --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
-        --heading-color: {{ section.settings.heading_color | default: '#1a1a1a' }};
-        --description-color: {{ section.settings.description_color | default: '#666666' }};
-        --subheading-color: {{ section.settings.subheading_color | default: '#1a1a1a' }};
-        --strategies-heading-color: {{ section.settings.strategies_heading_color | default: '#333' }};
-        --closing-text-color: {{ section.settings.closing_text_color | default: '#666' }};
     }
+    
+    {% if font_family == 'heading' %}
+      .section-{{section.id}} .evaluation-improvements-content {
+        --evaluation-font-family: var(--gsc-headings-font-family);
+      }
+    {% else %}
+      .section-{{section.id}} .evaluation-improvements-content {
+        --evaluation-font-family: var(--gsc-body-font-family);
+      }
+    {% endif %}
     
     /* Evaluation and Improvements Section Styles */
     .section-{{section.id}} .evaluation-improvements-content {
       max-width: 1200px;
       margin: 0 auto;
+      font-family: var(--evaluation-font-family);
     }
 
     /* Header Styles */
@@ -44,12 +51,10 @@
     .section-{{section.id}} .evaluation-improvements__heading {
       margin: 0 0 20px 0;
       line-height: 1.3;
-      color: var(--heading-color);
     }
 
     .section-{{section.id}} .evaluation-improvements__description {
       line-height: 1.6;
-      color: var(--description-color);
       max-width: 800px;
       margin: 0 auto;
     }
@@ -130,7 +135,6 @@
       margin: 0 0 30px 0;
       line-height: 1.4;
       text-align: left;
-      color: var(--subheading-color);
     }
 
     /* Steps Layout - Mobile First (Single Column) */
@@ -170,12 +174,10 @@
 
     .section-{{section.id}} .evaluation-improvements__step-title {
       margin: 0 0 8px 0;
-      color: var(--step-title-color) !important;
     }
 
     .section-{{section.id}} .evaluation-improvements__step-description {
       line-height: 1.6;
-      color: var(--step-description-color) !important;
     }
 
     .section-{{section.id}} .evaluation-improvements__step-description p {
@@ -189,7 +191,6 @@
 
     .section-{{section.id}} .evaluation-improvements__strategies-heading {
       margin: 0 0 30px 0;
-      color: var(--strategies-heading-color);
       text-align: left;
     }
 
@@ -227,12 +228,10 @@
 
     .section-{{section.id}} .evaluation-improvements__strategy-heading {
       margin: 0 0 6px 0;
-      color: var(--strategy-heading-color) !important;
     }
 
     .section-{{section.id}} .evaluation-improvements__strategy-description {
       line-height: 1.6;
-      color: var(--strategy-description-color) !important;
     }
 
     .section-{{section.id}} .evaluation-improvements__strategy-description p {
@@ -246,7 +245,6 @@
 
     .section-{{section.id}} .evaluation-improvements__closing-content {
       text-align: center;
-      color: var(--closing-text-color);
       max-width: 900px;
       margin-left: auto;
       margin-right: auto;
@@ -470,9 +468,7 @@
           <div class="evaluation-improvements__steps evaluation-improvements__steps--{{ column_layout }}">
             {%- for block in content_blocks limit: 6 -%}
               <div class="evaluation-improvements__step" 
-                   style="--icon-bg-color: {{ block.settings.icon_bg_color | default: '#1a1a1a' }};
-                         --step-title-color: {{ block.settings.title_color | default: '#1a1a1a' }};
-                         --step-description-color: {{ block.settings.description_color | default: '#666666' }};"
+                   style="--icon-bg-color: {{ block.settings.icon_bg_color | default: '#1a1a1a' }};"
                    {{ block.shopify_attributes }}>
                 {%- if block.settings.icon != blank -%}
                   <div class="evaluation-improvements__step-icon">
@@ -513,10 +509,7 @@
           
           <div class="evaluation-improvements__strategies-grid">
             {%- for block in strategy_blocks limit: 6 -%}
-              <div class="evaluation-improvements__strategy-item" 
-                   style="--strategy-heading-color: {{ block.settings.heading_color | default: '#1a1a1a' }};
-                          --strategy-description-color: {{ block.settings.description_color | default: '#666666' }};"
-                   {{ block.shopify_attributes }}>
+              <div class="evaluation-improvements__strategy-item" {{ block.shopify_attributes }}>
                 {%- if block.settings.image != blank -%}
                   <div class="evaluation-improvements__strategy-image">
                     <img
@@ -719,10 +712,36 @@ document.addEventListener('DOMContentLoaded', function() {
       "content": "Section Appearance"
     },
     {
-      "type": "color_scheme",
+      "type": "select",
       "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "default"
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label"
     },
     {
       "type": "select",
@@ -757,21 +776,21 @@ document.addEventListener('DOMContentLoaded', function() {
       "type": "range",
       "id": "section_spacing_top",
       "min": 0,
-      "max": 180,
-      "step": 5,
-      "unit": "px",
-      "label": "Top spacing",
-      "default": 60
+      "max": 100,
+      "step": 1,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label",
+      "default": 48
     },
     {
       "type": "range",
       "id": "section_spacing_bottom",
       "min": 0,
-      "max": 180,
-      "step": 5,
-      "unit": "px",
-      "label": "Bottom spacing",
-      "default": 60
+      "max": 100,
+      "step": 1,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label",
+      "default": 48
     },
     {
       "type": "header",
@@ -801,12 +820,6 @@ document.addEventListener('DOMContentLoaded', function() {
       "default": "h2"
     },
     {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Heading Color",
-      "default": "#1a1a1a"
-    },
-    {
       "type": "header",
       "content": "Description"
     },
@@ -834,12 +847,6 @@ document.addEventListener('DOMContentLoaded', function() {
       "default": "body2"
     },
     {
-      "type": "color",
-      "id": "description_color",
-      "label": "Description Color",
-      "default": "#666666"
-    },
-    {
       "type": "header",
       "content": "Content Steps Section"
     },
@@ -865,12 +872,6 @@ document.addEventListener('DOMContentLoaded', function() {
         { "value": "h6", "label": "H6" }
       ],
       "default": "h3"
-    },
-    {
-      "type": "color",
-      "id": "subheading_color",
-      "label": "Steps Heading Color",
-      "default": "#1a1a1a"
     },
     {
       "type": "select",
@@ -917,12 +918,6 @@ document.addEventListener('DOMContentLoaded', function() {
       "default": "h3"
     },
     {
-      "type": "color",
-      "id": "strategies_heading_color",
-      "label": "Strategy Items Heading Color",
-      "default": "#333"
-    },
-    {
       "type": "header",
       "content": "Closing Text"
     },
@@ -951,10 +946,20 @@ document.addEventListener('DOMContentLoaded', function() {
       "default": "body2"
     },
     {
-      "type": "color",
-      "id": "closing_text_color",
-      "label": "Closing Text Color",
-      "default": "#666"
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "heading",
+          "label": "Heading Font"
+        },
+        {
+          "value": "body",
+          "label": "Body Font"
+        }
+      ],
+      "default": "body"
     }
   ],
   "blocks": [
@@ -1006,12 +1011,6 @@ document.addEventListener('DOMContentLoaded', function() {
           "default": "h4"
         },
         {
-          "type": "color",
-          "id": "heading_color",
-          "label": "Heading Color",
-          "default": "#1a1a1a"
-        },
-        {
           "type": "richtext",
           "id": "description",
           "label": "Description"
@@ -1032,12 +1031,6 @@ document.addEventListener('DOMContentLoaded', function() {
             { "value": "caption3", "label": "Caption 3" }
           ],
           "default": "body4"
-        },
-        {
-          "type": "color",
-          "id": "description_color",
-          "label": "Description Color",
-          "default": "#666666"
         }
       ]
     },
@@ -1077,12 +1070,6 @@ document.addEventListener('DOMContentLoaded', function() {
           "default": "h4"
         },
         {
-          "type": "color",
-          "id": "title_color",
-          "label": "Title Color",
-          "default": "#1a1a1a"
-        },
-        {
           "type": "richtext",
           "id": "description",
           "label": "Description"
@@ -1103,12 +1090,6 @@ document.addEventListener('DOMContentLoaded', function() {
             { "value": "caption3", "label": "Caption 3" }
           ],
           "default": "body3"
-        },
-        {
-          "type": "color",
-          "id": "description_color",
-          "label": "Description Color",
-          "default": "#666666"
         }
       ]
     }

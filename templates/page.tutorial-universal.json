@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "hero_with_dynamic_items_PY4q8m": {
+      "type": "hero-with-dynamic-items",
+      "blocks": {
+        "image_brwWLw": {
+          "type": "image",
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_1.value }}"
+          }
+        },
+        "image_QzyE9n": {
+          "type": "image",
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_2.value }}"
+          }
+        },
+        "image_t7tgrR": {
+          "type": "image",
+          "settings": {
+            "image": "{{ page.metafields.tutorial.tutorial_image_3.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "image_brwWLw",
+        "image_QzyE9n",
+        "image_t7tgrR"
+      ],
+      "name": "t:sections.images_with_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": "1.3",
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "{{ page.metafields.tutorial.tutorial_subheading.value }}",
+        "heading": "{{ page.metafields.tutorial.tutorial_heading.value }}",
+        "heading_size": "h2",
+        "body": "<p>{{ page.metafields.tutorial.tutorial_body | metafield_tag }}</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "{{ page.metafields.tutorial.tutorial_first_button_label.value }}",
+        "first_button_link": "{{ page.metafields.tutorial.tutorial_first_button_link.value }}",
+        "first_button_style": "solid",
+        "call_button_text": "Call us",
+        "call_button_phone": "",
+        "call_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "tutorial_video_metafield_N8YmNm": {
+      "type": "tutorial-video-metafield",
+      "name": "Tutorial Video",
+      "settings": {
+        "use_metafields": true,
+        "video_embed": "{{ page.metafields.tutorial.tutorial_video_link.value }}",
+        "color_scheme": "default",
+        "container_size": "small",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "featured_collection_product_FtUpc4": {
+      "type": "featured-collection-product",
+      "blocks": {
+        "title_Uh6wCp": {
+          "type": "title",
+          "settings": {
+            "show_title": true,
+            "heading_size": "h1"
+          }
+        },
+        "price_hH8iDE": {
+          "type": "price",
+          "settings": {
+            "show_badges": true
+          }
+        },
+        "variant_picker_kjcaqP": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector_QEnPNf": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_gyTxWL": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description_HNrMHr": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_Uh6wCp",
+        "price_hH8iDE",
+        "variant_picker_kjcaqP",
+        "quantity_selector_QEnPNf",
+        "buy_buttons_gyTxWL",
+        "description_HNrMHr"
+      ],
+      "name": "Featured Content",
+      "settings": {
+        "display_mode": "auto",
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "Featured collection",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product": "",
+        "media_to_content_ratio": "fixed",
+        "collection": "",
+        "featured_products": [],
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "img_ratio": "square",
+        "layout": "thumbnails-left",
+        "product_card_align": "left",
+        "cards_to_show": 8,
+        "desktop_columns": 4,
+        "desktop_space_between_media": 20,
+        "desktop_space_between_cards": 16,
+        "thumbnails_size": 88,
+        "mobile_layout_product": "thumbnails-right",
+        "mobile_space_between_media": 20,
+        "mobile_space_between_cards": 16,
+        "show_only_selected_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": false,
+        "scale_video": true,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "desktop_spacing_top": 32,
+        "desktop_spacing_bottom": 48,
+        "mobile_spacing_top": 12,
+        "mobile_spacing_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_with_dynamic_items_PY4q8m",
+    "tutorial_video_metafield_N8YmNm",
+    "featured_collection_product_FtUpc4"
+  ]
+}

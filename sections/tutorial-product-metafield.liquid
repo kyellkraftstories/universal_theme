@@ -1,0 +1,227 @@
+{%- liquid
+  assign use_metafields = section.settings.use_metafields | default: false
+  
+  # Metafield content
+  assign related_product_handle = page.metafields.tutorial.related_product.value
+  assign related_product = all_products[related_product_handle]
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+      --gsc-desktop-spacing-top: {{ section.settings.desktop_spacing_top }}px;
+      --gsc-desktop-spacing-bottom: {{ section.settings.desktop_spacing_bottom }}px;
+      --gsc-mobile-spacing-top: {{ section.settings.mobile_spacing_top }}px;
+      --gsc-mobile-spacing-bottom: {{ section.settings.mobile_spacing_bottom }}px;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class='section section-{{ section.id }} color-{{ section.settings.color_scheme }}'>
+  <div class='container{% if section.settings.add_side_paddings %} container--with-aside-paddings{% endif %} section-spacing'>
+    
+    {%- if use_metafields and related_product != blank -%}
+      <!-- Metafield Product Content -->
+      <div class="featured-product">
+        {%- render 'product-media', 
+            product: related_product,
+            img_ratio: section.settings.img_ratio,
+            layout: section.settings.layout,
+            enable_image_zoom: section.settings.enable_image_zoom -%}
+        
+        <div class="featured-product__content">
+          <h2 class="featured-product__title">{{ related_product.title }}</h2>
+          <div class="featured-product__price">
+            {%- render 'price', product: related_product, price_class: 'price--large' -%}
+          </div>
+          <div class="featured-product__description rte">
+            {{ related_product.description | truncate: 200 }}
+          </div>
+          <a href="{{ related_product.url }}" class="button button--primary">
+            View Product Details
+          </a>
+        </div>
+      </div>
+    {%- elsif section.settings.product != blank -%}
+      <!-- Fallback Product -->
+      <div class="featured-product">
+        {%- assign fallback_product = section.settings.product -%}
+        {%- render 'product-media', 
+            product: fallback_product,
+            img_ratio: section.settings.img_ratio,
+            layout: section.settings.layout,
+            enable_image_zoom: section.settings.enable_image_zoom -%}
+        
+        <div class="featured-product__content">
+          <h2 class="featured-product__title">{{ fallback_product.title }}</h2>
+          <div class="featured-product__price">
+            {%- render 'price', product: fallback_product, price_class: 'price--large' -%}
+          </div>
+          <div class="featured-product__description rte">
+            {{ fallback_product.description | truncate: 200 }}
+          </div>
+          <a href="{{ fallback_product.url }}" class="button button--primary">
+            View Product Details
+          </a>
+        </div>
+      </div>
+    {%- else -%}
+      <!-- No Product Message -->
+      <div class="featured-product-fallback">
+        <h2>Related Product</h2>
+        <p>Configure the tutorial.related_product metafield to display a related product.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Tutorial Product",
+  "class": "section-tutorial-product",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use page metafields",
+      "default": true,
+      "info": "Use tutorial.related_product metafield"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Fallback Product"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label"
+    },
+    {
+      "type": "select",
+      "id": "img_ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait",
+      "label": "Image ratio"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "thumbnails-left",
+          "label": "Thumbnails left"
+        },
+        {
+          "value": "thumbnails-right",
+          "label": "Thumbnails right"
+        }
+      ],
+      "default": "thumbnails-left",
+      "label": "Media layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "default": true,
+      "label": "Enable image zoom"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+    },
+    {
+      "type": "range",
+      "id": "desktop_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 32,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "Desktop spacing top"
+    },
+    {
+      "type": "range",
+      "id": "desktop_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "Desktop spacing bottom"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "Mobile spacing top"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "Mobile spacing bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tutorial Product"
+    }
+  ]
+}
+{% endschema %}

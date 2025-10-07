@@ -1,0 +1,213 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "main_features": {
+      "type": "feature-cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "included_experience": {
+      "type": "multicolumn",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "What's Included",
+        "heading_size": "h2",
+        "column_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "content_showcase_1": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "visual_gallery_1": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "content_showcase_2": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_content": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "visual_gallery_2": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "process_improvements": {
+      "type": "evaluation-improvements",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "heading": "Process & Improvements",
+        "heading_size": "h2",
+        "description": "<p>How we continuously improve and optimize our services.</p>",
+        "subheading": "Key process steps:",
+        "column_layout": "two-columns",
+        "strategies_heading": "Improvement strategies:"
+      }
+    },
+    "secondary_features": {
+      "type": "multicolumn",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-2",
+        "container_size": "large",
+        "title": "Additional Benefits",
+        "heading_size": "h3",
+        "column_alignment": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "client_testimonials": {
+      "type": "testimonials",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "slideshow",
+        "show_rating": true,
+        "title": "Client Success Stories",
+        "heading_size": "h3",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_section": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "accent-1",
+        "container_size": "large",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "action_footer": {
+      "type": "next-steps-footer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Ready to Get Started?",
+        "title_size": "h2",
+        "background_color": "#2d3748",
+        "title_color": "#d4d4aa",
+        "step_circle_bg": "#4a5568",
+        "step_number_color": "#d4d4aa",
+        "step_title_color": "#d4d4aa",
+        "step_description_color": "#a0aec0",
+        "arrow_color": "#d4d4aa"
+      }
+    },
+    "content_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "main_features",
+    "included_experience",
+    "content_showcase_1",
+    "visual_gallery_1",
+    "content_showcase_2",
+    "content_slider",
+    "rich_content",
+    "visual_gallery_2",
+    "process_improvements",
+    "secondary_features",
+    "client_testimonials",
+    "contact_section",
+    "action_footer"
+  ]
+}

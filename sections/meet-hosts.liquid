@@ -1,0 +1,1644 @@
+<section 
+  class="meet-hosts__section"
+  style="
+    --tab-border: {{ section.settings.tab_border }};
+    --tab-text: {{ section.settings.tab_text }};
+    --tab-bg: {{ section.settings.tab_bg }};
+    --tab-hover-border: {{ section.settings.tab_hover_border }};
+    --tab-hover-text: {{ section.settings.tab_hover_text }};
+    --tab-active-bg: {{ section.settings.tab_active_bg }};
+    --tab-active-border: {{ section.settings.tab_active_border }};
+    --tab-active-text: {{ section.settings.tab_active_text }};
+  "
+>
+
+  <div class="meet-hosts__container">
+    {% if section.settings.heading != blank %}
+        <h2 class="meet-hosts__heading {{ section.settings.heading_typography }}" style="color: {{ section.settings.heading_color | default: '#000000' }};">{{ section.settings.heading }}</h2>
+    {% endif %}
+    
+      {% if section.settings.subheading != blank %}
+        <p class="meet-hosts__subheading {{ section.settings.subheading_typography }}" style="color: {{ section.settings.subheading_color | default: '#666666' }};">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+    {% assign host_blocks = section.blocks | where: 'type', 'host' %}
+    {% if host_blocks.size > 0 %}
+      <!-- Tab Navigation -->
+      <div class="meet-hosts__tabs" role="tablist">
+          {% for host_block in host_blocks %}
+            {% assign current_handle = host_block.settings.host_handle | default: host_block.id %}
+              <button 
+                class="meet-hosts__tab {{ host_block.settings.name_typography }}{% if forloop.first %} meet-hosts__tab--active{% endif %}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="host-{{ current_handle }}"
+                data-tab-target="host-{{ current_handle }}"
+              >
+                {{ host_block.settings.name | default: 'Host ' }}
+              </button>
+
+          {% endfor %}
+
+      </div>
+
+      <!-- Tab Content -->
+      <div class="meet-hosts__content">
+        {% for host_block in host_blocks %}
+          {% assign current_handle = host_block.settings.host_handle | default: host_block.id %}
+          <div 
+            class="meet-hosts__person{% if forloop.first %} meet-hosts__person--active{% endif %}"
+            id="host-{{ current_handle }}"
+            role="tabpanel"
+            aria-labelledby="tab-{{ current_handle }}"
+          >
+            <!-- Manually match blocks to this host -->
+            {% for content_block in section.blocks %}
+              {% if content_block.settings.host_handle == current_handle %}
+                {% case content_block.type %}
+                  {% when 'image_with_text' %}
+                    <div class="meet-hosts__image-text meet-hosts__image-text--{{ content_block.settings.layout | default: 'left' }}">
+                      {% if content_block.settings.layout == 'right' %}
+                        <div class="meet-hosts__text-content">
+                          {% if content_block.settings.name != blank %}
+                            <h3 class="meet-hosts__name {{ content_block.settings.name_typography }}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
+                          {% endif %}
+                          {% if content_block.settings.intro != blank %}
+                            <p class="meet-hosts__intro {{ content_block.settings.intro_typography }}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
+                          {% endif %}
+                        </div>
+                        {% if content_block.settings.image != blank %}
+                          <div class="meet-hosts__image-wrapper">
+                            <img 
+                              src="{{ content_block.settings.image | image_url: width: 400 }}"
+                              alt="{{ content_block.settings.image.alt | default: content_block.settings.name }}"
+                              class="meet-hosts__image"
+                              loading="lazy"
+                            >
+                          </div>
+                        {% endif %}
+                      {% else %}
+                        {% if content_block.settings.image != blank %}
+                          <div class="meet-hosts__image-wrapper">
+                            <img 
+                              src="{{ content_block.settings.image | image_url: width: 400 }}"
+                              alt="{{ content_block.settings.image.alt | default: content_block.settings.name }}"
+                              class="meet-hosts__image"
+                              loading="lazy"
+                            >
+                          </div>
+                        {% endif %}
+                        <div class="meet-hosts__text-content">
+                          {% if content_block.settings.name != blank %}
+                            <h3 class="meet-hosts__name {{ content_block.settings.name_typography }}" style="color: {{ content_block.settings.name_color | default: '#000000' }};">{{ content_block.settings.name }}</h3>
+                          {% endif %}
+                          {% if content_block.settings.intro != blank %}
+                            <p class="meet-hosts__intro {{ content_block.settings.intro_typography }}" style="color: {{ content_block.settings.intro_color | default: '#666666' }};">{{ content_block.settings.intro }}</p>                        
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    </div>
+
+                  {% when 'story' %}
+                    <div class="meet-hosts__story meet-hosts__story--{{ content_block.settings.alignment | default: 'left' }}">
+                          {% if content_block.settings.title != blank %}
+                            <h3 class="meet-hosts__story-title {{ content_block.settings.story_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                              {{ content_block.settings.title }}
+                            </h3>
+                          {% endif %}
+
+                          {% if content_block.settings.content != blank %}
+                            <div class="meet-hosts__story-content {{ content_block.settings.story_content_typography }}" style="color: {{ content_block.settings.content_color | default: '#666666' }};">
+                              {{ content_block.settings.content }}
+                            </div>
+                          {% endif %}
+                        </div>
+
+                      {% when 'skills_interests' %}
+                        <div class="meet-hosts__skills">
+                          {% if content_block.settings.title != blank %}
+                            <h4 class="meet-hosts__skills-title {{ content_block.settings.skills_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                              {{ content_block.settings.title }}
+                            </h4>
+                          {% endif %}
+
+                          {% if content_block.settings.name != blank %}
+                            <h3 class="meet-hosts__name {% if content_block.settings.name_typography %}{{ content_block.settings.name_typography }}{% endif %}" style="color: #333333;">{{ content_block.settings.name }}</h3>
+                          {% endif %}
+
+                          {% if content_block.settings.intro != blank %}
+                            <p class="meet-hosts__intro {% if content_block.settings.intro_typography %}{{ content_block.settings.intro_typography }}{% endif %}" style="color: #666666;">{{ content_block.settings.intro }}</p>
+                          {% endif %}
+
+                          {% if content_block.settings.hobbies_title != blank %}
+                            <h5 class="meet-hosts__hobbies-title {{ content_block.settings.hobbies_title_typography }}" style="color: {{ content_block.settings.hobbies_title_color | default: '#000000' }};">
+                              {{ content_block.settings.hobbies_title }}
+                            </h5>
+                          {% endif %}
+
+                          <div class="meet-hosts__hobbies-list {{ content_block.settings.hobbies_list_typography }}">
+                            {% for i in (1..6) %}
+                              {% assign hobby_key = 'hobby_' | append: i | append: '_name' %}
+                              {% assign icon_key = 'hobby_' | append: i | append: '_icon' %}
+                              {% assign hobby_name = content_block.settings[hobby_key] %}
+                              {% assign hobby_icon = content_block.settings[icon_key] %}
+
+                              {% if hobby_name != blank %}
+                                <span class="meet-hosts__hobby {{ content_block.settings.hobbies_list_typography }}" style="color: {{ content_block.settings.hobbies_text_color | default: '#666666' }};">
+                                  {% if hobby_icon != blank %}
+                                    <img src="{{ hobby_icon | image_url: width: 24 }}" alt="{{ hobby_name }} icon" class="meet-hosts__hobby-icon">
+                                  {% endif %}
+                                  {{ hobby_name }}
+                                </span>
+                              {% endif %}
+                            {% endfor %}
+                          </div>
+                        </div>
+
+                  {% when 'classes' %}
+                    <div class="meet-hosts__classes">
+                      {% if content_block.settings.title != blank %}
+                        <h4 class="meet-hosts__classes-title {{ content_block.settings.classes_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                          {{ content_block.settings.title }}
+                        </h4>
+                      {% endif %}
+
+                      {% if content_block.settings.class_list != blank %}
+                        <div class="meet-hosts__class-tags">
+                          {% assign classes = content_block.settings.class_list | split: ',' %}
+                          {% for class in classes %}
+                            {% assign trimmed_class = class | strip %}
+                            {% if trimmed_class != blank %}
+                              {% assign bg_opacity = content_block.settings.tag_opacity | default: 100 | divided_by: 100.0 %}
+                              {% assign text_opacity = content_block.settings.tag_text_opacity | default: 100 | divided_by: 100.0 %}
+                              
+                              <span class="meet-hosts__class-tag {{ content_block.settings.class_tag_typography }}" 
+                                style="
+                                  position: relative;
+                                  color: {{ content_block.settings.tag_text_color | default: '#000000' }};
+                                  opacity: {{ text_opacity }};
+                                  z-index: 1;
+                                ">
+                                <span class="meet-hosts__class-tag-bg" style="
+                                  position: absolute;
+                                  top: 0;
+                                  left: 0;
+                                  right: 0;
+                                  bottom: 0;
+                                  background-color: {{ content_block.settings.tag_color | default: '#f0f0f0' }};
+                                  opacity: {{ bg_opacity }};
+                                  border-radius: 1.5rem;
+                                  z-index: -1;
+                                "></span>
+                                {{ trimmed_class }}
+                              </span>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+
+                  {% when 'connect' %}
+                    <div class="meet-hosts__connect">
+                          {% if content_block.settings.title != blank %}
+                            <h4 class="meet-hosts__connect-title {{ content_block.settings.connect_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">
+                              {{ content_block.settings.title }}
+                            </h4>
+                          {% endif %}
+
+                          <div class="meet-hosts__social-links">
+                            {% if content_block.settings.instagram != blank %}
+                              <a href="{{ content_block.settings.instagram }}" class="meet-hosts__social-link" target="_blank" rel="noopener">
+                                <!-- Instagram outline SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                                  fill="none" stroke="{{ content_block.settings.instagram_color | default: '#E4405F' }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                  <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+                                </svg>
+                              </a>
+                            {% endif %}
+
+                            {% if content_block.settings.linkedin != blank %}
+                              <a href="{{ content_block.settings.linkedin }}" class="meet-hosts__social-link" target="_blank" rel="noopener">
+                                <!-- LinkedIn outline SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                  fill="none" stroke="{{ content_block.settings.linkedin_color | default: '#0A66C2' }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                  <rect x="2" y="9" width="4" height="12"></rect>
+                                  <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                              </a>
+                            {% endif %}
+
+                            {% if content_block.settings.facebook != blank %}
+                              <a href="{{ content_block.settings.facebook }}" class="meet-hosts__social-link" target="_blank" rel="noopener">
+                                <!-- Facebook outline SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                  fill="none" stroke="{{ content_block.settings.facebook_color | default: '#1877F2' }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v9h4v-9h3.6l.4-4H15V6a1 1 0 0 1 1-1h2z"></path>
+                                </svg>
+                              </a>
+                            {% endif %}
+
+                            {% if content_block.settings.x != blank %}
+                              <a href="{{ content_block.settings.x }}" class="meet-hosts__social-link" target="_blank" rel="noopener">
+                                <!-- X (Twitter) outline SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                    width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="{{ content_block.settings.x_color | default: '#000000' }}" 
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M18 2L6 22M6 2l12 20"/>
+                                </svg>
+                              </a>
+                            {% endif %}
+                          </div>
+                        </div>
+
+                  {% when 'gallery' %}
+                    <div class="meet-hosts__gallery">
+                      {% if content_block.settings.title != blank %}
+                        <h3 class="meet-hosts__gallery-title {{ content_block.settings.gallery_title_typography }}" style="color: {{ content_block.settings.title_color | default: '#000000' }};">{{ content_block.settings.title }}</h3>
+                      {% endif %}
+                      <div class="meet-hosts__gallery-grid">
+                        {% for i in (1..8) %}
+                          {% assign image_key = 'image_' | append: i %}
+                          {% assign image = content_block.settings[image_key] %}
+                          {% if image != blank %}
+                            <div class="meet-hosts__gallery-item">
+                              <img 
+                                src="{{ image | image_url: width: 300 }}"
+                                alt="{{ image.alt | default: 'Gallery image' }}"
+                                loading="lazy"
+                              >
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                {% endcase %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+/* Typography Fallbacks - Ensure typography classes work with higher specificity */
+.meet-hosts__section .display1,
+.display1 {
+  font-size: clamp(3.5rem, 4vw, 6rem) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .display2,
+.display2 {
+  font-size: clamp(2.5rem, 3vw, 4rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .display3,
+.display3 {
+  font-size: clamp(2rem, 2.5vw, 3rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h1,
+.h1 {
+  font-size: clamp(2rem, 2.5vw, 2.8rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h2,
+.h2 {
+  font-size: clamp(1.8rem, 2vw, 2.4rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h3,
+.h3 {
+  font-size: clamp(1.6rem, 1.8vw, 2rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h4,
+.h4 {
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h5,
+.h5 {
+  font-size: clamp(1.2rem, 1.4vw, 1.6rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .h6,
+.h6 {
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body0,
+.body0 {
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body1,
+.body1 {
+  font-size: clamp(1.3rem, 1.4vw, 1.6rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body2,
+.body2 {
+  font-size: clamp(1.2rem, 1.3vw, 1.4rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body3,
+.body3 {
+  font-size: clamp(1.1rem, 1.2vw, 1.3rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body4,
+.body4 {
+  font-size: clamp(1rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body5,
+.body5 {
+  font-size: clamp(0.9rem, 1vw, 1.1rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .body6,
+.body6 {
+  font-size: clamp(0.8rem, 0.9vw, 1rem) !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  font-family: var(--gsc-body-font-family, 'DM Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .caption1,
+.caption1 {
+  font-size: clamp(1.1rem, 1.2vw, 1.4rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .caption2,
+.caption2 {
+  font-size: clamp(1rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+.meet-hosts__section .caption3,
+.caption3 {
+  font-size: clamp(0.9rem, 1vw, 1.1rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  font-family: var(--gsc-headings-font-family, 'Harmonia Sans', sans-serif) !important;
+}
+
+/* Meet Our Workshop Hosts Section */
+.meet-hosts__section {
+  padding: 4rem 0;
+  background-color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.meet-hosts__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.meet-hosts__heading {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #333333;
+}
+
+.meet-hosts__subheading {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #666666;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tab Navigation */
+.meet-hosts__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.meet-hosts__tab {
+  background: var(--tab-bg, transparent);
+  border: 2px solid var(--tab-border, #e5e5e5);
+  border-radius: 3rem;
+  padding: 1.25rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--tab-text, #666666);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.meet-hosts__tab:hover {
+  border-color: var(--tab-hover-border, #d1a3a4);
+  color: var(--tab-hover-text, #d1a3a4);
+  transform: translateY(-2px);
+}
+
+.meet-hosts__tab--active {
+  background-color: var(--tab-active-bg, #d1a3a4);
+  border-color: var(--tab-active-border, #d1a3a4);
+  color: var(--tab-active-text, #ffffff);
+  font-weight: 600;
+}
+
+
+/* Tab Content */
+.meet-hosts__content {
+  position: relative;
+}
+
+.meet-hosts__person {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.meet-hosts__person--active {
+  display: block;
+  opacity: 1;
+}
+
+/* Image with Text Block (Fixed for Figma Layout) */
+.meet-hosts__image-text {
+  display: flex;
+  flex-direction: row;      /* side by side on desktop */
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem auto;
+  text-align: left;
+}
+
+.meet-hosts__image-wrapper {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  max-width: 556px;
+  width: 100%;
+}
+
+.meet-hosts__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover; 
+  display: block;
+}
+
+.meet-hosts__text-content {
+  flex: 1;
+  text-align: left;
+  max-width: 500px;
+}
+
+.meet-hosts__name {
+  margin-bottom: 1rem;
+  color: #333333;
+}
+
+.meet-hosts__intro {
+  line-height: 1.7;
+  color: #666666;
+  max-width: 500px;
+}
+
+/* Story Block (Option A: respects editor alignment toggle) */
+.meet-hosts__story {
+  margin-bottom: 3rem;
+  text-align: justify; /* default = justified like Figma */
+}
+
+.meet-hosts__story--center {
+  text-align: center; /* editor class */
+}
+
+.meet-hosts__story--right {
+  text-align: right; /* editor class */
+}
+
+/* Title stays centered regardless (keeps Figma look) */
+.meet-hosts__story-title {
+  margin-bottom: 1.5rem;
+  color: #333333;
+  text-align: center;
+}
+
+/* Paragraphs: default justified; if editor applies inline style or modifier it will override */
+.meet-hosts__story-content {
+  color: rgba(51,51,51,0.9);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+
+/* Skills & Interests Block */
+.meet-hosts__skills {
+  margin-bottom: 3rem;
+}
+
+.meet-hosts__skills-title {
+  margin-bottom: 2rem;
+  color: #333333;
+  text-align: center;
+}
+
+.meet-hosts__hobbies {
+  margin-bottom: 2rem;
+}
+
+.meet-hosts__hobbies-title {
+  margin-bottom: 1rem;
+  color: #666666;
+  text-align: center;
+}
+
+.meet-hosts__hobbies-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.meet-hosts__hobby {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #555555;
+}
+
+.meet-hosts__hobby-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Classes Block */
+.meet-hosts__classes {
+  margin-bottom: 2rem;
+}
+
+.meet-hosts__classes-title {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.meet-hosts__class-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.meet-hosts__class-tag {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 1.5rem;
+  z-index: 1;
+}
+
+/* Connect Block */
+.meet-hosts__connect {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.meet-hosts__connect-title {
+  margin-bottom: 1rem;
+  color: #666666;
+}
+
+.meet-hosts__social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.meet-hosts__social-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.meet-hosts__social-link--instagram {
+  background-color: #e4405f;
+  color: white;
+}
+
+.meet-hosts__social-link--linkedin {
+  background-color: #0077b5;
+  color: white;
+}
+
+.meet-hosts__social-link--facebook {
+  background-color: #1877f2;
+  color: white;
+}
+
+.meet-hosts__social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Gallery Block */
+.meet-hosts__gallery {
+  margin-bottom: 3rem;
+}
+
+.meet-hosts__gallery-title {
+  margin-bottom: 2rem;
+  color: #333333;
+  text-align: center;
+}
+
+.meet-hosts__gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.meet-hosts__gallery-item {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.meet-hosts__gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.meet-hosts__gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .meet-hosts__section {
+    padding: 2rem 0;
+  }
+
+  .meet-hosts__heading {
+    /* Typography classes will handle font-size */
+  }
+
+  .meet-hosts__tabs {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .meet-hosts__tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .meet-hosts__image-text {
+    flex-direction: column; /* stack on mobile */
+    text-align: center;
+  }
+
+  .meet-hosts__text-content {
+    text-align: center;
+  }
+
+  .meet-hosts__image-wrapper {
+    max-width: 300px;
+  }
+
+  .meet-hosts__name {
+    /* Typography classes will handle font-size */
+  }
+
+  .meet-hosts__story-title,
+  .meet-hosts__skills-title,
+  .meet-hosts__gallery-title {
+    /* Typography classes will handle font-size */
+  }
+
+  .meet-hosts__hobbies-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .meet-hosts__gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .meet-hosts__container {
+    padding: 0 0.75rem;
+  }
+
+  .meet-hosts__tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .meet-hosts__tab {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+</style>
+
+<script>
+// Meet Our Workshop Hosts - Tab Functionality
+document.addEventListener("DOMContentLoaded", () => {
+  const tabButtons = document.querySelectorAll(".meet-hosts__tab");
+  const tabPanels = document.querySelectorAll(".meet-hosts__person");
+
+  if (tabButtons.length === 0 || tabPanels.length === 0) return;
+
+  // Initialize first tab
+  function initializeTabs() {
+    tabButtons.forEach((button, index) => {
+      const selected = index === 0;
+      button.classList.toggle("meet-hosts__tab--active", selected);
+      button.setAttribute("aria-selected", selected);
+    });
+
+    tabPanels.forEach((panel, index) => {
+      const active = index === 0;
+      panel.classList.toggle("meet-hosts__person--active", active);
+      panel.style.display = active ? "block" : "none";
+      panel.style.opacity = active ? "1" : "0";
+    });
+  }
+
+  // Switch tab
+  function switchTab(targetId, clickedButton) {
+    const targetPanel = document.getElementById(targetId);
+    if (!targetPanel) {
+      console.warn(`No panel found for ${targetId}`);
+      return;
+    }
+
+    // Reset all tabs
+    tabButtons.forEach((button) => {
+      button.classList.remove("meet-hosts__tab--active");
+      button.setAttribute("aria-selected", "false");
+    });
+
+    // Reset all panels
+    tabPanels.forEach((panel) => {
+      panel.classList.remove("meet-hosts__person--active");
+      panel.style.opacity = "0";
+      setTimeout(() => {
+        if (!panel.classList.contains("meet-hosts__person--active")) {
+          panel.style.display = "none";
+        }
+      }, 200);
+    });
+
+    // Activate clicked tab
+    clickedButton.classList.add("meet-hosts__tab--active");
+    clickedButton.setAttribute("aria-selected", "true");
+
+    // Activate panel after fade-out delay
+    setTimeout(() => {
+      targetPanel.style.display = "block";
+      targetPanel.classList.add("meet-hosts__person--active");
+      targetPanel.focus?.(); // Accessibility
+      setTimeout(() => {
+        targetPanel.style.opacity = "1";
+      }, 50);
+    }, 200);
+  }
+
+  // Add listeners
+  tabButtons.forEach((button) => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute("data-tab-target");
+      switchTab(targetId, this);
+    });
+
+    // Keyboard support
+    button.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const targetId = this.getAttribute("data-tab-target");
+        switchTab(targetId, this);
+      }
+    });
+  });
+
+  // Init
+  initializeTabs();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Meet Our Workshop Hosts",
+  "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Section Heading",
+        "default": "Meet Our Workshop Hosts"
+      },
+      {
+        "type": "select",
+        "id": "heading_typography",
+        "label": "Heading Typography",
+        "options": [
+          { "value": "display1", "label": "Display 1" },
+          { "value": "display2", "label": "Display 2" },
+          { "value": "display3", "label": "Display 3" },
+          { "value": "h1", "label": "Heading 1" },
+          { "value": "h2", "label": "Heading 2" },
+          { "value": "h3", "label": "Heading 3" },
+          { "value": "h4", "label": "Heading 4" },
+          { "value": "h5", "label": "Heading 5" },
+          { "value": "h6", "label": "Heading 6" }
+        ],
+        "default": "display2"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Color",
+        "default": "#000000"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Section Subheading",
+        "default": "Get to know the artisans who make KraftStories special."
+      },
+      {
+        "type": "select",
+        "id": "subheading_typography",
+        "label": "Subheading Typography",
+        "options": [
+          { "value": "body0", "label": "Body 0" },
+          { "value": "body1", "label": "Body 1" },
+          { "value": "body2", "label": "Body 2" },
+          { "value": "body3", "label": "Body 3" },
+          { "value": "body4", "label": "Body 4" },
+          { "value": "body5", "label": "Body 5" },
+          { "value": "body6", "label": "Body 6" }
+        ],
+        "default": "body2"
+      },
+      {
+        "type": "color",
+        "id": "subheading_color",
+        "label": "Subheading Color",
+        "default": "#666666"
+      },
+    {
+      "type": "color",
+      "id": "tab_border",
+      "label": "Tab Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "tab_text",
+      "label": "Tab Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "tab_bg",
+      "label": "Tab Background (Inactive)",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_border",
+      "label": "Tab Hover Border Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_text",
+      "label": "Tab Hover Text Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_bg",
+      "label": "Active Tab Background",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_border",
+      "label": "Active Tab Border Color",
+      "default": "#d1a3a4"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_text",
+      "label": "Active Tab Text Color",
+      "default": "#ffffff"
+    }
+
+  ],
+  "blocks": [
+    {
+      "type": "host",
+      "name": "Host",
+      "settings": [
+          {
+            "type": "select",
+            "id": "name_typography",
+            "label": "Name Typography",
+            "options": [
+              { "value": "body0", "label": "Body 0" },
+              { "value": "body1", "label": "Body 1" },
+              { "value": "body2", "label": "Body 2" },
+              { "value": "body3", "label": "Body 3" },
+              { "value": "body4", "label": "Body 4" },
+              { "value": "body5", "label": "Body 5" },
+              { "value": "body6", "label": "Body 6" }
+            ],
+            "default": "body2"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Unique identifier for this host (e.g., 'ozge', 'sophia-chen'). Use this same handle in content blocks below.",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Host Name",
+          "default": "Host Name"
+        }
+      ]
+    },
+    {
+      "type": "image_with_text",
+      "name": "Image with Text",
+      "settings": [
+          {
+            "type": "select",
+            "id": "name_typography",
+            "label": "Name Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "display2"
+          },
+          {
+            "type": "select",
+            "id": "intro_typography",
+            "label": "Introduction Typography",
+            "options": [
+              { "value": "body0", "label": "Body 0" },
+              { "value": "body1", "label": "Body 1" },
+              { "value": "body2", "label": "Body 2" },
+              { "value": "body3", "label": "Body 3" },
+              { "value": "body4", "label": "Body 4" },
+              { "value": "body5", "label": "Body 5" },
+              { "value": "body6", "label": "Body 6" }
+            ],
+            "default": "body2"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Host Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "color",
+          "id": "name_color",
+          "label": "Name Color",
+          "default": "#000000"
+        },
+        {
+          "type": "textarea",
+          "id": "intro",
+          "label": "Introduction Text"
+        },
+        {
+          "type": "color",
+          "id": "intro_color",
+          "label": "Introduction Text Color",
+          "default": "#666666"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "name": "My Story",
+      "settings": [
+          {
+            "type": "select",
+            "id": "story_title_typography",
+            "label": "Story Title Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "display2"
+          },
+          {
+            "type": "select",
+            "id": "story_content_typography",
+            "label": "Story Content Typography",
+            "options": [
+              { "value": "body0", "label": "Body 0" },
+              { "value": "body1", "label": "Body 1" },
+              { "value": "body2", "label": "Body 2" },
+              { "value": "body3", "label": "Body 3" },
+              { "value": "body4", "label": "Body 4" },
+              { "value": "body5", "label": "Body 5" },
+              { "value": "body6", "label": "Body 6" }
+            ],
+            "default": "body2"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Story Title",
+          "default": "My Story"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Story Content"
+        },
+        {
+          "type": "color",
+          "id": "content_color",
+          "label": "Content Color",
+          "default": "#666666"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "skills_interests",
+      "name": "Skills & Interests",
+      "settings": [
+          {
+            "type": "select",
+            "id": "skills_title_typography",
+            "label": "Skills Title Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "display2"
+          },
+          {
+            "type": "select",
+            "id": "hobbies_title_typography",
+            "label": "Hobbies Title Typography",
+            "options": [
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "caption1", "label": "Caption 1" },
+              { "value": "caption2", "label": "Caption 2" },
+              { "value": "caption3", "label": "Caption 3" }
+            ],
+            "default": "h4"
+          },
+          {
+            "type": "select",
+            "id": "hobbies_list_typography",
+            "label": "Hobbies List Typography",
+            "options": [
+              { "value": "body0", "label": "Body 0" },
+              { "value": "body1", "label": "Body 1" },
+              { "value": "body2", "label": "Body 2" },
+              { "value": "body3", "label": "Body 3" },
+              { "value": "body4", "label": "Body 4" },
+              { "value": "body5", "label": "Body 5" },
+              { "value": "body6", "label": "Body 6" }
+            ],
+            "default": "body2"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section Title",
+          "default": "Skills & Interests"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Section Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "text",
+          "id": "hobbies_title",
+          "label": "Hobbies Subtitle",
+          "default": "Hobbies & Interest"
+        },
+        {
+          "type": "color",
+          "id": "hobbies_title_color",
+          "label": "Hobbies Subtitle Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "hobbies_text_color",
+          "label": "Hobbies Text Color",
+          "default": "#666666"
+        },
+        {"type": "text",
+          "id": "hobby_1_name",
+          "label": "Hobby 1 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_1_icon",
+          "label": "Hobby 1 Icon"
+        },
+        {
+          "type": "text",
+          "id": "hobby_2_name",
+          "label": "Hobby 2 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_2_icon",
+          "label": "Hobby 2 Icon"
+        },
+        {
+          "type": "text",
+          "id": "hobby_3_name",
+          "label": "Hobby 3 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_3_icon",
+          "label": "Hobby 3 Icon"
+        },
+        {
+          "type": "text",
+          "id": "hobby_4_name",
+          "label": "Hobby 4 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_4_icon",
+          "label": "Hobby 4 Icon"
+        },
+        {
+          "type": "text",
+          "id": "hobby_5_name",
+          "label": "Hobby 5 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_5_icon",
+          "label": "Hobby 5 Icon"
+        },
+        {
+          "type": "text",
+          "id": "hobby_6_name",
+          "label": "Hobby 6 Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "hobby_6_icon",
+          "label": "Hobby 6 Icon"
+        }
+      ]
+    },
+    {
+      "type": "classes",
+      "name": "Classes",
+      "settings": [
+          {
+            "type": "select",
+            "id": "classes_title_typography",
+            "label": "Classes Title Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "display2"
+          },
+          {
+            "type": "select",
+            "id": "class_tag_typography",
+            "label": "Class Tag Typography",
+            "options": [
+              { "value": "body0", "label": "Body 0" },
+              { "value": "body1", "label": "Body 1" },
+              { "value": "body2", "label": "Body 2" },
+              { "value": "body3", "label": "Body 3" },
+              { "value": "body4", "label": "Body 4" },
+              { "value": "body5", "label": "Body 5" },
+              { "value": "body6", "label": "Body 6" }
+            ],
+            "default": "body2"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Classes Title",
+          "default": "Classes"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "textarea",
+          "id": "class_list",
+          "label": "Classes List (comma separated)",
+          "info": "e.g., Intro to Procreate, Character Design, Vibrant Color Theory"
+        },
+        {
+          "type": "color",
+          "id": "tag_color",
+          "label": "Tag Background Color",
+          "default": "#f0f0f0"
+        },
+        {
+          "type": "range",
+          "id": "tag_opacity",
+          "label": "Tag Background Opacity (%)",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 100
+        },
+        {
+          "type": "color",
+          "id": "tag_text_color",
+          "label": "Tag Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "tag_text_opacity",
+          "label": "Tag Text Opacity (%)",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 100
+        }
+
+      ]
+    },
+    {
+      "type": "connect",
+      "name": "Connect",
+      "settings": [
+          {
+            "type": "select",
+            "id": "connect_title_typography",
+            "label": "Connect Title Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "h4"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Connect Title",
+          "default": "Connect"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "url",
+          "id": "instagram",
+          "label": "Instagram URL"
+        },
+        {
+          "type": "url",
+          "id": "linkedin",
+          "label": "LinkedIn URL"
+        },
+        {
+          "type": "url",
+          "id": "facebook",
+          "label": "Facebook URL"
+        },
+        {
+          "type": "color",
+          "id": "instagram_color",
+          "label": "Instagram Icon Color",
+          "default": "#E4405F"
+        },
+        {
+          "type": "color",
+          "id": "linkedin_color",
+          "label": "LinkedIn Icon Color",
+          "default": "#0A66C2"
+        },
+        {
+          "type": "color",
+          "id": "facebook_color",
+          "label": "Facebook Icon Color",
+          "default": "#1877F2"
+        },
+        {
+          "type": "url",
+          "id": "x",
+          "label": "X (Twitter) URL"
+        },
+        {
+          "type": "color",
+          "id": "x_color",
+          "label": "X (Twitter) Icon Color",
+          "default": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "name": "Gallery",
+      "settings": [
+          {
+            "type": "select",
+            "id": "gallery_title_typography",
+            "label": "Gallery Title Typography",
+            "options": [
+              { "value": "display1", "label": "Display 1" },
+              { "value": "display2", "label": "Display 2" },
+              { "value": "display3", "label": "Display 3" },
+              { "value": "h1", "label": "Heading 1" },
+              { "value": "h2", "label": "Heading 2" },
+              { "value": "h3", "label": "Heading 3" },
+              { "value": "h4", "label": "Heading 4" },
+              { "value": "h5", "label": "Heading 5" },
+              { "value": "h6", "label": "Heading 6" }
+            ],
+            "default": "h3"
+          },
+        {
+          "type": "text",
+          "id": "host_handle",
+          "label": "Host Handle",
+          "info": "Enter the same handle used in the Host block above (e.g., 'ozge', 'sophia-chen')",
+          "placeholder": "e.g., ozge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Gallery Title",
+          "default": "My adventures"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Gallery Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Gallery Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Gallery Image 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Gallery Image 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_5",
+          "label": "Gallery Image 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_6",
+          "label": "Gallery Image 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_7",
+          "label": "Gallery Image 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_8",
+          "label": "Gallery Image 8"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Meet Our Workshop Hosts"
+    }
+  ]
+}
+{% endschema %}

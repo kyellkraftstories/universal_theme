@@ -1,0 +1,248 @@
+{%- liquid
+  assign options = section.settings
+  assign color_scheme = options.color_scheme
+  assign container_size = options.container_size
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign title = options.title
+  assign heading_size = options.heading_size
+  assign alignment = options.alignment
+
+  # Check for metafield override
+  assign use_metafields = options.use_metafields | default: false
+  assign materials_content = page.metafields.workshop.materials.value
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+      --gsc-section-spacing-top: {{ section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+    
+    .workshop-materials {
+      background: var(--color-background);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+    }
+    
+    .workshop-materials__content {
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+    
+    .workshop-materials ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .workshop-materials li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--color-border-light);
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .workshop-materials li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+    
+    .workshop-materials li:last-child {
+      border-bottom: none;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class='section section-{{ section.id }} color-{{ color_scheme }}'>
+  <div class='container container--{{ container_size }}{% if add_side_paddings %} container--with-side-paddings{% endif %}'>
+    {%- if title != blank -%}
+      <div class="section-header text-{{ alignment }}">
+        <h2 class="section-header__title {{ heading_size }}">{{ title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="workshop-materials">
+      {%- if use_metafields and materials_content != blank -%}
+        <div class="workshop-materials__content">
+          {{ materials_content | newline_to_br }}
+        </div>
+      {%- elsif section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'text' -%}
+              <div class="workshop-materials__content" {{ block.shopify_attributes }}>
+                {{ block.settings.text | newline_to_br }}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      {%- else -%}
+        <div class="workshop-materials__content">
+          <p>Materials information not available.</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Workshop Materials",
+  "class": "section-workshop-materials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use page metafields",
+      "default": true,
+      "info": "Use workshop.materials metafield"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "What's Included"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Title alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        }
+      ],
+      "default": "medium",
+      "label": "Container size"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Materials text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Materials content",
+          "default": "All materials included:\n• Material 1\n• Material 2\n• Material 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Workshop Materials",
+      "blocks": [
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

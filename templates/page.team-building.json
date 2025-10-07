@@ -1,0 +1,181 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "why_choose_features": {
+      "type": "feature-cards",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "experience_details": {
+      "type": "multicolumn",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "title": "What's Included in Your Experience",
+        "heading_size": "h2",
+        "column_alignment": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "requirements_gallery": {
+      "type": "collage",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_options": {
+      "type": "images-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "event_logistics": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "event_process_images": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "heading_size": "h2",
+        "mobile_layout": "collage",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "evaluation_improvements": {
+      "type": "evaluation-improvements",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "heading": "Evaluation and Improvements",
+        "heading_size": "h2",
+        "description": "<p>Evaluating the effectiveness of your team building activities is essential to ensure they deliver real value to your organization and support a thriving company culture.</p>",
+        "subheading": "To get the most out of your team building events, consider these key steps:",
+        "column_layout": "two-columns",
+        "strategies_heading": "To continually improve your team building activities, try these strategies:"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "desktop_layout": "grid",
+        "mobile_layout": "slideshow",
+        "show_rating": true,
+        "title": "What Our Clients Say",
+        "heading_size": "h3",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact_cta": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "accent-1",
+        "container_size": "large",
+        "content_layout": "no-overlap",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "next_steps_footer": {
+      "type": "next-steps-footer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Next Steps",
+        "title_size": "h2",
+        "background_color": "#2d3748",
+        "title_color": "#d4d4aa",
+        "step_circle_bg": "#4a5568",
+        "step_number_color": "#d4d4aa",
+        "step_title_color": "#d4d4aa",
+        "step_description_color": "#a0aec0",
+        "arrow_color": "#d4d4aa"
+      }
+    },
+    "team_activity_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "why_choose_features",
+    "experience_details",
+    "requirements_gallery",
+    "location_options",
+    "event_logistics",
+    "event_process_images",
+    "team_activity_slider",
+    "evaluation_improvements",
+    "testimonials",
+    "contact_cta",
+    "next_steps_footer"
+  ]
+}

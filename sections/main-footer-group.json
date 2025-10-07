@@ -1,1 +1,118 @@
-{"type":"footer","name":"Footer Group","sections":{"footer":{"type":"footer","blocks":{"footer-1":{"type":"logo_with_text","settings":{"logo_img":"shopify:\/\/shop_images\/kraft_4x_3973574e-e137-4a2b-afd9-5038e73472c6.png","logo_width":140,"title":"","heading_size":"caption2","text":"<p>We tell stories of different crafts and arts.<\/p>","body_size":"body4"}},"menu_yQDfhg":{"type":"menu","settings":{"menu":"footer","body_size":"body4","title":"Quick Links","heading_size":"caption2"}},"footer-2":{"type":"menu","settings":{"menu":"main-menu","body_size":"body4","title":"Terrarium Kits Quick Links","heading_size":"caption2"}},"footer-3":{"type":"social_media","settings":{"title":"Social media","heading_size":"caption2","text":"<p>Excited content is coming soon in our social media channels. Please visit our YouTube channel to learn how to make terrarium. And please send us an email if you have any questions.<\/p>","body_size":"body4"}},"footer-4":{"type":"subscribe","settings":{"title":"Subscribe","heading_size":"caption2","text":"<p>Become an early adapter of our new products. Sign up to get discounted new products.<\/p>","body_size":"body4","input_style":"solid"}},"text_tXC4Uj":{"type":"text","settings":{"title":"Contact Us","heading_size":"caption2","text":"<p>Phone number: (650) 200-3809<br\/>E-mail: info@kraftstories.com<\/p><p>Business Address:<br\/>1699 Hamilton ave,<br\/>San Jose, CA 95125<\/p>","body_size":"body4"}}},"block_order":["footer-1","menu_yQDfhg","footer-2","footer-3","footer-4","text_tXC4Uj"],"settings":{"color_scheme":"default","enable_background_around_container":false,"container_size":"medium","desktop_column_count":"3","enable_border":true,"bottom_bar":"","show_payment_icons":true,"copyright_text":"KraftStories© 2025  Made with ❤️","enable_follow_on_shop":true,"show_language_selector":false,"show_currency_selector":false,"show_policy_links":true,"add_side_paddings":false,"section_spacing_top":0,"section_spacing_bottom":20}}},"order":["footer"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "next_steps_footer_MVJiKn": {
+      "type": "next-steps-footer",
+      "blocks": {
+        "step_D7F9pd": {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "step_title": "Select your preferred kit experience",
+            "step_title_size": "h6",
+            "step_description": "",
+            "step_description_size": "body2"
+          }
+        },
+        "step_W4Apni": {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "step_title": "Add Team Members",
+            "step_title_size": "h6",
+            "step_description": "",
+            "step_description_size": "body3"
+          }
+        },
+        "step_9MU4Ua": {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "step_title": "Receive a dedicated planner to handle all the details",
+            "step_title_size": "h6",
+            "step_description": "",
+            "step_description_size": "body3"
+          }
+        },
+        "button_ypJdQK": {
+          "type": "button",
+          "settings": {
+            "button_text": "Download Event Overview PDF",
+            "button_type": "download",
+            "button_style": "primary",
+            "button_file": "",
+            "download_filename": "",
+            "button_url": "",
+            "open_in_new_tab": false,
+            "custom_action": "",
+            "button_icon": "download",
+            "primary_bg_color": "#d4d4aa",
+            "primary_text_color": "#2d3748",
+            "primary_border_color": "#d4d4aa",
+            "secondary_bg_color": "rgba(0,0,0,0)",
+            "secondary_text_color": "#d4d4aa",
+            "secondary_border_color": "#d4d4aa"
+          }
+        },
+        "button_GBxKJM": {
+          "type": "button",
+          "settings": {
+            "button_text": "Schedule a Call With Our Team",
+            "button_type": "link",
+            "button_style": "secondary",
+            "button_file": "",
+            "download_filename": "",
+            "button_url": "",
+            "open_in_new_tab": false,
+            "custom_action": "",
+            "button_icon": "calendar",
+            "primary_bg_color": "#d4d4aa",
+            "primary_text_color": "#2d3748",
+            "primary_border_color": "#d4d4aa",
+            "secondary_bg_color": "rgba(0,0,0,0)",
+            "secondary_text_color": "#d4d4aa",
+            "secondary_border_color": "#d4d4aa"
+          }
+        }
+      },
+      "block_order": [
+        "step_D7F9pd",
+        "step_W4Apni",
+        "step_9MU4Ua",
+        "button_ypJdQK",
+        "button_GBxKJM"
+      ],
+      "name": "Next Steps Footer",
+      "settings": {
+        "color_scheme": "",
+        "container_size": "large",
+        "add_side_paddings": false,
+        "enable_background_around_container": false,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "Next Steps",
+        "title_size": "h2",
+        "background_color": "#253230",
+        "title_color": "#f3fc81",
+        "step_circle_bg": "#4a5568",
+        "step_number_color": "#f3fc81",
+        "step_title_color": "#f3fc81",
+        "step_description_color": "#323f3d",
+        "arrow_color": "#f3fc81"
+      }
+    }
+  },
+  "order": [
+    "next_steps_footer_MVJiKn"
+  ]
+}

@@ -1,0 +1,230 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "add_side_paddings": true
+      }
+    },
+    "sub_nav": {
+      "type": "Sub-nav",
+      "disabled": true,
+      "settings": {
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 24
+      }
+    },
+    "location_nav": {
+      "type": "sub-nav",
+      "settings": {}
+    },
+    "location_hero": {
+      "type": "images-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_partners": {
+      "type": "logo-list",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "craft_moments_hero": {
+      "type": "craft-moments-hero",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "dynamic_craft_section": {
+      "type": "dynamic-craft-section",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "workshop_offerings_1": {
+      "type": "class-offerings",
+      "settings": {
+        "container_size": "large",
+        "add_side_paddings": true
+      }
+    },
+    "workshop_offerings_2": {
+      "type": "class-offerings",
+      "disabled": true,
+      "settings": {
+        "container_size": "large",
+        "add_side_paddings": true
+      }
+    },
+    "event_collection": {
+      "type": "event-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Upcoming Workshops",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "category_events": {
+      "type": "category-events",
+      "disabled": true,
+      "settings": {
+        "title": "Workshop Categories",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "info_cards": {
+      "type": "info-cards",
+      "disabled": true,
+      "settings": {
+        "title": "Workshop Information",
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_gallery": {
+      "type": "collage",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_reviews": {
+      "type": "reviews-section",
+      "settings": {
+        "section_title": "Customer Reviews",
+        "workshop_title": "Workshop Reviews",
+        "reviews_per_page": 10,
+        "container_size": "medium"
+      }
+    },
+    "location_features": {
+      "type": "multicolumn",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_contact_info": {
+      "type": "multicolumn",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_blog": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "location_contact": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    },
+    "location_additional_info": {
+      "type": "images-with-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    },
+    "location_slider": {
+      "type": "image-slider",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sub_nav",
+    "location_nav",
+    "location_hero",
+    "location_partners",
+    "craft_moments_hero",
+    "dynamic_craft_section",
+    "workshop_offerings_1",
+    "workshop_offerings_2",
+    "event_collection",
+    "category_events",
+    "info_cards",
+    "location_gallery",
+    "location_slider",
+    "location_reviews",
+    "location_features",
+    "location_contact_info",
+    "location_blog",
+    "location_contact",
+    "location_additional_info"
+  ]
+}

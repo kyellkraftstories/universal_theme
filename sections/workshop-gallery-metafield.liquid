@@ -1,0 +1,305 @@
+{%- liquid
+  assign options = section.settings
+
+  assign color_scheme = options.color_scheme
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign mobile_row_height = options.mobile_row_height
+  assign desktop_space_between_cards = options.desktop_space_between_cards | times: 0.1
+  assign mobile_space_between_cards = options.mobile_space_between_cards | times: 0.1
+  assign container_size = options.container_size
+  assign title = options.title
+  assign alignment = options.alignment
+  assign heading_size = options.heading_size
+  assign columns = options.columns
+  assign mobile_layout = options.mobile_layout
+
+  # Check for metafield override
+  assign use_metafields = options.use_metafields | default: false
+  assign metafield_gallery = page.metafields.workshop.gallery_images
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}}{
+        --gsc-space-between-cards: {{mobile_space_between_cards}}rem;
+        --gsc-collage-row-height: {{ mobile_row_height }}px;
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+        --gsc-collage-columns: {{ columns }};
+    }
+
+    @media {% render 'media-queries', screen: 'md' %} {
+        .section-{{section.id}}{
+            --gsc-space-between-cards: {{desktop_space_between_cards}}rem;
+            --gsc-collage-row-height: unset;
+        }
+    }
+
+    {% for block in section.blocks %}
+        .block-{{ block.id }} {
+          --gsc-collage-grid-item-row-span: {{ block.settings.desktop_rows }};
+          --gsc-collage-grid-item-column-span: {% if block.settings.desktop_columns <= columns %}{{ block.settings.desktop_columns }}{% else %}{{ columns }}{% endif %};
+        }
+
+        {% assign options = block.settings %}
+        
+        {% case block.type %}
+          {% when 'collection' %}
+              .block-{{ block.id }} {
+                  --gsc-overlay-opacity: {{ options.overlay_opacity | times: 0.01 }};
+                  --gsc-collection-card-overlay-opacity: {{ options.overlay_opacity | times: 0.01 }};
+              }
+          {% when 'image' %}
+              .block-{{ block.id }} {
+                  --gsc-overlay-opacity: {{ options.overlay_opacity | times: 0.01 }};
+              }
+          {% when 'product' %}
+              .block-{{ block.id }} {
+                  --gsc-overlay-opacity: {{ options.overlay_opacity | times: 0.01 }};
+              }
+          {% when 'rich-text' %}
+              .block-{{ block.id }} .collage__rich-text-body{
+                  --gsc-text-alignment: {{ options.text_alignment }};
+              }
+          {% when 'video' %}
+              .block-{{ block.id }} {
+                  --gsc-overlay-opacity: {{ options.overlay_opacity | times: 0.01 }};
+              }
+        {% endcase %}
+    {% endfor %}
+  {% endstyle %}
+{% endcapture %}
+
+{% capture grid %}
+  <div class='collage__card-grid'>
+    {%- if use_metafields and metafield_gallery.value -%}
+      {%- comment -%} Use metafield images if available {%- endcomment -%}
+      {%- for image in metafield_gallery.value -%}
+        <div class='collage__item collage__card-grid-item color-{{ color_scheme }}'>
+          <div class="collage__card-grid-item-body">
+            {% render 'image-block', 
+              class: 'collage__image-block', 
+              img_ratio: 'adapt', 
+              image: image,
+              title: page.metafields.workshop.title,
+              text: page.metafields.workshop.description
+            %}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Use regular block content {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        <div
+          class='collage__item collage__card-grid-item block-{{ block.id }} color-{{ block.settings.color_scheme }}'
+          {{ block.shopify_attributes }}
+        >
+          <div class="collage__card-grid-item-body">
+            {%- render 'collage-item', block: block, section: section -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+{% endcapture %}
+
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class='collage section section-{{ section.id }} color-{{ color_scheme }}'>
+  {%- if container_size == 'full-width' -%}
+    {%- render 'section-header', class: 'collage__section-header', title: title, alignment: alignment, heading_size: heading_size, mobile_layout: mobile_layout, add_side_paddings: add_side_paddings -%}
+    {{ grid }}
+  {%- else -%}
+    <div class='container container--{{ container_size }}{% if add_side_paddings %} container--with-side-paddings{% endif %}'>
+      {%- render 'section-header', class: 'collage__section-header', title: title, alignment: alignment, heading_size: heading_size, mobile_layout: mobile_layout -%}
+      {{ grid }}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Workshop Gallery",
+  "class": "section-collage",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use page metafields for content",
+      "default": false,
+      "info": "When enabled, will use workshop.gallery_images metafield instead of blocks"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Workshop Gallery"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Title alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "tertiary",
+          "label": "Tertiary"
+        }
+      ],
+      "default": "default",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full width"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add side paddings"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop columns"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing top"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "label": "Section spacing bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Image title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Give customers details about the banner image(s) or content on the template."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Workshop Gallery",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

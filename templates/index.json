@@ -18,8 +18,6 @@
         "container_size": "full-screen",
         "desktop_ratio": 0.5,
         "mobile_ratio": 1.2,
-        "desktop_img": "shopify://shop_images/team_building_events_for_companies_and_private_groups.jpg",
-        "mobile_img": "shopify://shop_images/team_building_events_for_companies_and_private_groups.jpg",
         "desktop_overlay_opacity": 30,
         "mobile_overlay_opacity": 35,
         "caption": "Craft Workshops & Team Building",
@@ -84,7 +82,6 @@
         "sf_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/TurkishMosaicLampWorkshopIn-PersonHawaii-251.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual Events"
           }
@@ -92,7 +89,6 @@
         "virtual_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MossWallArtWorkshop-124.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual Team events"
           }
@@ -100,7 +96,6 @@
         "honolulu_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MossWallArtWorkshop-054.jpg",
             "link": "/collections/virtual",
             "alt": "Virtual workshop"
           }
@@ -108,7 +103,6 @@
         "nyc_slide": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/TurkishMosaicLampWorkshopIn-PersonHawaii-383.jpg",
             "link": "/collections/new-york",
             "alt": "New York in-person workshops"
           }
