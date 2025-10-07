@@ -395,7 +395,7 @@
         "featured_image_qrAPVd": {
           "type": "featured_image",
           "settings": {
-            "image": "shopify://shop_images/image_6.png",
+            "image": "shopify://shop_images/image_7.png",
             "title": "Hotel Lobby or Peerspace Rental",
             "description": ""
           }
@@ -422,7 +422,6 @@
         "btn_text": "Get A Free Quote",
         "btn_url": "",
         "btn_style": "solid",
-        "btn_icon": "shopify://shop_images/Vector_6.png",
         "btn_bg_color": "#48bb78",
         "btn_text_color": "#ffffff",
         "btn_border_color": "#48bb78",
@@ -611,7 +610,6 @@
         "strategy_item_qeVHDr": {
           "type": "strategy_item",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_33.png",
             "heading": "Encourage Teamwork",
             "strategy_heading_size": "h6",
             "description": "<p>Design activities that require the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
@@ -621,7 +619,6 @@
         "strategy_item_KYeFFR": {
           "type": "strategy_item",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_33_2.png",
             "heading": "Foster Creative Thinking",
             "strategy_heading_size": "h6",
             "description": "<p>Choose team building games that inspire out-of-the-box solutions, like a scavenger hunt with unique puzzles or a cardboard boat building challenge.</p>",
@@ -631,7 +628,6 @@
         "strategy_item_ngnJDd": {
           "type": "strategy_item",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_33_1.png",
             "heading": "Promote Communication",
             "strategy_heading_size": "h6",
             "description": "<p>Design activities that requirIncorporate team building exercises that help team members learn to communicate more effectively, such as the human knot or virtual escape room.e the entire team to collaborate, such as dividing large groups into smaller teams for competitive challenges.</p>",
@@ -641,7 +637,6 @@
         "strategy_item_fAnGe4": {
           "type": "strategy_item",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_33_3.png",
             "heading": "Emphasize Fun and Engagement",
             "strategy_heading_size": "h6",
             "description": "<p>Make sure your team building events are enjoyable and interactive by adding elements like bonus points, friendly competition, or special recognition for outstanding teamwork.</p>",
