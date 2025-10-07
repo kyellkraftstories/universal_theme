@@ -160,6 +160,9 @@
 
     .section-{{section.id}} .cta-button {
       /* Button styles handled by global theme classes */
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Mobile breakpoint */
@@ -367,7 +370,7 @@
 
       {%- if button_text != blank -%}
         <div class="cta-container">
-          <a href="{{ button_link | default: '#' }}" class="button {{ button_style }} cta-button">
+          <a href="{{ button_link | default: '#' }}" class="button {{ button_style }} cta-button" data-button-style="{{ button_style }}">
             {{ button_text }}
             {%- if show_arrow -%}
               <span class="arrow">→</span>
