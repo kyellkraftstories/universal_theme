@@ -21,6 +21,7 @@
   assign image_body_size = options.image_body_size
   assign show_border = options.show_border
   assign border_color = options.border_color
+  assign font_family = options.font_family
 -%}
 
 {% capture css %}
@@ -34,10 +35,21 @@
         --btn-border-color: {{ btn_border_color | default: '#48bb78' }};
     }
     
+    {% if font_family == 'heading' %}
+      .section-{{section.id}} .featured-images-content {
+        --featured-images-font-family: var(--gsc-headings-font-family);
+      }
+    {% else %}
+      .section-{{section.id}} .featured-images-content {
+        --featured-images-font-family: var(--gsc-body-font-family);
+      }
+    {% endif %}
+    
     /* Featured Images Section Styles */
     .section-{{section.id}} .featured-images-content {
       max-width: 1200px;
       margin: 0 auto;
+      font-family: var(--featured-images-font-family);
     }
 
     .section-{{section.id}} .section__title {
@@ -670,6 +682,22 @@
       "label": "Button Border Color",
       "default": "#48bb78",
       "info": "Border color and text color for outline buttons"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "heading",
+          "label": "Heading Font"
+        },
+        {
+          "value": "body",
+          "label": "Body Font"
+        }
+      ],
+      "default": "body"
     },
     {
       "type": "header",
