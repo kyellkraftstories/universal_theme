@@ -7,11 +7,6 @@
   assign section_spacing_bottom = options.section_spacing_bottom
   assign container_size = options.container_size
   
-  assign subtitle_size = options.subtitle_size
-  assign title_size = options.title_size
-  assign story_title_size = options.story_title_size
-  assign body_size = options.body_size
-
   assign font_family = options.font_family
 -%}
 
@@ -65,7 +60,17 @@
       {% endif %}
 
       {% if section.settings.description != blank %}
-        <div class="aboutus-intro__description {{ section.settings.description_typography }}">{{ section.settings.description }}</div>
+        <div class="aboutus-intro__description {{ section.settings.description_typography }}">
+          {{ section.settings.description }}
+          
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <div class="aboutus-intro__button-wrapper">
+              <a href="{{ section.settings.button_url }}" class="button {{ section.settings.button_style }} aboutus-intro__button">
+                {{ section.settings.button_text }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
       {% endif %}
     </div>
 
@@ -163,6 +168,14 @@
   line-height: 1.6;
 }
 
+.aboutus-intro__button-wrapper {
+  margin-top: 1.5rem;
+}
+
+.aboutus-intro__button {
+  /* Button styles handled by global theme classes */
+}
+
 /* Image Styles */
 .aboutus-intro__image-wrapper {
   margin: 2rem 0;
@@ -240,6 +253,10 @@
   }
   .aboutus-intro__header {
     gap: 0.5rem;
+  }
+  .aboutus-intro__button {
+    width: 100%;
+    text-align: center;
   }
 }
 
@@ -426,6 +443,33 @@
       "default": "From humble beginnings, we've grown into studios in New York, Irvine, and Hawaii, with a team fully dedicated to spreading happiness, one craft at a time."
     },
     {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {
+          "value": "button--solid",
+          "label": "Solid"
+        },
+        {
+          "value": "button--outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "button--solid"
+    },
+    {
       "type": "header",
       "content": "Typography Settings"
     },
@@ -525,174 +569,6 @@
         }
       ],
       "default": "body"
-    },
-    {
-      "type": "select",
-      "id": "subtitle_size",
-      "label": "Subtitle Size",
-      "options": [
-        {
-          "value": "h1",
-          "label": "t:sections.general_section_settings.heading_size_1_option"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.general_section_settings.heading_size_2_option"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.general_section_settings.heading_size_3_option"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.general_section_settings.heading_size_4_option"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.general_section_settings.heading_size_5_option"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.general_section_settings.heading_size_6_option"
-        },
-        {
-          "value": "caption1",
-          "label": "t:sections.general_section_settings.caption_size_1_option"
-        },
-        {
-          "value": "caption2",
-          "label": "t:sections.general_section_settings.caption_size_2_option"
-        },
-        {
-          "value": "caption3",
-          "label": "t:sections.general_section_settings.caption_size_3_option"
-        }
-      ],
-      "default": "caption2"
-    },
-    {
-      "type": "select",
-      "id": "title_size",
-      "label": "Main Title Size",
-      "options": [
-        {
-          "value": "display1",
-          "label": "t:sections.general_section_settings.display_size_1_option"
-        },
-        {
-          "value": "display2",
-          "label": "t:sections.general_section_settings.display_size_2_option"
-        },
-        {
-          "value": "display3",
-          "label": "t:sections.general_section_settings.display_size_3_option"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.general_section_settings.heading_size_1_option"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.general_section_settings.heading_size_2_option"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.general_section_settings.heading_size_3_option"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.general_section_settings.heading_size_4_option"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.general_section_settings.heading_size_5_option"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.general_section_settings.heading_size_6_option"
-        }
-      ],
-      "default": "display3"
-    },
-    {
-      "type": "select",
-      "id": "story_title_size",
-      "label": "Story Title Size",
-      "options": [
-        {
-          "value": "display1",
-          "label": "t:sections.general_section_settings.display_size_1_option"
-        },
-        {
-          "value": "display2",
-          "label": "t:sections.general_section_settings.display_size_2_option"
-        },
-        {
-          "value": "display3",
-          "label": "t:sections.general_section_settings.display_size_3_option"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.general_section_settings.heading_size_1_option"
-        },
-        {
-          "value": "h2",
-          "label": "t:sections.general_section_settings.heading_size_2_option"
-        },
-        {
-          "value": "h3",
-          "label": "t:sections.general_section_settings.heading_size_3_option"
-        },
-        {
-          "value": "h4",
-          "label": "t:sections.general_section_settings.heading_size_4_option"
-        },
-        {
-          "value": "h5",
-          "label": "t:sections.general_section_settings.heading_size_5_option"
-        },
-        {
-          "value": "h6",
-          "label": "t:sections.general_section_settings.heading_size_6_option"
-        }
-      ],
-      "default": "display2"
-    },
-    {
-      "type": "select",
-      "id": "body_size",
-      "label": "Body Text Size",
-      "options": [
-        {
-          "value": "body0",
-          "label": "t:sections.general_section_settings.body_size_0_option"
-        },
-        {
-          "value": "body1",
-          "label": "t:sections.general_section_settings.body_size_1_option"
-        },
-        {
-          "value": "body2",
-          "label": "t:sections.general_section_settings.body_size_2_option"
-        },
-        {
-          "value": "body3",
-          "label": "t:sections.general_section_settings.body_size_3_option"
-        },
-        {
-          "value": "body4",
-          "label": "t:sections.general_section_settings.body_size_4_option"
-        },
-        {
-          "value": "body5",
-          "label": "t:sections.general_section_settings.body_size_5_option"
-        },
-        {
-          "value": "body6",
-          "label": "t:sections.general_section_settings.body_size_6_option"
-        }
-      ],
-      "default": "body3"
     },
     {
       "type": "header",
