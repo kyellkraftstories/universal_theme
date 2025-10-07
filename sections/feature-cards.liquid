@@ -9,13 +9,14 @@
   assign heading_size = options.heading_size
   assign button_text = options.button_text
   assign button_link = options.button_link
-  assign button_color = options.button_color
+  assign button_style = options.button_style
   assign show_arrow = options.show_arrow
   assign layout_style = options.layout_style
   assign show_border = options.show_border
   assign border_color = options.border_color
   assign border_width = options.border_width
   assign enable_background_around_container = options.enable_background_around_container
+  assign font_family = options.font_family
 -%}
 
 {% capture css %}
@@ -23,15 +24,25 @@
     .section-{{section.id}} {
         --gsc-section-spacing-top: {{ section_spacing_top }}px;
         --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
-        --button-color: {{ button_color | default: '#48bb78' }};
         --default-border-color: {{ border_color | default: '#e2e8f0' }};
         --default-border-width: {{ border_width | default: 1 }}px;
     }
+    
+    {% if font_family == 'heading' %}
+      .section-{{section.id}} .feature-cards-content {
+        --feature-cards-font-family: var(--gsc-headings-font-family);
+      }
+    {% else %}
+      .section-{{section.id}} .feature-cards-content {
+        --feature-cards-font-family: var(--gsc-body-font-family);
+      }
+    {% endif %}
     
     /* Feature Cards Section Styles */
     .section-{{section.id}} .feature-cards-content {
       max-width: 1200px;
       margin: 0 auto;
+      font-family: var(--feature-cards-font-family);
     }
 
     .section-{{section.id}} .section__title {
@@ -143,27 +154,12 @@
       color: var(--title-color-with-image) !important;
     }
 
-    .section-{{section.id}} .cta-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--button-color);
-      color: white;
-      padding: 14px 28px;
-      border: none;
-      border-radius: 50px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .section-{{section.id}} .cta-button:hover {
-      transform: translateY(-2px);
-      opacity: 0.9;
-    }
-
     .section-{{section.id}} .cta-container {
       text-align: center;
+    }
+
+    .section-{{section.id}} .cta-button {
+      /* Button styles handled by global theme classes */
     }
 
     /* Mobile breakpoint */
@@ -373,7 +369,7 @@
 
       {%- if button_text != blank -%}
         <div class="cta-container">
-          <a href="{{ button_link | default: '#' }}" class="cta-button">
+          <a href="{{ button_link | default: '#' }}" class="button {{ button_style }} cta-button">
             {{ button_text }}
             {%- if show_arrow -%}
               <span class="arrow">→</span>
@@ -516,10 +512,20 @@
       "label": "Button Link"
     },
     {
-      "type": "color",
-      "id": "button_color",
-      "label": "Button Color",
-      "default": "#48bb78"
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {
+          "value": "button--solid",
+          "label": "Solid"
+        },
+        {
+          "value": "button--outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "button--solid"
     },
     {
       "type": "checkbox",
@@ -543,6 +549,22 @@
       ],
       "default": "asymmetric",
       "info": "Choose between asymmetric featured layout or standard 3-column grid"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "heading",
+          "label": "Heading Font"
+        },
+        {
+          "value": "body",
+          "label": "Body Font"
+        }
+      ],
+      "default": "body"
     },
     {
       "type": "header",
